@@ -1,4 +1,5 @@
-import { ExpiryCell, unitLabel } from './shared'
+import { ExpiryCell } from './shared'
+import { unitLabel } from '../../../domain/units'
 import { fmtMoney, fmtDate } from '../../../utils/format'
 import Badge from '../../../components/ui/Badge'
 

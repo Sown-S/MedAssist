@@ -6,7 +6,7 @@ import { describe, it, expect, vi, beforeAll, afterAll } from 'vitest'
 
 process.env.TZ = 'Asia/Ho_Chi_Minh'
 const printed = []
-vi.mock('../src/renderer/src/pages/admin/inventory/shared.jsx', async (importOriginal) => {
+vi.mock('../src/renderer/src/lib/print.js', async (importOriginal) => {
   const mod = await importOriginal()
   return {
     ...mod,

@@ -3,7 +3,8 @@ import Modal, { ModalHeader, ModalCloseFooter } from '../../../components/Modal'
 import Icon from '../../../components/Icon'
 import { translate } from '../../../i18n'
 import { reasonLabel, loadMovesFor } from '../../../api/inventoryStore'
-import { MOVE_TYPES, unitLabel, exportCsv } from './shared'
+import { MOVE_TYPES, exportCsv } from './shared'
+import { unitLabel } from '../../../domain/units'
 import { fmtDateTime } from '../../../utils/format'
 
 // Phiếu kho nạp từ server khi mở (loadMovesFor).

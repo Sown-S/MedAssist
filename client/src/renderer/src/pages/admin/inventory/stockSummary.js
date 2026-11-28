@@ -1,5 +1,6 @@
 import { translate } from '../../../i18n'
-import { STATUS, exportCsv, unitLabel } from './shared'
+import { STATUS, exportCsv } from './shared'
+import { unitLabel } from '../../../domain/units'
 import { fmtDate, ymd } from '../../../utils/format'
 
 // Thẻ tổng của tab Tồn kho: giá trị tồn dùng được, số thuốc dưới ngưỡng / hết, lô hết hạn và sắp hết hạn theo 30 / 60 / 90 ngày.

@@ -1,7 +1,7 @@
 import Icon from './Icon'
 import { useState } from 'react'
 import { useInventory, stockOf } from '../api/inventoryStore'
-import { unitLabel } from '../pages/admin/inventory/shared'
+import { unitLabel } from '../domain/units'
 import { vnd } from '../utils/format'
 import Badge from './ui/Badge'
 

@@ -1,7 +1,7 @@
 import { translate } from '../../../i18n'
 import { VI } from '../../../i18n/vi'
 import { labRows } from '../../../api/queueStore'
-import { unitLabel } from '../../admin/inventory/shared'
+import { unitLabel } from '../../../domain/units'
 import { findServerDrug } from '../../../api/serverDrugs'
 import { getDraft, saveDraft } from '../../../api/draftStore'
 import { normalizeVitals, vitalsToForm } from '../../../api/vitals'

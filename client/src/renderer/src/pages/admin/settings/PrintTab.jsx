@@ -3,7 +3,7 @@ import { Switch } from '../ui'
 import { translate } from '../../../i18n'
 import { PAPERS, PRINT_DOCS } from '../../../api/settingsStore'
 import { useDevice, setDevice, getDevice } from '../../../api/deviceSettings'
-import { printHtml, printHeaderHtml } from '../inventory/shared'
+import { printHtml, printHeaderHtml } from '../../../lib/print'
 import { Field } from './Field'
 import { fmtMoney } from '../../../utils/format'
 

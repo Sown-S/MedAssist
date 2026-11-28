@@ -1,6 +1,7 @@
 import { translate } from '../../i18n'
 import { findDrugByName } from '../../api/inventoryStore'
-import { unitLabel, printHtml, esc } from '../admin/inventory/shared'
+import { printHtml, esc } from '../../lib/print'
+import { unitLabel } from '../../domain/units'
 import { dmy } from '../../utils/format'
 
 // Danh mục thuốc của phòng khám chỉ có thuốc thường nên mọi dòng in trên một đơn.

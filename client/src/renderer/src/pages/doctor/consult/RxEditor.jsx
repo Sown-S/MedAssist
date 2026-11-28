@@ -1,7 +1,7 @@
 import Icon from '../../../components/Icon'
 import DrugPicker from '../../../components/DrugPicker'
 import { translate } from '../../../i18n'
-import { unitLabel } from '../../admin/inventory/shared'
+import { unitLabel } from '../../../domain/units'
 import { SLOTS, MEALS, perDay, unitVi, wholeQty } from './rxDraft'
 import { dmy } from '../../../utils/format'
 

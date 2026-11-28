@@ -1,5 +1,5 @@
 // Phiếu số thứ tự và biên lai; khổ giấy theo mục “Hoá đơn” ở Cài đặt › In ấn (mặc định máy in nhiệt 80 mm).
-import { printHtml, esc } from '../pages/admin/inventory/shared'
+import { printHtml, esc } from '../lib/print'
 import { PAYMENT_METHODS } from '../api/settingsStore'
 import { translate } from '../i18n'
 import { money, fmtDateTime } from '../utils/format'

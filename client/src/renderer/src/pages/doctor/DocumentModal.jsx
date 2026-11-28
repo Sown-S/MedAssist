@@ -8,7 +8,7 @@ import { VI } from '../../i18n/vi'
 import { labRows, syncQueue } from '../../api/queueStore'
 import { searchFacilities, referVisit, emergencyReferral, updateReferral } from '../../api/clinicApi'
 import { apiMessage } from '../../api/serviceStore'
-import { printHtml, esc } from '../admin/inventory/shared'
+import { printHtml, esc } from '../../lib/print'
 import { dmy } from '../../utils/format'
 
 // Giấy chuyển tuyến. Chuyển tuyến kết thúc lượt khám và lưu ở server (ERD v2.0). mode:

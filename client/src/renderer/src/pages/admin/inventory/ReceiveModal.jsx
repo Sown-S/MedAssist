@@ -5,7 +5,7 @@ import Icon from '../../../components/Icon'
 import { useToast } from '../../../context/ToastContext'
 import { translate } from '../../../i18n'
 import { receiveStock, daysLeft } from '../../../api/inventoryStore'
-import { unitLabel } from './shared'
+import { unitLabel } from '../../../domain/units'
 import DateField from '../../../components/DateField'
 import { fmtMoney, ymd } from '../../../utils/format'
 

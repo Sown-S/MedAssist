@@ -7,7 +7,7 @@ import { syncQueue } from '../../api/queueStore'
 import { createServiceOrder } from '../../api/serviceApi'
 import { useServiceCatalog, orderable, toLabOrder, apiMessage } from '../../api/serviceStore'
 import { LAB_GROUPS, SERVICE_GROUPS, SAMPLES } from '../admin/catalogs/schemas'
-import { printHtml, esc } from '../admin/inventory/shared'
+import { printHtml, esc } from '../../lib/print'
 import { fold, money, dmy, hhmm } from '../../utils/format'
 import Skeleton from '../../components/Skeleton'
 
