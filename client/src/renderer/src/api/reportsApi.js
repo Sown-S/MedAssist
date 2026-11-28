@@ -2,7 +2,7 @@
 // Không có Precision / Recall: phòng khám không có nhãn đúng — các chỉ số đó đo trên bộ test trong evaluation/.
 // Chỉ số tổng hợp, không có dữ liệu bệnh nhân nên Admin xem được.
 import { apiGet } from './client'
-import { ymd } from '../utils/format'
+import { ymd } from '../lib/format'
 
 const p2 = (n) => String(n).padStart(2, '0')
 

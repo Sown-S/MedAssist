@@ -1,6 +1,6 @@
 // In giấy tờ: tiêu đề phòng khám, khổ giấy theo loại giấy tờ (cài đặt riêng của máy), font đóng gói cùng app.
 import { getSettings, PAPERS } from '../api/settingsStore'
-import { getDevice } from '../api/deviceSettings'
+import { getDevice } from '../stores/deviceSettings'
 
 export function printHeaderHtml(set = getSettings()) {
   const c = set.clinic

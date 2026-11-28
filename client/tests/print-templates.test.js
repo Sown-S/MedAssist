@@ -18,9 +18,9 @@ vi.mock('../src/renderer/src/lib/print.js', async (importOriginal) => {
 })
 
 const { setLang } = await import('../src/renderer/src/i18n/index.js')
-const { printTicket, printReceipt } = await import('../src/renderer/src/components/queuePrint.js')
-const { printPrescription } = await import('../src/renderer/src/pages/doctor/printRx.js')
-const { printLabOrder } = await import('../src/renderer/src/pages/doctor/LabOrderModal.jsx')
+const { printTicket, printReceipt } = await import('../src/renderer/src/features/reception/queuePrint.js')
+const { printPrescription } = await import('../src/renderer/src/features/doctor/printRx.js')
+const { printLabOrder } = await import('../src/renderer/src/features/doctor/LabOrderModal.jsx')
 
 const AT = '2026-11-20T09:05:00+07:00'
 const last = () => printed.at(-1)

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { isoDob, dmyDob, maskDob, toPatient, chiefComplaintOf, toQueueVisit, pregnancyOf, isPregnantOf } from '../src/renderer/src/api/clinicApi.js'
-import { askPregnancy } from '../src/renderer/src/api/patient.js'
+import { askPregnancy } from '../src/renderer/src/domain/patient.js'
 import { fromAwaiting, receiptOf, toServerMethod, fromServerMethod } from '../src/renderer/src/api/billingApi.js'
 import { toLabOrder } from '../src/renderer/src/api/serviceStore.js'
 

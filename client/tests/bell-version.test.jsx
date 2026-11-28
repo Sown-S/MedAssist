@@ -8,7 +8,7 @@ vi.mock('../src/renderer/src/api/connectivity', () => ({ useServerVersion: () =>
 vi.mock('../src/renderer/src/api/queueStore', () => ({ useQueue: () => ({ redFlags: [], visits: [], stale: [] }), isMine: () => false, inRoom: () => false, atLabs: () => false, isPendingFlag: () => false }))
 vi.mock('../src/renderer/src/api/inventoryStore', () => ({ useInventory: () => ({ drugs: [], batches: [] }), stockOf: () => ({ statuses: [] }) }))
 vi.mock('../src/renderer/src/context/AuthContext', () => ({ useAuth: () => ({ user: { roleKey: 'admin', name: 'Quản trị' }, logout: vi.fn() }) }))
-const { default: TopActions } = await import('../src/renderer/src/components/TopActions.jsx')
+const { default: TopActions } = await import('../src/renderer/src/layout/TopActions.jsx')
 
 const user = { roleKey: 'admin', name: 'Quản trị', roleLabel: 'Admin' }
 const renderBar = () =>

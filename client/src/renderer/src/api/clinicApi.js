@@ -2,7 +2,7 @@
 import { apiGet, apiPost, apiRequest, ApiError } from './client'
 import { checkShape, listOf } from './validate'
 import { PatientOut, QueueItem } from './schemas.gen'
-import { VITAL_KEYS } from './vitals'
+import { VITAL_KEYS } from '../domain/vitals'
 
 const V1 = '/api/v1'
 

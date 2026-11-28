@@ -92,7 +92,7 @@ describe('Banner chỉ đọc trên giao diện', () => {
 
   it('lễ tân: banner riêng và khoá nút tiếp đón bệnh nhân mới', async () => {
     const { renderPage } = await import('./render.jsx')
-    const { default: Reception } = await import('../src/renderer/src/pages/Reception.jsx')
+    const { default: Reception } = await import('../src/renderer/src/features/reception/Reception.jsx')
     health(down)
     renderPage(<Reception />, { user: DESK, path: '/reception' })
     await settle()

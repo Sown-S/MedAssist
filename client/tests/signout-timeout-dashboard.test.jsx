@@ -2,10 +2,10 @@ import { describe, it, expect, afterAll, afterEach, beforeAll, beforeEach, vi } 
 import { screen, cleanup, waitFor, fireEvent } from '@testing-library/react'
 import { renderPage } from './render.jsx'
 import { Shell } from '../src/renderer/src/App.jsx'
-import Admin from '../src/renderer/src/pages/Admin.jsx'
-import { countOf } from '../src/renderer/src/pages/admin/DashboardPage.jsx'
+import Admin from '../src/renderer/src/features/admin/Admin.jsx'
+import { countOf } from '../src/renderer/src/features/admin/DashboardPage.jsx'
 import { syncQueue } from '../src/renderer/src/api/queueStore.js'
-import { saveDraft, getDraft } from '../src/renderer/src/api/draftStore.js'
+import { saveDraft, getDraft } from '../src/renderer/src/stores/draftStore.js'
 import { DOC_A, DOC_B, DESK, ADMIN } from './helpers'
 import { installFakeServer, overrideRoute } from './fakeServer'
 
@@ -18,7 +18,7 @@ describe('Bản nháp phiếu khám trên máy (draftStore)', () => {
   beforeEach(async () => {
     localStorage.clear()
     vi.resetModules()
-    store = await import('../src/renderer/src/api/draftStore.js')
+    store = await import('../src/renderer/src/stores/draftStore.js')
   })
   afterEach(() => vi.useRealTimers())
 
@@ -45,7 +45,7 @@ describe('Bản nháp phiếu khám trên máy (draftStore)', () => {
   it('mở app sang ngày mới → bản của hôm trước bị xoá khỏi đĩa ngay', async () => {
     localStorage.setItem(KEY, JSON.stringify({ day: '2000-01-01', owner: 'bs-a', drafts: { v1: { exam: 'cũ' } } }))
     vi.resetModules()
-    store = await import('../src/renderer/src/api/draftStore.js')
+    store = await import('../src/renderer/src/stores/draftStore.js')
     expect(localStorage.getItem(KEY)).toBeNull()
     expect(store.getDraft('v1')).toBeUndefined()
   })
@@ -54,7 +54,7 @@ describe('Bản nháp phiếu khám trên máy (draftStore)', () => {
     vi.useFakeTimers({ toFake: ['Date'] })
     vi.setSystemTime(new Date(2026, 10, 4, 23, 59))
     vi.resetModules()
-    store = await import('../src/renderer/src/api/draftStore.js')
+    store = await import('../src/renderer/src/stores/draftStore.js')
     store.saveDraft('v1', { exam: 'hôm qua' })
     vi.setSystemTime(new Date(2026, 10, 5, 7, 0))
     expect(store.getDraft('v1')).toBeUndefined()

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { motionOff, splitNumber, joinNumber } from '../api/motion'
+import { motionOff, splitNumber, joinNumber } from '../theme/motion'
 
 const ease = (t) => 1 - Math.pow(1 - t, 3)
 

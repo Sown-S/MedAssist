@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll, beforeEach, afterEach, afterAll, vi } from 'vitest'
 import { screen, cleanup, fireEvent, waitFor } from '@testing-library/react'
 import { renderPage } from './render.jsx'
-import PaymentModal from '../src/renderer/src/components/PaymentModal.jsx'
+import PaymentModal from '../src/renderer/src/features/payment/PaymentModal.jsx'
 import { shortageOf } from '../src/renderer/src/api/examApi.js'
 import { DESK } from './helpers'
 import { installFakeServer, resetCalls, calls, overrideRoute } from './fakeServer'

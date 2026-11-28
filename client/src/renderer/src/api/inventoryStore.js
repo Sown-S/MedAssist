@@ -3,7 +3,7 @@
 import { useEffect, useSyncExternalStore } from 'react'
 import { getSettings } from './settingsStore'
 import { apiGet, apiPost, apiRequest, ApiError } from './client'
-import { ymd } from '../utils/format'
+import { ymd } from '../lib/format'
 
 
 // Tồn sau mỗi phiếu (cột “Tồn cuối” của thẻ kho).

@@ -13,7 +13,7 @@ vi.mock('../src/renderer/src/api/connectivity', async () => {
   const { useSyncExternalStore } = await import('react')
   return { useAiHealth: () => useSyncExternalStore((f) => (aiSubs.add(f), () => aiSubs.delete(f)), () => ai) }
 })
-const { default: SymptomPanel } = await import('../src/renderer/src/components/SymptomPanel.jsx')
+const { default: SymptomPanel } = await import('../src/renderer/src/features/clinical/SymptomPanel.jsx')
 
 // Danh mục giống KB thật: các category mới, out_of_scope_symptom thuộc system_safety.
 const CATALOG = [

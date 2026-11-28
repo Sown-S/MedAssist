@@ -421,7 +421,7 @@ button.call-chip:hover{border-color:var(--accent);}
 
 /* Thẻ gợi ý AI */
 
-/* Kho tri thức (pages/admin/knowledge) */
+/* Kho tri thức (features/admin/knowledge) */
 .kb-table td{vertical-align:top;}
 .kb-actions{white-space:nowrap;text-align:right;}
 .kb-danger{color:var(--warn-ink);}

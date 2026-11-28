@@ -18,9 +18,9 @@ import '@fontsource/ibm-plex-mono/700.css'
 import './global.css'
 import { loadServerConfig } from './api/serverConfig'
 import { loadClientConfig } from './api/settingsStore'
-import { applySidebarTheme } from './api/sidebarTheme'
-import { applyAppearance } from './api/appTheme'
-import BootGate from './components/BootGate'
+import { applySidebarTheme } from './theme/sidebarTheme'
+import { applyAppearance } from './theme/appTheme'
+import BootGate from './layout/BootGate'
 import { installErrorReporting } from './lib/errorReport'
 
 installErrorReporting()

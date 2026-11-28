@@ -121,8 +121,8 @@ describe('Bản dịch tiếng Việt (vi.js)', () => {
   // nơi khác dùng cụm rõ nghĩa hơn (VD cân nặng là “Body weight”).
   it('từ nhiều nghĩa chỉ dùng đúng khu vực', () => {
     const ONLY_IN = {
-      Weight: ['pages/admin/ai/', 'pages/admin/knowledge/'], // "Trọng số" của luật AI
-      Item: ['pages/admin/ai/'] // "Đối tượng" được đánh giá
+      Weight: ['features/admin/ai/', 'features/admin/knowledge/'], // "Trọng số" của luật AI
+      Item: ['features/admin/ai/'] // "Đối tượng" được đánh giá
     }
     const wrong = []
     for (const file of sourceFiles(SRC)) {

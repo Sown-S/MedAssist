@@ -4,28 +4,28 @@ import { getRenderKey, subscribe } from './i18n'
 import { ToastProvider } from './context/ToastContext'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import { AdminNavProvider, useAdminNav } from './context/AdminNavContext'
-import RequireRole from './components/RequireRole'
+import RequireRole from './features/auth/RequireRole'
 import Icon from './components/Icon'
-import TopActions from './components/TopActions'
-import SideNav, { useCurrentLabel, useSideCollapsed } from './components/SideNav'
-import Login from './pages/Login'
+import TopActions from './layout/TopActions'
+import SideNav, { useCurrentLabel, useSideCollapsed } from './layout/SideNav'
+import Login from './features/auth/Login'
 import { LoadingBlock } from './components/DataState'
 import Modal, { ModalHeader } from './components/Modal'
 import ErrorBoundary from './components/ErrorBoundary'
 import { useQueue, isMine, inRoom, atLabs } from './api/queueStore'
 import { translate } from './i18n'
-import { OfflineBanner, TopProgress, SlowNotice } from './components/NetStatus'
-import { LeaveVisitModal } from './pages/doctor/doctorShared'
-import useGlobalKeys from './components/useGlobalKeys'
-import usePageEnter from './components/usePageEnter'
+import { OfflineBanner, TopProgress, SlowNotice } from './layout/NetStatus'
+import { LeaveVisitModal } from './features/doctor/doctorShared'
+import useGlobalKeys from './hooks/useGlobalKeys'
+import usePageEnter from './hooks/usePageEnter'
 
 // Trang theo vai trò tách gói riêng (React.lazy): lễ tân không phải tải mã của bác sĩ / quản trị lúc mở app.
-const Reception = lazy(() => import('./pages/Reception'))
-const Doctor = lazy(() => import('./pages/Doctor'))
-const Admin = lazy(() => import('./pages/Admin'))
-const Reports = lazy(() => import('./pages/Reports'))
+const Reception = lazy(() => import('./features/reception/Reception'))
+const Doctor = lazy(() => import('./features/doctor/Doctor'))
+const Admin = lazy(() => import('./features/admin/Admin'))
+const Reports = lazy(() => import('./features/reports/Reports'))
 
-// Menu theo vai trò nằm ở components/SideNav.jsx. Lịch hẹn, sổ quỹ, chốt ca nằm ngoài phạm vi.
+// Menu theo vai trò nằm ở layout/SideNav.jsx. Lịch hẹn, sổ quỹ, chốt ca nằm ngoài phạm vi.
 
 export function Shell() {
   const { user, logout } = useAuth()

@@ -1,7 +1,7 @@
 import { describe, it, expect, afterAll, afterEach, beforeAll, vi } from 'vitest'
 import { render, screen, cleanup, fireEvent } from '@testing-library/react'
 import '../src/renderer/src/i18n/index.js'
-import SymptomPanel from '../src/renderer/src/components/SymptomPanel.jsx'
+import SymptomPanel from '../src/renderer/src/features/clinical/SymptomPanel.jsx'
 import { installFakeServer } from './fakeServer'
 
 beforeAll(() => installFakeServer())

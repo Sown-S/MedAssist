@@ -14,7 +14,7 @@ vi.mock('../src/renderer/src/api/auditApi', async (orig) => ({
 vi.mock('../src/renderer/src/api/serverDrugs', () => ({ useServerDrugs: () => ({ drugs: [{ id: DRUG, name: 'Sắt + Acid folic 60 mg + 0,25 mg' }] }) }))
 vi.mock('../src/renderer/src/context/ToastContext', () => ({ useToast: () => ({ showToast: () => {} }) }))
 
-import HistoryPage from '../src/renderer/src/pages/admin/HistoryPage'
+import HistoryPage from '../src/renderer/src/features/admin/HistoryPage'
 import { ACTION_LABEL } from '../src/renderer/src/api/auditApi'
 import { VI } from '../src/renderer/src/i18n/vi'
 

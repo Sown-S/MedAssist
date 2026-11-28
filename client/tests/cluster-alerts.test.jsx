@@ -1,8 +1,8 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { render, screen, cleanup } from '@testing-library/react'
 import { setLang } from '../src/renderer/src/i18n/index.js'
-import ClusterAlerts from '../src/renderer/src/components/ClusterAlerts.jsx'
-import { validate } from '../src/renderer/src/pages/admin/settings/settingsForm.js'
+import ClusterAlerts from '../src/renderer/src/features/clinical/ClusterAlerts.jsx'
+import { validate } from '../src/renderer/src/features/admin/settings/settingsForm.js'
 
 // GET /reports/clusters khi mở Dashboard (Admin, bác sĩ); PUT /admin/settings/alerts.cluster ở tab Vận hành.
 let handle

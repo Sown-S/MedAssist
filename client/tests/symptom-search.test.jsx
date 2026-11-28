@@ -2,7 +2,7 @@ import { describe, it, expect, afterAll, afterEach, beforeAll, vi } from 'vitest
 import { render, screen, cleanup, fireEvent, within } from '@testing-library/react'
 import '../src/renderer/src/i18n/index.js'
 import { searchSymptoms, loadSymptomCatalog, symptomOf } from '../src/renderer/src/api/symptoms'
-import SymptomChecklist from '../src/renderer/src/components/SymptomChecklist.jsx'
+import SymptomChecklist from '../src/renderer/src/features/clinical/SymptomChecklist.jsx'
 
 // Tên dài kiểu KB-2026.10: nhiều tên có “hoặc”, nhiều mục cùng mở đầu “Đau”.
 const CATALOG = [

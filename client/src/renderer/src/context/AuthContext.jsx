@@ -3,7 +3,7 @@ import { ROLES } from '../api/accountStore'
 import * as authApi from '../api/authApi'
 import { setSessionExpiredHandler, setPasswordChangeRequiredHandler } from '../api/client'
 import { getSettings, loadClientConfig } from '../api/settingsStore'
-import { claimDrafts, clearDrafts } from '../api/draftStore'
+import { claimDrafts, clearDrafts } from '../stores/draftStore'
 
 const AuthContext = createContext(null)
 
