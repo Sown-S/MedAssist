@@ -139,58 +139,48 @@ client/
    └─ renderer/src/
       ├─ main.jsx            Khởi động: nạp i18n TRƯỚC, đọc cấu hình server, rồi HashRouter + App
       ├─ App.jsx             Khung app: thanh trên, tab theo vai trò, Routes + RequireRole
-      ├─ global.css, styles/ 10-legacy (CSS cũ còn dùng), 90-mock (giao diện chính), 91-app-extras (bổ sung), 92-utilities (lớp tiện ích)
-      ├─ api/                LỚP DỮ LIỆU (§6, §10)
+      ├─ global.css          Điểm vào CSS: import styles/ theo đúng thứ tự cascade
+      ├─ styles/             legacy/ (CSS cũ còn dùng), design/ (hệ thống thiết kế), app/ (phần riêng của app), utilities.css
+      ├─ api/                CHỈ mã gọi server (§6, §10)
       │  ├─ client.js          apiGet / apiPost / apiRequest, ApiError, refresh token, checkHealth
       │  ├─ errors.js          errorMessage, failure, isStaleConflict (409 dữ liệu cũ)
       │  ├─ schemas.gen.js, validate.js   Schema zod sinh từ OpenAPI, checkShape (chỉ cảnh báo)
       │  ├─ serverConfig.js    Địa chỉ server của máy, tokenStore (safeStorage)
       │  ├─ connectivity.js    Hỏi /health ~3 giây một lần; mất kết nối → chỉ đọc
       │  ├─ authApi.js, accountStore.js     Đăng nhập, đổi mật khẩu, tài khoản nhân viên
-      │  ├─ clinicApi.js       Bệnh nhân, lượt khám, hàng đợi, triệu chứng, trích xuất, đánh giá AI (nối server)
-      │  ├─ examApi.js         Chẩn đoán, đơn thuốc, xác nhận / mở lại đơn (nối server)
-      │  ├─ billingApi.js      Chờ thanh toán, cấp phát, hóa đơn, thu tiền (nối server)
-      │  ├─ emrApi.js          Lịch sử khám, chi tiết lượt khám cũ (nối server)
-      │  ├─ knowledgeApi.js    Bản phát hành, nguồn, soạn nháp, tắt khẩn cấp tri thức (nối server)
-      │  ├─ auditApi.js, reportsApi.js      Nhật ký hoạt động, báo cáo, nhật ký AI
-      │  ├─ roomStore.js       Phòng khám cố định của bác sĩ (ERD v1.9)
-      │  ├─ serverDrugs.js     Danh mục thuốc + tồn kho của server cho màn kê đơn
-      │  ├─ queueStore.js      Hàng chờ trong ngày: đồng bộ GET /queue, check-in, mời, nhận khám, trả về hàng chờ, cờ đỏ
-      │  ├─ inventoryStore.js  Danh mục thuốc, tồn theo lô, thẻ kho (đọc từ server)
+      │  ├─ clinicApi.js, examApi.js, billingApi.js, emrApi.js   Lượt khám, kết thúc khám, thu tiền, hồ sơ
+      │  ├─ knowledgeApi.js, auditApi.js, reportsApi.js          Tri thức, nhật ký, báo cáo
+      │  ├─ queueStore.js, roomStore.js, inventoryStore.js, serverDrugs.js   Hàng chờ, phòng khám, kho, thuốc
       │  ├─ serviceApi.js, serviceStore.js, serviceCatalogLive.js   Dịch vụ, xét nghiệm, gói khám, phiếu chỉ định
-      │  ├─ prescriptionApi.js, conditionCatalog.js   Danh sách đơn thuốc, danh mục bệnh Active (ICD-10)
-      │  ├─ symptoms.js, vitals.js, patient.js   Danh mục triệu chứng, 8 khóa sinh hiệu, tiện ích bệnh nhân (ageOf)
-      │  ├─ settingsStore.js   Tham số server (GET / PUT /admin/settings) + cài đặt của máy này
-      │  └─ draftStore.js, deviceSettings.js   Phiếu khám dở trên máy, cài đặt thiết bị
-      ├─ context/            AuthContext (phiên, tự đăng xuất), ToastContext
-      ├─ hooks/              useApiData (TanStack Query), useAsyncAction, useDelayedFlag
-      ├─ lib/                queryClient.js, zodForm.js (react-hook-form + zod), errorReport.js (ghi nhật ký lỗi)
-      ├─ utils/format.js     Định dạng dùng chung: tiền (money), ngày (ymd, shortDateTime), bỏ dấu để tìm (fold)
-      ├─ i18n/               index.js, jsx-runtime.js, jsx-dev-runtime.js, vi.js
-      ├─ components/ui/      EmptyState, Badge, Field (+ Field.module.css)
-      ├─ components/         Dùng chung: Modal, ConfirmModal, ReauthModal, ChangePasswordModal, IntakeModal, SymptomPanel,
-      │                      VitalsFields, WaitingVisitModals, StaleVisitsModal, SearchModal, RedFlagModal,
-      │                      PaymentModal, DrugPicker, ICDPicker, ServerAddress, AdminSidebar,
-      │                      RequireRole, TopActions, Icon, queuePrint.js, useCallAnnouncer.js …
-      └─ pages/
-         ├─ Login.jsx                  Đăng nhập, đổi mật khẩu lần đầu, chọn máy chủ
-         ├─ Reception.jsx, reception/  Dashboard, QueueView, CallPanel, BillingLiveView, PrescriptionsLive
-         ├─ Doctor.jsx, doctor/        DoctorHome, ConsultView, AssessmentCard, LabOrderModal, DocumentModal,
-         │                             DrugCabinetView, PatientLookup, ServerHistory
-         ├─ Reports.jsx                Báo cáo vận hành (GET /reports/summary)
-         ├─ Admin.jsx                  Khung Quản trị: bảng tra id trang → component (PAGES)
-         └─ admin/                     DashboardPage, RoomsPage, InventoryPage, CatalogPage, DrugCatalogPage, HistoryPage,
-                                       StaffPage, SettingsPage, RoadmapPage; ui.jsx (Switch, ConfirmDialog, Empty)
-            ├─ knowledge/              Cấu hình AI = quản trị tri thức: Release, Items, Sources, AiLogs (KnowledgeLive)
-            ├─ catalogs/               CatalogDetailPage + schemas.jsx
-            └─ inventory/              Nhập lô, thẻ kho, form thuốc, shared.jsx (in ấn, nhãn)
+      │  ├─ prescriptionApi.js, conditionCatalog.js, symptoms.js   Đơn thuốc, bệnh ICD-10, triệu chứng
+      │  └─ settingsStore.js   Tham số server (GET / PUT /admin/settings) + cài đặt của máy này
+      ├─ stores/             Lưu trên máy: draftStore.js (phiếu khám dở), deviceSettings.js (khổ giấy, bảng gọi)
+      ├─ theme/              appTheme.js, sidebarTheme.js, motion.js (giao diện riêng của máy, hiệu ứng)
+      ├─ domain/             Tiện ích nghiệp vụ không gọi server: vitals.js (8 khoá sinh hiệu), patient.js (ageOf), units.js
+      ├─ lib/                format.js (tiền, ngày, bỏ dấu), print.js (in ấn), queryClient.js, zodForm.js, errorReport.js
+      ├─ context/            AuthContext (phiên, tự đăng xuất), ToastContext, AdminNavContext
+      ├─ hooks/              useApiData (TanStack Query), useAsyncAction, useDelayedFlag, useGlobalKeys, usePageEnter…
+      ├─ i18n/               index.js, jsx-runtime.js, vi.js (gộp từ vi/ theo khu vực: common, auth, reception, doctor…)
+      ├─ components/         CHỈ thành phần giao diện dùng chung: Button, Modal, ConfirmModal, Icon, DataState,
+      │                      Skeleton, DateField, StatCard, MiniStat, LineChart, Clip, ErrorBoundary; ui/ (EmptyState, Badge, Field)
+      ├─ layout/             Khung app: SideNav, TopActions, chuông, NetStatus, BootGate, Cài đặt cá nhân, Trợ giúp
+      └─ features/           Mỗi khu vực một thư mục: màn hình + modal + hook riêng của khu vực đó
+         ├─ auth/                      Login, đổi mật khẩu, nhập lại mật khẩu, chọn máy chủ, RequireRole
+         ├─ clinical/                  Dùng chung tiếp đón + bác sĩ: triệu chứng, sinh hiệu, cảnh báo bệnh nhân, DocumentModal
+         ├─ reception/                 Reception.jsx + Dashboard, QueueView, CallPanel, IntakeModal, WaitingVisitModals,
+         │                             SearchModal, RedFlagModal, BillingLiveView, PrescriptionsLive, queuePrint.js
+         ├─ payment/                   PaymentModal, cấp phát, dòng hoá đơn, huỷ chỉ định
+         ├─ doctor/                    Doctor.jsx + DoctorHome, ConsultView, consult/ (form khám, kê đơn, ICD, thuốc), hồ sơ
+         ├─ admin/                     Admin.jsx + các trang quản trị; knowledge/, catalogs/, inventory/, settings/, staff/
+         └─ reports/                   Báo cáo vận hành (GET /reports/summary)
 ```
 
 **Quy tắc chia file**
 
-- **Mỗi vai trò = 1 file khung** trong `pages/`. Màn con nằm trong thư mục cùng tên viết thường, chọn bằng **query string** (`?view=queue`).
+- **Mỗi vai trò = 1 file khung** trong `features/<khu vực>/` (`Reception.jsx`, `Doctor.jsx`, `Admin.jsx`). Màn con chọn bằng **query string** (`?view=queue`).
 - **Mọi đọc/ghi dữ liệu đi qua `api/*`**; trang không tự gọi `fetch` hay `localStorage`.
-- Component dùng ở ≥ 2 nơi đưa vào `components/`; helper của một khu vực để ở `shared.js` của khu vực đó.
+- `components/` chỉ chứa thành phần giao diện không gắn nghiệp vụ; thứ chỉ một khu vực dùng để trong `features/<khu vực>/`, thứ tiếp đón và bác sĩ cùng dùng để ở `features/clinical/`. `components/` không import từ `features/`.
+- `api/` chỉ chứa mã gọi server; lưu trên máy để ở `stores/`, giao diện ở `theme/`, tiện ích nghiệp vụ ở `domain/`.
 - Chú thích trong code viết **tiếng Việt**; chuỗi giao diện viết **tiếng Anh** (được dịch, §7).
 
 ---
@@ -207,7 +197,7 @@ route chặn bằng `<RequireRole allow={[...]}>`. Ẩn tab chỉ để dễ dù
 | `/reports` | Quản trị | Báo cáo vận hành |
 | `/admin` | Quản trị; Bác sĩ (chỉ **Duyệt tri thức**) | Khu quản trị (menu trái) |
 
-### Lễ tân: `pages/Reception.jsx` (`?view=`)
+### Lễ tân: `features/reception/Reception.jsx` (`?view=`)
 
 | view | Màn | Chức năng |
 |---|---|---|
@@ -218,7 +208,7 @@ route chặn bằng `<RequireRole allow={[...]}>`. Ẩn tab chỉ để dễ dù
 
 Phím tắt: **F2** đăng ký mới, **F3 / Ctrl+K** tra cứu. Mất kết nối → **chỉ đọc**. Đầu trang báo **lượt chưa đóng từ ngày trước** (`StaleVisitsModal`).
 
-### Bác sĩ: `pages/Doctor.jsx` (`?view=` + `&visit=`)
+### Bác sĩ: `features/doctor/Doctor.jsx` (`?view=` + `&visit=`)
 
 | view | Màn | Chức năng |
 |---|---|---|
@@ -231,7 +221,7 @@ Phím tắt: **F2** đăng ký mới, **F3 / Ctrl+K** tra cứu. Mất kết n�
 Bác sĩ gắn với **một phòng khám cố định** (Quản trị › Tài khoản nhân viên); đăng nhập là khám ở phòng đó, bảng gọi hiện *"Mời số X vào phòng Y"*.
 Phiếu khám dở lưu xuống máy (`draftStore`, theo ngày). Đăng xuất khi còn bệnh nhân trong phòng / đang đi xét nghiệm thì app nhắc trước.
 
-### Quản trị: `pages/Admin.jsx` + `components/AdminSidebar.jsx`
+### Quản trị: `features/admin/Admin.jsx` + `layout/SideNav.jsx`
 
 Trang chủ · **Cấu hình AI / Tri thức** · Phòng khám · **Tồn kho & hạn dùng** ·
 Quản lý danh mục · Lịch sử hoạt động · Tài khoản nhân viên · Cài đặt · Lộ trình. Quản trị không xem dữ liệu bệnh nhân và hóa đơn
@@ -275,7 +265,7 @@ không được duyệt bản mình soạn (Architecture 5.1.10).
 1. **Lời kể** (văn bản tự do) → *Đề xuất triệu chứng từ lời kể* (`POST /visits/{id}/symptom-extraction` + polling). Lỗi / quá hạn → tiếp tục bằng danh sách, không chặn.
 2. Đề xuất hiện thành **chip chờ xác nhận** (✓ / ✕ / đổi Có–Không / Xác nhận tất cả). **Chip chưa xác nhận không bao giờ vào luật / AI.**
 3. **Danh sách triệu chứng ba trạng thái** Có / Không / Chưa rõ (danh mục Active của server, `GET /symptoms`); nguồn ghi `Form | Extracted | Prompt`.
-4. **Sinh hiệu 8 khóa** (`api/vitals.js`): `temperature_c, heart_rate_bpm, respiratory_rate_bpm, systolic_bp_mmhg, diastolic_bp_mmhg, spo2_pct, weight_kg, height_cm`
+4. **Sinh hiệu 8 khóa** (`domain/vitals.js`): `temperature_c, heart_rate_bpm, respiratory_rate_bpm, systolic_bp_mmhg, diastolic_bp_mmhg, spo2_pct, weight_kg, height_cm`
    — ngoài khoảng nhập → chặn; ngoài cảnh báo mềm → hỏi lại; trẻ < 12 tuổi bắt buộc cân nặng.
 5. Lưu: `PUT /visits/{id}/symptoms` rồi `POST /visits/{id}/assessment` — server chạy **Node 1** ngay (cờ đỏ → *Cấp cứu*, mức sàn → *Ưu tiên cao*, còn lại *Thường*)
    và xếp việc AI cho worker. Node 1 không phụ thuộc LLM hay worker.
@@ -393,7 +383,7 @@ Cơ chế:
 
 ## 8. Quy ước giao diện
 
-- **Design tokens** (màu, bo góc, bóng, cỡ chữ) đặt ở `:root` trong `styles/90-mock.css`; giao diện tối ghi đè ở `[data-theme="dark"]`. Dùng biến (`var(--surface)`, `var(--ink)`, `var(--primary)`, `var(--danger)`…) thay vì mã màu viết cứng để cả hai giao diện sáng / tối đều đúng.
+- **Design tokens** (màu, bo góc, bóng, cỡ chữ) đặt ở `:root` trong `styles/design/01-tokens-base.css`; giao diện tối ghi đè ở `[data-theme="dark"]`. Dùng biến (`var(--surface)`, `var(--ink)`, `var(--primary)`, `var(--danger)`…) thay vì mã màu viết cứng để cả hai giao diện sáng / tối đều đúng.
 - **Lớp CSS dùng lại**: `card`, `card-title` (+ `.cnt`), `btn btn-primary|btn-ghost|btn-sm`, `icon-btn sm|danger`, `badge ok|warn|low|muted|info`, `dt` (bảng), `field`, `form-grid cols-2|cols-4`, `itabs/itab`, `ai-seg` (nút phân đoạn), `cash-filters` (thanh lọc), `empty-state`, `warn-banner danger|caution`, `dash-cards/dash-card`, `dash-actions`, `rev-cards`, `inv-stats`, `status-row`, `meter`, `drug-grid`.
 - **Component dùng chung** (`components/ui`): `EmptyState` (ô không có dữ liệu), `Badge tone=` (nhãn trạng thái),
   `Field` (nhãn + gợi ý + lỗi, tự nối `aria-invalid` / `aria-describedby`).
@@ -406,15 +396,15 @@ Cơ chế:
 - **Tiếp cận (WCAG AA)**: ô nhập / ô chọn không có `<label>` thì đặt `aria-label`; bảng cuộn (`.tbl-wrap`) có `tabIndex={0}`;
   chữ trên nền màu đạt 4.5:1 (`e2e/a11y.spec.mjs` chạy axe-core trên các trang chính, sáng và tối).
 - **Thông báo**: `const { showToast } = useToast()`.
-- **Tiền**: `toLocaleString('vi-VN') + 'đ'` (`fmt` trong `reception/shared.js`, `fmtMoney` trong `admin/inventory/shared.jsx`). **Ngày** hiện `dd/mm/yyyy`, **giờ** 24h.
-- **In ấn**: `printHtml(title, bodyHtml, docKind)` trong `pages/admin/inventory/shared.jsx` (dựng trang bằng `buildPrintDocument`, in qua iframe ẩn), khổ giấy lấy theo **Cài đặt › In ấn** cho từng loại chứng từ (`prescription`, `labOrder`, `invoice`, `other`). Luôn `esc()` dữ liệu người dùng.
+- **Tiền**: `toLocaleString('vi-VN') + 'đ'` (`fmt` trong `reception/shared.js`, `money` trong `lib/format.js`). **Ngày** hiện `dd/mm/yyyy`, **giờ** 24h.
+- **In ấn**: `printHtml(title, bodyHtml, docKind)` trong `lib/print.js` (dựng trang bằng `buildPrintDocument`, in qua iframe ẩn), khổ giấy lấy theo **Cài đặt › In ấn** cho từng loại chứng từ (`prescription`, `labOrder`, `invoice`, `other`). Luôn `esc()` dữ liệu người dùng.
   Đổi mẫu in thì cập nhật `tests/__print__/*.html` (`npx vitest run tests/print-templates.test.js -u`) và ảnh so sánh (`npm run e2e:update`).
 - **Dropdown tìm kiếm**: dùng `onMouseDown` cho lựa chọn (chạy trước `onBlur` của ô nhập).
-- **CSS mới** viết vào `styles/91-app-extras.css` (hoặc `90-mock.css` nếu thuộc khung giao diện chính); không thêm vào `10-legacy.css`, sửa màn nào thì chuyển dần rule cũ của màn đó sang. Thứ tự import trong `global.css` là thứ tự cascade, không đổi.
+- **CSS mới** viết vào file phù hợp trong `styles/app/` (hoặc `styles/design/` nếu thuộc hệ thống thiết kế); không thêm vào `styles/legacy/`, sửa màn nào thì chuyển dần rule cũ của màn đó sang. Thứ tự import trong `global.css` là thứ tự cascade, không đổi.
   `tests/css.test.js` chặn biến CSS gõ nhầm / bỏ quên, luật có class không còn dùng và khai báo bị ghi đè hoàn toàn (sửa bằng `node scripts/css/unused.mjs --remove`, `shadowed.mjs --remove`).
   Dọn / gộp CSS mà muốn chắc không đổi giao diện: chạy `scripts/css/fingerprint.spec.mjs` trước và sau rồi so bằng `fpdiff.mjs`.
-- **Style inline** (`style={{...}}`) chỉ dùng cho giá trị theo dữ liệu (độ rộng %, toạ độ, màu theo trạng thái); khoảng cách / cỡ cố định dùng lớp trong `styles/92-utilities.css` (`mt-14`, `w-160`, `text-danger`…).
-- **Định dạng** tiền, số, ngày giờ dùng hàm trong `utils/format.js` (`money`, `fmtNum`, `fmtDateTime`, `hhmm`…), không tự gọi `toLocaleString`.
+- **Style inline** (`style={{...}}`) chỉ dùng cho giá trị theo dữ liệu (độ rộng %, toạ độ, màu theo trạng thái); khoảng cách / cỡ cố định dùng lớp trong `styles/utilities.css` (`mt-14`, `w-160`, `text-danger`…).
+- **Định dạng** tiền, số, ngày giờ dùng hàm trong `lib/format.js` (`money`, `fmtNum`, `fmtDateTime`, `hhmm`…), không tự gọi `toLocaleString`.
 - Màn hình hẹp: các lưới có `@media (max-width:1100px)` để chuyển còn 1–2 cột.
 
 ---
@@ -457,11 +447,11 @@ chạy nền trong `worker`. **Client không gọi thẳng Ollama** (runtime kh�
 
 | Điểm tích hợp | File client | API |
 |---|---|---|
-| Trích xuất triệu chứng từ lời kể | `components/SymptomPanel.jsx`, `IntakeModal.jsx` | `POST` + polling `GET visits/{id}/symptom-extraction`; trả `suggestions[{symptom_code, symptom_name, status}]`, luôn `requires_confirmation` |
+| Trích xuất triệu chứng từ lời kể | `features/clinical/SymptomPanel.jsx`, `features/reception/IntakeModal.jsx` | `POST` + polling `GET visits/{id}/symptom-extraction`; trả `suggestions[{symptom_code, symptom_name, status}]`, luôn `requires_confirmation` |
 | Node 1: cờ đỏ, mức sàn, "Hỏi ngay" | `IntakeModal.jsx`, `queueStore.js` | Kết quả của `POST visits/{id}/assessment`: `priority`, `is_red_flag`, `alerts`, `complete_now` |
-| Gợi ý chẩn đoán | `pages/doctor/AssessmentCard.jsx` | Polling `GET visits/{id}/assessment` tới khi khác `Pending` |
+| Gợi ý chẩn đoán | `features/doctor/AssessmentCard.jsx` | Polling `GET visits/{id}/assessment` tới khi khác `Pending` |
 | Quyết định của bác sĩ | `ConsultView.jsx` | Gửi `assessment_id` kèm `POST visits/{id}/diagnoses` |
-| Quản trị tri thức | `pages/admin/knowledge/` | `knowledgeApi.js` |
+| Quản trị tri thức | `features/admin/knowledge/` | `knowledgeApi.js` |
 | Trạng thái AI | `admin/settings/ConnectionTab.jsx`, `admin/DashboardPage.jsx` | `GET /health` |
 
 Thẻ **Gợi ý tham khảo** theo `ai_status`: `Pending` (đang phân tích), `Ready` (`mode` `Full`: có lý do của LLM), `Degraded` (`RuleOnly`: chỉ xếp hạng theo luật),

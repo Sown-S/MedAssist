@@ -1,0 +1,76 @@
+/* ======== 17-doctor-consult ======== */
+/* Bác sĩ: hàng đợi, khám, kê đơn, tủ thuốc */
+
+/* Luôn từ cột 2 tới hết: màn hẹp chỉ còn 2 cột, “span 2” sẽ đẩy ô xuống dưới hàng đợi. */
+.doc-ta{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:9px;font-size:14px;font-family:inherit;background:var(--field-bg);color:var(--ink);resize:vertical;}
+.doc-ta:focus{outline:none;border-color:var(--accent);}
+.req{color:var(--warn-ink);}
+
+/* Thu gọn / mở rộng, danh sách chờ, cận lâm sàng, tủ thuốc */
+/* Hiệu ứng thu gọn bằng grid-template-rows 0fr ↔ 1fr — không cần biết trước chiều cao. */
+.collapse{display:grid;grid-template-rows:0fr;transition:grid-template-rows .2s ease;}
+.collapse>div{overflow:hidden;min-height:0;}
+.open>.collapse{grid-template-rows:1fr;}
+@media (prefers-reduced-motion:reduce){.collapse{transition:none;}}
+
+.brief-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:13px;color:var(--ink);}
+.brief-grid>div,.brief-last{display:flex;flex-direction:column;gap:3px;}
+.brief-k{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);}
+.brief-last{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-alt);font-size:13px;color:var(--ink);}
+.brief-last small{font-size:12px;color:var(--ink-soft);}
+@media (max-width:640px){.brief-grid{grid-template-columns:1fr;}}
+
+.lab-res{margin-top:6px;}
+.lab-res-head{display:flex;flex-wrap:wrap;gap:5px;font-size:12px;color:var(--ink-soft);margin-bottom:4px;}
+.lab-res-sum{font-size:13px;color:var(--ink);margin:6px 0 0;}
+/* Cột cuối: nút huỷ dòng chỉ định — để trống khi không có nút. */
+
+/* ======== 18-doctor-workflow ======== */
+/* Bác sĩ: tóm tắt, liều, tái khám, dòng thời gian, tra cứu, gọi số */
+
+/* Dòng tóm tắt, liều có cấu trúc, tái khám, dòng thời gian */
+
+.icon-btn.primary{background:var(--primary);color:#fff;}
+
+/* Bỏ về, chẩn đoán phụ, đã về từ xét nghiệm */
+
+/* Tra cứu hồ sơ */
+.lookup{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start;}
+@media (max-width:900px){.lookup{grid-template-columns:1fr;}}
+
+/* Phòng khám cố định, liều theo cân nặng */
+
+/* Chân phiếu khám: nút xuống dòng, không bẻ chữ; hai nút chốt đơn luôn cùng hàng bên phải. */
+
+/* ======== 19-connection-intake ======== */
+/* Địa chỉ máy chủ, lượt chưa đóng, phân loại lúc tiếp đón */
+
+/* Ô địa chỉ máy chủ (đăng nhập, Cài đặt › Kết nối) */
+.srv-top{display:flex;align-items:center;justify-content:space-between;}
+.srv-label{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink-soft);}
+.srv-label svg{width:14px;height:14px;}
+.srv-close{width:24px;height:24px;border-radius:7px;border:none;background:none;color:var(--ink-soft);cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.srv-close:hover{background:var(--surface-alt);color:var(--ink);}
+.srv-close svg{width:14px;height:14px;}
+.srv-row{display:flex;gap:6px;}
+.srv-field{flex:1;min-width:0;position:relative;display:flex;align-items:center;}
+.srv-field>svg{position:absolute;left:11px;width:16px;height:16px;color:var(--ink-soft);pointer-events:none;}
+.srv-field input{width:100%;box-sizing:border-box;padding:10px 12px 10px 35px;border:1px solid var(--border);border-radius:10px;background:var(--field-bg);color:var(--ink);font-family:var(--font);font-size:14px;transition:border-color .15s;}
+.srv-field input::placeholder{color:var(--ink-soft);}
+.srv-field input:focus{outline:none;border-color:var(--accent);}
+.srv-field.good input{border-color:rgba(21,128,61,.5);}
+.srv-field.bad input{border-color:rgba(239,68,68,.55);}
+.srv-row .btn{white-space:nowrap;font-family:var(--font);}
+.srv-msg{font-size:11.5px;color:var(--ink-soft);line-height:1.4;}
+.srv-msg.checking{color:var(--priority-ink);}
+.srv-msg.ok{color:var(--success-ink);}
+.srv-msg.fail{color:var(--warn-ink);}
+
+/* Lượt chưa đóng từ những ngày trước */
+
+/* Phân loại lúc tiếp đón (cổng cờ đỏ) */
+.call-chip.emerg{background:rgba(239,68,68,.25);color:var(--warn-ink);}
+
+/* Ô ngày sinh dd/mm/yyyy + nút lịch */
+/* Ô date gốc chỉ để mở bảng lịch: ẩn nhưng nằm dưới nút để bảng lịch bật ra đúng chỗ. */
+

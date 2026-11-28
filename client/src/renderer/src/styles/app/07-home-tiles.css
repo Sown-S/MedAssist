@@ -1,0 +1,96 @@
+/* ===== Ô số liệu trang chủ (HomeTile) ===== */
+.main .tile.rt.htile{--tone:var(--primary);--tone-soft:var(--primary-soft);position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:0;min-height:0;padding:20px 22px 18px;border-radius:18px;border:1px solid var(--border);background:var(--surface);box-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 30px -22px rgba(16,24,40,.35);text-align:left;transition:transform .18s,box-shadow .18s,border-color .18s}
+.main .tile.rt.htile.g{--tone:#1E9E57;--tone-soft:#E3F6EC}
+.main .tile.rt.htile.r{--tone:#E5383B;--tone-soft:#FDE7E8}
+.main .tile.rt.htile.v{--tone:#7353E8;--tone-soft:#EFEAFE}
+.main .tile.rt.htile.a{--tone:#E08A00;--tone-soft:#FFF2DC}
+.main .tile.rt.htile.t{--tone:#0E9AA7;--tone-soft:#DDF5F7}
+/* vòng màu trang trí góc phải trên */
+.main .tile.rt.htile.click{cursor:pointer}
+.main .tile.rt.htile.click:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--tone) 35%,var(--border));box-shadow:0 2px 4px rgba(16,24,40,.05),0 18px 36px -20px color-mix(in srgb,var(--tone) 55%,transparent)}
+.main .tile.rt.htile .htile-h{display:flex;align-items:center;gap:12px;min-width:0;padding-right:22px}
+.main .tile.rt.htile .htile-ic{width:46px;height:46px;flex:none;border-radius:13px;display:grid;place-items:center;color:var(--tone);background:var(--surface);border:1.5px solid color-mix(in srgb,var(--tone) 45%,transparent)}
+.main .tile.rt.htile .htile-ic svg{width:22px;height:22px;stroke-width:1.6}
+.main .tile.rt.htile .tl{flex:1;min-width:0;font-size:16px;font-weight:600;color:var(--ink-2);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.main .tile.rt.htile .htile-go{position:absolute;top:16px;right:16px;width:18px;height:18px;color:var(--tone);opacity:0;transform:translate(-4px,4px);transition:opacity .18s,transform .18s}
+.main .tile.rt.htile.click:hover .htile-go,.main .tile.rt.htile.click:focus-visible .htile-go{opacity:1;transform:none}
+.main .tile.rt.htile .htile-n{display:block;margin-top:16px;font-size:34px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.main .tile.rt.htile .htile-s{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:8px;font-size:13.5px;line-height:1.45;color:var(--ink-3)}
+/* cảnh báo: nền đỏ nhạt, số đỏ, chấm nhấp nháy */
+.main .tile.rt.htile.alert{border-color:color-mix(in srgb,var(--danger) 40%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--danger-soft) 85%,var(--surface)),var(--surface) 70%)}
+.main .tile.rt.htile.alert .htile-s{color:color-mix(in srgb,var(--danger) 80%,var(--ink-3));font-weight:500}
+.main .tile.rt.htile .htile-ping{width:9px;height:9px;flex:none;border-radius:50%;background:var(--danger);animation:dotpulse 1.8s ease-out infinite}
+:root[data-motion="reduce"] .main .tile.rt.htile .htile-ping{animation:none}
+/* bác sĩ: 6 ô gọn hơn */
+.main .dk .tile.rt.htile{padding:16px 18px 14px}
+.main .dk .tile.rt.htile .htile-ic{width:42px;height:42px;border-radius:12px}
+.main .dk .tile.rt.htile .htile-ic svg{width:20px;height:20px}
+.main .dk .tile.rt.htile .htile-n{margin-top:12px;font-size:28px}
+.main .dk .tile.rt.htile .htile-s{margin-top:6px}
+:root[data-theme="dark"] .main .tile.rt.htile.g{--tone-soft:color-mix(in srgb,#1E9E57 18%,transparent)}
+:root[data-theme="dark"] .main .tile.rt.htile.r{--tone-soft:color-mix(in srgb,#E5383B 18%,transparent)}
+:root[data-theme="dark"] .main .tile.rt.htile.v{--tone-soft:color-mix(in srgb,#7353E8 20%,transparent)}
+:root[data-theme="dark"] .main .tile.rt.htile.a{--tone-soft:color-mix(in srgb,#E08A00 18%,transparent)}
+:root[data-theme="dark"] .main .tile.rt.htile.t{--tone-soft:color-mix(in srgb,#0E9AA7 18%,transparent)}
+:root[data-theme="dark"] .main .tile.rt.htile.b{--tone-soft:color-mix(in srgb,#1877F2 18%,transparent)}
+
+/* ===== Ô tóm tắt nhỏ (MiniStat): cùng ngôn ngữ với ô trang chủ, gọn hơn ===== */
+.summary{gap:14px}
+.summary .sum{--tone:var(--primary);--tone-soft:var(--primary-soft);position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;border:1px solid var(--border);background:var(--surface);box-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 26px -22px rgba(16,24,40,.4);transition:transform .15s,box-shadow .15s,border-color .15s}
+.summary .sum.t-s{--tone:#1E9E57;--tone-soft:#E3F6EC}
+.summary .sum.t-w{--tone:#E08A00;--tone-soft:#FFF2DC}
+.summary .sum.t-d{--tone:#E5383B;--tone-soft:#FDE7E8}
+.summary .sum.t-n{--tone:#6B7A88;--tone-soft:#EEF1F4}
+.summary .sum>.ico{width:48px;height:48px;flex:none;border-radius:13px;display:grid;place-items:center;color:var(--tone);background:var(--surface);border:1.5px solid color-mix(in srgb,var(--tone) 45%,transparent)}
+.summary .sum>.ico svg{width:22px;height:22px;stroke-width:1.6;color:var(--tone)}
+.summary .sum b{font-weight:700;line-height:1.05;letter-spacing:-.015em}
+.summary .sum span{display:block;margin-top:4px;font-size:14px;color:var(--ink-3)}
+.summary .sum.click:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--tone) 35%,var(--border));box-shadow:0 2px 4px rgba(16,24,40,.05),0 14px 30px -20px color-mix(in srgb,var(--tone) 55%,transparent)}
+.summary .sum.on{border-color:var(--tone);box-shadow:0 0 0 3px color-mix(in srgb,var(--tone) 18%,transparent)}
+.summary .sum.alert{border-color:color-mix(in srgb,var(--danger) 35%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--danger-soft) 70%,var(--surface)),var(--surface) 70%)}
+:root[data-theme="dark"] .summary .sum{--tone-soft:color-mix(in srgb,var(--tone) 18%,transparent)}
+
+/* ===== Ô KPI trang Báo cáo: cùng ngôn ngữ với ô trang chủ ===== */
+.main .kpis .kpi{--tone:var(--primary);--tone-soft:var(--primary-soft);position:relative;isolation:isolate;overflow:hidden;padding:20px 22px 18px;border-radius:18px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 30px -22px rgba(16,24,40,.35)}
+.main .kpis .kpi:has(.ico.s){--tone:#1E9E57;--tone-soft:#E3F6EC}
+.main .kpis .kpi:has(.ico.w){--tone:#E08A00;--tone-soft:#FFF2DC}
+.main .kpis .kpi:has(.ico.d){--tone:#E5383B;--tone-soft:#FDE7E8}
+.main .kpis .kpi:has(.ico.n){--tone:#7353E8;--tone-soft:#EFEAFE}
+.main .kpis .kpi .kpi-h{gap:12px;font-size:16px;font-weight:600;color:var(--ink-2)}
+.main .kpis .kpi .kpi-h .ico{width:46px;height:46px;border-radius:13px;color:var(--tone);background:var(--surface);border:1.5px solid color-mix(in srgb,var(--tone) 45%,transparent)}
+.main .kpis .kpi .kpi-h .ico svg{width:22px;height:22px;color:var(--tone);stroke-width:1.6}
+.main .kpis .kpi .val{margin-top:16px;font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.main .kpis .kpi .go{display:block;margin-top:8px;font-size:13.5px;color:var(--ink-3)}
+.main .kpis .kpi:hover{border-color:color-mix(in srgb,var(--tone) 35%,var(--border))}
+.main .kpis .kpi.alert{border-color:color-mix(in srgb,var(--danger) 40%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--danger-soft) 85%,var(--surface)),var(--surface) 70%)}
+
+/* Màn đăng nhập: chuông cập nhật ở góc phải trên, popup ngay dưới chuông */
+.ubell{position:relative}
+.ubell-btn{position:relative;width:44px;height:44px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--ink-2);display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.ubell-btn:hover{border-color:var(--border-strong);color:var(--ink)}
+.ubell-btn svg{width:21px;height:21px;stroke-width:1.75}
+.ubell-btn.ring svg{transform-origin:50% 10%;animation:bellring 4s ease-in-out infinite}
+.ubell-dot{position:absolute;top:8px;right:9px;width:9px;height:9px;border-radius:50%;background:var(--danger);border:2px solid var(--surface);animation:dotpulse 2s ease-out infinite}
+.ubell-pop{position:absolute;top:calc(100% + 10px);right:0;width:400px;padding:8px;border-radius:16px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-lg);animation:bellpop .16s ease-out}
+.ubell-pop::before{content:"";position:absolute;top:-7px;right:16px;width:12px;height:12px;background:var(--surface);border-left:1px solid var(--border);border-top:1px solid var(--border);transform:rotate(45deg)}
+.ubell-h{padding:6px 8px 8px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.ubell-list{display:flex;flex-direction:column;gap:8px}
+.ubell-list .vnote{box-shadow:none}
+.ubell-empty{display:flex;align-items:center;gap:12px;padding:10px 8px 8px}
+.ubell-empty-ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--success-soft);color:var(--success)}
+.ubell-empty-ic svg{width:19px;height:19px}
+.ubell-empty b{display:block;font-size:14px;color:var(--ink)}
+.ubell-empty span{font-size:13px;color:var(--ink-3)}
+:root[data-motion="reduce"] .ubell-btn.ring svg,:root[data-motion="reduce"] .ubell-dot,:root[data-motion="reduce"] .ubell-pop{animation:none}
+@media (prefers-reduced-motion:reduce){.ubell-btn.ring svg,.ubell-dot,.ubell-pop{animation:none}}
+
+/* Kiểu B: thẻ trắng, màu chỉ ở biểu tượng và con số (tông đậm của màu ô); ô cảnh báo vẫn nền đỏ nhạt */
+.main .tile.rt.htile .htile-n,.summary .sum b,.main .kpis .kpi .val{color:color-mix(in srgb,var(--tone) 82%,#000)}
+.main .tile.rt.htile.alert .htile-n,.summary .sum.alert b,.main .kpis .kpi.alert .val{color:var(--danger)}
+/* màu đỏ chỉ dành cho lúc thật sự cần xử lý: ô tông đỏ khi bình thường dùng màu chữ thường */
+.main .tile.rt.htile.r:not(.alert) .htile-n,.summary .sum.t-d:not(.alert) b,.main .kpis .kpi:not(.alert):has(.ico.d) .val{color:var(--ink)}
+/* Giao diện tối: giữ kiểu nền nhạt dần từ phải sang theo màu ô, số màu chữ thường */
+:root[data-theme="dark"] .main .tile.rt.htile::before,:root[data-theme="dark"] .summary .sum::before,:root[data-theme="dark"] .main .kpis .kpi::before{content:'';position:absolute;z-index:-1;inset:0;background:linear-gradient(270deg,var(--tone-soft) 0%,color-mix(in srgb,var(--tone-soft) 45%,var(--surface)) 35%,var(--surface) 72%);opacity:.9}
+:root[data-theme="dark"] .main .tile.rt.htile:not(.alert) .htile-n,:root[data-theme="dark"] .summary .sum:not(.alert) b,:root[data-theme="dark"] .main .kpis .kpi:not(.alert) .val{color:var(--ink)}
+:root[data-theme="dark"] .main .kpis .kpi{--tone-soft:color-mix(in srgb,var(--tone) 18%,transparent)}
+

@@ -1,7 +1,34 @@
 /* Điểm vào của toàn bộ CSS. Thứ tự import = thứ tự cascade (file sau ghi đè file trước) — đừng đổi thứ tự;
-   CSS mới thêm vào cuối file của vùng tương ứng. */
+   CSS mới thêm vào cuối file của vùng tương ứng.
+   - legacy/  CSS còn dùng từ giao diện trước. Không thêm mới; sửa màn nào thì chuyển rule của màn đó sang design/ hoặc app/.
+   - design/  Hệ thống thiết kế (bản mẫu): token màu, cỡ chữ, khoảng cách, bo góc và kiểu chuẩn của từng vùng.
+   - app/     Phần riêng của app không có trong bản mẫu: biến cầu nối, trạng thái, chế độ tối, màn đăng nhập…
+   - utilities.css  Lớp tiện ích thay cho style={{...}} tĩnh. */
 
-@import './styles/10-legacy.css';
-@import './styles/90-mock.css';
-@import './styles/91-app-extras.css';
-@import './styles/92-utilities.css';
+@import './styles/legacy/01-base.css';
+@import './styles/legacy/02-shared-screens.css';
+@import './styles/legacy/03-admin.css';
+@import './styles/legacy/04-reception.css';
+@import './styles/legacy/05-doctor-intake.css';
+@import './styles/legacy/06-knowledge-emr.css';
+@import './styles/legacy/07-home-modals-reports.css';
+@import './styles/design/01-tokens-base.css';
+@import './styles/design/02-components.css';
+@import './styles/design/03-logo-login.css';
+@import './styles/design/04-shell.css';
+@import './styles/design/05-dashboard.css';
+@import './styles/design/06-reception.css';
+@import './styles/design/07-doctor.css';
+@import './styles/design/08-admin.css';
+@import './styles/design/09-modal.css';
+@import './styles/design/10-responsive.css';
+@import './styles/app/01-bridge.css';
+@import './styles/app/02-layout.css';
+@import './styles/app/03-feedback-motion.css';
+@import './styles/app/04-intake-dark-mode.css';
+@import './styles/app/05-settings-shell.css';
+@import './styles/app/06-screens.css';
+@import './styles/app/07-home-tiles.css';
+@import './styles/app/08-depth-login.css';
+@import './styles/app/09-polish.css';
+@import './styles/utilities.css';

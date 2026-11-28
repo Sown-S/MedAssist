@@ -1,0 +1,16 @@
+/* Cầu nối: tên biến cũ của app trỏ về token của bản mẫu, để phần riêng của app (không có trong bản mẫu) dùng đúng bảng màu.
+   Thêm vào đây chỉ những gì bản mẫu không có; mọi thứ bản mẫu đã định nghĩa thì dùng nguyên lớp của bản mẫu. */
+:root{
+  --font:'Be Vietnam Pro',system-ui,sans-serif;
+  --bg-solid:var(--bg);
+  --surface-alt:var(--surface-2);
+  --surface-hover:var(--routine-soft);
+  --ink-soft:var(--ink-3);
+  --priority:var(--warning);
+  --priority-soft:var(--warning-soft);
+  --priority-ink:var(--warning);
+  --warn:var(--danger);
+  --warn-soft:var(--danger-soft);
+  --warn-ink:#B91C1C;
+  --success-ink:var(--success);
+}

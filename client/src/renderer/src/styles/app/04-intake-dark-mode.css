@@ -1,0 +1,47 @@
+/* ===== Form tiếp đón: rõ nét hơn ===== */
+/* Có / Không / Chưa rõ: Có = đỏ (dấu hiệu nguy hiểm) hoặc xanh dương đậm (triệu chứng thường), Không = xanh lá (an toàn),
+   Chưa rõ = xám trung tính (mặc định, chưa hỏi) — không dùng cam để khỏi trông như cảnh báo. */
+.tri{border-color:var(--border-strong);border-radius:8px;background:var(--surface)}
+.tri button{padding:6px 12px;font-size:13px;color:var(--ink-2);transition:background .12s,color .12s}
+.tri button:hover:not(:disabled):not(.on){background:var(--surface-2);color:var(--ink)}
+.tri button.on.y{background:var(--primary);color:#fff}
+.sym-r.d .tri button.on.y,.sym-sec.danger .tri button.on.y{background:var(--danger);color:#fff}
+.tri button.on.n{background:var(--success);color:#fff}
+.tri button.on.u{background:var(--routine-soft);color:var(--ink)}
+.sym-r.set:has(.tri button.on.n){border-color:color-mix(in srgb,var(--success) 45%,transparent);background:var(--success-soft)}
+.sym-r .sn{color:var(--ink);font-weight:500}
+.sym-sec.danger .sym-r{border-left:3px solid color-mix(in srgb,var(--danger) 55%,transparent)}
+/* Nhãn, tiêu đề mục, chữ gợi ý đậm hơn một bậc */
+.intake .sec-t{color:var(--ink);font-size:13.5px;letter-spacing:.06em}
+.intake .sec-t svg.lucide{color:var(--primary)}
+.intake .field label,.intake .field .lab{color:var(--ink);font-weight:600}
+.intake .input{border-color:var(--border-strong)}
+.intake .input::placeholder,.intake textarea::placeholder{color:#7C8994}
+.intake > section + section{background:var(--surface-2)}
+
+/* ===== Chế độ tối (Cài đặt › Giao diện) — bảng màu xám xanh, không đen tuyệt đối, chữ không trắng gắt ===== */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0B1118; --surface:#121A23; --surface-2:#18222D; --border:#243140; --border-strong:#33445A;
+  --ink:#E6EDF3; --ink-2:#B9C4CF; --ink-3:#8796A5;
+  --primary:#3B8BF6; --primary-hover:#5A9DF8; --primary-soft:rgba(59,139,246,.16); --primary-ink:#8DBBFF;
+  --danger:#F05252; --danger-soft:rgba(240,82,82,.14); --warning:#F0A23B; --warning-soft:rgba(240,162,59,.14);
+  --success:#34C17A; --success-soft:rgba(52,193,122,.14); --info:#3B8BF6; --info-soft:rgba(59,139,246,.14);
+  --routine:#6B7C8C; --routine-soft:#1E2934;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 1px 3px rgba(0,0,0,.25); --shadow-lg:0 16px 40px rgba(0,0,0,.5);
+  --sidebar:#0F161E; --sidebar-ink:#B9C4CF; --sidebar-active:rgba(59,139,246,.18); --sidebar-active-ink:#8DBBFF; --sidebar-muted:#8393A2;
+  --surface-hover:#1E2934; --warn-ink:#FF8A8A;
+}
+/* Những chỗ là “giấy” hoặc màn đăng nhập giữ bảng màu sáng */
+:root[data-theme="dark"] :is(.preview,.set-print-preview,.boot){--ink:#16222B;--ink-2:#3E4C57;--ink-3:#5F6E7A;--surface:#FFFFFF;--surface-2:#F6F7F9;--border:#E1E4E8;--border-strong:#C5CCD3;--bg:#F0F2F5;--primary:#1877F2;--primary-soft:#E7F0FD;--primary-ink:#0B4BA3;color-scheme:light;color:var(--ink)}
+:root[data-theme="dark"] .app.collapsed .nav:hover::after{background:#2A3746}
+:root[data-theme="dark"] .btn-on-blue{background:#E6EDF3}
+:root[data-theme="dark"] .calling{box-shadow:none}
+:root[data-theme="dark"] .ov{background:rgba(0,0,0,.6)}
+:root[data-theme="dark"] .skel i{background:linear-gradient(90deg,var(--surface-2) 0%,#243140 50%,var(--surface-2) 100%);background-size:200% 100%}
+:root[data-theme="dark"] img{opacity:.92}
+.net-toast{background:#16222B}
+
+/* ===== Giảm chuyển động theo lựa chọn trong app ===== */
+:root[data-motion="reduce"] *,:root[data-motion="reduce"] *::before,:root[data-motion="reduce"] *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important}
+

@@ -1,0 +1,18 @@
+/* ---------- Quản trị ---------- */
+.settings{display:grid;gap:20px;align-items:start}
+.vtabs{padding:8px;display:flex;flex-direction:column;gap:2px;position:sticky;top:84px}
+.vtab{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius);cursor:pointer;font-weight:500;color:var(--ink-2);border:0;background:transparent;text-align:left}
+.vtab:hover{background:var(--surface-2)}
+.vtab.on{background:var(--primary-soft);color:var(--primary-ink)}
+.secret{border:1px solid var(--border);border-radius:var(--radius);padding:14px;background:var(--surface-2);display:grid;grid-template-columns:auto 1fr auto;gap:10px 14px;align-items:center}
+.secret code{font-size:var(--fs-md);font-weight:700;letter-spacing:.04em;background:var(--surface);padding:6px 10px;border-radius:6px;border:1px solid var(--border)}
+.rule{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border);font-size:var(--fs-sm)}
+.rule:last-child{border-bottom:0}
+.rule b{display:block;font-size:var(--fs-base)}
+.road{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.road .card{padding:16px 18px;display:flex;gap:12px}
+.road b{display:block}
+.preview{border:1px solid var(--border);border-radius:var(--radius);padding:16px;background:#fff;font-size:13px}
+.preview .ph{display:flex;gap:10px;align-items:center;border-bottom:1px solid #000;padding-bottom:6px;margin-bottom:8px}
+.preview .ph .lg{width:38px;height:38px;border-radius:6px;background:var(--primary-soft);display:grid;place-items:center;color:var(--primary)}
+
