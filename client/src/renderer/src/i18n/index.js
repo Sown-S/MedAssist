@@ -1,7 +1,7 @@
 import { VI, PATTERNS } from './vi'
 
 // Mã nguồn viết chuỗi giao diện bằng tiếng Anh; khi chọn tiếng Việt, chuỗi được dịch ngay lúc tạo phần tử JSX
-// (jsx-runtime.js), nên trang không phải gọi translate() ở từng chỗ. Bản dịch nằm trong vi.js.
+// (jsx-runtime.js), nên trang không phải gọi translate() ở từng chỗ. Bản dịch nằm trong vi.js (gộp từ các file theo khu vực trong vi/).
 const KEY = 'medassist_lang'
 export const LANGUAGES = [
   { code: 'en', name: 'English' },

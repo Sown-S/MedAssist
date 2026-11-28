@@ -7,7 +7,7 @@ import { VI, PATTERNS } from '../src/renderer/src/i18n/vi.js'
 // Đọc mã nguồn giao diện để kiểm tra vi.js: mọi chuỗi tiếng Anh hiển thị (chữ JSX, title / placeholder / aria-label,
 // translate('…')) phải có bản dịch, và vi.js không có khoá trùng. Chuỗi trong biến / mảng dữ liệu không kiểm ở đây.
 const SRC = resolve(__dirname, '../src/renderer/src')
-const VI_FILE = join(SRC, 'i18n/vi.js')
+const VI_DIR = join(SRC, 'i18n/vi')
 
 // Cố ý không dịch: tên riêng, mã, phím tắt, đơn vị.
 const KEEP = new Set([
@@ -93,17 +93,20 @@ describe('Bản dịch tiếng Việt (vi.js)', () => {
     expect(missing, 'Thêm bản dịch vào i18n/vi.js (hoặc vào KEEP nếu cố ý không dịch)').toEqual([])
   })
 
-  it('vi.js không có khoá trùng', () => {
+  it('vi.js không có khoá trùng (kể cả giữa các file trong i18n/vi/)', () => {
     const seen = new Map()
     const dup = []
-    walk(parse(VI_FILE), (n) => {
-      if (n.type !== 'VariableDeclarator' || n.id.name !== 'VI') return
-      for (const p of n.init.properties) {
-        const key = p.key.type === 'Literal' ? p.key.value : p.key.name
-        if (seen.has(key)) dup.push(`${key} (dòng ${seen.get(key)} và ${p.loc.start.line})`)
-        else seen.set(key, p.loc.start.line)
-      }
-    })
+    for (const name of readdirSync(VI_DIR)) {
+      walk(parse(join(VI_DIR, name)), (n) => {
+        if (n.type !== 'ExportDefaultDeclaration' || n.declaration.type !== 'ObjectExpression') return
+        for (const p of n.declaration.properties) {
+          const key = p.key.type === 'Literal' ? p.key.value : p.key.name
+          const at = `${name}:${p.loc.start.line}`
+          if (seen.has(key)) dup.push(`${key} (${seen.get(key)} và ${at})`)
+          else seen.set(key, at)
+        }
+      })
+    }
     expect(dup).toEqual([])
   })
 
