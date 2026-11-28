@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { useServerQuery } from '../../../hooks/useApiData'
 import Icon from '../../../components/Icon'
 import { translate } from '../../../i18n'
 import { AI_MODES, AI_RUN_TYPES, AI_STATUSES, listAiLogs } from '../../../api/reportsApi'
@@ -29,14 +30,12 @@ export default function AiLogsTab() {
   const [draft, setDraft] = useState(EMPTY)
   const [filters, setFilters] = useState(EMPTY)
   const [page, setPage] = useState(0)
-  const [data, setData] = useState(null)
-  const [err, setErr] = useState('')
   const [open, setOpen] = useState(null)
 
-  useEffect(() => {
-    setErr('')
-    listAiLogs(filters, PAGE, page * PAGE).then(setData, (e) => setErr(e.message))
-  }, [filters, page])
+  // Giữ trang đang xem trong lúc tải trang mới.
+  const logs = useServerQuery(['ai-logs', filters, page], () => listAiLogs(filters, PAGE, page * PAGE), { keep: true })
+  const data = logs.data
+  const err = logs.error ?? ''
 
   const pages = data ? Math.max(1, Math.ceil(data.total / PAGE)) : 1
   const select = (key, values, labels) => (

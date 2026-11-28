@@ -1,19 +1,17 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import Modal, { ModalHeader, ModalCloseFooter } from '../../../components/Modal'
 import Icon from '../../../components/Icon'
 import { translate } from '../../../i18n'
-import { reasonLabel, loadMovesFor } from '../../../api/inventoryStore'
+import { reasonLabel, useStockCard } from '../../../api/inventoryStore'
 import { MOVE_TYPES } from './shared'
 import { exportCsv } from '../../../lib/csv'
 import { unitLabel } from '../../../domain/units'
 import { fmtDateTime } from '../../../lib/format'
 
-// Phiếu kho nạp từ server khi mở (loadMovesFor).
+// Phiếu kho nạp từ server khi mở (useStockCard).
 export default function StockCardModal({ drug, moves, onClose }) {
   const [type, setType] = useState('all')
-  useEffect(() => {
-    if (drug) loadMovesFor(drug.id).catch(() => {})
-  }, [drug])
+  useStockCard(drug?.id)
   if (!drug) return null
   const list = moves.filter((m) => m.drugId === drug.id && (type === 'all' || m.type === type))
   return (

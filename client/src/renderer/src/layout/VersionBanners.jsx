@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { queryClient } from '../lib/queryClient'
 import { version as appVersion } from '../../../../package.json'
 import Icon from '../components/Icon'
 import { translate } from '../i18n'
@@ -62,20 +64,12 @@ function readPrevious() {
 }
 
 export function useVersionNotices() {
-  const [latest, setLatest] = useState(null)
-  const [notes, setNotes] = useState('')
+  // Hỏi tiến trình chính (kiểm bản mới, xem src/main/updateCheck.js) một lần mỗi phiên.
+  const check = useQuery({ queryKey: ['app-update'], queryFn: () => Promise.resolve(window.api?.updates?.check?.()).then((r) => r ?? null), staleTime: Infinity }, queryClient).data
+  const latest = check?.version ?? null
+  const notes = latest ? (check.notes ?? '') : ''
   const [hidden, setHidden] = useState(readHidden)
   const serverVersion = useServerVersion()
-
-  useEffect(() => {
-    let alive = true
-    Promise.resolve(window.api?.updates?.check?.())
-      .then((r) => alive && r?.version && (setLatest(r.version), setNotes(r.notes ?? '')))
-      .catch(() => {})
-    return () => {
-      alive = false
-    }
-  }, [])
 
   const app = clean(appVersion)
   const server = clean(serverVersion)

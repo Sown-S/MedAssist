@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
+import { queryClient } from '../../lib/queryClient'
 import Icon from '../../components/Icon'
 import { translate } from '../../i18n'
 import { getHistory, getVisitRecord, VISIT_STATUS_LABEL, PRIORITY_LABEL } from '../../api/emrApi'
@@ -18,32 +20,32 @@ import Badge from '../../components/Badge'
 const PAGE = 10
 
 export default function ServerHistory({ patientId, excludeVisitId, onLoaded }) {
-  const [items, setItems] = useState([])
-  const [total, setTotal] = useState(0)
-  const [err, setErr] = useState('')
-  const [loading, setLoading] = useState(true)
   const [withCancelled, setWithCancelled] = useState(false)
   const [open, setOpen] = useState(null)
-
-  async function load(offset, append) {
-    setLoading(true)
-    try {
-      const h = await getHistory(patientId, { limit: PAGE, offset, includeCancelled: withCancelled })
-      setItems((x) => (append ? [...x, ...h.items] : h.items))
-      setTotal(h.total)
-      setErr('')
-      if (!append) onLoaded?.(h)
-    } catch (e) {
-      setErr(e.message)
-    } finally {
-      setLoading(false)
-    }
-  }
+  // Từng trang 10 lượt (useInfiniteQuery): “Xem thêm” nạp trang kế; đổi bệnh nhân hoặc bộ lọc thì nạp lại từ đầu.
+  const q = useInfiniteQuery(
+    {
+      queryKey: ['history-pages', patientId, withCancelled],
+      queryFn: ({ pageParam }) => getHistory(patientId, { limit: PAGE, offset: pageParam, includeCancelled: withCancelled }),
+      initialPageParam: 0,
+      getNextPageParam: (last, pages) => {
+        const n = pages.reduce((sum, p) => sum + p.items.length, 0)
+        return n < last.total && last.items.length ? n : undefined
+      },
+      gcTime: 0
+    },
+    queryClient
+  )
+  const items = q.data?.pages.flatMap((p) => p.items) ?? []
+  const total = q.data?.pages.at(-1)?.total ?? 0
+  const err = q.error?.message ?? ''
+  const loading = q.isFetching
+  const first = q.data?.pages[0]
   useEffect(() => {
-    setOpen(null)
-    load(0, false)
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- load là hàm mới mỗi lần render; chỉ nạp lại khi đổi bệnh nhân hoặc bộ lọc
-  }, [patientId, withCancelled])
+    if (first) onLoaded?.(first)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- chỉ báo khi trang đầu đổi
+  }, [first])
+  useEffect(() => setOpen(null), [patientId, withCancelled])
 
   const list = items.filter((v) => v.visit_id !== excludeVisitId)
   const shown = Math.max(0, total - (items.some((v) => v.visit_id === excludeVisitId) ? 1 : 0))
@@ -104,7 +106,7 @@ export default function ServerHistory({ patientId, excludeVisitId, onLoaded }) {
       })}
       {loading && <Skeleton rows={3} compact />}
       {!loading && items.length < total && (
-        <button className="btn btn-ghost btn-sm" onClick={() => load(items.length, true)}>
+        <button className="btn btn-ghost btn-sm" onClick={() => q.fetchNextPage()}>
           {translate('Show older visits')}
         </button>
       )}
@@ -164,11 +166,9 @@ function ReferralBox({ record, onSaved }) {
 }
 
 function VisitDetail({ visitId }) {
-  const [r, setR] = useState(null)
-  const [err, setErr] = useState('')
-  useEffect(() => {
-    getVisitRecord(visitId).then(setR, (e) => setErr(e.message))
-  }, [visitId])
+  const q = useQuery({ queryKey: ['visit-record', visitId], queryFn: () => getVisitRecord(visitId), gcTime: 0 }, queryClient)
+  const r = q.data ?? null
+  const err = q.error?.message ?? ''
   if (err) return <div className="hint-w span-all">{err}</div>
   if (!r) return <p className="muted small span-all">{translate('Loading…')}</p>
   const v = r.visit
@@ -234,7 +234,7 @@ function VisitDetail({ visitId }) {
       </span>
       {v.outcome === 'Referred' && v.referral && (
         <div className="span-all">
-          <ReferralBox record={r} onSaved={() => getVisitRecord(visitId).then(setR, () => {})} />
+          <ReferralBox record={r} onSaved={() => q.refetch()} />
         </div>
       )}
     </>

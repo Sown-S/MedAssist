@@ -1,4 +1,5 @@
-import { Fragment, useEffect, useMemo, useState } from 'react'
+import { Fragment, useMemo, useState } from 'react'
+import { useServerQuery } from '../../hooks/useApiData'
 import Button from '../../components/Button'
 import Icon from '../../components/Icon'
 import { useToast } from '../../context/ToastContext'
@@ -69,17 +70,15 @@ export default function HistoryPage() {
   const [draft, setDraft] = useState(EMPTY)
   const [filters, setFilters] = useState(EMPTY)
   const [page, setPage] = useState(0)
-  const [data, setData] = useState(null)
-  const [err, setErr] = useState('')
   const [open, setOpen] = useState(null)
   const { drugs } = useServerDrugs()
   const drugById = useMemo(() => new Map(drugs.map((d) => [d.id, d.name])), [drugs])
   const drugName = (id) => drugById.get(id)
 
-  useEffect(() => {
-    setErr('')
-    listAuditLogs(filters, PAGE, page * PAGE).then(setData, (e) => setErr(e.message))
-  }, [filters, page])
+  // Giữ trang đang xem trong lúc tải trang mới.
+  const logs = useServerQuery(['audit', 'list', filters, page], () => listAuditLogs(filters, PAGE, page * PAGE), { keep: true })
+  const data = logs.data
+  const err = logs.error ?? ''
 
   const apply = () => {
     setPage(0)

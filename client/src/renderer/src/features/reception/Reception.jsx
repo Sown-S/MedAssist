@@ -7,7 +7,7 @@ import SearchModal from './SearchModal'
 import StaleVisitsModal from './StaleVisitsModal'
 import Icon from '../../components/Icon'
 import BellPortal from '../../layout/BellPortal'
-import { useQueue, useQueueSync, syncStale } from '../../api/queueStore'
+import { useQueue, useQueueSync, useStaleSync } from '../../api/queueStore'
 import { translate } from '../../i18n'
 import Dashboard from './Dashboard'
 import QueueView from './QueueView'
@@ -52,7 +52,7 @@ function useOnline() {
 
 export default function Reception() {
   useQueueSync() // hỏi lại hàng đợi vài giây một lần
-  useEffect(() => void syncStale(), [])
+  useStaleSync()
   const { user } = useAuth()
   const { stale = [] } = useQueue()
   const [staleOpen, setStaleOpen] = useState(false)

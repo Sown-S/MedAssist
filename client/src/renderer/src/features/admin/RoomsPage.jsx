@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { useServerQuery } from '../../hooks/useApiData'
+import { queryClient } from '../../lib/queryClient'
 import { useAsyncAction } from '../../hooks/useAsyncAction'
 import Button from '../../components/Button'
 import Icon from '../../components/Icon'
@@ -14,22 +16,14 @@ const EMPTY = { code: '', name: '', type: 'Exam' }
 // Mỗi phòng khám một bác sĩ cố định (gán ở Tài khoản nhân viên). Không xoá phòng, không đổi mã / loại — chỉ đổi tên và ngừng dùng.
 export default function RoomsPage({ onNavigate }) {
   const { showToast } = useToast()
-  const [rooms, setRooms] = useState(null)
-  const [error, setError] = useState('')
+  const list = useServerQuery(['rooms', 'all'], () => listRooms({ includeInactive: true }))
+  const rooms = list.data
+  const error = list.error ?? ''
   const [form, setForm] = useState(null) // null = đóng; có id = đang đổi tên
   const [formErr, setFormErr] = useState('')
 
-  async function refresh() {
-    try {
-      setRooms(await listRooms({ includeInactive: true }))
-      setError('')
-    } catch (e) {
-      setError(e.message)
-    }
-  }
-  useEffect(() => {
-    refresh()
-  }, [])
+  // Đổi phòng thì tải lại cả danh sách phòng khám dùng ở trang Tài khoản.
+  const refresh = () => queryClient.invalidateQueries({ queryKey: ['rooms'] })
 
   async function submit() {
     const res = form.id ? await updateRoom(form.id, { name: form.name }) : await createRoom(form)

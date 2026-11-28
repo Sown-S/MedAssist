@@ -1,10 +1,9 @@
-import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import StatCard from '../../components/StatCard'
 import Icon from '../../components/Icon'
 import BellPortal from '../../layout/BellPortal'
 import { LoadingBlock, ErrorBlock } from '../../components/DataState'
-import { useApiData } from '../../hooks/useApiData'
+import { useApiData, useServerQuery } from '../../hooks/useApiData'
 import { listAccounts } from '../../api/accountStore'
 import { useInventory, stockOf } from '../../api/inventoryStore'
 import { checkHealth } from '../../api/client'
@@ -69,22 +68,17 @@ function buildAlerts(inv, accounts, failed = []) {
 // Hoạt động gần đây và đăng nhập thất bại lấy từ nhật ký server. Lỗi tải → bảng trống, phần còn lại vẫn dùng được.
 const SELF_VIEWS = ['audit_log', 'report']
 function useServerLog() {
-  const [recent, setRecent] = useState(null)
-  const [failed, setFailed] = useState([])
-  useEffect(() => {
-    // Bỏ lượt xem nhật ký / báo cáo do chính trang Admin tự sinh — che mất hoạt động thật.
+  const recent = useServerQuery(['audit', 'recent'], () =>
     listAuditLogs({}, 50, 0).then(
-      (d) => setRecent(d.items.filter((x) => !(x.action_type === 'VIEW' && SELF_VIEWS.includes(x.target_entity))).slice(0, 6)),
-      () => setRecent([])
+      (d) => d.items.filter((x) => !(x.action_type === 'VIEW' && SELF_VIEWS.includes(x.target_entity))).slice(0, 6),
+      () => []
     )
+  ).data
+  const failed = useServerQuery(['audit', 'failed-24h'], () => {
     const since = Date.now() - 86400000
-    const from = ymd(new Date(since))
-    listAuditLogs({ action_type: 'LOGIN_FAILED', from }, 200, 0).then(
-      (d) => setFailed(d.items.filter((x) => new Date(x.created_at).getTime() >= since)),
-      () => {}
-    )
-  }, [])
-  return { recent, failed }
+    return listAuditLogs({ action_type: 'LOGIN_FAILED', from: ymd(new Date(since)) }, 200, 0).then((d) => d.items.filter((x) => new Date(x.created_at).getTime() >= since))
+  }).data
+  return { recent, failed: failed ?? [] }
 }
 
 function ServerActivity({ items, onOpen }) {
@@ -136,17 +130,11 @@ export default function DashboardPage({ onNavigate }) {
   const fig = (v) => (summary ? (v ?? NA) : e1 ? NA : undefined)
   const byStatus = summary?.visits.by_status
   const ai = summary?.ai
-  const [accounts, setAccounts] = useState(null)
-  const [accountsError, setAccountsError] = useState('')
-  const [health, setHealth] = useState(null)
-  useEffect(() => {
-    // Không đọc được tài khoản (mất kết nối, server lỗi) thì vẫn hiện phần còn lại, kèm thông báo, thay vì tải mãi.
-    listAccounts().then(setAccounts, (e) => {
-      setAccounts([])
-      setAccountsError(e.message)
-    })
-    checkHealth().then(setHealth)
-  }, [])
+  // Không đọc được tài khoản (mất kết nối, server lỗi) thì vẫn hiện phần còn lại, kèm thông báo, thay vì tải mãi.
+  const acc = useServerQuery(['accounts'], listAccounts)
+  const accounts = acc.data ?? (acc.error ? [] : null)
+  const accountsError = acc.error ?? ''
+  const health = useServerQuery(['health'], checkHealth).data
 
   const ready = !!accounts
 

@@ -1,4 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useMemo } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { queryClient } from '../../../lib/queryClient'
 import { translate } from '../../../i18n'
 import { KINDS, OPEN_STATUSES, listAll, listReleases, listSources } from '../../../api/knowledgeApi'
 import { LogicView } from './logic'
@@ -25,22 +27,21 @@ export function errorText(e) {
 }
 
 // Dữ liệu nhỏ (vài trăm dòng) nên tải hết một lần.
+// Cache TanStack Query dưới khoá ['knowledge', …]; reload() làm mới mọi thứ của trang (danh sách, chi tiết bản phát hành…).
+async function fetchKnowledge() {
+  const [releases, sources, ...lists] = await Promise.all([listReleases(), listSources(), ...KINDS.map(listAll)])
+  return { releases, sources, items: Object.fromEntries(KINDS.map((k, i) => [k, lists[i]])) }
+}
+export const reloadKnowledge = () => queryClient.invalidateQueries({ queryKey: ['knowledge'] })
 export function useKnowledge() {
-  const [data, setData] = useState(null)
-  const [error, setError] = useState(null)
-  const reload = useCallback(async () => {
-    try {
-      const [releases, sources, ...lists] = await Promise.all([listReleases(), listSources(), ...KINDS.map(listAll)])
-      setData({ releases, sources, items: Object.fromEntries(KINDS.map((k, i) => [k, lists[i]])) })
-      setError(null)
-    } catch (e) {
-      setError(e)
-    }
-  }, [])
-  useEffect(() => {
-    reload()
-  }, [reload])
-  return { data, error, reload }
+  const q = useQuery({ queryKey: ['knowledge', 'all'], queryFn: fetchKnowledge }, queryClient)
+  return { data: q.data ?? null, error: q.error ?? null, reload: reloadKnowledge }
+}
+
+// Một truy vấn phụ của trang tri thức (key = null → không gọi). error là câu đã ghép chi tiết lỗi (errorText).
+export function useKnowledgeQuery(key, queryFn) {
+  const q = useQuery({ queryKey: ['knowledge', ...(key ?? ['off'])], queryFn, enabled: key != null, staleTime: 0 }, queryClient)
+  return { data: q.data ?? null, error: q.error ? errorText(q.error) : '' }
 }
 
 export function groupByKey(rows) {

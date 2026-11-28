@@ -91,7 +91,7 @@ và chỉ nhận địa chỉ `https://` khi server không phải máy này.
 | Giao diện | React 18, react-router-dom 7 (**HashRouter**) |
 | Font | Be Vietnam Pro (`@fontsource`), IBM Plex Mono cho số — đóng gói cùng app, không tải từ Internet |
 | CSS | `global.css` nạp các file trong `styles/` theo thứ tự cascade; component mới dùng CSS Modules (`*.module.css`); không dùng framework CSS |
-| Dữ liệu đọc | TanStack Query v5 (`lib/queryClient.js`, gọi `useQuery(opts, queryClient)` — không cần Provider) cho dữ liệu hỏi định kỳ; store module + `useSyncExternalStore` cho hàng đợi, kho… |
+| Dữ liệu đọc | TanStack Query v5 cho **mọi** dữ liệu đọc từ server (`lib/queryClient.js`, gọi `useQuery(opts, queryClient)` — không cần Provider); hàm ngoài React đọc cache qua `lib/queryStore.js` |
 | Kiểm hình dạng | zod: schema sinh từ OpenAPI (`api/schemas.gen.js`), chỉ cảnh báo ở bản dev/eval |
 | Form | react-hook-form + zod (`lib/zodForm.js`, `components/Field.jsx`) |
 | Đa ngôn ngữ | JSX runtime tự viết (`@i18n`) dịch chuỗi lúc render, xem [§7](#7-đa-ngôn-ngữ-i18n) |
@@ -302,9 +302,11 @@ Chốt đơn chỉ chặn khi thiếu chẩn đoán, số lượng + cách dùng
 
 ## 6. Lớp dữ liệu
 
-Các file `*Api.js` gọi FastAPI và đổi dữ liệu server sang đúng hình dạng màn hình dùng. Các `*Store.js` giữ bản sao trong bộ nhớ
-(`useSyncExternalStore`) để nhiều màn dùng chung, ví dụ `queueStore` hỏi lại `GET /queue` vài giây một lần. Mời bệnh nhân,
-đi xét nghiệm, chuyển tuyến đều qua server (ERD v2.0), mọi máy thấy như nhau. Dữ liệu nghiệp vụ không lưu trên máy.
+Các file `*Api.js` gọi FastAPI và đổi dữ liệu server sang đúng hình dạng màn hình dùng. **Mọi dữ liệu đọc từ server đi qua cache
+TanStack Query** — `*Store.js` chỉ là lớp bọc quanh cache đó (vd `queueStore` tải `GET /queue` 3 giây một lần bằng `refetchInterval`).
+Mời bệnh nhân, đi xét nghiệm, chuyển tuyến đều qua server (ERD v2.0), mọi máy thấy như nhau. Dữ liệu nghiệp vụ không lưu trên máy.
+Ngoại lệ có chủ ý: `settingsStore` (cài đặt cần có ngay lúc khởi động, kể cả khi chưa kết nối, nên lưu kèm trên máy) và
+`connectivity.js` / `BootGate` (kiểm tra kết nối, không phải dữ liệu).
 
 **`client.js`**
 
@@ -315,9 +317,14 @@ Các file `*Api.js` gọi FastAPI và đổi dữ liệu server sang đúng hìn
   tô đỏ ô theo `details[].field`; lỗi 500 hiện `request_id`.
 - `connectivity.js` hỏi `/health` ~3 giây một lần; không trả lời → banner, khóa mọi thao tác ghi; có lại thì tự mở.
 
-**Đọc dữ liệu bằng TanStack Query** (`lib/queryClient.js`): hook đọc (`useAwaiting`, `usePrescriptions`, `useApiData`…) gọi
-`useQuery({ queryKey, queryFn, refetchInterval }, queryClient)` và trả lại đúng dạng cũ (`{ list, loaded, error, reload }`), nên
-hai màn cùng dữ liệu chỉ gọi server một lần. Test dọn cache sau mỗi test (`tests/setup.js`).
+**Đọc dữ liệu bằng TanStack Query** (`lib/queryClient.js`):
+- Trong component: `useServerQuery(key, fn, { poll, keep })` hoặc `useApiData(path)` (`hooks/useApiData.js`) trả `{ data, loading, error, reload }`;
+  ô tìm kiếm dùng thêm `useDebounced`. Không tự viết `useEffect` + `useState` để tải dữ liệu.
+- Dữ liệu dùng chung cả app (hàng chờ, kho, danh mục, triệu chứng): hook của store gọi `useQuery`; hàm nghiệp vụ ngoài React đọc
+  đồng bộ bằng `queryClient.getQueryData` (`lib/queryStore.js`: `watch`, `memoRead`, `keepForSession` giữ dữ liệu suốt phiên).
+- Sau một thao tác ghi: `reload()` / `fetchQuery` / `invalidateQueries` khoá tương ứng. Thao tác do người dùng bấm (lưu, gọi khám…)
+  vẫn gọi hàm API trực tiếp.
+- Test xoá cache sau mỗi test, trừ dữ liệu giữ suốt phiên (`tests/setup.js`).
 
 **Lỗi** (`api/errors.js`): `errorMessage(e)` cho câu hiển thị; `failure(e, { resync })` cho kết quả `{ ok: false, error, stale }` của
 hàm ghi — `409` do người khác vừa đổi trạng thái (VISIT_TAKEN, chuyển trạng thái…) thì đồng bộ lại danh sách và báo
@@ -330,11 +337,12 @@ thật (`scripts/contract/capture_fixtures.py`). Server đổi schema → chạy
 **Khuôn mẫu một store**
 
 ```js
-let state = { items: [] }
-function commit(next) { state = next; listeners.forEach(fn => fn()) }
-export const getX = () => state              // đọc ngoài React
-export function useX() { return useSyncExternalStore(subscribe, getX) }   // đọc trong React
-export const syncX = () => apiGet('/api/v1/x').then((items) => commit({ ...state, items }))
+const KEY = ['x']
+keepForSession('x')                                                     // dữ liệu dùng chung, giữ suốt phiên
+const fetchX = () => apiGet('/api/v1/x')
+export const getX = () => queryClient.getQueryData(KEY) ?? []           // đọc ngoài React
+export const useX = () => useQuery({ queryKey: KEY, queryFn: fetchX }, queryClient).data ?? []   // đọc trong React
+export const syncX = () => queryClient.fetchQuery({ queryKey: KEY, queryFn: fetchX, staleTime: 0 })
 export const doSomething = (id) => apiRequest(`/api/v1/x/${id}`, 'PATCH', {…}).then(syncX, (e) => failure(e, { resync: syncX }))
 ```
 

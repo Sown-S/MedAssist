@@ -117,6 +117,10 @@ export function syncStale() {
     () => false
   )
 }
+// Lượt chưa đóng từ ngày trước: nạp khi mở màn Tiếp đón.
+export function useStaleSync() {
+  useQuery({ queryKey: STALE_KEY, queryFn: fetchStale, staleTime: 0 }, queryClient)
+}
 // Tải lại hàng chờ định kỳ (mặc định 3 giây) khi màn hình đang mở.
 export function useQueueSync(ms = 3000) {
   useQuery({ queryKey: QUEUE_KEY, queryFn: fetchQueue, refetchInterval: ms, staleTime: 0 }, queryClient)

@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { useApiData } from '../../hooks/useApiData'
 import Icon from '../../components/Icon'
-import { apiGet } from '../../api/client'
 import { getLang, translate } from '../../i18n'
 
 // Cảnh báo cụm ca (GET /reports/clusters): chỉ Admin và bác sĩ được gọi (điều dưỡng nhận 403 nên không dùng ở Tiếp đón).
@@ -18,19 +18,9 @@ const clusterLine = (a, windowDays) => {
 const signature = (r) => r.period_to + ':' + r.alerts.map((a) => a.kind + a.code + a.cases).join(',')
 
 export default function ClusterAlerts({ onOpenReport }) {
-  const [report, setReport] = useState(null)
+  const report = useApiData('/api/v1/reports/clusters').data
   const [seen, setSeen] = useState(() => sessionStorage.getItem(SEEN_KEY))
   const [all, setAll] = useState(false)
-  useEffect(() => {
-    let alive = true
-    apiGet('/api/v1/reports/clusters').then(
-      (r) => alive && setReport(r),
-      () => {}
-    )
-    return () => {
-      alive = false
-    }
-  }, [])
   const alerts = report?.alerts ?? []
   if (!alerts.length || seen === signature(report)) return null
   const close = () => {

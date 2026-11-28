@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { useServerQuery } from '../../hooks/useApiData'
+import { useDebounced } from '../../hooks/useDebounced'
 import PatientAlerts from '../clinical/PatientAlerts'
 import Icon from '../../components/Icon'
 import { translate } from '../../i18n'
@@ -15,9 +17,7 @@ import Badge from '../../components/Badge'
 // Một ô tìm cho mọi khoá (mã BN, SĐT, CCCD, năm sinh, họ tên). Server tự ghi nhật ký VIEW mỗi lần xem.
 export default function PatientLookup() {
   const [q, setQ] = useState('')
-  const [results, setResults] = useState([])
-  const [searching, setSearching] = useState(false)
-  const [err, setErr] = useState('')
+  const [openErr, setErr] = useState('')
   const [sel, setSel] = useState(null)
   const [last, setLast] = useState(null) // lượt gần nhất có chẩn đoán — cho giấy chuyển tuyến
   // Mang thai ghi theo lượt khám: chỉ hiện khi lượt hôm nay (chưa huỷ) ghi “đang mang thai”.
@@ -25,21 +25,12 @@ export default function PatientLookup() {
   const [docs, setDocs] = useState(false)
   const [listOpen, setListOpen] = useState(true) // gõ lại thì mở danh sách kết quả, chọn xong thì thu lại
 
-  // Gõ xong 300 ms mới hỏi server.
-  useEffect(() => {
-    const term = q.trim()
-    if (!term) return setResults([])
-    setSearching(true)
-    const t = setTimeout(() => {
-      lookupPatients(term, 30)
-        .then(
-          (r) => (setResults(r), setErr('')),
-          (e) => setErr(e.message)
-        )
-        .finally(() => setSearching(false))
-    }, 300)
-    return () => clearTimeout(t)
-  }, [q])
+  // Gõ xong 300 ms mới hỏi server; giữ kết quả cũ trong lúc chờ kết quả mới.
+  const term = useDebounced(q.trim(), 300)
+  const search = useServerQuery(term ? ['patients', 'lookup', term] : null, () => lookupPatients(term, 30), { keep: true })
+  const results = q.trim() && term ? (search.data ?? []) : []
+  const searching = !!q.trim() && (term !== q.trim() || search.loading)
+  const err = openErr || search.error || ''
 
   async function open(id) {
     setLast(null)

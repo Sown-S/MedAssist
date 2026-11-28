@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { queryClient } from '../../lib/queryClient'
 import Modal, { ModalHeader } from '../../components/Modal'
 import Icon from '../../components/Icon'
 import PatientAlerts from '../clinical/PatientAlerts'
@@ -44,16 +46,19 @@ export function EditWaitingModal({ visit, onClose }) {
   const textLocked = visit.status !== ST.WAITING
   // Mang thai ghi theo lượt khám, sửa được khi lượt còn Waiting.
   const pregnancyAsked = !textLocked && askPregnancy(visit.gender, visit.age)
+  const q = useQuery({ queryKey: ['visit-edit', visit.id], queryFn: () => Promise.all([apiGet('/api/v1/visits/' + visit.id), clinic.getVisitSymptoms(visit.id)]), gcTime: 0 }, queryClient)
+  // Có dữ liệu lượt khám thì điền vào form một lần (sau đó là bản lễ tân đang sửa).
   useEffect(() => {
-    Promise.all([apiGet('/api/v1/visits/' + visit.id), clinic.getVisitSymptoms(visit.id)])
-      .then(([v, list]) => {
-        setF({ reason: v.free_text_description ?? v.chief_complaint ?? '', pregnancy: clinic.pregnancyOf(v), ...vitalsToForm(normalizeVitals(v.vital_signs)) })
-        setSyms(symMap(list.filter((x) => x.state !== 'UNKNOWN')))
-        setLoaded(true)
-      })
-      .catch((e) => showToast(translate(e.message), 'error'))
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- chỉ nạp lại khi đổi lượt khám, không nạp lại mỗi lần render
-  }, [visit.id])
+    if (!q.data || loaded) return
+    const [v, list] = q.data
+    setF({ reason: v.free_text_description ?? v.chief_complaint ?? '', pregnancy: clinic.pregnancyOf(v), ...vitalsToForm(normalizeVitals(v.vital_signs)) })
+    setSyms(symMap(list.filter((x) => x.state !== 'UNKNOWN')))
+    setLoaded(true)
+  }, [q.data, loaded])
+  useEffect(() => {
+    if (q.error) showToast(translate(q.error.message), 'error')
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- báo một lần mỗi lỗi
+  }, [q.error])
   const vit = vitalCheck(f)
 
   async function extract(text, opts) {

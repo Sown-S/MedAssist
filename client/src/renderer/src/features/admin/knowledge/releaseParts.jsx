@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import Modal, { ModalHeader, ModalCloseFooter } from '../../../components/Modal'
 import { translate } from '../../../i18n'
 import { getRelease } from '../../../api/knowledgeApi'
 import { Empty } from '../ui'
-import { KIND_META, Summary, errorText } from './shared'
+import { KIND_META, Summary, useKnowledgeQuery } from './shared'
 import { LogicView } from './logic'
 import { fmtDateTime } from '../../../lib/format'
 import Skeleton from '../../../components/Skeleton'
@@ -221,14 +221,7 @@ export function ReleaseHistory({ releases, onView }) {
 }
 
 export function ReleaseModal({ release, ctx, onClose }) {
-  const [detail, setDetail] = useState(null)
-  const [err, setErr] = useState('')
-  useEffect(() => {
-    if (!release) return
-    setDetail(null)
-    setErr('')
-    getRelease(release.release_id).then(setDetail, (e) => setErr(errorText(e)))
-  }, [release])
+  const { data: detail, error: err } = useKnowledgeQuery(release ? ['release', release.release_id] : null, () => getRelease(release.release_id))
   if (!release) return null
   return (
     <Modal open onClose={onClose} wide>

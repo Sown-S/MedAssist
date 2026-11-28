@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useAsyncAction } from '../../hooks/useAsyncAction'
+import { useServerQuery } from '../../hooks/useApiData'
 import Modal from '../../components/Modal'
 import ReauthModal from '../auth/ReauthModal'
 import ChangePasswordModal from '../auth/ChangePasswordModal'
@@ -16,14 +17,18 @@ import StaffTable from './staff/StaffTable'
 import AccountFormModal from './staff/AccountFormModal'
 import SecretPanel from './staff/SecretPanel'
 
+const NO_ROOMS = []
+
 export default function StaffPage() {
   const { showToast } = useToast()
   const { user: me, refreshUser } = useAuth()
+  // Tài khoản và phòng khám qua TanStack Query (dùng chung cache ['accounts'] với trang chủ quản trị).
   // Mỗi phòng khám chỉ một bác sĩ đang hoạt động.
-  const [rooms, setRooms] = useState([])
-
-  const [accounts, setAccounts] = useState(null)
-  const [error, setError] = useState('')
+  const acc = useServerQuery(['accounts'], listAccounts)
+  const roomList = useServerQuery(['rooms'], () => listRooms())
+  const accounts = acc.data
+  const rooms = roomList.data ? examRooms(roomList.data) : NO_ROOMS
+  const error = acc.error || roomList.error || ''
   const [q, setQ] = useState('')
   const [roleFilter, setRoleFilter] = useState('all')
   const [statusFilter, setStatusFilter] = useState('all')
@@ -34,18 +39,7 @@ export default function StaffPage() {
   const [secret, setSecret] = useState(null) // mật khẩu tạm, chỉ hiện một lần
   const [ownPw, setOwnPw] = useState(false)
 
-  async function refresh() {
-    try {
-      const list = await listAccounts()
-      setAccounts(list)
-      setRooms(examRooms(await listRooms({ accounts: list })))
-    } catch (e) {
-      setError(e.message)
-    }
-  }
-  useEffect(() => {
-    refresh()
-  }, [])
+  const refresh = () => Promise.all([acc.reload(), roomList.reload()])
 
   const editing = form?.id ? accounts?.find((a) => a.id === form.id) : null
 

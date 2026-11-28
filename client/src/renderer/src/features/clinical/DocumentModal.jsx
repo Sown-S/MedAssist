@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
+import { useServerQuery } from '../../hooks/useApiData'
+import { useDebounced } from '../../hooks/useDebounced'
 import Modal, { ModalHeader } from '../../components/Modal'
 import Icon from '../../components/Icon'
 import { useAuth } from '../../context/AuthContext'
@@ -231,22 +233,12 @@ export default function DocumentModal({ subject, onClose, mode = 'print', target
 }
 
 // Gợi ý từ danh mục cơ sở nhận chuyển tuyến (gõ không dấu, từ 2 ký tự), vẫn nhập tự do được.
+const NO_FACILITIES = []
 function FacilityInput({ value, onChange }) {
-  const [list, setList] = useState([])
   const [open, setOpen] = useState(false)
-  const seq = useRef(0)
-  useEffect(() => {
-    const q = value.trim()
-    if (q.length < 2) return setList([])
-    const n = ++seq.current
-    const timer = setTimeout(() => {
-      searchFacilities(q, 8).then(
-        (r) => n === seq.current && setList(r),
-        () => n === seq.current && setList([])
-      )
-    }, 250)
-    return () => clearTimeout(timer)
-  }, [value])
+  const q = useDebounced(value.trim(), 250)
+  const found = useServerQuery(q.length >= 2 ? ['facilities', q] : null, () => searchFacilities(q, 8).catch(() => []), { keep: true }).data
+  const list = value.trim().length >= 2 && found ? found : NO_FACILITIES
   return (
     <div className="fac-input">
       <input

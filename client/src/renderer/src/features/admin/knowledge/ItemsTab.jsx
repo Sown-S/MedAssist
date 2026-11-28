@@ -6,7 +6,7 @@ import { translate } from '../../../i18n'
 import { KINDS, itemVersions, previewDeactivate, deactivate } from '../../../api/knowledgeApi'
 import { Empty } from '../ui'
 import ItemFormModal from './ItemFormModal'
-import { KIND_META, StatusBadge, Summary, groupByKey, errorText } from './shared'
+import { KIND_META, StatusBadge, Summary, groupByKey, errorText, useKnowledgeQuery } from './shared'
 import { fmtDateTime } from '../../../lib/format'
 import Skeleton from '../../../components/Skeleton'
 import { ErrorNote } from '../../../components/DataState'
@@ -182,14 +182,7 @@ export default function ItemsTab({ data, names, canEdit, openRelease, onChanged,
 }
 
 function HistoryModal({ kind, group, names, onClose }) {
-  const [rows, setRows] = useState(null)
-  const [err, setErr] = useState('')
-  useEffect(() => {
-    if (!group) return
-    setRows(null)
-    setErr('')
-    itemVersions(kind, group.key).then(setRows, (e) => setErr(errorText(e)))
-  }, [kind, group])
+  const { data: rows, error: err } = useKnowledgeQuery(group ? ['versions', kind, group.key] : null, () => itemVersions(kind, group.key))
   if (!group) return null
   return (
     <Modal open onClose={onClose} wide>
@@ -236,19 +229,15 @@ function HistoryModal({ kind, group, names, onClose }) {
 
 // Xem trước các mục phụ thuộc sẽ bị tắt theo (VD tắt triệu chứng → tắt luật dùng nó); bắt buộc lý do.
 function DeactivateModal({ kind, group, names, onClose, onDone }) {
-  const [deps, setDeps] = useState(null)
+  const preview = useKnowledgeQuery(group ? ['deactivate-preview', kind, group.key] : null, () => previewDeactivate(kind, group.key))
+  const deps = preview.data?.dependents ?? null
   const [reason, setReason] = useState('')
-  const [err, setErr] = useState('')
+  const [actionErr, setErr] = useState('')
+  const err = actionErr || preview.error
   const [busy, setBusy] = useState(false)
   useEffect(() => {
-    if (!group) return
-    setDeps(null)
     setReason('')
     setErr('')
-    previewDeactivate(kind, group.key).then(
-      (p) => setDeps(p.dependents),
-      (e) => setErr(errorText(e))
-    )
   }, [kind, group])
   if (!group) return null
   const isRedFlag = kind === 'rules' && group.active?.values?.rule_type === 'RED_FLAG'

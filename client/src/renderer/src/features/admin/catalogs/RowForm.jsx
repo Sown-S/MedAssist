@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { useServerQuery } from '../../../hooks/useApiData'
 import Icon from '../../../components/Icon'
 import Modal, { ModalHeader } from '../../../components/Modal'
 import { translate } from '../../../i18n'
@@ -14,10 +15,7 @@ export function RowForm({ catalogKey, row, all, cats, inv, onClose }) {
   const isNew = !row.id
   const [saving, setSaving] = useState(false)
   // Lịch sử giá từ nhật ký server, mới nhất trước.
-  const [prices, setPrices] = useState(null)
-  useEffect(() => {
-    if (!isNew && catalogKey !== 'packages') livePriceHistory(row.id).then(setPrices, () => setPrices([]))
-  }, [isNew, catalogKey, row.id])
+  const prices = useServerQuery(!isNew && catalogKey !== 'packages' ? ['price-history', row.id] : null, () => livePriceHistory(row.id).catch(() => [])).data
   const [f, setF] = useState(() => {
     const init = { ...row }
     for (const fd of s.fields) {

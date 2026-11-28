@@ -5,7 +5,7 @@ import { useToast } from '../../../context/ToastContext'
 import { translate } from '../../../i18n'
 import { getRelease, createRelease, submitRelease, dropDraft, OPEN_STATUSES } from '../../../api/knowledgeApi'
 import { Empty } from '../ui'
-import { errorText } from './shared'
+import { errorText, useKnowledgeQuery } from './shared'
 import { ReleaseBadge, ChangeList, ctxOf, ReleaseHistory, ReleaseModal } from './releaseParts'
 import { ErrorNote } from '../../../components/DataState'
 
@@ -22,16 +22,14 @@ function nextLabel(releases) {
 export default function ReleaseTab({ data, names, onChanged, autoCreate }) {
   const { showToast } = useToast()
   const open = data.releases.find((r) => OPEN_STATUSES.includes(r.status))
-  const [detail, setDetail] = useState(null)
   const [creating, setCreating] = useState(false)
   const [viewing, setViewing] = useState(null)
-  const [err, setErr] = useState('')
+  const [actionErr, setErr] = useState('')
   const ctx = ctxOf(data, names)
-
-  useEffect(() => {
-    setDetail(null)
-    if (open) getRelease(open.release_id).then(setDetail, (e) => setErr(errorText(e)))
-  }, [open?.release_id, open?.status, data]) // eslint-disable-line react-hooks/exhaustive-deps -- open suy ra từ data, theo dõi id/trạng thái là đủ
+  // Chi tiết bản đang soạn; sửa xong trang gọi reloadKnowledge nên chi tiết cũng được tải lại.
+  const release = useKnowledgeQuery(open ? ['release', open.release_id, open.status] : null, () => getRelease(open.release_id))
+  const detail = release.data
+  const err = actionErr || release.error
   useEffect(() => {
     if (autoCreate && !open) setCreating(true)
   }, [autoCreate]) // eslint-disable-line react-hooks/exhaustive-deps -- chỉ tự mở form tạo khi vừa được yêu cầu, không mở lại khi bản phát hành đóng

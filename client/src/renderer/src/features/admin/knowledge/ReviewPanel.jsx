@@ -1,12 +1,12 @@
 import Icon from '../../../components/Icon'
 import Button from '../../../components/Button'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import Modal, { ModalHeader } from '../../../components/Modal'
 import { useToast } from '../../../context/ToastContext'
 import { translate } from '../../../i18n'
 import { getRelease, approveRelease, rejectRelease } from '../../../api/knowledgeApi'
 import { Empty } from '../ui'
-import { errorText } from './shared'
+import { errorText, useKnowledgeQuery } from './shared'
 import { ReleaseBadge, ChangeList, ctxOf, ReleaseHistory, ReleaseModal } from './releaseParts'
 import { fmtDateTime } from '../../../lib/format'
 import { ErrorNote } from '../../../components/DataState'
@@ -15,18 +15,16 @@ import { ErrorNote } from '../../../components/DataState'
 export function ReviewPanel({ data, names, onChanged }) {
   const { showToast } = useToast()
   const pending = data.releases.find((r) => r.status === 'PendingApproval')
-  const [detail, setDetail] = useState(null)
   const [rejecting, setRejecting] = useState(false)
   const [approving, setApproving] = useState(false)
   const [note, setNote] = useState('')
-  const [err, setErr] = useState('')
+  const [actionErr, setErr] = useState('')
   const [viewing, setViewing] = useState(null)
   const ctx = ctxOf(data, names)
 
-  useEffect(() => {
-    setDetail(null)
-    if (pending) getRelease(pending.release_id).then(setDetail, (e) => setErr(errorText(e)))
-  }, [pending?.release_id]) // eslint-disable-line react-hooks/exhaustive-deps -- chỉ nạp lại khi đổi bản phát hành
+  const release = useKnowledgeQuery(pending ? ['release', pending.release_id] : null, () => getRelease(pending.release_id))
+  const detail = release.data
+  const err = actionErr || release.error
 
   async function run(fn, ok) {
     setErr('')

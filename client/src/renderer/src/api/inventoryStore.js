@@ -107,6 +107,10 @@ export async function loadMovesFor(drugId) {
   ]
   queryClient.setQueryData(MOVES_KEY, (cur = []) => recomputeBalances([...cur.filter((m) => m.drugId !== drugId), ...moves]))
 }
+// Thẻ kho của một thuốc: nạp khi mở (và mỗi lần mở lại).
+export function useStockCard(drugId) {
+  useQuery({ queryKey: ['inventory', 'card', drugId], queryFn: () => loadMovesFor(drugId).then(() => true), enabled: !!drugId, staleTime: 0, gcTime: 0 }, queryClient)
+}
 export const nearDays = () => getSettings().ops.nearDays
 export function daysLeft(iso) {
   const t = new Date(ymd() + 'T00:00:00')

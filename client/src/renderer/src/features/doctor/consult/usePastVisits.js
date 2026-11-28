@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { queryClient } from '../../../lib/queryClient'
 import { getHistory } from '../../../api/emrApi'
 
 // Các lần khám trước của bệnh nhân (GET /patients/{id}/history, mới nhất trước), đổi về dạng dòng mà phiếu khám dùng:
@@ -13,17 +14,8 @@ const historyItem = (x) => {
     rx: (x.prescription?.items ?? []).map((l) => ({ name: l.drug_label, qty: l.quantity, unit: l.unit, usage: `${l.dosage} — ${l.frequency} — ${l.duration_days} ngày` }))
   }
 }
+const NONE = []
 export function usePastVisits(visit) {
-  const [past, setPast] = useState([])
-  useEffect(() => {
-    let alive = true
-    getHistory(visit.patientId, { limit: 10 }).then(
-      (h) => alive && setPast(h.items.filter((x) => x.visit_id !== visit.id).map(historyItem)),
-      () => {}
-    )
-    return () => {
-      alive = false
-    }
-  }, [visit.patientId, visit.id])
-  return past
+  const q = useQuery({ queryKey: ['history', visit.patientId, 10], queryFn: () => getHistory(visit.patientId, { limit: 10 }) }, queryClient)
+  return q.data ? q.data.items.filter((x) => x.visit_id !== visit.id).map(historyItem) : NONE
 }

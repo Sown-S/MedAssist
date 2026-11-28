@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { useServerQuery } from '../../hooks/useApiData'
+import { useDebounced } from '../../hooks/useDebounced'
 import Icon from '../../components/Icon'
 import Modal, { ModalHeader } from '../../components/Modal'
 import { ageOf } from '../../domain/patient'
@@ -31,30 +33,18 @@ const initials = (name) =>
 
 // Trang Bệnh nhân của Lễ tân: mọi hồ sơ (GET /patients), lọc theo từng ô như mẫu (họ tên, SĐT, CCCD, mã BN, năm sinh),
 // xem lịch sử khám (GET /patients/{id}/visits) và tiếp đón lại.
+const NO_PAGE = { total: 0, items: [] }
+
 export default function PatientsView({ readOnly, onCheckIn }) {
   const { showToast } = useToast()
   const [f, setF] = useState(EMPTY)
   const [offset, setOffset] = useState(0)
-  const [data, setData] = useState({ total: 0, items: [] })
-  const [status, setStatus] = useState('loading')
   const [history, setHistory] = useState(null)
-  const filters = ready(f)
-  const key = JSON.stringify(filters)
-
-  useEffect(() => {
-    let stop = false
-    setStatus('loading')
-    const t = setTimeout(() => {
-      listPatients({ ...JSON.parse(key), limit: PAGE, offset }).then(
-        (r) => !stop && (setData(r), setStatus('ready')),
-        () => !stop && setStatus('failed')
-      )
-    }, 300)
-    return () => {
-      stop = true
-      clearTimeout(t)
-    }
-  }, [key, offset])
+  // Gõ bộ lọc xong 300 ms mới hỏi server; giữ danh sách cũ trong lúc chờ.
+  const key = useDebounced(JSON.stringify(ready(f)), 300)
+  const list = useServerQuery(['patients', 'list', key, offset], () => listPatients({ ...JSON.parse(key), limit: PAGE, offset }), { keep: true })
+  const data = list.data ?? NO_PAGE
+  const status = list.error ? 'failed' : list.data && key === JSON.stringify(ready(f)) && !list.loading ? 'ready' : 'loading'
 
   const set = (k) => (e) => (setF((x) => ({ ...x, [k]: e.target.value })), setOffset(0))
   // Cần hồ sơ đầy đủ (có tiền sử): dòng danh sách thiếu medical_history, PATCH tiền sử sau đó có thể làm mất bệnh nền.
@@ -167,17 +157,12 @@ export default function PatientsView({ readOnly, onCheckIn }) {
 }
 
 function VisitHistoryModal({ patient, onClose }) {
-  const [rows, setRows] = useState(null)
-  useEffect(() => {
-    let stop = false
+  const rows = useServerQuery(['patients', 'visits', patient.id], () =>
     patientVisits(patient.id).then(
-      (r) => !stop && setRows(r.items),
-      () => !stop && setRows([])
+      (r) => r.items,
+      () => []
     )
-    return () => {
-      stop = true
-    }
-  }, [patient.id])
+  ).data
   return (
     <Modal open onClose={onClose} wide>
       <ModalHeader title={translate('Visit history') + ' — ' + patient.name} onClose={onClose} />

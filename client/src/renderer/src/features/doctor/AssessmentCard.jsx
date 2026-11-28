@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { queryClient } from '../../lib/queryClient'
 import Icon from '../../components/Icon'
 import { translate } from '../../i18n'
 import { getAssessment, missingName } from '../../api/clinicApi'
@@ -20,24 +22,18 @@ const EMPTY = {
 
 // Kết quả AI của lượt khám (GET /visits/{id}/assessment, 404 = chưa được đánh giá), hỏi lại mỗi 2 giây tới khi có kết quả cuối.
 // rerun đổi (đã gọi POST chạy lại) → về trạng thái chờ và hỏi lại.
+const FINAL = ['Ready', 'Degraded', 'Failed', 'Skipped', 'None']
 export function useAssessment(visit, rerun = 0) {
-  const [a, setA] = useState(EMPTY)
-  useEffect(() => {
-    if (rerun) setA(EMPTY)
-  }, [rerun])
-  const done = ['Ready', 'Degraded', 'Failed', 'Skipped', 'None'].includes(a.ai_status)
-  useEffect(() => {
-    if (done) return
-    const tick = () =>
-      getAssessment(visit.id).then(
-        (r) => setA(r ?? { ...EMPTY, ai_status: 'None' }),
-        () => {}
-      )
-    tick()
-    const t = setInterval(tick, 2000)
-    return () => clearInterval(t)
-  }, [done, visit.id])
-  return a
+  const q = useQuery(
+    {
+      queryKey: ['assessment', visit.id, rerun],
+      queryFn: () => getAssessment(visit.id).then((r) => r ?? { ...EMPTY, ai_status: 'None' }),
+      refetchInterval: (query) => (FINAL.includes(query.state.data?.ai_status) ? false : 2000),
+      staleTime: 0
+    },
+    queryClient
+  )
+  return q.data ?? EMPTY
 }
 
 const STATUS = {

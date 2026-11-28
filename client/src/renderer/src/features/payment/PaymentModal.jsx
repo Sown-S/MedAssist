@@ -1,4 +1,6 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { queryClient } from '../../lib/queryClient'
 import Modal, { ModalHeader } from '../../components/Modal'
 import Icon from '../../components/Icon'
 import { useToast } from '../../context/ToastContext'
@@ -19,32 +21,29 @@ import Skeleton from '../../components/Skeleton'
 // Dòng cận lâm sàng sinh từ phiếu chỉ định (service_order_id) quầy không sửa, chỉ huỷ chỉ định;
 // chỉ định ngoài danh mục chưa có giá nằm ở unbilled_items để quầy thêm tay.
 
+const NO_ORDERS = []
+
 export default function PaymentModal({ open, onClose, patient, initialTab = 'dispense' }) {
   const { showToast } = useToast()
   const { user } = useAuth()
   const cat = useServiceCatalog()
-  const [orders, setOrders] = useState([])
   const [cancelLine, setCancelLine] = useState(null)
-  const [rx, setRx] = useState(null)
-  const [inv, setInv] = useState(undefined) // undefined = đang tải, null = không có hoá đơn
-  const [err, setErr] = useState('')
   const [tab, setTab] = useState(initialTab === 'pay' ? 'pay' : 'dispense')
   const visitId = patient?.id
 
-  const load = useCallback(async () => {
-    try {
-      const [p, i, o] = await Promise.all([getPrescription(visitId), getInvoice(visitId), fetchServiceOrders(visitId)])
-      setRx(p)
-      setInv(i)
-      setOrders(o)
-      setErr('')
-    } catch (e) {
-      setErr(e.message)
-    }
-  }, [visitId])
-  useEffect(() => {
-    if (open && visitId) load()
-  }, [open, visitId, load])
+  // Đơn thuốc, hoá đơn và phiếu chỉ định của lượt (TanStack Query); thao tác xong thì tải lại.
+  const q = useQuery(
+    {
+      queryKey: ['payment', visitId],
+      queryFn: () => Promise.all([getPrescription(visitId), getInvoice(visitId), fetchServiceOrders(visitId)]),
+      enabled: !!(open && visitId),
+      staleTime: 0
+    },
+    queryClient
+  )
+  const [rx, inv, orders] = q.data ?? [null, undefined, NO_ORDERS] // inv: undefined = đang tải, null = không có hoá đơn
+  const err = q.error?.message ?? ''
+  const load = () => q.refetch()
 
   async function act(fn, ok) {
     try {

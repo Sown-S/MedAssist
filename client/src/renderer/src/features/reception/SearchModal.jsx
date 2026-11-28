@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { useServerQuery } from '../../hooks/useApiData'
+import { useDebounced } from '../../hooks/useDebounced'
 import Modal, { ModalHeader } from '../../components/Modal'
 import PatientAlerts from '../clinical/PatientAlerts'
 import Icon from '../../components/Icon'
@@ -13,37 +15,14 @@ import Badge from '../../components/Badge'
 
 // Tìm qua GET /patients/lookup (gõ xong 300 ms), chọn ai thì tải đủ hồ sơ.
 function useServerSearch(q, picked) {
-  const [results, setResults] = useState([])
-  const [detail, setDetail] = useState(null)
-  const [error, setError] = useState('')
-  useEffect(() => {
-    const term = q.trim()
-    if (!term) return setResults([])
-    let stop = false
-    const t = setTimeout(() => {
-      lookupPatients(term)
-        .then((r) => !stop && (setResults(r), setError('')))
-        .catch((e) => !stop && setError(e.message))
-    }, 300)
-    return () => {
-      stop = true
-      clearTimeout(t)
-    }
-  }, [q])
+  const term = useDebounced(q.trim(), 300)
+  const search = useServerQuery(term ? ['patients', 'lookup', term, 'desk'] : null, () => lookupPatients(term), { keep: true })
+  const results = q.trim() && term ? (search.data ?? NONE) : NONE
   const id = picked ?? results[0]?.id
-  useEffect(() => {
-    if (!id) return setDetail(null)
-    let stop = false
-    getPatient(id).then(
-      (p) => !stop && setDetail(p),
-      () => {}
-    )
-    return () => {
-      stop = true
-    }
-  }, [id])
-  return { results, detail, error }
+  const detail = useServerQuery(id ? ['patients', 'detail', id] : null, () => getPatient(id)).data
+  return { results, detail, error: search.error ?? '' }
 }
+const NONE = []
 
 const initials = (name = '') =>
   name
