@@ -37,7 +37,7 @@
 .content.view.pg-stage .kpis>:nth-child(n+4),.content.view.pg-stage .grid-3.dk>:nth-child(n+4){animation-delay:190ms}
 /* Ô số liệu chưa có dữ liệu: một vạch khung xương nhấp nháy đúng chỗ con số. */
 .skel-n{display:inline-block;width:56px;height:.8em;vertical-align:middle;border-radius:6px;background:linear-gradient(90deg,var(--surface-2) 0%,var(--border) 50%,var(--surface-2) 100%);background-size:200% 100%;animation:skel 1.3s ease-in-out infinite}
-:root[data-theme="dark"] .skel-n{background:linear-gradient(90deg,#1e293b 0%,#334155 50%,#1e293b 100%);background-size:200% 100%}
+:root[data-theme="dark"] .skel-n{background:linear-gradient(90deg,var(--night-skeleton) 0%,#334155 50%,var(--night-skeleton) 100%);background-size:200% 100%}
 @media (prefers-reduced-motion:reduce){.content.view.pg-stage>*,.content.view.pg-stage>:only-child>*,.content.view.pg-stage .kpis>*,.content.view.pg-stage .grid-3.dk>*{animation:none}.skel-n{animation:none}}
 
 /* Vừa đăng nhập: thanh bên trượt vào từ trái, thanh trên trượt xuống (0,3 s), cùng lúc nội dung trang chủ hiện ra.
@@ -59,10 +59,10 @@
 @keyframes beatdraw{0%{stroke-dashoffset:100}40%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
 @keyframes beatdot{0%,32%{transform:scale(.6)}44%{transform:scale(1.45)}56%,100%{transform:scale(1)}}
 .brand-pulse.busy{--beat:1.4s}
-.brand-pulse.warn{--beat:1.2s;--logo-a:#F59E0B;--logo-b:#F97316}
-.brand-pulse.warn .logo{filter:drop-shadow(0 3px 6px rgba(245,158,11,.45))}
-.brand-pulse.down{--beat:.9s;--logo-a:#F97316;--logo-b:#DC2626}
-.brand-pulse.down .logo{filter:drop-shadow(0 3px 7px rgba(220,38,38,.5))}
+.brand-pulse.warn{--beat:1.2s;--logo-a:#F59E0B;--logo-b:var(--orange-500)}
+.brand-pulse.warn .logo{filter:drop-shadow(0 3px 6px rgb(var(--amber-500-rgb) / .45))}
+.brand-pulse.down{--beat:.9s;--logo-a:var(--orange-500);--logo-b:var(--red-600)}
+.brand-pulse.down .logo{filter:drop-shadow(0 3px 7px rgb(var(--red-600-rgb) / .5))}
 :root[data-motion="reduce"] .brand-pulse .logo path,:root[data-motion="reduce"] .brand-pulse .logo circle{animation:none;stroke-dashoffset:0}
 @media (prefers-reduced-motion:reduce){.brand-pulse .logo path,.brand-pulse .logo circle{animation:none;stroke-dashoffset:0}}
 
@@ -153,7 +153,7 @@ select.input,select.select{field-sizing:fixed}
 .pick-grid.car{flex:1;min-width:0;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:3px;margin:-3px}
 .pick-grid.car::-webkit-scrollbar{display:none}
 .pick-grid.car>.pick{flex:0 0 calc((100% - 24px) / 3);scroll-snap-align:start}
-.pick-arr{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--border);background:var(--surface);color:var(--ink-2);cursor:pointer;box-shadow:0 1px 3px rgba(16,24,40,.08);transition:background .15s,color .15s,opacity .15s}
+.pick-arr{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--border);background:var(--surface);color:var(--ink-2);cursor:pointer;box-shadow:0 1px 3px rgb(var(--shade-rgb) / .08);transition:background .15s,color .15s,opacity .15s}
 .pick-arr:hover:not(:disabled){background:var(--primary-soft);color:var(--primary-ink);border-color:color-mix(in srgb,var(--primary) 35%,var(--border))}
 .pick-arr:disabled{opacity:.35;cursor:default}
 .pick-arr svg{width:18px;height:18px}

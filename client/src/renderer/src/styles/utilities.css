@@ -104,9 +104,9 @@
 .flex-220{flex:1 1 220px !important}
 .flex-260{flex:1 1 260px !important}
 /* Thanh màu SVG (logo, biểu đồ) theo biến giao diện */
-.stop-logo-a{stop-color:var(--logo-a, #1877F2)}
-.stop-logo-b{stop-color:var(--logo-b, #12B5A6)}
-.fill-logo-b{fill:var(--logo-b, #12B5A6)}
+.stop-logo-a{stop-color:var(--logo-a, var(--brand-blue))}
+.stop-logo-b{stop-color:var(--logo-b, var(--brand-teal))}
+.fill-logo-b{fill:var(--logo-b, var(--brand-teal))}
 .stop-primary{stop-color:var(--primary)}
 /* Menu thả lên trên nút thay vì xuống dưới; tab của hộp thanh toán tràn sát mép thân hộp thoại */
 .drop-up{top:auto !important;bottom:calc(100% + 6px) !important;left:0 !important;right:auto !important}

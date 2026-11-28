@@ -1,22 +1,22 @@
 /* ===== Trạng thái kết nối (components/NetStatus.jsx) ===== */
 /* Thanh mảnh trên cùng: chạy qua lại (không có %), hiện sau 300 ms chờ, mờ dần khi xong. */
 .net-bar{position:absolute;left:0;right:0;bottom:-1px;height:2px;z-index:30;pointer-events:none;overflow:hidden}
-.net-bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:0 2px 2px 0;background:linear-gradient(90deg,#5AA8FF,#2EE0C4);box-shadow:0 0 5px rgba(46,224,196,.45);opacity:0}
+.net-bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:0 2px 2px 0;background:linear-gradient(90deg,var(--load-blue),var(--load-teal));box-shadow:0 0 5px rgb(var(--load-teal-rgb) / .45);opacity:0}
 .net-bar.run i{opacity:1;width:85%;transition:width 2.4s cubic-bezier(.1,.6,.2,1),opacity .1s}
 .net-bar.done i{opacity:0;width:100%;transition:width .25s ease,opacity .3s ease .2s}
 .net-bar.idle i{transition:none}
 @keyframes netbar{0%{left:-35%}100%{left:100%}}
 /* Thông báo nổi khi một yêu cầu chờ quá 5 giây. */
-.net-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;display:flex;gap:12px;align-items:flex-start;max-width:min(520px,calc(100vw - 32px));padding:12px 16px;border-radius:var(--radius-lg);color:#fff;box-shadow:var(--shadow-lg);animation:nettoast .2s var(--ease)}
+.net-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;display:flex;gap:12px;align-items:flex-start;max-width:min(520px,calc(100vw - 32px));padding:12px 16px;border-radius:var(--radius-lg);color:var(--white);box-shadow:var(--shadow-lg);animation:nettoast .2s var(--ease)}
 .net-toast b{display:block;font-weight:600}.net-toast span{font-size:13px;opacity:.82}
-.net-toast .spin{flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;animation:rot .8s linear infinite}
+.net-toast .spin{flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;border:2px solid rgb(var(--white-rgb) / .3);border-top-color:var(--white);animation:rot .8s linear infinite}
 @keyframes nettoast{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
 .net-banner{position:sticky;top:72px;z-index:5;animation:fade .2s}
 .net-banner .txt .small{display:block;margin-top:2px;color:var(--ink-3)}
 .banner.s{background:var(--success-soft);border-color:color-mix(in srgb,var(--success) 30%,transparent);color:var(--success)}
 
 /* ===== Nút báo kết quả ngay trên nút ===== */
-.btn.is-done{background:var(--success);border-color:var(--success);color:#fff}
+.btn.is-done{background:var(--success);border-color:var(--success);color:var(--white)}
 .btn.is-done:disabled{opacity:1}
 .btn .done-ic{animation:popin .25s var(--ease)}
 @keyframes popin{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}

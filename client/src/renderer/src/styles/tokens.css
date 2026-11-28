@@ -2,6 +2,49 @@
    màu phòng khám (data-accent). Gom từ các file theo đúng thứ tự cũ nên giá trị không đổi. Đổi màu giao diện → sửa ở đây.
    Biến riêng của một thành phần (đặt trên lớp của thành phần đó) vẫn nằm cạnh thành phần. */
 
+/* Màu cố định dùng chung (không đổi theo chế độ sáng / tối): trắng, đen, bóng đổ, đỏ cảnh báo dạng kênh RGB để thêm độ trong:
+   rgb(var(--shade-rgb) / .12). */
+:root{
+  --white:#fff;
+  --black:#000;
+  --white-rgb:255 255 255;
+  --black-rgb:0 0 0;
+  --shade-rgb:16 24 40;
+  --red-rgb:239 68 68;
+}
+
+/* Bảng màu phụ (không đổi theo chế độ): màu thương hiệu cố định, ô số liệu trang chủ, màn đăng nhập tối, giấy in xem trước,
+   thanh tải, nhãn ngôn ngữ. Đặt tên ở đây để mọi file dùng chung một giá trị. */
+:root{
+  --brand-blue:#1877F2;
+  --brand-teal:#12B5A6;
+  --tile-green:#1E9E57;
+  --tile-green-soft:#E3F6EC;
+  --tile-red:#E5383B;
+  --tile-red-soft:#FDE7E8;
+  --tile-amber:#E08A00;
+  --tile-amber-soft:#FFF2DC;
+  --tile-violet:#7353E8;
+  --tile-violet-soft:#EFEAFE;
+  --tile-teal:#0E9AA7;
+  --paper-2:#F6F7F9;
+  --paper-ink:#16222B;
+  --night-bg:#0D141B;
+  --night-surface:#16212C;
+  --night-line:#26323F;
+  --night-line-strong:#2A3746;
+  --night-skeleton:#1E293B;
+  --red-600:#DC2626;
+  --orange-500:#F97316;
+  --flag-vi:#D93636;
+  --flag-en:#2F62D6;
+  --load-blue:#5AA8FF;
+  --load-teal:#2EE0C4;
+  --red-600-rgb:220 38 38;
+  --amber-500-rgb:245 158 11;
+  --load-teal-rgb:46 224 196;
+}
+
 /* từ legacy/01-base.css */
 :root{
   --solid:#FFFFFF;

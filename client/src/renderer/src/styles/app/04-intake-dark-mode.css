@@ -4,9 +4,9 @@
 .tri{border-color:var(--border-strong);border-radius:8px;background:var(--surface)}
 .tri button{padding:6px 12px;font-size:13px;color:var(--ink-2);transition:background .12s,color .12s}
 .tri button:hover:not(:disabled):not(.on){background:var(--surface-2);color:var(--ink)}
-.tri button.on.y{background:var(--primary);color:#fff}
-.sym-r.d .tri button.on.y,.sym-sec.danger .tri button.on.y{background:var(--danger);color:#fff}
-.tri button.on.n{background:var(--success);color:#fff}
+.tri button.on.y{background:var(--primary);color:var(--white)}
+.sym-r.d .tri button.on.y,.sym-sec.danger .tri button.on.y{background:var(--danger);color:var(--white)}
+.tri button.on.n{background:var(--success);color:var(--white)}
 .tri button.on.u{background:var(--routine-soft);color:var(--ink)}
 .sym-r.set:has(.tri button.on.n){border-color:color-mix(in srgb,var(--success) 45%,transparent);background:var(--success-soft)}
 .sym-r .sn{color:var(--ink);font-weight:500}
@@ -22,14 +22,14 @@
 
 :root[data-theme="dark"]{color-scheme:dark}
 /* Những chỗ là “giấy” hoặc màn đăng nhập giữ bảng màu sáng */
-:root[data-theme="dark"] :is(.preview,.set-print-preview,.boot){--ink:#16222B;--ink-2:#3E4C57;--ink-3:#5F6E7A;--surface:#FFFFFF;--surface-2:#F6F7F9;--border:#E1E4E8;--border-strong:#C5CCD3;--bg:#F0F2F5;--primary:#1877F2;--primary-soft:#E7F0FD;--primary-ink:#0B4BA3;color-scheme:light;color:var(--ink)}
-:root[data-theme="dark"] .app.collapsed .nav:hover::after{background:#2A3746}
+:root[data-theme="dark"] :is(.preview,.set-print-preview,.boot){--ink:var(--paper-ink);--ink-2:#3E4C57;--ink-3:#5F6E7A;--surface:var(--white);--surface-2:var(--paper-2);--border:#E1E4E8;--border-strong:#C5CCD3;--bg:#F0F2F5;--primary:var(--brand-blue);--primary-soft:#E7F0FD;--primary-ink:#0B4BA3;color-scheme:light;color:var(--ink)}
+:root[data-theme="dark"] .app.collapsed .nav:hover::after{background:var(--night-line-strong)}
 :root[data-theme="dark"] .btn-on-blue{background:#E6EDF3}
 :root[data-theme="dark"] .calling{box-shadow:none}
-:root[data-theme="dark"] .ov{background:rgba(0,0,0,.6)}
+:root[data-theme="dark"] .ov{background:rgb(var(--black-rgb) / .6)}
 :root[data-theme="dark"] .skel i{background:linear-gradient(90deg,var(--surface-2) 0%,#243140 50%,var(--surface-2) 100%);background-size:200% 100%}
 :root[data-theme="dark"] img{opacity:.92}
-.net-toast{background:#16222B}
+.net-toast{background:var(--paper-ink)}
 
 /* ===== Giảm chuyển động theo lựa chọn trong app ===== */
 :root[data-motion="reduce"] *,:root[data-motion="reduce"] *::before,:root[data-motion="reduce"] *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important}
