@@ -1,5 +1,6 @@
 // Tài khoản nhân viên qua /auth và /admin/users — khoá tài khoản, phiên và mật khẩu đều do server kiểm.
-import { useEffect, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { queryClient } from '../lib/queryClient'
 import { apiGet, apiPost, apiRequest, ApiError } from './client'
 
 // Server giữ hồ sơ nhân viên và khoá tạm (locked_until). Chưa có hết hạn mật khẩu hay đăng xuất cưỡng bức;
@@ -81,19 +82,7 @@ async function fetchPasswordPolicy() {
 
 // Chính sách mật khẩu cho giao diện; null khi chưa đọc được (đang tải hoặc mất kết nối).
 export function usePasswordPolicy() {
-  const [policy, setPolicy] = useState(null)
-  useEffect(() => {
-    // Ô đã đóng (hoặc test đã dọn môi trường) trước khi server trả lời thì bỏ qua kết quả,
-    // tránh gọi setPolicy sau khi unmount (từng làm CI lỗi ngẫu nhiên "window is not defined").
-    let active = true
-    fetchPasswordPolicy().then((p) => {
-      if (active && typeof window !== 'undefined') setPolicy(p)
-    })
-    return () => {
-      active = false
-    }
-  }, [])
-  return policy
+  return useQuery({ queryKey: ['password-policy'], queryFn: fetchPasswordPolicy, staleTime: Infinity }, queryClient).data ?? null
 }
 // Độ dài tối thiểu hiện ở nhãn ô mật khẩu mới; chưa đọc được thì dùng mức của server (8).
 export const usePasswordMinLength = () => usePasswordPolicy()?.minLength ?? 8

@@ -1,6 +1,9 @@
 // Triệu chứng có cấu trúc (FR12, FR14): mỗi triệu chứng có một trạng thái PRESENT | ABSENT | UNKNOWN và nguồn
 // (Form, Extracted, Prompt). Chỉ triệu chứng đã xác nhận mới được lưu và đưa vào luật / AI.
-import { useEffect, useSyncExternalStore } from 'react'
+import { useSyncExternalStore } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { queryClient } from '../lib/queryClient'
+import { keepForSession, watch, memoRead } from '../lib/queryStore'
 import { apiGet } from './client'
 import { fold } from '../lib/format'
 
@@ -16,12 +19,19 @@ export const SOURCES = { Form: 'Entered', Extracted: 'From description', Prompt:
 export const extractionStale = (from, text) => !!from && (from.textChanged || from.text !== text)
 
 // Danh mục đang dùng (GET /symptoms) — chỉ mã trong danh mục này mới gửi được lên server (mã lạ → 422 UNKNOWN_SYMPTOM).
-let snapshot = { list: [], status: 'idle' } // idle | loading | ready | failed
-const listeners = new Set()
-function publish(next) {
-  snapshot = { ...snapshot, ...next }
-  listeners.forEach((fn) => fn())
-}
+// Cache TanStack Query (['symptoms']), nạp một lần mỗi phiên. status: idle | loading | ready | failed.
+const KEY = ['symptoms']
+keepForSession('symptoms')
+const watchSymptoms = watch('symptoms')
+const fetchCatalog = () => apiGet('/api/v1/symptoms').then((rows) => rows.map(fromRow))
+const NONE = []
+const getSnapshot = memoRead(
+  () => {
+    const q = queryClient.getQueryState(KEY)
+    return [q?.data, q?.status, q?.fetchStatus]
+  },
+  (list, status, fetching) => ({ list: list ?? NONE, status: list ? 'ready' : fetching === 'fetching' ? 'loading' : status === 'error' ? 'failed' : 'idle' })
+)
 
 // short: tên ngắn hiển thị (server cho phép trống); aliases: từ đồng nghĩa bệnh nhân hay dùng (“sổ mũi”, “nóng sốt”),
 // chỉ dùng để tìm; detection: reported (bệnh nhân kể) | exam (dấu hiệu khi khám) | both.
@@ -38,23 +48,19 @@ export const fromRow = (r) => ({
   sex: ['Female', 'Male'].includes(r.applicable_sex) ? r.applicable_sex : 'Any'
 })
 
-export async function loadSymptomCatalog() {
-  if (snapshot.status === 'loading') return
-  publish({ status: 'loading' })
-  try {
-    const rows = await apiGet('/api/v1/symptoms')
-    publish({ list: rows.map(fromRow), status: 'ready' })
-  } catch {
-    publish({ status: 'failed' })
-  }
+export function loadSymptomCatalog() {
+  return queryClient.fetchQuery({ queryKey: KEY, queryFn: fetchCatalog, staleTime: 0 }).then(
+    () => {},
+    () => {}
+  )
 }
 
 // Theo danh mục đang dùng, không có thì là chính mã.
-export const symptomName = (code) => snapshot.list.find((s) => s.key === code)?.label ?? code
+export const symptomName = (code) => getSnapshot().list.find((s) => s.key === code)?.label ?? code
 // Tên hiển thị: tên ngắn nếu có, không thì tên đầy đủ. title chỉ có khi tên ngắn khác tên đầy đủ (rê chuột xem).
 export const displayName = (s) => s?.short || s?.label || s?.key || ''
 export const fullNameTitle = (s) => (s?.short && s.short !== s.label ? s.label : undefined)
-export const symptomOf = (code) => snapshot.list.find((s) => s.key === code)
+export const symptomOf = (code) => getSnapshot().list.find((s) => s.key === code)
 // Dấu hiệu khi khám (detection = exam): lễ tân không hỏi được, chỉ bác sĩ ghi ở phần khám.
 export const isExamSign = (s) => s?.detection === 'exam'
 export const isExamCode = (code) => isExamSign(symptomOf(code))
@@ -63,13 +69,8 @@ export const isExamCode = (code) => isExamSign(symptomOf(code))
 export const fitsSex = (item, gender) => !gender || gender === 'Other' || !item?.sex || item.sex === 'Any' || item.sex === gender
 
 export function useSymptomCatalog() {
-  const s = useSyncExternalStore(
-    (fn) => (listeners.add(fn), () => listeners.delete(fn)),
-    () => snapshot
-  )
-  useEffect(() => {
-    if (s.status === 'idle') loadSymptomCatalog()
-  }, [s.status])
+  useQuery({ queryKey: KEY, queryFn: fetchCatalog, staleTime: Infinity }, queryClient)
+  const s = useSyncExternalStore(watchSymptoms, getSnapshot)
   return { ...s, reload: loadSymptomCatalog }
 }
 

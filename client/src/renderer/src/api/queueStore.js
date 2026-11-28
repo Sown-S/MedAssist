@@ -1,6 +1,9 @@
-// Hàng chờ trong ngày và ca cờ đỏ: lấy từ GET /queue (useQueueSync), mọi thao tác gọi API rồi đồng bộ lại.
-// Máy chỉ giữ vài trường riêng của phiên này (dấu “đã xem” ca cờ đỏ, resumedFromLabs).
-import { useEffect, useSyncExternalStore } from 'react'
+// Hàng chờ trong ngày và ca cờ đỏ: lấy từ GET /queue qua TanStack Query (useQueueSync tải định kỳ), mọi thao tác gọi
+// API rồi đồng bộ lại. Máy chỉ giữ vài trường riêng của phiên này (dấu “đã xem” ca cờ đỏ, resumedFromLabs).
+import { useSyncExternalStore } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { queryClient } from '../lib/queryClient'
+import { keepForSession, watch } from '../lib/queryStore'
 import {
   fetchQueue,
   fetchStale,
@@ -56,59 +59,67 @@ export const leftReasonLabel = (k) => ALL_LEFT_REASONS.find((r) => r.key === k)?
 const CLOSED = [ST.FINISHED, ST.CANCELLED]
 export const isClosed = (v) => CLOSED.includes(v.status)
 
-// loaded: đã nhận hàng chờ từ server ít nhất một lần (trước đó các ô số liệu hiện khung xương).
-// loadFailed: lần tải đầu lỗi (chưa từng có dữ liệu) → các ô hiện “—” thay vì khung xương nhấp nháy mãi.
-let state = { visits: [], redFlags: [], stale: [], loaded: false, loadFailed: false }
-
+// Dữ liệu server nằm trong cache TanStack Query (khoá ['queue'] và ['queue', 'stale']), dùng chung cho cả app.
+// Máy chỉ giữ thêm một lớp phủ nhỏ: trường riêng của phiên này theo từng lượt (resumedFromLabs…) và dấu “đã xem” /
+// “bác sĩ đã xem” của ca cờ đỏ. getQueue() / useQueue() ghép hai phần thành { visits, redFlags, stale, loaded, loadFailed }:
+// loaded = đã nhận hàng chờ ít nhất một lần (trước đó các ô số liệu hiện khung xương);
+// loadFailed = lần tải đầu lỗi (chưa từng có dữ liệu) → các ô hiện “—” thay vì khung xương nhấp nháy mãi.
+const QUEUE_KEY = ['queue']
+const STALE_KEY = ['queue', 'stale']
+keepForSession('queue')
+const watchQueue = watch('queue')
+let overlay = { visits: {}, flags: {} }
 const listeners = new Set()
-function commit(next) {
-  state = next
+const setOverlay = (next) => {
+  overlay = next
   listeners.forEach((fn) => fn())
 }
 const subscribe = (fn) => {
   listeners.add(fn)
-  return () => listeners.delete(fn)
+  const off = watchQueue(fn)
+  return () => (listeners.delete(fn), off())
 }
-export const getQueue = () => state
+let snap = { key: [], value: null }
+export function getQueue() {
+  const q = queryClient.getQueryState(QUEUE_KEY)
+  const list = q?.data
+  const stale = queryClient.getQueryData(STALE_KEY)
+  const key = [list, stale, overlay, q?.status]
+  if (snap.value && key.every((k, i) => k === snap.key[i])) return snap.value
+  const visits = (list ?? []).map((v) => ({ ...overlay.visits[v.id], ...v }))
+  const value = { visits, redFlags: liveRedFlags(visits, overlay.flags), stale: stale ?? [], loaded: list !== undefined, loadFailed: list === undefined && q?.status === 'error' }
+  snap = { key, value }
+  return value
+}
 export function useQueue() {
   return useSyncExternalStore(subscribe, getQueue)
 }
-const patch = (id, fields) => commit({ ...state, visits: state.visits.map((v) => (v.id === id ? { ...v, ...fields } : v)) })
+const patch = (id, fields) => setOverlay({ ...overlay, visits: { ...overlay.visits, [id]: { ...overlay.visits[id], ...fields } } })
+const setFlag = (id, fields) => setOverlay({ ...overlay, flags: { ...overlay.flags, [id]: { ...overlay.flags[id], ...fields } } })
 
 // Đồng bộ với server. Chỉ Lễ tân / Bác sĩ gọi được GET /queue (Admin không có quyền).
-let syncing = null
 // Mặc định kết quả phải mới hơn lúc gọi (thường gọi ngay sau một thao tác): lượt tải đang chạy dở bắt đầu trước thao
 // tác nên chờ nó xong rồi tải lại. poll = vòng tải định kỳ, dùng chung lượt đang chạy.
-export function syncQueue({ poll = false } = {}) {
-  if (syncing && !poll) return syncing.then(() => syncQueue({ poll: true }))
-  // Server ghi đè mọi trường nó có (phòng, đi xét nghiệm, lời mời); chỉ giữ trường chỉ có ở máy này.
-  syncing ??= fetchQueue()
-    .then((list) => {
-      const prev = new Map(state.visits.map((v) => [v.id, v]))
-      const visits = list.map((v) => ({ ...prev.get(v.id), ...v }))
-      commit({ ...state, visits, redFlags: liveRedFlags(visits, state.redFlags), loaded: true, loadFailed: false })
-      return true
-    })
-    .catch(() => {
-      if (!state.loaded && !state.loadFailed) commit({ ...state, loadFailed: true })
-      return false
-    })
-    .finally(() => (syncing = null))
-  return syncing
+const loadQueue = () => queryClient.fetchQuery({ queryKey: QUEUE_KEY, queryFn: fetchQueue, staleTime: 0 })
+export async function syncQueue({ poll = false } = {}) {
+  try {
+    if (!poll && queryClient.isFetching({ queryKey: QUEUE_KEY, exact: true })) await loadQueue().catch(() => {})
+    await loadQueue()
+    return true
+  } catch {
+    return false
+  }
 }
 // Lượt chờ khám còn mở từ ngày trước (GET /visits/stale, chỉ Lễ tân).
 export function syncStale() {
-  return fetchStale().then(
-    (stale) => (commit({ ...state, stale }), true),
+  return queryClient.fetchQuery({ queryKey: STALE_KEY, queryFn: fetchStale, staleTime: 0 }).then(
+    () => true,
     () => false
   )
 }
+// Tải lại hàng chờ định kỳ (mặc định 3 giây) khi màn hình đang mở.
 export function useQueueSync(ms = 3000) {
-  useEffect(() => {
-    syncQueue({ poll: true })
-    const t = setInterval(() => syncQueue({ poll: true }), ms)
-    return () => clearInterval(t)
-  }, [ms])
+  useQuery({ queryKey: QUEUE_KEY, queryFn: fetchQueue, refetchInterval: ms, staleTime: 0 }, queryClient)
 }
 // Ca cờ đỏ trong ngày không lưu ở máy mà lấy từ hàng chờ (kèm lượt đã kết thúc): lượt cờ đỏ, hoặc lễ tân chuyển
 // cấp cứu tại quầy. outcome: referred = đã chuyển tuyến, seen = khám tại phòng khám, queued = còn chờ, left = huỷ / bỏ về.
@@ -116,8 +127,7 @@ export function useQueueSync(ms = 3000) {
 const isRedFlag = (v) => v.redFlag || (v.outcome === 'Referred' && v.referredByRole === 'Nurse')
 const flagOutcome = (v) => (v.outcome === 'Referred' ? 'referred' : isQueued(v) ? 'queued' : v.status === ST.CANCELLED ? 'left' : 'seen')
 export const isPendingFlag = (r) => r.outcome === 'queued'
-function liveRedFlags(visits, prev = []) {
-  const old = new Map(prev.map((r) => [r.id, r]))
+function liveRedFlags(visits, flags = {}) {
   return visits.filter(isRedFlag).map((v) => {
     const id = 'rf-' + v.id
     return {
@@ -131,8 +141,8 @@ function liveRedFlags(visits, prev = []) {
       at: v.arrivedAt,
       by: '',
       outcome: flagOutcome(v),
-      ack: old.get(id)?.ack ?? false,
-      doctorReview: old.get(id)?.doctorReview ?? null
+      ack: flags[id]?.ack ?? false,
+      doctorReview: flags[id]?.doctorReview ?? null
     }
   })
 }
@@ -157,7 +167,7 @@ export const STALE_REASONS = [
 ]
 // Không xoá, chỉ đóng kèm lý do; lượt đã kê đơn mà không thu được tiền vẫn giữ đơn trong lịch sử.
 export function closeStaleVisit(id, { reason, note = '' }) {
-  const v = (state.stale ?? []).find((x) => x.id === id)
+  const v = getQueue().stale.find((x) => x.id === id)
   if (!v) return { ok: false, error: 'Visit not found.' }
   if (!STALE_REASONS.some((r) => r.key === reason)) return { ok: false, error: 'Choose a reason.' }
   if (reason === 'other' && !note.trim()) return { ok: false, error: 'Describe what happened.' }
@@ -172,21 +182,21 @@ export function closeStaleVisit(id, { reason, note = '' }) {
 // readyOrder chỉ gồm người đã check-in — bác sĩ chỉ nhận được nhóm này.
 const rank = (v) => (v.triage === 'emergency' ? 2 : v.priority ? 1 : 0)
 const byQueue = (a, b) => a.absent - b.absent || rank(b) - rank(a) || a.ticket - b.ticket
-export const waitingOrder = (visits = state.visits) => visits.filter(isQueued).sort(byQueue)
-export const readyOrder = (visits = state.visits) => visits.filter((v) => v.status === ST.CHECKED_IN).sort(byQueue)
+export const waitingOrder = (visits = getQueue().visits) => visits.filter(isQueued).sort(byQueue)
+export const readyOrder = (visits = getQueue().visits) => visits.filter((v) => v.status === ST.CHECKED_IN).sort(byQueue)
 
 export function checkInVisit(id) {
   return viaApi(apiCheckIn(id))
 }
 
 // Phòng khám
-export const inRoomOf = (user, visits = state.visits) => visits.filter((v) => inRoom(v) && isMine(v, user))
+export const inRoomOf = (user, visits = getQueue().visits) => visits.filter((v) => inRoom(v) && isMine(v, user))
 
 // Nhận bệnh nhân vào phòng hoặc khám tiếp sau xét nghiệm. Mỗi lúc chỉ khám một người — phải chốt đơn hoặc cho đi
 // xét nghiệm người đang khám trước (tránh bỏ quên); ca ưu tiên được vượt khi bác sĩ xác nhận (force) và có ghi nhật ký.
 // Bị chặn → trả { busy, target } để giao diện hỏi lại. Server kiểm tra lại trong cùng giao dịch (409 VISIT_TAKEN).
 export function takePatient(id, user, { force = false } = {}) {
-  const v = state.visits.find((x) => x.id === id)
+  const v = getQueue().visits.find((x) => x.id === id)
   if (!v || ![ST.CHECKED_IN, ST.EXAMINING, ST.WAITING].includes(v.status)) return { ok: false, error: 'This patient is not waiting for consultation.' }
   // Backend chặn start-exam khi chưa check-in (INVALID_TRANSITION).
   if (v.status === ST.WAITING) return { ok: false, error: 'This patient has not been checked in yet — ask reception to check them in when they are at the desk.' }
@@ -206,7 +216,7 @@ export function takePatient(id, user, { force = false } = {}) {
       async () => {
         await syncQueue()
         patch(id, { resumedFromLabs: true, entered: true })
-        return { ok: true, visit: state.visits.find((x) => x.id === id) }
+        return { ok: true, visit: getQueue().visits.find((x) => x.id === id) }
       },
       (e) => (syncQueue(), failure(e))
     )
@@ -214,7 +224,7 @@ export function takePatient(id, user, { force = false } = {}) {
     async () => {
       await syncQueue()
       patch(id, { calledAt: new Date().toISOString() })
-      return { ok: true, visit: state.visits.find((x) => x.id === id) ?? v }
+      return { ok: true, visit: getQueue().visits.find((x) => x.id === id) ?? v }
     },
     (e) => (syncQueue(), failure(e))
   )
@@ -231,13 +241,13 @@ const CALL_ERRORS = {
 const callError = (e) => CALL_ERRORS[e?.code] ?? errorMessage(e, 'Could not call the patient.')
 // Đang được mời: còn trong hàng chờ, chưa bác sĩ nào nhận, có called_at.
 export const isInvited = (v) => isQueued(v) && !!v.calledAt && !v.doctorId
-export const myInvite = (user, visits = state.visits) => visits.find((v) => isInvited(v) && v.calledById === user.id) ?? null
-export const invitesOf = (visits = state.visits) => visits.filter(isInvited).sort((a, b) => new Date(a.calledAt) - new Date(b.calledAt))
+export const myInvite = (user, visits = getQueue().visits) => visits.find((v) => isInvited(v) && v.calledById === user.id) ?? null
+export const invitesOf = (visits = getQueue().visits) => visits.filter(isInvited).sort((a, b) => new Date(a.calledAt) - new Date(b.calledAt))
 const viaCall = (call) =>
   call.then(
     async (r) => {
       await syncQueue()
-      return { ok: true, invited: state.visits.find((x) => x.id === r?.visit_id) ?? null }
+      return { ok: true, invited: getQueue().visits.find((x) => x.id === r?.visit_id) ?? null }
     },
     (e) => (syncQueue(), { ok: false, code: e?.code, error: callError(e) })
   )
@@ -280,7 +290,7 @@ export const labRows = (o) => [
 // Bệnh nhân bỏ về / không quay lại / từ chối khám: bác sĩ đóng lượt, không lập hoá đơn, bắt buộc lý do; ghi chép đã viết
 // được lưu kèm. Muốn thu phí khám thì hoàn tất khám không kê thuốc.
 export function leaveVisit(id, { reason, note = '' }, user) {
-  const v = state.visits.find((x) => x.id === id)
+  const v = getQueue().visits.find((x) => x.id === id)
   if (!v || v.status !== ST.EXAMINING || !isMine(v, user)) return { ok: false, error: 'Only your own patients in consultation or out for lab tests can be closed.' }
   if (!LEFT_REASONS.some((r) => r.key === reason)) return { ok: false, error: 'Choose a reason.' }
   if (reason === 'other' && !note.trim()) return { ok: false, error: 'Describe what happened.' }
@@ -299,20 +309,19 @@ export function cancelVisit(id, { reason, note = '' }) {
 
 // Trả về hàng chờ (VD bác sĩ phải rời phòng): bác sĩ nào cũng nhận lại được; phiếu dở đi kèm để người sau đọc tiếp.
 export function releaseVisit(id, user) {
-  const v = state.visits.find((x) => x.id === id)
+  const v = getQueue().visits.find((x) => x.id === id)
   if (!v || v.status !== ST.EXAMINING || !isMine(v, user)) return { ok: false, error: 'Only your own patients in consultation can be returned to the queue.' }
   return viaApi(apiRelease(id))
 }
 
 // Chỉ ghi “đã xem” ở máy này; chuyển tuyến đi qua giấy chuyển tuyến gửi server.
 export function reviewRedFlag(id, decision, user) {
-  const rf = state.redFlags.find((r) => r.id === id)
+  const rf = getQueue().redFlags.find((r) => r.id === id)
   if (!rf) return { ok: false, error: 'Case not found.' }
-  const doctorReview = { by: user.name, byId: user.id, at: new Date().toISOString(), decision }
-  commit({ ...state, redFlags: state.redFlags.map((r) => (r.id === id ? { ...r, doctorReview } : r)) })
+  setFlag(id, { doctorReview: { by: user.name, byId: user.id, at: new Date().toISOString(), decision } })
   return { ok: true }
 }
 
 export function acknowledgeRedFlag(id) {
-  commit({ ...state, redFlags: state.redFlags.map((r) => (r.id === id ? { ...r, ack: true } : r)) })
+  setFlag(id, { ack: true })
 }

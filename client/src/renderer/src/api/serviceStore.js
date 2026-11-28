@@ -1,6 +1,7 @@
 // Dịch vụ, xét nghiệm, gói khám và phiếu chỉ định khi chạy với server (ERD v2.1). Phiếu server được đổi sang dạng
 // phiếu client để printLabOrder, labRows, LabOrderResults dùng chung cho hai chế độ.
-import { useCallback, useEffect, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { queryClient } from '../lib/queryClient'
 import { ApiError } from './client'
 import { fetchServices, fetchPackages, fetchServiceOrders } from './serviceApi'
 
@@ -33,39 +34,26 @@ export const toLabOrder = (o) => ({
 
 export const apiMessage = (e) => (e instanceof ApiError ? (e.details?.[0]?.message ?? e.message) : 'Cannot reach the clinic server. Check the server address and the network connection.')
 
-// visitId = null → không nạp.
+// Phiếu chỉ định của một lượt khám (cache TanStack Query theo lượt). visitId = null → không nạp.
+// setOrders sửa tạm dữ liệu đang hiện (vd vừa lưu kết quả) trước khi tải lại.
+const NONE = []
 export function useServiceOrders(visitId) {
-  const [orders, setOrders] = useState(null)
-  const [error, setError] = useState('')
-  const reload = useCallback(() => {
-    if (!visitId) return Promise.resolve()
-    return fetchServiceOrders(visitId).then(
-      (list) => {
-        setOrders(list.map(toLabOrder))
-        setError('')
-      },
-      (e) => setError(apiMessage(e))
-    )
-  }, [visitId])
-  useEffect(() => {
-    reload()
-  }, [reload])
-  return { orders: orders ?? [], loaded: orders !== null, error, reload, setOrders }
+  const key = ['service-orders', visitId]
+  const q = useQuery({ queryKey: key, queryFn: () => fetchServiceOrders(visitId).then((list) => list.map(toLabOrder)), enabled: !!visitId }, queryClient)
+  return {
+    orders: q.data ?? NONE,
+    loaded: q.data !== undefined,
+    error: q.error ? apiMessage(q.error) : '',
+    reload: () => (visitId ? q.refetch().then(() => {}) : Promise.resolve()),
+    setOrders: (next) => queryClient.setQueryData(key, (cur) => (typeof next === 'function' ? next(cur ?? NONE) : next))
+  }
 }
 
+// Dịch vụ và gói khám đang dùng (để chỉ định).
 export function useServiceCatalog({ enabled = true } = {}) {
-  const [data, setData] = useState({ services: [], packages: [], loaded: false, error: '' })
-  const reload = useCallback(() => {
-    if (!enabled) return Promise.resolve()
-    return Promise.all([fetchServices(), fetchPackages()]).then(
-      ([services, packages]) => setData({ services, packages, loaded: true, error: '' }),
-      (e) => setData((d) => ({ ...d, loaded: true, error: apiMessage(e) }))
-    )
-  }, [enabled])
-  useEffect(() => {
-    reload()
-  }, [reload])
-  return { ...data, reload }
+  const q = useQuery({ queryKey: ['services', 'orderable'], queryFn: () => Promise.all([fetchServices(), fetchPackages()]), enabled }, queryClient)
+  const [services, packages] = q.data ?? [NONE, NONE]
+  return { services, packages, loaded: q.data !== undefined || q.isError, error: q.error ? apiMessage(q.error) : '', reload: () => (enabled ? q.refetch().then(() => {}) : Promise.resolve()) }
 }
 
 // Chỉ định được: mọi xét nghiệm và dịch vụ không phải khám bệnh (siêu âm, điện tim, thủ thuật…).
