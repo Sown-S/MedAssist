@@ -107,3 +107,9 @@ export function applicable(item, form) {
   if (item.keys.some((k) => filled(form, k))) return {}
   return Object.fromEntries(item.keys.map((k) => [k, String(item.values[k])]))
 }
+
+// Kết quả kiểm sinh hiệu dạng tiện cho form (tiếp đón, sửa lượt chờ): thông báo lỗi, khoá ô lỗi, cảnh báo mềm.
+export function vitalCheck(f) {
+  const r = checkVitals(f)
+  return { errors: r.errors.map((e) => e.msg), errorKeys: new Set(r.errors.map((e) => e.key)), warnings: r.warnings }
+}

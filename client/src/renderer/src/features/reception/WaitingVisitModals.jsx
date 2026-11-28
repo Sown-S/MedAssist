@@ -8,7 +8,7 @@ import { useQueue, cancelVisit, CANCEL_REASONS, syncQueue, ST } from '../../api/
 import { apiGet } from '../../api/client'
 import * as clinic from '../../api/clinicApi'
 import { ticketNo } from '../../domain/ticket'
-import { vitalCheck } from './IntakeModal'
+import { vitalCheck } from '../../domain/vitals'
 import VitalsFields from '../clinical/VitalsFields'
 import VitalProposals from '../clinical/VitalProposals'
 import SymptomPanel from '../clinical/SymptomPanel'

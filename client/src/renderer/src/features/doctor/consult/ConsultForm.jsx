@@ -1,28 +1,21 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import ConfirmModal from '../../../components/ConfirmModal'
-import Icon from '../../../components/Icon'
-import Button from '../../../components/Button'
-import { useAsyncAction } from '../../../hooks/useAsyncAction'
 import { useToast } from '../../../context/ToastContext'
 import { translate } from '../../../i18n'
-import { syncQueue } from '../../../api/queueStore'
 import { useInventory } from '../../../api/inventoryStore'
 import LabOrderModal from '../LabOrderModal'
 import { useAssessment } from '../AssessmentCard'
 import { useServiceOrders } from '../../../api/serviceStore'
 import CancelOrderItemModal from '../../clinical/CancelOrderItemModal'
-import { useServerDrugs, reloadServerDrugs } from '../../../api/serverDrugs'
-import { syncDiagnoses, savePrescription, confirmPrescription, completeExam, shortageOf } from '../../../api/examApi'
-import { isServerOnline } from '../../../api/connectivity'
-import { updateVisit, triageOf, visitPatch, triggerAssessment, LEVEL_LABEL } from '../../../api/clinicApi'
-import { normalizeVitals, vitalsToForm, vitalsFromForm } from '../../../domain/vitals'
+import { useServerDrugs } from '../../../api/serverDrugs'
 import { printPrescription } from '../printRx'
 import { saveDraft, deleteDraft } from '../../../stores/draftStore'
 import DocumentModal from '../../clinical/DocumentModal'
 import { ReleaseModal, LeaveVisitModal } from '../doctorShared'
-import { serverStockIssue, serverItem, draftOf } from './rxDraft'
+import { serverStockIssue, draftOf } from './rxDraft'
 import { usePastVisits } from './usePastVisits'
 import ConsultHeader from './ConsultHeader'
+import ConsultActionBar from './ConsultActionBar'
 import LabResultsEntry from './LabResultsEntry'
 import RxEditor from './RxEditor'
 import SoapPanel from './SoapPanel'
@@ -30,13 +23,9 @@ import { VitalsTab, HistoryTab } from './ConsultTabs'
 import { useRxLines } from './useRxLines'
 import { useConsultShortcuts } from './useConsultShortcuts'
 import { useLabResults } from './useLabResults'
-import { finalizeCheck, clinicalNotes } from './finalizeCheck'
-
-const sameVitals = (a, b) => {
-  const ka = Object.keys(a).filter((k) => a[k] != null)
-  const kb = Object.keys(b).filter((k) => b[k] != null)
-  return ka.length === kb.length && ka.every((k) => String(a[k]) === String(b[k]))
-}
+import { useConsultVitals } from './useConsultVitals'
+import { useFinalizeVisit } from './useFinalizeVisit'
+import { finalizeCheck } from './finalizeCheck'
 
 // Phiếu khám của bệnh nhân đang trong phòng: SOAP, sinh hiệu, tiền sử, kê đơn, chốt đơn / kết thúc lượt.
 // Bản nháp lưu trên máy (draftStore) theo từng thay đổi.
@@ -53,20 +42,8 @@ export default function ConsultForm({ visit, user, onDone, onNext, onVisitSaved 
   const [labOpen, setLabOpen] = useState(false)
   const [handing, setHanding] = useState(false)
   const [leaving, setLeaving] = useState(false)
-  // Menu "…" ở thanh thao tác (Bệnh nhân bỏ về, Trả về hàng chờ, In đơn thuốc) đóng khi bấm ra ngoài.
-  const [more, setMore] = useState(false)
-  const moreRef = useRef(null)
-  useEffect(() => {
-    if (!more) return
-    const close = (e) => !moreRef.current?.contains(e.target) && setMore(false)
-    document.addEventListener('mousedown', close)
-    return () => document.removeEventListener('mousedown', close)
-  }, [more])
   const [docs, setDocs] = useState(false)
   const [tried, setTried] = useState(false)
-  // Sinh hiệu đã gửi lên lượt khám này — mốc so sánh để chốt lại (vd sau lỗi thiếu thuốc) không gửi trùng.
-  const sentVitals = useRef(null)
-  const [short, setShort] = useState(null)
   const [cancelRow, setCancelRow] = useState(null)
   // Phiếu chỉ định đọc từ GET /visits/{id}/service-orders.
   const so = useServiceOrders(visit.id)
@@ -90,116 +67,12 @@ export default function ConsultForm({ visit, user, onDone, onNext, onVisitSaved 
   // Đơn gần nhất trong mọi lần khám trước, kể cả lượt đã xong hôm nay.
   const last = past.find((v) => v.rx?.length)
 
-  // Sinh hiệu đang có trên máy chủ: lần lưu gần nhất ở phiếu này, nếu chưa lưu thì sinh hiệu lúc tiếp đón.
-  const savedVitals = () => (sentVitals.current?.id === visit.id ? sentVitals.current.vitals : vitalsFromForm(vitalsToForm(normalizeVitals(visit.serverVitals ?? {}))))
-  const vitalsDirty = !sameVitals(vitalsFromForm(d.vitals), savedVitals())
-  const [vitalsTried, setVitalsTried] = useState(false)
-
-  // Lưu sinh hiệu ngay khi bác sĩ đo lại: máy chủ chạy lại luật (Node 1) trong cùng lần lưu và trả mức ưu tiên,
-  // cờ đỏ mới → báo ngay, tải lại hàng đợi (huy hiệu Cấp cứu) và lần đánh giá mới (khung cờ đỏ ở đầu phiếu).
-  async function saveVitals() {
-    if (!isServerOnline()) {
-      showToast(translate('No connection to the clinic server — the vitals cannot be saved now. Your notes are kept on this computer.'), 'error')
-      return false
-    }
-    setVitalsTried(true)
-    if (vitalErr.length) {
-      showToast(translate('Check the vital signs') + ': ' + vitalErr.map((e) => translate(e.msg)).join('; '), 'error')
-      return false
-    }
-    const vitalsNow = vitalsFromForm(d.vitals)
-    let r
-    try {
-      r = await updateVisit(visit.id, { vitals: vitalsNow })
-    } catch (e) {
-      showToast(translate(e.message || 'Something went wrong'), 'error')
-      return false
-    }
-    sentVitals.current = { id: visit.id, vitals: vitalsNow }
-    if (r) onVisitSaved?.(visitPatch(r))
-    setAiRun((n) => n + 1)
-    syncQueue()
-    const level = r?.is_red_flag ? 'emergency' : triageOf(r?.triage_priority)
-    if (level === 'emergency') showToast(translate('Vitals saved') + ' · ' + translate('Red flag') + (r.red_flag_reason ? ': ' + r.red_flag_reason : ''), 'error')
-    else if (level === 'high') showToast(translate('Vitals saved') + ' · ' + translate('High priority'), 'warning')
-    else showToast('Vitals saved')
-  }
-
-  // Lưu thường chỉ nâng mức; gõ nhầm sinh hiệu làm bật cờ đỏ → sửa lại rồi đánh giá lại cho phép hạ mức.
-  // Sinh hiệu chưa lưu thì lưu trước để máy chủ tính theo số đúng.
-  async function reassessLower() {
-    if (vitalsDirty && (await saveVitals()) === false) return
-    let r
-    try {
-      r = await triggerAssessment(visit.id, { allowLower: true })
-    } catch (e) {
-      return showToast(translate(e.message || 'Something went wrong'), 'error')
-    }
-    setAiRun((n) => n + 1)
-    syncQueue()
-    showToast(translate('Re-assessed') + ' · ' + translate(LEVEL_LABEL[triageOf(r?.priority?.final)]))
-  }
+  const rerunAi = () => setAiRun((n) => n + 1)
+  const { problem, needWeight, vitalErr } = finalizeCheck(visit, d)
+  const { vitalsDirty, vitalsTried, saveVitals, reassessLower, ensureSaved } = useConsultVitals({ visit, d, vitalErr, onVisitSaved, onRerun: rerunAi })
+  const { runFinalize, finalizing, short } = useFinalizeVisit({ visit, d, srvDrugs: srv.drugs, ai, problem, saveLabResults, ensureVitalsSaved: ensureSaved, setTried, setTab, onDone, onNext })
 
   const issues = d.rx.map((it) => ({ it, issue: issueOf(it) })).filter((x) => x.issue && x.issue.level !== 'info')
-  const { problem, needWeight, vitalErr } = finalizeCheck(visit, d)
-
-  // Đồng bộ chẩn đoán → lưu đơn nháp → xác nhận. Thiếu thuốc (409 STOCK_SHORTAGE) → liệt kê từng thuốc,
-  // chẩn đoán đã lưu giữ nguyên, chốt lại được.
-  async function finalizeOnServer(andNext) {
-    const mapped = d.rx.map((l) => serverItem(l, srv.drugs))
-    const bad = mapped.find((x) => x.error)
-    if (bad) return showToast(bad.error, 'error')
-    // Kết quả cận lâm sàng lưu ở phiếu chỉ định — ghi trước khi chốt.
-    if (!(await saveLabResults())) return
-    const notes = clinicalNotes(d)
-    try {
-      // Sinh hiệu sửa ở tab Sinh hiệu mà chưa bấm Lưu (cân nặng trẻ em in lên đơn) → lưu vào lượt khám trước khi chốt.
-      const vitalsNow = vitalsFromForm(d.vitals)
-      if (!sameVitals(vitalsNow, savedVitals())) {
-        await updateVisit(visit.id, { vitals: vitalsNow })
-        sentVitals.current = { id: visit.id, vitals: vitalsNow }
-      }
-      await syncDiagnoses(visit.id, { primary: d.diagnosis, extra: d.diagnosesExtra ?? [], notes: notes || null, candidates: ai.candidates, assessmentId: ai.assessment_id })
-      if (mapped.length) {
-        await savePrescription(
-          visit.id,
-          mapped.map((x) => x.item)
-        )
-        await confirmPrescription(visit.id)
-      } else await completeExam(visit.id)
-    } catch (e) {
-      if (e.code === 'STOCK_SHORTAGE') {
-        setShort(
-          shortageOf(
-            e,
-            mapped.map((x) => x.line)
-          )
-        )
-        reloadServerDrugs()
-      }
-      return showToast(e.message || translate('Something went wrong'), 'error')
-    }
-    setShort(null)
-    deleteDraft(visit.id)
-    reloadServerDrugs()
-    await syncQueue()
-    showToast(mapped.length ? 'Prescription confirmed — stock deducted, sent to reception for dispensing and payment' : 'Visit completed — sent to reception for payment')
-    onDone()
-    if (andNext) onNext?.()
-  }
-
-  function finalize(andNext = false) {
-    // Mất kết nối máy chủ → không chốt, phiếu nháp vẫn giữ ở máy này.
-    if (!isServerOnline()) return showToast(translate('No connection to the clinic server — the visit cannot be finalized now. Your notes are kept on this computer.'), 'error')
-    setTried(true)
-    if (problem) {
-      if (problem.startsWith('Enter the child') || problem.startsWith('Check the vital')) setTab('vitals')
-      return showToast(translate(problem), 'error')
-    }
-    return finalizeOnServer(andNext)
-  }
-  // Nút và phím tắt dùng chung một khoá — bấm liên tiếp cũng chỉ chốt một đơn.
-  const [runFinalize, finalizing] = useAsyncAction(finalize)
   useConsultShortcuts({
     finalize: runFinalize,
     openLab: () => setLabOpen(true),
@@ -235,7 +108,7 @@ export default function ConsultForm({ visit, user, onDone, onNext, onVisitSaved 
         </div>
         <div className="card-b">
           {tab === 'clin' && (
-            <SoapPanel visit={visit} symptoms={symptoms} onSymptoms={setSymptoms} onRerunAi={() => setAiRun((n) => n + 1)} d={d} set={set} tried={tried} ai={ai} aiDecision={aiDecision} decideAi={decideAi} />
+            <SoapPanel visit={visit} symptoms={symptoms} onSymptoms={setSymptoms} onRerunAi={rerunAi} d={d} set={set} tried={tried} ai={ai} aiDecision={aiDecision} decideAi={decideAi} />
           )}
 
           {tab === 'vitals' && (
@@ -282,45 +155,16 @@ export default function ConsultForm({ visit, user, onDone, onNext, onVisitSaved 
         )}
       </div>
 
-      <div className="actbar">
-        <div className="tb" ref={moreRef}>
-          <button className="btn btn-ghost btn-icon" onClick={() => setMore(!more)} title={translate('More actions')} aria-label={translate('More actions')} aria-haspopup="menu" aria-expanded={more}>
-            <Icon name="ellipsis" />
-          </button>
-          {more && (
-            <div className="menu open drop-up" role="menu">
-              <button role="menuitem" onClick={() => (setMore(false), setLeaving(true))} title={translate('The patient left or refused — close the visit without an invoice')}>
-                <Icon name="log-out" />
-                {translate('Patient left')}
-              </button>
-              <button role="menuitem" onClick={() => (setMore(false), setHanding(true))} title={translate('Leaving the room? Send this patient back to the waiting queue')}>
-                <Icon name="repeat" />
-                {translate('Return to queue')}
-              </button>
-              <button role="menuitem" disabled={!d.rx.length} onClick={() => (setMore(false), printRx())}>
-                <Icon name="printer" />
-                {translate('Print prescription')}
-              </button>
-            </div>
-          )}
-        </div>
-        <span className="sp" />
-        {/* Chuyển tuyến kết thúc lượt khám — in giấy và đóng lượt, không có hoá đơn. */}
-        <button className="btn btn-outline btn-sm" onClick={() => setDocs(true)} title={translate('Refer & end the visit')}>
-          <Icon name="send" />
-          {translate('Refer to hospital')}
-        </button>
-        <button className="btn btn-outline btn-sm" onClick={() => setLabOpen(true)} title="Alt+L">
-          <Icon name="flask-conical" />
-          {translate('Order lab tests')}
-        </button>
-        <Button className="btn btn-outline btn-sm" disabled={finalizing} onClick={() => runFinalize(false)} title="Ctrl+Enter">
-          <Icon name="check" /> <span>Finalize</span>
-        </Button>
-        <Button className="btn btn-primary btn-sm" disabled={finalizing} onClick={() => runFinalize(true)} title="Ctrl+Shift+Enter">
-          <Icon name="check-check" /> <span>Finalize &amp; call next</span>
-        </Button>
-      </div>
+      <ConsultActionBar
+        canPrint={d.rx.length > 0}
+        finalizing={finalizing}
+        onLeave={() => setLeaving(true)}
+        onHandOff={() => setHanding(true)}
+        onPrint={printRx}
+        onRefer={() => setDocs(true)}
+        onLab={() => setLabOpen(true)}
+        onFinalize={runFinalize}
+      />
 
       {labOpen && (
         <LabOrderModal
