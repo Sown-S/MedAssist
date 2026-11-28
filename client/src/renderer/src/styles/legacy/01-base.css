@@ -5,13 +5,6 @@
 /* ======== 01-tokens-base ======== */
 /* Biến màu, reset, font, thanh cuộn */
 
-:root{
-  /* Nền sáng, xanh chủ đạo #1877F2; chỉ ngoại lệ mới có màu. Tên biến cũ giữ nguyên để component không phải sửa. */
-  --solid:#FFFFFF;
-  --accent:#1877F2;
-  --violet:#7C3AED;
-  --field-bg:#FFFFFF;
-}
 h1,h2,h3,.display{font-family:var(--font);}
 button,input,select,textarea{font-family:inherit;}
 html{background:var(--bg-solid);color-scheme:light;}
