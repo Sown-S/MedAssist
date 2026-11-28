@@ -5,7 +5,7 @@ import { changePassword } from '../../api/authApi'
 import { usePasswordMinLength } from '../../api/accountStore'
 import { z } from 'zod'
 import { useZodForm } from '../../lib/zodForm'
-import Field from '../../components/ui/Field'
+import Field from '../../components/Field'
 import { ErrorNote } from '../../components/DataState'
 
 // Kiểm ở máy trước khi gửi; độ dài tối thiểu lấy theo cài đặt bảo mật của server (usePasswordMinLength).

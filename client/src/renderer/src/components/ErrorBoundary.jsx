@@ -1,6 +1,6 @@
 import { Component } from 'react'
 import Icon from './Icon'
-import EmptyState from './ui/EmptyState'
+import EmptyState from './EmptyState'
 import { reportError, canExportDiagnostics, exportDiagnostics } from '../lib/errorReport'
 
 // Một màn lỗi lúc dựng chỉ hiện thông báo ở màn đó, không làm trắng cả cửa sổ; resetKey đổi thì dựng lại.

@@ -8,13 +8,13 @@ import { useToast } from '../../context/ToastContext'
 import { printTicket } from './queuePrint'
 import CallPanel from './CallPanel'
 import { EditWaitingModal, CancelVisitModal } from './WaitingVisitModals'
-import { useNow } from './shared'
+import { useNow } from '../../hooks/useNow'
 import { vitalsText } from '../../domain/vitals'
 import useNewIds from '../../hooks/useNewIds'
 import Clip from '../../components/Clip'
 import { hhmm, dmy } from '../../lib/format'
-import EmptyState from '../../components/ui/EmptyState'
-import Badge from '../../components/ui/Badge'
+import EmptyState from '../../components/EmptyState'
+import Badge from '../../components/Badge'
 
 // Số phút chờ bắt đầu thành vàng / đỏ, theo từng chặng.
 const WAIT_LIMITS = { Waiting: [30, 60], CheckedIn: [15, 30], Examining: [30, 45], labs: [30, 60], Prescribed: [10, 20] }

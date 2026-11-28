@@ -6,7 +6,7 @@ import { useTakePatient, LeaveVisitModal } from './doctorShared'
 import { ServerVisit } from './consult/ServerVisit'
 import DoctorQueue, { useQueueGroups } from './consult/DoctorQueue'
 import ConsultForm from './consult/ConsultForm'
-import EmptyState from '../../components/ui/EmptyState'
+import EmptyState from '../../components/EmptyState'
 
 // Màn Khám của bác sĩ: cột hàng đợi (consult/DoctorQueue) + phiếu khám người đang trong phòng (consult/ConsultForm).
 export default function ConsultView({ visitId, onSelect }) {

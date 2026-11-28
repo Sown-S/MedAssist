@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import Icon from '../../components/Icon'
 import { translate } from '../../i18n'
 import { getAssessment, missingName } from '../../api/clinicApi'
-import Badge from '../../components/ui/Badge'
+import Badge from '../../components/Badge'
 
 // Chưa có kết quả (đang tải, hoặc lượt chưa được đánh giá — 404).
 const EMPTY = {

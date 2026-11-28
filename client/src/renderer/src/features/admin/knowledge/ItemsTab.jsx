@@ -10,7 +10,7 @@ import { KIND_META, StatusBadge, Summary, groupByKey, errorText } from './shared
 import { fmtDateTime } from '../../../lib/format'
 import Skeleton from '../../../components/Skeleton'
 import { ErrorNote } from '../../../components/DataState'
-import Badge from '../../../components/ui/Badge'
+import Badge from '../../../components/Badge'
 
 const FILTERS = [
   { key: 'current', label: 'In use + drafts' },

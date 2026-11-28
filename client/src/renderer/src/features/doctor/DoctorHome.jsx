@@ -7,12 +7,14 @@ import { translate } from '../../i18n'
 import { useQueue, waitingOrder, minutesSince, isMine, inRoom, atLabs, ST, readyOrder } from '../../api/queueStore'
 import { usePrescriptions } from '../../api/prescriptionApi'
 import { useInventory, stockOf } from '../../api/inventoryStore'
-import { useNow, periodRange, PAY_STATUS } from '../reception/shared'
+import { useNow } from '../../hooks/useNow'
+import { periodRange } from '../../lib/period'
+import { PAY_STATUS } from '../../domain/billing'
 import { useTakePatient, pastVisitsOf, InviteBar } from './doctorShared'
 import { WaitingModal, LabListModal, no } from './DoctorHomeModals'
 import { ymd, dmy, hhmm } from '../../lib/format'
-import EmptyState from '../../components/ui/EmptyState'
-import Badge from '../../components/ui/Badge'
+import EmptyState from '../../components/EmptyState'
+import Badge from '../../components/Badge'
 
 export default function DoctorHome({ go }) {
   const { user } = useAuth()

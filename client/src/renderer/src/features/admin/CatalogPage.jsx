@@ -3,12 +3,12 @@ import Icon from '../../components/Icon'
 import { translate } from '../../i18n'
 import { useLiveCatalog } from '../../api/serviceCatalogLive'
 import { useInventory } from '../../api/inventoryStore'
-import { exportCsv } from './inventory/shared'
+import { exportCsv } from '../../lib/csv'
 import { unitLabel } from '../../domain/units'
 import { SCHEMAS } from './catalogs/schemas'
 import { exportCatalog } from './catalogs/catalogCsv'
 import { fmtDateTime, ymd, fmtNum } from '../../lib/format'
-import Badge from '../../components/ui/Badge'
+import Badge from '../../components/Badge'
 
 // Trang trung tâm của Quản lý danh mục; Thuốc & vật tư có trang riêng (dùng chung dữ liệu với Kho).
 // Dịch vụ, Xét nghiệm, Gói khám lấy từ server.

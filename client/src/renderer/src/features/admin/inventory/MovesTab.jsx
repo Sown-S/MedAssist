@@ -1,7 +1,10 @@
 import { useState } from 'react'
 import Icon from '../../../components/Icon'
 import { translate } from '../../../i18n'
-import { MOVE_TYPES, Pager, paginate, exportCsv } from './shared'
+import { MOVE_TYPES } from './shared'
+import { Pager } from '../../../components/Table'
+import { paginate } from '../../../lib/paginate'
+import { exportCsv } from '../../../lib/csv'
 import { fmtDateTime, ymd } from '../../../lib/format'
 
 export function MovesTab({ inv }) {

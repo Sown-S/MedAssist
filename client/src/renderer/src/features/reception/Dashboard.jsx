@@ -2,11 +2,11 @@ import { HomeTile } from '../../components/StatCard'
 import Icon from '../../components/Icon'
 import { translate } from '../../i18n'
 import { useQueue, isQueued, isPendingFlag, isIntakeOpen, inRoom, atLabs, ST } from '../../api/queueStore'
-import { ticketNo } from './queuePrint'
+import { ticketNo } from '../../domain/ticket'
 import { useAwaiting, fromAwaiting, useTodayInvoices } from '../../api/billingApi'
 import { usePrescriptions } from '../../api/prescriptionApi'
 import { money, ymd, dmy } from '../../lib/format'
-import EmptyState from '../../components/ui/EmptyState'
+import EmptyState from '../../components/EmptyState'
 
 // Chờ thu tiền lấy từ GET /billing/awaiting (có hoá đơn và số tiền).
 

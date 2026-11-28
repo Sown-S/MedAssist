@@ -1,19 +1,19 @@
 import { useState } from 'react'
 import Icon from '../../components/Icon'
 import { ErrorBlock, LoadingBlock } from '../../components/DataState'
-import { ticketNo } from './queuePrint'
+import { ticketNo } from '../../domain/ticket'
 import { useAwaiting, fromAwaiting, listInvoices, fromServerMethod } from '../../api/billingApi'
 import { useQuery, keepPreviousData } from '@tanstack/react-query'
 import { queryClient } from '../../lib/queryClient'
 import { errorMessage } from '../../api/errors'
 import { translate } from '../../i18n'
-import { methodLabel, PAY_STATUS } from './shared'
+import { methodLabel, PAY_STATUS } from '../../domain/billing'
 import { money, fold, ymd, hhmm } from '../../lib/format'
 import { MiniStat, MiniStats } from '../../components/MiniStat'
 import Skeleton from '../../components/Skeleton'
 import DateField from '../../components/DateField'
-import EmptyState from '../../components/ui/EmptyState'
-import Badge from '../../components/ui/Badge'
+import EmptyState from '../../components/EmptyState'
+import Badge from '../../components/Badge'
 
 // Hoá đơn / Đơn thuốc của Lễ tân khi chạy với server: các lượt còn việc ở quầy (GET /billing/awaiting).
 // Tab Hoá đơn có thêm lịch sử theo ngày; đơn cũ xem ở lịch sử của từng bệnh nhân.

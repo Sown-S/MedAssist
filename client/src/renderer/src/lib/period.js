@@ -1,27 +1,6 @@
-import { useEffect, useState } from 'react'
-import { PAYMENT_METHODS } from '../../api/settingsStore'
-import { ymd, dmy } from '../../lib/format'
+import { ymd, dmy } from './format'
 
-// Hoá đơn pending chưa chọn hình thức → '—'.
-export const methodLabel = (k) => (k ? PAYMENT_METHODS.find((m) => m.key === k)?.label ?? k : '—')
-
-export const PAY_STATUS = {
-  unpaid: { label: 'Not paid', cls: 'b-warning' },
-  pending: { label: 'Awaiting payment', cls: 'b-warning' },
-  processing: { label: 'Waiting for transfer', cls: 'b-info' },
-  paid: { label: 'Paid', cls: '' },
-  cancelled: { label: 'Cancelled', cls: 'b-neutral' }
-}
-
-export function useNow() {
-  const [now, setNow] = useState(Date.now())
-  useEffect(() => {
-    const t = setInterval(() => setNow(Date.now()), 30000)
-    return () => clearInterval(t)
-  }, [])
-  return now
-}
-
+// Kỳ lọc danh sách (đơn thuốc, hoá đơn, doanh thu).
 export const PERIODS = [
   { key: 'today', label: 'Today' },
   { key: 'week', label: 'This week' },

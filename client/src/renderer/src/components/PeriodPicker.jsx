@@ -1,7 +1,7 @@
-import { PERIODS } from './shared'
-import { ymd } from '../../lib/format'
-import DateField from '../../components/DateField'
-import { translate } from '../../i18n'
+import { PERIODS } from '../lib/period'
+import { ymd } from '../lib/format'
+import DateField from './DateField'
+import { translate } from '../i18n'
 
 export default function PeriodPicker({ period, date, onChange }) {
   return (

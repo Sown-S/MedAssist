@@ -7,7 +7,7 @@ import { Empty } from '../ui'
 import { errorText } from './shared'
 import { ErrorNote } from '../../../components/DataState'
 import DateField from '../../../components/DateField'
-import Badge from '../../../components/ui/Badge'
+import Badge from '../../../components/Badge'
 
 // Mọi quan hệ, trích dẫn và luật phải trích một nguồn.
 export default function SourcesTab({ data, canEdit, onChanged }) {

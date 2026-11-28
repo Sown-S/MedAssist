@@ -1,5 +1,6 @@
 import { fmtMoney, fmtDate } from '../../../lib/format'
-import Badge from '../../../components/ui/Badge'
+import Badge from '../../../components/Badge'
+import { SERVICE_GROUPS, LAB_GROUPS, SAMPLES } from '../../../domain/services'
 // Cấu hình từng danh mục (trường nhập, cột hiển thị, cột file, bộ lọc). Thêm danh mục mới chỉ cần thêm một mục ở đây
 // và dữ liệu mẫu trong catalogStore.
 
@@ -9,26 +10,6 @@ const GENERAL_GROUPS = [
   { key: 'occupation', label: 'Occupation' },
   { key: 'relationship', label: 'Relationship' },
   { key: 'blood', label: 'Blood type' }
-]
-export const SERVICE_GROUPS = [
-  { key: 'consult', label: 'Consultation' },
-  { key: 'procedure', label: 'Procedure' },
-  { key: 'injection', label: 'Injection / infusion' },
-  { key: 'diagnostic', label: 'Diagnostic' }
-]
-export const LAB_GROUPS = [
-  { key: 'hematology', label: 'Hematology' },
-  { key: 'biochemistry', label: 'Biochemistry' },
-  { key: 'immunology', label: 'Immunology' },
-  { key: 'urine', label: 'Urinalysis' },
-  { key: 'imaging', label: 'Imaging' }
-]
-export const SAMPLES = [
-  { key: 'blood', label: 'Blood' },
-  { key: 'urine', label: 'Urine' },
-  { key: 'stool', label: 'Stool' },
-  { key: 'swab', label: 'Swab' },
-  { key: 'none', label: 'No sample' }
 ]
 const ADDRESS_LEVELS = [
   { key: 'province', label: 'Province level' },

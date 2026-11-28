@@ -3,7 +3,7 @@ import { ROLES, hasDefaultName, usePasswordPolicy } from '../../../api/accountSt
 import { translate } from '../../../i18n'
 import { STATUS_FILTERS, isIdle } from './staffShared'
 import { fmtDate, fmtDateTime } from '../../../lib/format'
-import Badge from '../../../components/ui/Badge'
+import Badge from '../../../components/Badge'
 
 // Bảng tài khoản: tìm, lọc theo vai trò / trạng thái, và các thao tác trên từng dòng.
 const initials = (name = '') =>

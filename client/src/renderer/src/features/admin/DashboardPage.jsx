@@ -17,7 +17,7 @@ import LineChart from '../../components/LineChart'
 import HomeGreeting from '../../layout/HomeGreeting'
 import { useAuth } from '../../context/AuthContext'
 import { fmtDateTime, vnd, ymd } from '../../lib/format'
-import EmptyState from '../../components/ui/EmptyState'
+import EmptyState from '../../components/EmptyState'
 import ErrorBoundary from '../../components/ErrorBoundary'
 
 // by_status chỉ có trạng thái đang có lượt (hôm nay chưa ai check-in thì không có khoá CheckedIn) → thiếu là 0.

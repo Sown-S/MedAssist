@@ -1,5 +1,5 @@
 import { translate } from '../../../i18n'
-import { exportCsv } from '../inventory/shared'
+import { exportCsv } from '../../../lib/csv'
 import { SCHEMAS } from './schemas'
 import { ymd } from '../../../lib/format'
 

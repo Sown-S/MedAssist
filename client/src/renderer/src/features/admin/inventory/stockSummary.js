@@ -1,5 +1,6 @@
 import { translate } from '../../../i18n'
-import { STATUS, exportCsv } from './shared'
+import { STATUS } from '../../../domain/stock'
+import { exportCsv } from '../../../lib/csv'
 import { unitLabel } from '../../../domain/units'
 import { fmtDate, ymd } from '../../../lib/format'
 

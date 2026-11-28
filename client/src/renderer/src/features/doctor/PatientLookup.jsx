@@ -9,8 +9,8 @@ import DocumentModal from '../clinical/DocumentModal'
 import { ErrorNote } from '../../components/DataState'
 import Skeleton from '../../components/Skeleton'
 import { todayVN } from '../../lib/format'
-import EmptyState from '../../components/ui/EmptyState'
-import Badge from '../../components/ui/Badge'
+import EmptyState from '../../components/EmptyState'
+import Badge from '../../components/Badge'
 
 // Một ô tìm cho mọi khoá (mã BN, SĐT, CCCD, năm sinh, họ tên). Server tự ghi nhật ký VIEW mỗi lần xem.
 export default function PatientLookup() {

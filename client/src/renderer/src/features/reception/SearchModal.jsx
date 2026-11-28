@@ -5,11 +5,11 @@ import Icon from '../../components/Icon'
 import { ageOf } from '../../domain/patient'
 import { useQueue, isClosed, statusLabel } from '../../api/queueStore'
 import { translate } from '../../i18n'
-import { ticketNo } from './queuePrint'
+import { ticketNo } from '../../domain/ticket'
 import { lookupPatients, getPatient } from '../../api/clinicApi'
 import { ErrorNote } from '../../components/DataState'
-import EmptyState from '../../components/ui/EmptyState'
-import Badge from '../../components/ui/Badge'
+import EmptyState from '../../components/EmptyState'
+import Badge from '../../components/Badge'
 
 // Tìm qua GET /patients/lookup (gõ xong 300 ms), chọn ai thì tải đủ hồ sơ.
 function useServerSearch(q, picked) {

@@ -6,10 +6,10 @@ import { useToast } from '../../context/ToastContext'
 import { getSettings, PAYMENT_METHODS } from '../../api/settingsStore'
 import { cancelVisit } from '../../api/clinicApi'
 import { payInvoice, toServerMethod, receiptOf } from '../../api/billingApi'
-import { printReceipt } from '../reception/queuePrint'
+import { printReceipt } from './printReceipt'
 import { translate } from '../../i18n'
 import { fmt } from './shared'
-import Badge from '../../components/ui/Badge'
+import Badge from '../../components/Badge'
 
 // Cột phải tab "Hoá đơn & thanh toán": tổng tiền, hình thức thanh toán, thu tiền (in biên lai), huỷ lượt chưa cấp thuốc.
 export default function PaymentSummary({ visitId, inv, paid, editable, items, patient, user, act, onClose }) {

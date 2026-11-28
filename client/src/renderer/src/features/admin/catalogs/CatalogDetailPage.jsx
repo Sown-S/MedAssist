@@ -6,13 +6,14 @@ import { useAuth } from '../../../context/AuthContext'
 import { useToast } from '../../../context/ToastContext'
 import { useInventory } from '../../../api/inventoryStore'
 import { ConfirmDialog, Empty } from '../ui'
-import { Pager, paginate } from '../inventory/shared'
+import { Pager } from '../../../components/Table'
+import { paginate } from '../../../lib/paginate'
 import { SCHEMAS, optLabel } from './schemas'
 import { useLiveCatalog, setLiveActive } from '../../../api/serviceCatalogLive'
 import { RowForm } from './RowForm'
 import { exportCatalog } from './catalogCsv'
 import { fmtDate, fmtDateTime } from '../../../lib/format'
-import Badge from '../../../components/ui/Badge'
+import Badge from '../../../components/Badge'
 
 export default function CatalogDetailPage({ catalogKey, params, onNavigate }) {
   const s = SCHEMAS[catalogKey]

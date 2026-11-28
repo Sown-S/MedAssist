@@ -5,11 +5,13 @@ import { useToast } from '../../context/ToastContext'
 import { translate } from '../../i18n'
 import { useQueue, isMine, inRoom } from '../../api/queueStore'
 import { useInventory, stockOf, nearDays } from '../../api/inventoryStore'
-import { STATUS, Pager, paginate } from '../admin/inventory/shared'
+import { STATUS } from '../../domain/stock'
+import { Pager } from '../../components/Table'
+import { paginate } from '../../lib/paginate'
 import { unitLabel } from '../../domain/units'
 import { addDrugToDraft } from './consult/rxDraft'
 import { fold, fmtMoney, fmtDate, fmtNum } from '../../lib/format'
-import EmptyState from '../../components/ui/EmptyState'
+import EmptyState from '../../components/EmptyState'
 
 const STOCK_FILTERS = [
   { key: '', label: 'All stock levels' },

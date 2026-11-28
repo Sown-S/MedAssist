@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import Modal, { ModalHeader } from '../../components/Modal'
 import Icon from '../../components/Icon'
-import EmptyState from '../../components/ui/EmptyState'
+import EmptyState from '../../components/EmptyState'
 
 export function Switch({ checked, onChange, disabled, title }) {
   return (
@@ -69,7 +69,7 @@ export function ConfirmDialog({ open, title, message, children, confirmLabel = '
   )
 }
 
-// Giữ tên cũ cho các trang quản trị; dùng chung components/ui/EmptyState.
+// Giữ tên cũ cho các trang quản trị; dùng chung components/EmptyState.
 export function Empty({ icon = 'search', title, text }) {
   return <EmptyState icon={icon} title={title} text={text} />
 }

@@ -4,9 +4,9 @@ import Icon from '../../components/Icon'
 import { useToast } from '../../context/ToastContext'
 import { translate } from '../../i18n'
 import { useQueue, closeStaleVisit, STALE_REASONS, ST, statusLabel } from '../../api/queueStore'
-import { ticketNo } from './queuePrint'
+import { ticketNo } from '../../domain/ticket'
 import { dmy } from '../../lib/format'
-import EmptyState from '../../components/ui/EmptyState'
+import EmptyState from '../../components/EmptyState'
 
 // Lượt chưa đóng từ những ngày trước — Lễ tân xử lý đầu ngày: bệnh nhân quay lại trả tiền → Thu tiền;
 // còn lại → Đóng lượt kèm lý do. Còn lượt chưa đóng thì bệnh nhân chưa tiếp đón lại được.

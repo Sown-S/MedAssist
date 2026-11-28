@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { useInventory, stockOf } from '../../../api/inventoryStore'
 import { unitLabel } from '../../../domain/units'
 import { vnd } from '../../../lib/format'
-import Badge from '../../../components/ui/Badge'
+import Badge from '../../../components/Badge'
 
 // Ô tìm thuốc (tên, hoạt chất, ATC) kèm tồn dùng được. drugs: danh mục từ server; bỏ trống thì dùng kho đã nạp (inventoryStore).
 // inputId / title: để trang cha gắn phím tắt (VD Alt+T ở màn khám).

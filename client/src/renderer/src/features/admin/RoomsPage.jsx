@@ -7,7 +7,7 @@ import { translate } from '../../i18n'
 import { listRooms, createRoom, updateRoom, ROOM_TYPES } from '../../api/roomStore'
 import { MiniStat, MiniStats } from '../../components/MiniStat'
 import { ErrorNote } from '../../components/DataState'
-import Badge from '../../components/ui/Badge'
+import Badge from '../../components/Badge'
 
 const EMPTY = { code: '', name: '', type: 'Exam' }
 

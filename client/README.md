@@ -93,7 +93,7 @@ và chỉ nhận địa chỉ `https://` khi server không phải máy này.
 | CSS | `global.css` nạp các file trong `styles/` theo thứ tự cascade; component mới dùng CSS Modules (`*.module.css`); không dùng framework CSS |
 | Dữ liệu đọc | TanStack Query v5 (`lib/queryClient.js`, gọi `useQuery(opts, queryClient)` — không cần Provider) cho dữ liệu hỏi định kỳ; store module + `useSyncExternalStore` cho hàng đợi, kho… |
 | Kiểm hình dạng | zod: schema sinh từ OpenAPI (`api/schemas.gen.js`), chỉ cảnh báo ở bản dev/eval |
-| Form | react-hook-form + zod (`lib/zodForm.js`, `components/ui/Field.jsx`) |
+| Form | react-hook-form + zod (`lib/zodForm.js`, `components/Field.jsx`) |
 | Đa ngôn ngữ | JSX runtime tự viết (`@i18n`) dịch chuỗi lúc render, xem [§7](#7-đa-ngôn-ngữ-i18n) |
 | Test | Vitest + jsdom (unit, hợp đồng API), Playwright `_electron` (e2e, ảnh so sánh, axe-core) |
 
@@ -156,20 +156,22 @@ client/
       │  └─ settingsStore.js   Tham số server (GET / PUT /admin/settings) + cài đặt của máy này
       ├─ stores/             Lưu trên máy: draftStore.js (phiếu khám dở), deviceSettings.js (khổ giấy, bảng gọi)
       ├─ theme/              appTheme.js, sidebarTheme.js, motion.js (giao diện riêng của máy, hiệu ứng)
-      ├─ domain/             Tiện ích nghiệp vụ không gọi server: vitals.js (8 khoá sinh hiệu), patient.js (ageOf), units.js
-      ├─ lib/                format.js (tiền, ngày, bỏ dấu), print.js (in ấn), queryClient.js, zodForm.js, errorReport.js
+      ├─ domain/             Nghiệp vụ không gọi server: vitals, patient (ageOf), units, stock, billing, services, ticket
+      ├─ lib/                format.js, print.js (in ấn), csv.js, paginate.js, period.js, queryClient.js, zodForm.js, errorReport.js
       ├─ context/            AuthContext (phiên, tự đăng xuất), ToastContext, AdminNavContext
       ├─ hooks/              useApiData (TanStack Query), useAsyncAction, useDelayedFlag, useGlobalKeys, usePageEnter…
       ├─ i18n/               index.js, jsx-runtime.js, vi.js (gộp từ vi/ theo khu vực: common, auth, reception, doctor…)
       ├─ components/         CHỈ thành phần giao diện dùng chung: Button, Modal, ConfirmModal, Icon, DataState,
-      │                      Skeleton, DateField, StatCard, MiniStat, LineChart, Clip, ErrorBoundary; ui/ (EmptyState, Badge, Field)
+      │                      Skeleton, DateField, PeriodPicker, Table (Pager, SortTh), StatCard, MiniStat, LineChart, Clip,
+      │                      ErrorBoundary, EmptyState, Badge, Field
       ├─ layout/             Khung app: SideNav, TopActions, chuông, NetStatus, BootGate, Cài đặt cá nhân, Trợ giúp
       └─ features/           Mỗi khu vực một thư mục: màn hình + modal + hook riêng của khu vực đó
          ├─ auth/                      Login, đổi mật khẩu, nhập lại mật khẩu, chọn máy chủ, RequireRole
-         ├─ clinical/                  Dùng chung tiếp đón + bác sĩ: triệu chứng, sinh hiệu, cảnh báo bệnh nhân, DocumentModal
+         ├─ clinical/                  Dùng chung tiếp đón + bác sĩ: triệu chứng, sinh hiệu, cảnh báo bệnh nhân, DocumentModal, huỷ chỉ định
          ├─ reception/                 Reception.jsx + Dashboard, QueueView, CallPanel, IntakeModal, WaitingVisitModals,
-         │                             SearchModal, RedFlagModal, BillingLiveView, PrescriptionsLive, queuePrint.js
-         ├─ payment/                   PaymentModal, cấp phát, dòng hoá đơn, huỷ chỉ định
+         │                             SearchModal, RedFlagModal, BillingLiveView, queuePrint.js (phiếu số)
+         ├─ payment/                   PaymentModal, cấp phát, dòng hoá đơn, printReceipt.js (biên lai)
+         ├─ prescriptions/             Màn Đơn thuốc dùng chung cho lễ tân và bác sĩ
          ├─ doctor/                    Doctor.jsx + DoctorHome, ConsultView, consult/ (form khám, kê đơn, ICD, thuốc), hồ sơ
          ├─ admin/                     Admin.jsx + các trang quản trị; knowledge/, catalogs/, inventory/, settings/, staff/
          └─ reports/                   Báo cáo vận hành (GET /reports/summary)
@@ -179,7 +181,7 @@ client/
 
 - **Mỗi vai trò = 1 file khung** trong `features/<khu vực>/` (`Reception.jsx`, `Doctor.jsx`, `Admin.jsx`). Màn con chọn bằng **query string** (`?view=queue`).
 - **Mọi đọc/ghi dữ liệu đi qua `api/*`**; trang không tự gọi `fetch` hay `localStorage`.
-- `components/` chỉ chứa thành phần giao diện không gắn nghiệp vụ; thứ chỉ một khu vực dùng để trong `features/<khu vực>/`, thứ tiếp đón và bác sĩ cùng dùng để ở `features/clinical/`. `components/` không import từ `features/`.
+- `components/` chỉ chứa thành phần giao diện không gắn nghiệp vụ; thứ chỉ một khu vực dùng để trong `features/<khu vực>/`, thứ tiếp đón và bác sĩ cùng dùng để ở `features/clinical/`. Lớp nền không import từ `features/`; khu vực chỉ import khu vực khác theo danh sách trong `tests/architecture.test.js`.
 - `api/` chỉ chứa mã gọi server; lưu trên máy để ở `stores/`, giao diện ở `theme/`, tiện ích nghiệp vụ ở `domain/`.
 - Chú thích trong code viết **tiếng Việt**; chuỗi giao diện viết **tiếng Anh** (được dịch, §7).
 
@@ -385,7 +387,7 @@ Cơ chế:
 
 - **Design tokens** (màu, bo góc, bóng, cỡ chữ) đặt ở `:root` trong `styles/design/01-tokens-base.css`; giao diện tối ghi đè ở `[data-theme="dark"]`. Dùng biến (`var(--surface)`, `var(--ink)`, `var(--primary)`, `var(--danger)`…) thay vì mã màu viết cứng để cả hai giao diện sáng / tối đều đúng.
 - **Lớp CSS dùng lại**: `card`, `card-title` (+ `.cnt`), `btn btn-primary|btn-ghost|btn-sm`, `icon-btn sm|danger`, `badge ok|warn|low|muted|info`, `dt` (bảng), `field`, `form-grid cols-2|cols-4`, `itabs/itab`, `ai-seg` (nút phân đoạn), `cash-filters` (thanh lọc), `empty-state`, `warn-banner danger|caution`, `dash-cards/dash-card`, `dash-actions`, `rev-cards`, `inv-stats`, `status-row`, `meter`, `drug-grid`.
-- **Component dùng chung** (`components/ui`): `EmptyState` (ô không có dữ liệu), `Badge tone=` (nhãn trạng thái),
+- **Component dùng chung** (`components/`): `EmptyState` (ô không có dữ liệu), `Badge tone=` (nhãn trạng thái),
   `Field` (nhãn + gợi ý + lỗi, tự nối `aria-invalid` / `aria-describedby`).
 - **Form mới**: `useZodForm(schema)` + `<Field error={errors.x}>` (mẫu: `ChangePasswordModal`); thông báo lỗi trong schema viết tiếng Anh, tự dịch.
 - **Icon**: `<Icon name="…" />` (SVG theo `currentColor`). **Không dùng emoji.**

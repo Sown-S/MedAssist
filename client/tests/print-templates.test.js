@@ -18,7 +18,8 @@ vi.mock('../src/renderer/src/lib/print.js', async (importOriginal) => {
 })
 
 const { setLang } = await import('../src/renderer/src/i18n/index.js')
-const { printTicket, printReceipt } = await import('../src/renderer/src/features/reception/queuePrint.js')
+const { printTicket } = await import('../src/renderer/src/features/reception/queuePrint.js')
+const { printReceipt } = await import('../src/renderer/src/features/payment/printReceipt.js')
 const { printPrescription } = await import('../src/renderer/src/features/doctor/printRx.js')
 const { printLabOrder } = await import('../src/renderer/src/features/doctor/LabOrderModal.jsx')
 

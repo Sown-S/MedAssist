@@ -7,8 +7,8 @@ import { useQueue, minutesSince, isMine, labRows, atLabs, ST } from '../../api/q
 import { PatientBrief, LabOrderResults } from './doctorShared'
 import { fold, dmy } from '../../lib/format'
 import Clip from '../../components/Clip'
-import EmptyState from '../../components/ui/EmptyState'
-import Badge from '../../components/ui/Badge'
+import EmptyState from '../../components/EmptyState'
+import Badge from '../../components/Badge'
 
 // Hộp thoại của trang chủ bác sĩ: danh sách chờ khám, bệnh nhân đang đi xét nghiệm.
 export const no = (t) => String(t).padStart(3, '0')

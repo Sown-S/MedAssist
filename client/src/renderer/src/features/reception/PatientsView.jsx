@@ -8,7 +8,7 @@ import { listPatients, getPatient, patientVisits } from '../../api/clinicApi'
 import Skeleton from '../../components/Skeleton'
 import { dmy, fmtNum } from '../../lib/format'
 import { useToast } from '../../context/ToastContext'
-import EmptyState from '../../components/ui/EmptyState'
+import EmptyState from '../../components/EmptyState'
 
 const PAGE = 20
 const EMPTY = { q: '', phone: '', idNumber: '', code: '', birthYear: '' }

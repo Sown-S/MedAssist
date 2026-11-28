@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { screen, cleanup, fireEvent, waitFor, render } from '@testing-library/react'
 import { z } from 'zod'
-import Field from '../src/renderer/src/components/ui/Field.jsx'
+import Field from '../src/renderer/src/components/Field.jsx'
 import { useZodForm } from '../src/renderer/src/lib/zodForm.js'
 import { passwordSchema } from '../src/renderer/src/features/auth/ChangePasswordModal.jsx'
 

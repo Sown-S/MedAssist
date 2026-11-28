@@ -6,10 +6,12 @@ import { useToast } from '../../context/ToastContext'
 import { useInventory, stockOf, setDrugActive } from '../../api/inventoryStore'
 import { ConfirmDialog, Empty } from './ui'
 import DrugFormModal from './inventory/DrugFormModal'
-import { SortTh, Pager, paginate, exportCsv } from './inventory/shared'
+import { SortTh, Pager } from '../../components/Table'
+import { paginate } from '../../lib/paginate'
+import { exportCsv } from '../../lib/csv'
 import { unitLabel } from '../../domain/units'
 import { fmtMoney, fmtNum, ymd } from '../../lib/format'
-import Badge from '../../components/ui/Badge'
+import Badge from '../../components/Badge'
 
 // Danh mục thuốc là dữ liệu gốc; tồn kho theo lô, nhập / xuất nằm ở Tồn kho & hạn dùng.
 export default function DrugCatalogPage({ params, onNavigate }) {

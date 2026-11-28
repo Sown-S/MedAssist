@@ -1,7 +1,7 @@
 import { ExpiryCell } from './shared'
 import { unitLabel } from '../../../domain/units'
 import { fmtMoney, fmtDate } from '../../../lib/format'
-import Badge from '../../../components/ui/Badge'
+import Badge from '../../../components/Badge'
 
 export function BatchTable({ drug, stock, onReceive }) {
   return (

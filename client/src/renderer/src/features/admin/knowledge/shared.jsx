@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { translate } from '../../../i18n'
 import { KINDS, OPEN_STATUSES, listAll, listReleases, listSources } from '../../../api/knowledgeApi'
 import { LogicView } from './logic'
-import Badge from '../../../components/ui/Badge'
+import Badge from '../../../components/Badge'
 
 export const KIND_META = {
   symptoms: { label: 'Symptoms', one: 'Symptom', keyLabel: 'Symptom code' },

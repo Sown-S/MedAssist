@@ -6,7 +6,7 @@ import { PregnancyEditor } from './PregnancyEditor'
 import { num, isChild } from './rxDraft'
 import { dmy, hhmm } from '../../../lib/format'
 import { askPregnancy, PREGNANCY_LABEL } from '../../../domain/patient'
-import Badge from '../../../components/ui/Badge'
+import Badge from '../../../components/Badge'
 import LowerPriorityButton from '../../clinical/LowerPriorityButton'
 
 const initials = (name = '') =>

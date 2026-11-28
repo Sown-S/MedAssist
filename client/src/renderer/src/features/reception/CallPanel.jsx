@@ -3,7 +3,7 @@ import Icon from '../../components/Icon'
 import { useToast } from '../../context/ToastContext'
 import { translate } from '../../i18n'
 import { useQueue, waitingOrder, minutesSince, ST, checkInVisit, invitesOf, dropInvite } from '../../api/queueStore'
-import { ticketNo } from './queuePrint'
+import { ticketNo } from '../../domain/ticket'
 import { callText } from './useCallAnnouncer'
 import { useDevice } from '../../stores/deviceSettings'
 

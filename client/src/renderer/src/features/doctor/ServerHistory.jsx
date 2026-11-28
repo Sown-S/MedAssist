@@ -11,7 +11,7 @@ import { ageFrom } from '../../api/clinicApi'
 import { money, fmtDateTime } from '../../lib/format'
 import Skeleton from '../../components/Skeleton'
 import { ErrorNote } from '../../components/DataState'
-import Badge from '../../components/ui/Badge'
+import Badge from '../../components/Badge'
 
 // Lịch sử khám từ server (FR04); bấm một lượt để xem đầy đủ. excludeVisitId = lượt đang khám;
 // onLoaded(history) để trang cha lấy thông tin bệnh nhân.
