@@ -4,8 +4,9 @@ import { join, relative, resolve } from 'path'
 import * as espree from 'espree'
 import { VI, PATTERNS } from '../src/renderer/src/i18n/vi.js'
 
-// Đọc mã nguồn giao diện để kiểm tra vi.js: mọi chuỗi tiếng Anh hiển thị (chữ JSX, title / placeholder / aria-label,
-// translate('…')) phải có bản dịch, và vi.js không có khoá trùng. Chuỗi trong biến / mảng dữ liệu không kiểm ở đây.
+// Đọc mã nguồn giao diện để kiểm tra vi.js: mọi chuỗi tiếng Anh hiển thị phải có bản dịch, và vi.js không có khoá trùng.
+// Chuỗi được kiểm: chữ JSX, title / placeholder / aria-label, translate('…'), showToast('…') và các thuộc tính hiển thị
+// trong mảng / object dữ liệu (label, hint, msg, title, placeholder, text, desc, note — vd danh sách bộ lọc).
 const SRC = resolve(__dirname, '../src/renderer/src')
 const VI_DIR = join(SRC, 'i18n/vi')
 
@@ -40,7 +41,13 @@ const KEEP = new Set([
   'v',
   '· v',
   'hash',
-  '· prev'
+  '· prev',
+  // Ví dụ trong placeholder: tên thuốc, hàm lượng, mã ATC; nhãn mã chuẩn
+  'ICD-10',
+  'Paracetamol',
+  'Panadol',
+  '500 mg',
+  'N02BE01'
 ])
 // Có dấu tiếng Việt hoặc placeholder “vd: …” = đã viết sẵn bằng tiếng Việt.
 const VIETNAMESE = /[àáảãạăằắẳẵặâầấẩẫậđèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ]|^vd: /i
@@ -68,6 +75,9 @@ function walk(node, fn) {
 }
 
 const TEXT_PROPS = new Set(['title', 'text', 'placeholder', 'aria-label'])
+// Thuộc tính hiển thị trong object dữ liệu: { key: 'near', label: 'Near expiry' }.
+const DATA_PROPS = new Set(['label', 'hint', 'msg', 'title', 'placeholder', 'text', 'desc', 'note'])
+const propName = (n) => (n.computed ? null : n.key.name ?? n.key.value)
 const isString = (n) => n?.type === 'Literal' && typeof n.value === 'string'
 
 function displayStrings(file) {
@@ -75,7 +85,8 @@ function displayStrings(file) {
   walk(parse(file), (n) => {
     if (n.type === 'JSXText') out.push({ text: n.value, line: n.loc.start.line })
     else if (n.type === 'JSXAttribute' && TEXT_PROPS.has(n.name.name) && isString(n.value)) out.push({ text: n.value.value, line: n.loc.start.line })
-    else if (n.type === 'CallExpression' && ['translate', 't'].includes(n.callee.name) && isString(n.arguments[0])) out.push({ text: n.arguments[0].value, line: n.loc.start.line })
+    else if (n.type === 'CallExpression' && ['translate', 't', 'showToast'].includes(n.callee.name) && isString(n.arguments[0])) out.push({ text: n.arguments[0].value, line: n.loc.start.line })
+    else if (n.type === 'Property' && DATA_PROPS.has(propName(n)) && isString(n.value)) out.push({ text: n.value.value, line: n.loc.start.line })
   })
   // Runtime dịch bỏ khoảng trắng đầu / cuối; JSX gộp xuống dòng thành một dấu cách.
   return out.map((x) => ({ ...x, text: x.text.replace(/\s+/g, ' ').trim() }))
@@ -164,5 +175,24 @@ describe('Dịch chữ trong component bọc children', () => {
     setLang?.('vi')
     const out = localizeProps('button', { children: [false, ['icon', ' See the patient now']] })
     expect(out.children[1][1].trim()).toBe('Mời khám ngay')
+  })
+})
+
+describe('Chuỗi chưa dịch lúc chạy', () => {
+  it('ghi lại câu giao diện chưa có bản dịch, bỏ qua dữ liệu và mã', async () => {
+    const { setLang, translate, missingTranslations } = await import('../src/renderer/src/i18n/index.js')
+    setLang('vi')
+    try {
+      expect(translate('Save')).not.toBe('Save')
+      translate('Some brand new sentence nobody translated')
+      translate('Nguyễn Văn An')
+      translate('BN00123')
+      const missing = missingTranslations()
+      expect(missing).toContain('Some brand new sentence nobody translated')
+      expect(missing).not.toContain('Nguyễn Văn An')
+      expect(missing).not.toContain('BN00123')
+    } finally {
+      setLang('en')
+    }
   })
 })

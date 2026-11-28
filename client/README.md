@@ -366,8 +366,9 @@ Cơ chế:
 
 1. `electron.vite.config.js` khai báo `react({ jsxImportSource: '@i18n' })`. Mọi JSX đi qua `i18n/jsx-runtime.js`.
 2. Runtime gọi `localizeProps()`. Hàm này dịch **chuỗi con trực tiếp** của thẻ HTML và các thuộc tính `placeholder`, `title`, `aria-label`, `defaultValue` (cùng `value` của ô `readOnly`).
-3. Bảng dịch nằm trong `i18n/vi.js`:
-   - `VI`: khoá = **đúng chuỗi tiếng Anh** (đã bỏ khoảng trắng 2 đầu).
+3. Bảng dịch: `i18n/vi.js` gộp các file theo khu vực trong `i18n/vi/` (`common`, `auth`, `clinical`, `reception`, `payment`,
+   `doctor`, `admin`, `reports`):
+   - `VI`: khoá = **đúng chuỗi tiếng Anh** (đã bỏ khoảng trắng 2 đầu). Khoá chỉ dùng ở một khu vực để ở file khu vực đó.
    - `PATTERNS`: chuỗi có biến, viết dạng `[/^Waited (\d+) min$/, 'Đã chờ $1 phút']`.
 4. Đổi ngôn ngữ thì đổi `key` của Shell, toàn bộ giao diện dựng lại mà vẫn giữ phiên đăng nhập.
 5. Mặc định **tiếng Việt**; tiếng Anh là tùy chọn, lưu riêng từng máy (`localStorage` khoá `medassist_lang`). Test chọn sẵn tiếng Anh trong `tests/setup.js`.
@@ -378,8 +379,14 @@ Cơ chế:
 - Chuỗi truyền vào **component** (không phải thẻ HTML) rồi được render như chuỗi con của component đó, ví dụ `NavLink`. Cách xử lý: bọc chuỗi trong `<span>`.
 - Nội dung in (`printHtml`), `document.title`, `window.confirm`, giá trị `value` của ô đang sửa.
 
-**Thêm chuỗi mới:** viết tiếng Anh trong JSX, rồi thêm khoá vào `VI` (theo khối chú thích chủ đề). Nên kiểm tra trùng khoá:
-`npx esbuild src/renderer/src/i18n/vi.js --log-level=warning --outfile=/tmp/vi.js` (esbuild báo `Duplicate key`).
+**Thêm chuỗi mới:** viết tiếng Anh trong JSX, rồi thêm khoá vào file khu vực tương ứng trong `i18n/vi/`.
+
+**Kiểm tra bản dịch** (`tests/i18n.test.js`, chạy trong `npm test` và CI):
+- mọi chuỗi giao diện tiếng Anh trong mã nguồn có bản dịch: chữ JSX, `title` / `placeholder` / `aria-label`, `translate('…')`,
+  `showToast('…')` và thuộc tính hiển thị trong mảng / object dữ liệu (`label`, `hint`, `msg`, `title`, `text`, `desc`, `note`…);
+- không khoá trùng giữa các file, không khoá thừa.
+- Chuỗi ghép động test tĩnh không thấy được: khi chạy dev, chuỗi tiếng Anh chưa dịch hiện cảnh báo `[i18n] Chưa có bản dịch` trên
+  console (DevTools); `missingTranslations()` trong `i18n/index.js` trả cả danh sách.
 
 ---
 

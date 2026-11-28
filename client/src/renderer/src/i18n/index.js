@@ -52,10 +52,25 @@ export function translate(s) {
   let out = VI[core]
   if (out === undefined) {
     const hit = PATTERNS.find(([re]) => re.test(core))
-    if (!hit) return s
+    if (!hit) return reportMissing(core), s
     out = core.replace(hit[0], hit[1])
   }
   return lead + out + tail
+}
+
+// Chuỗi tiếng Anh chưa có bản dịch gặp lúc chạy (chuỗi ghép động mà test tĩnh không thấy được).
+// Chỉ ghi những chuỗi trông như câu giao diện (chữ hoa đầu, không số, không dấu tiếng Việt) để không lẫn dữ liệu
+// bệnh nhân / mã. Khi chạy dev: cảnh báo một lần mỗi chuỗi trên console; xem cả danh sách bằng missingTranslations().
+const UI_TEXT = /^[A-Z][A-Za-z’'&,.:;()/ -]*[A-Za-z.?!…)]$/
+const VIETNAMESE = /[àáảãạăằắẳẵặâầấẩẫậđèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ]/i
+store.missing ??= new Set()
+function reportMissing(core) {
+  if (store.missing.has(core) || !UI_TEXT.test(core) || VIETNAMESE.test(core)) return
+  store.missing.add(core)
+  if (import.meta.env?.DEV && import.meta.env.MODE !== 'test') console.warn('[i18n] Chưa có bản dịch:', JSON.stringify(core))
+}
+export function missingTranslations() {
+  return [...store.missing]
 }
 
 const TEXT_PROPS = ['placeholder', 'title', 'aria-label', 'defaultValue']

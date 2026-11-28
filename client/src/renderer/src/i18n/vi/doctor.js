@@ -313,4 +313,5 @@ export default {
   'No matching sign.': 'Không có dấu hiệu phù hợp.',
   'Undo changes': 'Hoàn tác',
   'Save examination signs': 'Lưu dấu hiệu khi khám',
+  'Near expiry (clinic threshold)': 'Cận date (theo ngưỡng của phòng khám)',
 }
