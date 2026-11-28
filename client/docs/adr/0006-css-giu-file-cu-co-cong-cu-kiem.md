@@ -9,3 +9,5 @@ hàng loạt dễ đổi giao diện mà không ai thấy, và xung đột với
 
 **Hệ quả.** Lần dọn đầu: xoá 3 luật chết, 33 khai báo bị ghi đè, 4 biến thừa — dấu vân tay không đổi. CSS cũ hầu như không còn
 chết, nên việc gộp còn lại chủ yếu là sắp xếp; làm sau bảo vệ, có dấu vân tay để kiểm.
+
+**Cập nhật (nhánh exp/giao-dien-rieng).** Đã gộp: token về `styles/tokens.css`, màu viết cứng thành biến, bỏ `legacy/` (luật chuyển vào `design/`). Mỗi bước so dấu vân tay 17 trang × 4 kiểu giao diện: không đổi. `tests/css.test.js` chặn thêm mã màu viết thẳng.

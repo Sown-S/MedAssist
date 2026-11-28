@@ -140,7 +140,7 @@ client/
       ├─ main.jsx            Khởi động: nạp i18n TRƯỚC, đọc cấu hình server, rồi HashRouter + App
       ├─ App.jsx             Khung app: thanh trên, tab theo vai trò, Routes + RequireRole
       ├─ global.css          Điểm vào CSS: import styles/ theo đúng thứ tự cascade
-      ├─ styles/             legacy/ (CSS cũ còn dùng), design/ (hệ thống thiết kế), app/ (phần riêng của app), utilities.css
+      ├─ styles/             tokens.css (mọi biến màu / cỡ chữ / bo góc), design/ (kiểu chuẩn từng vùng), app/ (phần riêng của app), utilities.css
       ├─ api/                CHỈ mã gọi server (§6, §10)
       │  ├─ client.js          apiGet / apiPost / apiRequest, ApiError, refresh token, checkHealth
       │  ├─ errors.js          errorMessage, failure, isStaleConflict (409 dữ liệu cũ)
@@ -401,7 +401,7 @@ Cơ chế:
 
 ## 8. Quy ước giao diện
 
-- **Design tokens** (màu, bo góc, bóng, cỡ chữ) đặt ở `:root` trong `styles/design/01-tokens-base.css`; giao diện tối ghi đè ở `[data-theme="dark"]`. Dùng biến (`var(--surface)`, `var(--ink)`, `var(--primary)`, `var(--danger)`…) thay vì mã màu viết cứng để cả hai giao diện sáng / tối đều đúng.
+- **Design tokens** (màu, bo góc, bóng, cỡ chữ) đặt ở `styles/tokens.css` (một file cho mọi chế độ sáng / tối và màu phòng khám); giao diện tối ghi đè ở `[data-theme="dark"]`. Dùng biến (`var(--surface)`, `var(--ink)`, `var(--primary)`, `var(--danger)`…) thay vì mã màu viết cứng để cả hai giao diện sáng / tối đều đúng.
 - **Lớp CSS dùng lại**: `card`, `card-title` (+ `.cnt`), `btn btn-primary|btn-ghost|btn-sm`, `icon-btn sm|danger`, `badge ok|warn|low|muted|info`, `dt` (bảng), `field`, `form-grid cols-2|cols-4`, `itabs/itab`, `ai-seg` (nút phân đoạn), `cash-filters` (thanh lọc), `empty-state`, `warn-banner danger|caution`, `dash-cards/dash-card`, `dash-actions`, `rev-cards`, `inv-stats`, `status-row`, `meter`, `drug-grid`.
 - **Component dùng chung** (`components/`): `EmptyState` (ô không có dữ liệu), `Badge tone=` (nhãn trạng thái),
   `Field` (nhãn + gợi ý + lỗi, tự nối `aria-invalid` / `aria-describedby`).
@@ -418,7 +418,7 @@ Cơ chế:
 - **In ấn**: `printHtml(title, bodyHtml, docKind)` trong `lib/print.js` (dựng trang bằng `buildPrintDocument`, in qua iframe ẩn), khổ giấy lấy theo **Cài đặt › In ấn** cho từng loại chứng từ (`prescription`, `labOrder`, `invoice`, `other`). Luôn `esc()` dữ liệu người dùng.
   Đổi mẫu in thì cập nhật `tests/__print__/*.html` (`npx vitest run tests/print-templates.test.js -u`) và ảnh so sánh (`npm run e2e:update`).
 - **Dropdown tìm kiếm**: dùng `onMouseDown` cho lựa chọn (chạy trước `onBlur` của ô nhập).
-- **CSS mới** viết vào file phù hợp trong `styles/app/` (hoặc `styles/design/` nếu thuộc hệ thống thiết kế); không thêm vào `styles/legacy/`, sửa màn nào thì chuyển dần rule cũ của màn đó sang. Thứ tự import trong `global.css` là thứ tự cascade, không đổi.
+- **CSS mới** viết vào file phù hợp trong `styles/design/` (kiểu chuẩn) hoặc `styles/app/`; màu mới thêm thành biến trong `styles/tokens.css` rồi dùng `var(--…)`, không viết mã màu trong luật. Thứ tự import trong `global.css` là thứ tự cascade, không đổi.
   `tests/css.test.js` chặn biến CSS gõ nhầm / bỏ quên, luật có class không còn dùng và khai báo bị ghi đè hoàn toàn (sửa bằng `node scripts/css/unused.mjs --remove`, `shadowed.mjs --remove`).
   Dọn / gộp CSS mà muốn chắc không đổi giao diện: chạy `scripts/css/fingerprint.spec.mjs` trước và sau rồi so bằng `fpdiff.mjs`.
 - **Style inline** (`style={{...}}`) chỉ dùng cho giá trị theo dữ liệu (độ rộng %, toạ độ, màu theo trạng thái); khoảng cách / cỡ cố định dùng lớp trong `styles/utilities.css` (`mt-14`, `w-160`, `text-danger`…).

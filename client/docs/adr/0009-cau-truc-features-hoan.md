@@ -8,3 +8,5 @@ Code mới dùng chung đặt ở `components/ui`, `lib/`; khi gộp nhánh nân
 chỉ đổi đường dẫn, không đổi logic).
 
 **Hệ quả.** Cấu trúc hiện tại vẫn theo quy tắc ở README §3. Việc dời làm sau, có e2e + dấu vân tay CSS để kiểm không đổi hành vi.
+
+**Cập nhật (nhánh exp/giao-dien-rieng).** Đã dời sang `features/` (cùng `layout/`, `stores/`, `theme/`, `domain/`); `tests/architecture.test.js` giữ hướng phụ thuộc.

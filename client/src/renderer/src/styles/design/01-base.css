@@ -1,6 +1,4 @@
-/* CSS còn dùng từ giao diện trước (trước đây là 21 file 01–28, gộp nguyên văn theo đúng thứ tự cũ nên cascade không đổi).
-   Không thêm CSS mới vào đây: phần mới viết ở design/ hoặc app/. Khi sửa một màn, chuyển dần
-   rule tương ứng từ file này sang đó rồi xoá ở đây. */
+/* Nền chung: reset, font, thanh cuộn, ô nhập; kiểu cơ bản dùng ở mọi màn. */
 
 /* ======== 01-tokens-base ======== */
 /* Biến màu, reset, font, thanh cuộn */
@@ -48,3 +46,18 @@ html{background:var(--bg-solid);color-scheme:light;}
 .cluster-alerts{margin:0 0 14px;}
 .cluster-alerts .txt span{display:block;line-height:1.5;}
 
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:var(--fs-base);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.5}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4{margin:0;font-weight:600;line-height:1.3}
+p{margin:0}
+.num{font-variant-numeric:tabular-nums}
+svg.lucide{width:18px;height:18px;stroke-width:2;flex:none}
+/* Không đặt container trên #root: ở Electron 31 (Chromium 126) container-type tạo khối chứa cho phần tử position:fixed, #root cao 0 khi chỉ có màn khởi động/đăng nhập → màn hình trắng. Câu hỏi theo bề rộng cửa sổ dùng @media. */
+
+/* Kiểu cũ của vài thành phần phải đứng trước design/02 (để kiểu chuẩn của nút / thẻ ghi đè như trước). */
+.kb-danger{color:var(--warn-ink);}
+.btn kbd{font-variant-numeric:tabular-nums;font-size:10.5px;padding:1px 5px;border-radius:5px;border:1px solid currentColor;opacity:.6;margin-left:4px;}
+.redflag-alert{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:12px;border-radius:12px;background:rgb(var(--red-rgb) / .18);border:1px solid rgb(var(--red-rgb) / .55);color:var(--warn-ink);font-size:13.5px;}
+.icon-btn.danger{color:var(--warn-ink);}
