@@ -99,8 +99,7 @@ export default function CatalogPage({ onNavigate }) {
                 results.map((r, i) => (
                   <div
                     key={i}
-                    className={'r clickable' + (r.active ? '' : ' dim')}
-                    style={{ cursor: 'pointer' }}
+                    className={('r clickable' + (r.active ? '' : ' dim')) + ' pointer'}
                     onClick={() => onNavigate(r.page, r.page.startsWith('cat-') ? { q: r.code, openId: r.id } : { q: r.name })}
                   >
                     <span className="tag">{info(r.key).title}</span>

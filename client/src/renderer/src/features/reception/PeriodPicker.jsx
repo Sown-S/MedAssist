@@ -13,7 +13,7 @@ export default function PeriodPicker({ period, date, onChange }) {
           </button>
         ))}
       </div>
-      <DateField className={period === 'date' ? 'on' : ''} style={{ width: 160 }} value={period === 'date' ? date : ''} max={ymd(new Date())} title={translate('Pick a date')} onChange={(v) => onChange(v ? 'date' : 'today', v)} />
+      <DateField className={(period === 'date' ? 'on' : '') + ' w-160'} value={period === 'date' ? date : ''} max={ymd(new Date())} title={translate('Pick a date')} onChange={(v) => onChange(v ? 'date' : 'today', v)} />
     </div>
   )
 }

@@ -13,7 +13,7 @@ function toIso(dmy) {
   return dt.toISOString().slice(0, 10)
 }
 
-export default function DateField({ value = '', onChange, min, max, className = '', style, title, placeholder, id, disabled, ...rest }) {
+export default function DateField({ value = '', onChange, min, max, className = '', title, placeholder, id, disabled, ...rest }) {
   const [text, setText] = useState(toDmy(value))
   const picker = useRef(null)
   useEffect(() => setText(toDmy(value)), [value])
@@ -24,7 +24,7 @@ export default function DateField({ value = '', onChange, min, max, className = 
     if (iso !== value) onChange(iso)
   }
   return (
-    <span className={'datef' + (className ? ' ' + className : '')} style={style} title={title}>
+    <span className={'datef' + (className ? ' ' + className : '')} title={title}>
       <input
         id={id}
         className="input"

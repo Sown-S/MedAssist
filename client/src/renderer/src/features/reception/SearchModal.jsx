@@ -140,7 +140,7 @@ export default function SearchModal({ open, onClose, onCheckIn, readOnly }) {
                 <div className="muted small">
                   <span className="num">{sel.code ?? sel.id}</span> · {sel.dob} ({ageOf(sel.dob)} {translate('yrs')}) · {translate(sel.gender)} · <span className="num">{sel.phone}</span>
                 </div>
-                <div style={{ margin: '12px 0' }}>
+                <div className="m-0 mt-12 mb-12">
                   <PatientAlerts p={sel} />
                 </div>
                 {today && (

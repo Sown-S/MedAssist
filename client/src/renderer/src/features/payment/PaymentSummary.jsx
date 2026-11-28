@@ -66,14 +66,14 @@ export default function PaymentSummary({ visitId, inv, paid, editable, items, pa
                 ))}
               </div>
               {method === 'transfer' && <span className="hint">{translate('Check that the transfer has arrived in the clinic’s bank account before confirming.')}</span>}
-              <Button className="btn btn-primary" style={{ alignSelf: 'flex-start', marginTop: 8 }} disabled={paying || !editable} onClick={() => pay()}>
+              <Button className="btn btn-primary self-start mt-8" disabled={paying || !editable} onClick={() => pay()}>
                 <Icon name="check" />
                 {translate(method === 'transfer' ? 'Transfer received — collect' : 'Collect payment')}
               </Button>
             </>
           )}
         </div>
-        <div className="rows" style={{ background: 'var(--surface-2)', borderRadius: 'var(--radius)', padding: '4px 14px' }}>
+        <div className="rows bg-surface-2 rounded py-4 px-14">
           {totals.map(([l, v]) => (
             <div className="r" key={l}>
               <div className="t">
@@ -89,7 +89,7 @@ export default function PaymentSummary({ visitId, inv, paid, editable, items, pa
                 {inv.invoice_code} · {translate(paid ? 'Paid' : 'Awaiting payment')}
               </span>
             </div>
-            <b className="num" style={{ fontSize: 'var(--fs-lg)', color: 'var(--primary-ink)' }}>
+            <b className="num fs-lg text-primary-ink">
               {fmt(inv.total_amount)}
             </b>
           </div>

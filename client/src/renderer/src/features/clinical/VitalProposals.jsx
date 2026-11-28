@@ -30,7 +30,7 @@ export default function VitalProposals({ list, form, onApply, onDrop, disabled =
         {translate('Vital signs from the description — confirm before use')}
       </div>
       {stale && (
-        <div className="hint-w" style={{ margin: '0 0 8px' }}>
+        <div className="hint-w m-0 mb-8">
           <Icon name="triangle-alert" /> {translate('The description changed — run the suggestion again before using these.')}
         </div>
       )}

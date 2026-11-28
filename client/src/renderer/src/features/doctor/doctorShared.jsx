@@ -174,7 +174,7 @@ export function PatientBrief({ v, past }) {
           {last.rx?.length > 0 && <small>{last.rx.map((x) => `${x.name} × ${x.qty}`).join(', ')}</small>}
         </div>
       ) : (
-        <p className="muted small" style={{ margin: '8px 0 0' }}>
+        <p className="muted small m-0 mt-8">
           First visit — no earlier records in the system.
         </p>
       )}

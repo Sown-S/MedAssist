@@ -97,7 +97,7 @@ export default function PatientLookup() {
           </div>
           <ErrorNote>{err}</ErrorNote>
           {!q.trim() && !p && (
-            <p className="muted small" style={{ margin: '8px 0 0' }}>
+            <p className="muted small m-0 mt-8">
               {translate('Type at least part of a name, phone number or record ID.')}
             </p>
           )}

@@ -11,7 +11,7 @@ export default function AccountFormModal({ form, setForm, editing, me, rooms, fo
         <form onSubmit={onSubmit}>
           <ModalHeader title={editing ? `Edit account — ${editing.username}` : 'New account'} onClose={() => setForm(null)} />
           <div className="modal-b">
-            <ErrorNote style={{ marginBottom: 12 }}>{formErr}</ErrorNote>
+            <ErrorNote className="mb-12">{formErr}</ErrorNote>
             <div className="fg">
               <div className="field">
                 <label>Full name</label>

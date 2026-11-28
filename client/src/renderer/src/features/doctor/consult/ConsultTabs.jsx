@@ -24,7 +24,7 @@ export function VitalsTab({ visit, vitals, onChange, tried, needWeight, vitalErr
       {vitalErr.length > 0 && <p className="small text-danger">{vitalErr.map((e) => translate(e.msg)).join(' · ')}</p>}
       {isChild(visit) && <p className="muted small">Children under 12: weight is required to finalize a prescription — doses are calculated per kg.</p>}
       <div className="d-flex justify-end gap-8 mt-12">
-        {dirty && <span className="muted small" style={{ alignSelf: 'center' }}>Not saved yet — the priority is recalculated when you save.</span>}
+        {dirty && <span className="muted small self-center">Not saved yet — the priority is recalculated when you save.</span>}
         <Button className="btn btn-primary btn-sm" disabled={!dirty} onClick={onSave}>
           <Icon name="save" /> <span>Save vitals</span>
         </Button>

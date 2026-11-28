@@ -176,7 +176,7 @@ export default function Reception() {
           </BellPortal>
         )}
 
-        <OfflineBanner style={{ marginTop: 0, marginBottom: 14 }}>
+        <OfflineBanner className="mt-0 mb-14">
           <span>{translate('You can still look up patients and view the queue as last loaded. Registering, check-in and payments are locked until the connection returns, so nothing is saved twice or lost.')}</span>
         </OfflineBanner>
         {simulateOffline && online && (

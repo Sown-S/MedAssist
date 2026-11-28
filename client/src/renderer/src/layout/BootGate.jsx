@@ -58,7 +58,7 @@ export default function BootGate({ children }) {
           </>
         ) : (
           <>
-            <div className={'banner ' + (state === 'db' ? 'w' : 'd')} style={{ textAlign: 'left' }}>
+            <div className={('banner ' + (state === 'db' ? 'w' : 'd')) + ' text-left'}>
               <Icon name="wifi-off" />
               <div className="txt">
                 <b>{translate(state === 'db' ? 'The server is running but its database is not ready' : 'Cannot reach the clinic server')}</b>

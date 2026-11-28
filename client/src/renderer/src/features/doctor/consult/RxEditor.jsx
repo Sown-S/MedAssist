@@ -54,7 +54,7 @@ export default function RxEditor({ rx, tried, srvDrugs, issueOf, issues, short, 
         </div>
 
         {rx.length > 0 ? (
-          <div className="tbl-wrap" tabIndex={0} style={{ maxHeight: 'none' }}>
+          <div className="tbl-wrap maxh-none" tabIndex={0}>
             <table className="rx-tbl">
               <thead>
                 <tr>
@@ -150,7 +150,7 @@ export default function RxEditor({ rx, tried, srvDrugs, issueOf, issues, short, 
             </datalist>
           </div>
         ) : (
-          <div className="empty" style={{ padding: '22px 10px' }}>
+          <div className="empty py-22 px-10">
             <div className="ill">
               <Icon name="pill" />
             </div>

@@ -67,7 +67,7 @@ function useCountdown(active) {
 }
 
 // children: câu giải thích riêng của từng màn (VD lễ tân: những thao tác nào bị khoá).
-export function OfflineBanner({ children, style }) {
+export function OfflineBanner({ children, className = '' }) {
   const online = useServerOnline()
   const left = useCountdown(!online)
   const [back, setBack] = useState(false)
@@ -97,7 +97,7 @@ export function OfflineBanner({ children, style }) {
 
   if (online && back)
     return (
-      <div className="banner s net-banner" role="status" style={style}>
+      <div className={'banner s net-banner' + (className ? ' ' + className : '')} role="status">
         <Icon name="circle-check" />
         <div className="txt">
           <b>{translate('Reconnected to the clinic server')}</b>
@@ -106,7 +106,7 @@ export function OfflineBanner({ children, style }) {
     )
   if (online) return null
   return (
-    <div className="banner w net-banner" role="alert" style={style}>
+    <div className={'banner w net-banner' + (className ? ' ' + className : '')} role="alert">
       <Icon name="wifi-off" />
       <div className="txt">
         <b>{translate('No connection to the clinic server — read-only mode')}</b>

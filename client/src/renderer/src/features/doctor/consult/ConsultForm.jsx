@@ -276,7 +276,7 @@ export default function ConsultForm({ visit, user, onDone, onNext, onVisitSaved 
         />
 
         {tried && problem && (
-          <p className="small" style={{ color: 'var(--warning)', margin: '12px 0 0' }}>
+          <p className="small text-warning m-0 mt-12">
             {translate(problem)}
           </p>
         )}
@@ -288,7 +288,7 @@ export default function ConsultForm({ visit, user, onDone, onNext, onVisitSaved 
             <Icon name="ellipsis" />
           </button>
           {more && (
-            <div className="menu open" role="menu" style={{ top: 'auto', bottom: 'calc(100% + 6px)', left: 0, right: 'auto' }}>
+            <div className="menu open drop-up" role="menu">
               <button role="menuitem" onClick={() => (setMore(false), setLeaving(true))} title={translate('The patient left or refused — close the visit without an invoice')}>
                 <Icon name="log-out" />
                 {translate('Patient left')}

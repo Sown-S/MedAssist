@@ -120,11 +120,11 @@ export function EditWaitingModal({ visit, onClose }) {
           stale={extractionStale(vitalProps.from, f.reason)}
         />
         <VitalsFields value={f} onChange={(k, v) => setF((x) => ({ ...x, [k]: v }))} errorKeys={tried ? vit.errorKeys : new Set()} />
-        <p className="muted small" style={{ margin: '6px 0 0' }}>
+        <p className="muted small m-0 mt-6">
           <Icon name="zap" /> {translate('Condition worsened while waiting? Update the symptoms and vital signs — the priority is re-assessed when you save.')}
         </p>
         {vit.warnings.length > 0 && (
-          <p className="small" style={{ color: 'var(--warning)', margin: '4px 0 0' }}>
+          <p className="small text-warning m-0 mt-4">
             <Icon name="alert" /> {translate('Unusual value — please double-check')}: {vit.warnings.map((w) => translate(w)).join(' · ')}
           </p>
         )}

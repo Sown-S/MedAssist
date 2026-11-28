@@ -55,7 +55,7 @@ export default function BillingLiveView({ mode, readOnly, onPay }) {
               {translate('Refresh')}
             </button>
           </div>
-          <p className="muted small" style={{ margin: '0 0 10px' }}>
+          <p className="muted small m-0 mb-10">
             {mode === 'invoices'
               ? translate('Visits with work left at the desk. Invoices already issued are listed by day below.')
               : translate('Only visits with work left at the desk are listed. Paid invoices and earlier prescriptions are in each patient’s history.')}
@@ -157,7 +157,7 @@ function InvoiceHistory({ readOnly, onPay, reloadKey }) {
         </div>
         <div className="card-b">
           <div className="toolbar mb-14">
-            <DateField style={{ width: 160 }} title={translate('Choose a day')} value={date} max={ymd(new Date())} onChange={(v) => setDate(v || ymd(new Date()))} />
+            <DateField className="w-160" title={translate('Choose a day')} value={date} max={ymd(new Date())} onChange={(v) => setDate(v || ymd(new Date()))} />
             <div className="sp" />
             <label className="check">
               <input type="checkbox" checked={withCancelled} onChange={(e) => setWithCancelled(e.target.checked)} />

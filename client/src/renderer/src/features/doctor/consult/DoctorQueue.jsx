@@ -85,7 +85,7 @@ export default function DoctorQueue({ visits, user, mine, current, onSelect, tak
       </div>
       {!rail && (
         <>
-          <div style={{ padding: '0 14px' }}>
+          <div className="p-0 px-14">
             <InviteBar compact onStart={take} />
           </div>
           {mine.length > 0 && <p className="qwarn">{translate('Finish or send the current patient for lab tests before calling the next one.')}</p>}
@@ -178,8 +178,7 @@ export default function DoctorQueue({ visits, user, mine, current, onSelect, tak
                         )}
                         {((g.key === 'waiting' && v.status === ST.CHECKED_IN) || (g.key === 'labs' && isMine(v, user))) && (
                           <button
-                            className={'btn btn-sm ' + (v.labReturnedAt ? 'btn-primary' : 'btn-outline')}
-                            style={{ alignSelf: 'center' }}
+                            className={('btn btn-sm ' + (v.labReturnedAt ? 'btn-primary' : 'btn-outline')) + ' self-center'}
                             onClick={(e) => {
                               e.stopPropagation()
                               take(v)

@@ -161,7 +161,7 @@ export default function Dashboard({ go, readOnly, onPay }) {
                 <span>{translate('visits today')}</span>
               </div>
               <div className="pipe-bar" aria-hidden="true">
-                {totalSteps ? steps.filter((s) => s.n).map((s) => <i key={s.key} className={s.key} style={{ flex: s.n }} />) : <i style={{ flex: 1, background: 'var(--border)' }} />}
+                {totalSteps ? steps.filter((s) => s.n).map((s) => <i key={s.key} className={s.key} style={{ flex: s.n }} />) : <i className="grow bg-border" />}
               </div>
               <div className="pipe-g">
                 {steps.map((s) => (

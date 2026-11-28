@@ -132,8 +132,8 @@ export default function HistoryPage() {
                 </option>
               ))}
             </select>
-            <DateField style={{ width: 160 }} title={translate('From')} aria-label={translate('From')} placeholder={translate('From')} value={draft.from} onChange={(v) => setDraft({ ...draft, from: v })} />
-            <DateField style={{ width: 160 }} title={translate('To')} aria-label={translate('To')} placeholder={translate('To')} value={draft.to} onChange={(v) => setDraft({ ...draft, to: v })} />
+            <DateField className="w-160" title={translate('From')} aria-label={translate('From')} placeholder={translate('From')} value={draft.from} onChange={(v) => setDraft({ ...draft, from: v })} />
+            <DateField className="w-160" title={translate('To')} aria-label={translate('To')} placeholder={translate('To')} value={draft.to} onChange={(v) => setDraft({ ...draft, to: v })} />
             <input
               className="input w-210 h-40"
               value={draft.target_entity}

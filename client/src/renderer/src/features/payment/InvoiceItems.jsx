@@ -148,7 +148,7 @@ export default function InvoiceItems({ visitId, inv, editable, cat, orders, act,
       )}
       {editable && (
         <div className="toolbar mt-10">
-          <select className="input" style={{ flex: '1 1 260px', height: 40 }} value={adding} onChange={(e) => addFromCatalog(e.target.value)}>
+          <select className="input flex-260 h-40" value={adding} onChange={(e) => addFromCatalog(e.target.value)}>
             <option value="">{translate('+ Add a service from the catalog…')}</option>
             <optgroup label={translate('Services')}>
               {cat.services
@@ -169,7 +169,7 @@ export default function InvoiceItems({ visitId, inv, editable, cat, orders, act,
                 ))}
             </optgroup>
           </select>
-          <input className="input" style={{ flex: '1 1 220px', height: 40 }} type="text" placeholder={translate('Other service, e.g. ultrasound at partner clinic')} value={custom.name} onChange={(e) => setCustom({ ...custom, name: e.target.value })} />
+          <input className="input flex-220 h-40" type="text" placeholder={translate('Other service, e.g. ultrasound at partner clinic')} value={custom.name} onChange={(e) => setCustom({ ...custom, name: e.target.value })} />
           <input className="input num w-120 h-40" type="number" min="0" step="1000" placeholder={translate('Amount')} value={custom.amount} onChange={(e) => setCustom({ ...custom, amount: e.target.value })} />
           <button className="btn btn-outline btn-sm" onClick={addCustom}>
             <Icon name="plus" />

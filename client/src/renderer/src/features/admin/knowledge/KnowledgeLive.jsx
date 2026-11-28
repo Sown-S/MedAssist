@@ -96,7 +96,7 @@ export default function KnowledgeLive({ reviewOnly = false }) {
                   <div className="rows">
                     {list.map((g) => (
                       <div className="r" key={g.key}>
-                        <div className={'ico ' + tone} style={{ width: 30, height: 30 }}>
+                        <div className={('ico ' + tone) + ' w-30 h-30'}>
                           <Icon name={icon} />
                         </div>
                         <div className="t">

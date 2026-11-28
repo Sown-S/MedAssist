@@ -43,7 +43,7 @@ export default function StockCardModal({ drug, moves, onClose }) {
             <Icon name="download" /> <span>Export to Excel (CSV)</span>
           </button>
         </div>
-        <div className="tbl-wrap" tabIndex={0} style={{ maxHeight: 420 }}>
+        <div className="tbl-wrap maxh-420" tabIndex={0}>
           <div className="tbl-wrap" tabIndex={0}>
             <table>
               <thead>

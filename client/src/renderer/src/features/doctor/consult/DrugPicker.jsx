@@ -23,7 +23,7 @@ export default function DrugPicker({ onPick, disabled, drugs, inputId, title }) 
   }
 
   return (
-    <div className="search rx-search" style={{ position: 'relative', width: '100%' }}>
+    <div className="search rx-search relative w-full">
       <Icon name="search" />
       <input
         className="input"

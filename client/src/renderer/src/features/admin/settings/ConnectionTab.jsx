@@ -30,7 +30,7 @@ export function ConnectionTab({ onNavigate }) {
             <Icon name="wifi" /> <span>{busy ? 'Checking…' : 'Test connection'}</span>
           </Button>
         </div>
-        <div style={{ margin: '12px 0', maxWidth: 520 }}>
+        <div className="m-0 mt-12 mb-12 maxw-520">
           <ServerAddress onSaved={test} />
         </div>
         {health && (

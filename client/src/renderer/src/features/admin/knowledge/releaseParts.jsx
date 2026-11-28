@@ -162,7 +162,7 @@ export function ChangeList({ detail, ctx, onDrop }) {
       {list.length ? (
         list.map((c) => <Change key={c.kind + c.key} c={c} ctx={ctx} onDrop={onDrop} />)
       ) : (
-        <p className="muted small" style={{ padding: '8px 2px' }}>
+        <p className="muted small py-8 px-2">
           {translate(kind !== 'all' && !count(kind) ? 'This release has no change of this type.' : 'No change matches the search.')}
         </p>
       )}

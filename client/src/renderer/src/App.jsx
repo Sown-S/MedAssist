@@ -43,7 +43,7 @@ export function Shell() {
     <AdminNavProvider>
       <ShellLayout user={user} onSignOut={() => (openVisits.length ? setLeaving(true) : logout())}>
       {/* Lễ tân có banner mất kết nối riêng trong trang (kèm danh sách thao tác bị khoá); các vai trò khác dùng banner chung này. */}
-      {user.roleKey !== 'reception' && <OfflineBanner style={{ margin: '12px 24px 0' }} />}
+      {user.roleKey !== 'reception' && <OfflineBanner className="m-0 mt-12 mx-24" />}
       <SlowNotice />
 
       {/* Lỗi trong một trang chỉ thay trang đó; thanh trên vẫn dùng được, đổi trang là dựng lại. */}

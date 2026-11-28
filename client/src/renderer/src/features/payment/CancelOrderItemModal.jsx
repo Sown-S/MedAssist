@@ -34,7 +34,7 @@ export default function CancelOrderItemModal({ item, onClose, onDone }) {
           <label>Reason *</label>
           <input className="input" type="text" autoFocus value={reason} onChange={(e) => setReason(e.target.value)} placeholder="e.g. Patient declined the ultrasound" />
         </div>
-        <ErrorNote style={{ marginBottom: 12 }}>{error}</ErrorNote>
+        <ErrorNote className="mb-12">{error}</ErrorNote>
       </div>
       <div className="modal-f">
         <button className="btn btn-outline" onClick={onClose}>

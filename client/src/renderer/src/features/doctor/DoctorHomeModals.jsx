@@ -81,7 +81,7 @@ export function WaitingModal({ list, initial, now, past, onTake, onClose }) {
                         <tr className="sub-row">
                           <td colSpan={5}>
                             <PatientBrief v={v} past={past(v)} />
-                            {v.status !== ST.CHECKED_IN && <p className="muted small" style={{ margin: '10px 0 0' }}>{translate('Not checked in yet — reception checks the patient in when they are at the desk.')}</p>}
+                            {v.status !== ST.CHECKED_IN && <p className="muted small m-0 mt-10">{translate('Not checked in yet — reception checks the patient in when they are at the desk.')}</p>}
                           </td>
                         </tr>
                       )}

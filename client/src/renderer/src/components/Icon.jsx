@@ -310,12 +310,12 @@ export function Logo({ className = '' }) {
     <svg className={'logo ' + className} viewBox="5 11 31 19" aria-hidden="true">
       <defs>
         <linearGradient id={id} x1="7" y1="0" x2="35" y2="0" gradientUnits="userSpaceOnUse">
-          <stop offset="0" style={{ stopColor: 'var(--logo-a, #1877F2)' }} />
-          <stop offset="1" style={{ stopColor: 'var(--logo-b, #12B5A6)' }} />
+          <stop className="stop-logo-a" offset="0" />
+          <stop className="stop-logo-b" offset="1" />
         </linearGradient>
       </defs>
       <path pathLength="100" d="M7 22h5l3-9 5 15 4-11 2.5 5H33" fill="none" stroke={`url(#${id})`} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="33" cy="22" r="1.9" style={{ fill: 'var(--logo-b, #12B5A6)' }} />
+      <circle className="fill-logo-b" cx="33" cy="22" r="1.9" />
     </svg>
   )
 }

@@ -171,7 +171,7 @@ export default function DoctorHome({ go }) {
           ) : (
             <EmptyState icon="coffee" title="No one is waiting." text="Patients appear here as soon as reception checks them in." />
           )}
-          <div style={{ padding: '0 20px 16px' }}>
+          <div className="p-0 px-20 pb-16">
             <InviteBar onStart={take} />
           </div>
         </div>

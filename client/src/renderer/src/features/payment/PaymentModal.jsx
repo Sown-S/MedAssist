@@ -80,7 +80,7 @@ export default function PaymentModal({ open, onClose, patient, initialTab = 'dis
           <Skeleton rows={3} />
         ) : (
           <>
-            <div className="utabs" style={{ margin: '-18px -20px 0' }}>
+            <div className="utabs bleed-top">
               <button className={tab === 'dispense' ? 'on' : ''} onClick={() => setTab('dispense')}>
                 {translate('Dispensing')}
                 {waiting.length > 0 && (
