@@ -5,7 +5,7 @@ from datetime import date, datetime
 from decimal import Decimal
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.schemas.common import CleanStr
 from app.validation.knowledge_validators import SHORT_NAME_MAX, Aliases, ConditionCode, ConditionLogic
@@ -75,6 +75,15 @@ class ConditionDraft(BaseModel):
     disease_group: CleanStr | None = Field(default=None, max_length=100)
     description: str | None = Field(default=None, max_length=4000)
     applicable_sex: ApplicableSex = "Any"
+    applicable_age_min: int | None = Field(default=None, ge=0, le=120, strict=True)
+    applicable_age_max: int | None = Field(default=None, ge=1, le=150, strict=True)
+
+    @model_validator(mode="after")
+    def _age_range(self):
+        low, high = self.applicable_age_min, self.applicable_age_max
+        if low is not None and high is not None and low >= high:
+            raise ValueError("applicable_age_min phải nhỏ hơn applicable_age_max")
+        return self
 
 
 class RelationDraft(BaseModel):
