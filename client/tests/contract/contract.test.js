@@ -55,7 +55,11 @@ describe('Fixture khớp schema OpenAPI hiện hành', () => {
 // ---- Theo dõi trường bị đọc ----
 const deref = (s) => {
   let x = s ?? {}
-  for (let i = 0; i < 20 && x.$ref; i++) x = x.$ref.split('/').slice(1).reduce((o, k) => o[k], openapi)
+  for (let i = 0; i < 20 && x.$ref; i++)
+    x = x.$ref
+      .split('/')
+      .slice(1)
+      .reduce((o, k) => o[k], openapi)
   return x
 }
 // Gom các nhánh anyOf / oneOf / allOf (vd "X | null") thành danh sách schema thật.
@@ -154,7 +158,8 @@ describe('Hàm chuyển đổi chỉ đọc trường có trong schema', () => {
 describe('Schema zod lúc chạy', () => {
   it('schemas.gen.js khớp openapi.json (sinh lại: node scripts/contract/gen_zod.mjs)', async () => {
     const { generate } = await import('../../scripts/contract/gen_zod.mjs')
-    expect(readFileSync(join(DIR, '../../src/renderer/src/api/schemas.gen.js'), 'utf8')).toBe(generate(openapi))
+    // Bỏ CRLF: git trên Windows có thể đổi xuống dòng khi lấy code về.
+    expect(readFileSync(join(DIR, '../../src/renderer/src/api/schemas.gen.js'), 'utf8').replace(/\r\n/g, '\n')).toBe(generate(openapi))
   })
   const CASES = [
     ['queue', 'QueueItem', true],

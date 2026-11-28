@@ -1,84 +1,83 @@
-import { useState } from "react";
-import { useAuth } from "../../context/AuthContext";
-import { changePassword } from "../../api/authApi";
-import { usePasswordMinLength } from "../../api/accountStore";
-import ServerAddress from "./ServerAddress";
-import UpdateBell from "../../layout/VersionBanners";
-import LoginSettings from "./LoginSettings";
-import AppIcon, { Logo } from "../../components/Icon";
-import { translate } from "../../i18n";
-import loginPhoto from "../../assets/login-clinic.jpg";
-import roomPhoto from "../../assets/login-room.jpg";
-import teamPhoto from "../../assets/login-team.jpg";
-import recordsPhoto from "../../assets/login-records.jpg";
-import Button from "../../components/Button";
-import { version as appVersion } from "../../../../../package.json";
+import { useState } from 'react'
+import { useAuth } from '../../context/AuthContext'
+import { changePassword } from '../../api/authApi'
+import { usePasswordMinLength } from '../../api/accountStore'
+import ServerAddress from './ServerAddress'
+import UpdateBell from '../../layout/VersionBanners'
+import LoginSettings from './LoginSettings'
+import AppIcon, { Logo } from '../../components/Icon'
+import { translate } from '../../i18n'
+import loginPhoto from '../../assets/login-clinic.jpg'
+import roomPhoto from '../../assets/login-room.jpg'
+import teamPhoto from '../../assets/login-team.jpg'
+import recordsPhoto from '../../assets/login-records.jpg'
+import Button from '../../components/Button'
+import { version as appVersion } from '../../../../../package.json'
 
 const ROLE_CARDS = [
-  { key: "doctor", label: "Doctor" },
-  { key: "reception", label: "Receptionist" },
-  { key: "admin", label: "Administrator" },
-];
+  { key: 'doctor', label: 'Doctor' },
+  { key: 'reception', label: 'Receptionist' },
+  { key: 'admin', label: 'Administrator' }
+]
 
 export default function Login() {
-  const { authenticate, startSession, logout, notice } = useAuth();
-  const [roleKey, setRoleKey] = useState("doctor");
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const [show, setShow] = useState(false);
-  const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [serverOpen, setServerOpen] = useState(false);
-  const [pending, setPending] = useState(null);
-  const [np, setNp] = useState("");
-  const [np2, setNp2] = useState("");
-  const minLength = usePasswordMinLength();
+  const { authenticate, startSession, logout, notice } = useAuth()
+  const [roleKey, setRoleKey] = useState('doctor')
+  const [username, setUsername] = useState('')
+  const [password, setPassword] = useState('')
+  const [show, setShow] = useState(false)
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [serverOpen, setServerOpen] = useState(false)
+  const [pending, setPending] = useState(null)
+  const [np, setNp] = useState('')
+  const [np2, setNp2] = useState('')
+  const minLength = usePasswordMinLength()
 
   async function handleSubmit(e) {
-    e.preventDefault();
-    setError("");
-    if (!username.trim() || !password)
-      return setError("Please enter both your username and password.");
-    setBusy(true);
-    const res = await authenticate(username, password, roleKey);
-    setBusy(false);
-    if (!res.ok) return setError(res.error);
-    if (res.account.mustChange) setPending({ ...res.account, expired: res.expired });
-    else startSession(res.account);
+    e.preventDefault()
+    setError('')
+    if (!username.trim() || !password) return setError('Please enter both your username and password.')
+    setBusy(true)
+    const res = await authenticate(username, password, roleKey)
+    setBusy(false)
+    if (!res.ok) return setError(res.error)
+    if (res.account.mustChange) setPending({ ...res.account, expired: res.expired })
+    else startSession(res.account)
   }
 
   async function handleChange(e) {
-    e.preventDefault();
-    setError("");
-    if (np !== np2) return setError("The two new passwords do not match.");
-    setBusy(true);
-    const res = await changePassword(pending, password, np);
+    e.preventDefault()
+    setError('')
+    if (np !== np2) return setError('The two new passwords do not match.')
+    setBusy(true)
+    const res = await changePassword(pending, password, np)
     if (!res.ok) {
-      setBusy(false);
-      return setError(res.error);
+      setBusy(false)
+      return setError(res.error)
     }
     // Server đã thu hồi token cũ → đăng nhập lại bằng mật khẩu mới.
-    const again = await authenticate(username, np, roleKey);
-    setBusy(false);
-    setPending(null);
-    setNp("");
-    setNp2("");
+    const again = await authenticate(username, np, roleKey)
+    setBusy(false)
+    setPending(null)
+    setNp('')
+    setNp2('')
     if (!again.ok || again.account.mustChange) {
-      if (again.ok) logout();
-      setPassword("");
-      return setError(again.ok ? "Please sign in again with the new password." : again.error);
+      if (again.ok) logout()
+      setPassword('')
+      return setError(again.ok ? 'Please sign in again with the new password.' : again.error)
     }
-    startSession(again.account);
+    startSession(again.account)
   }
 
   // Huỷ token của lần đăng nhập dở dang.
   function cancelChange() {
-    logout();
-    setPending(null);
-    setPassword("");
-    setNp("");
-    setNp2("");
-    setError("");
+    logout()
+    setPending(null)
+    setPassword('')
+    setNp('')
+    setNp2('')
+    setError('')
   }
 
   const roleIcon = { doctor: 'stethoscope', reception: 'clipboard-list', admin: 'shield' }
@@ -103,9 +102,7 @@ export default function Login() {
           <form className="login-form" noValidate onSubmit={handleSubmit}>
             <div>
               <h2>Sign in</h2>
-              <p className="sub mt-4">
-                Choose your role and sign in with the account you were given
-              </p>
+              <p className="sub mt-4">Choose your role and sign in with the account you were given</p>
             </div>
             {shownError && errBox(shownError)}
             <div className="field">
@@ -135,9 +132,7 @@ export default function Login() {
             <Button className="btn btn-primary" type="submit" loading={busy}>
               {busy ? 'Signing in…' : 'Sign In'}
             </Button>
-            <p className="muted small text-center">
-              Don't have an account? Contact your administrator.
-            </p>
+            <p className="muted small text-center">Don't have an account? Contact your administrator.</p>
             <div className="secure">
               <AppIcon name="lock" />
               Secure access to your clinic workspace
@@ -195,9 +190,9 @@ function LoginHero() {
       <div className="fbx">
         <div className="fbx-t">
           <h1>
-            {translate("The right patient,")} <span>{translate("at the right time.")}</span>
+            {translate('The right patient,')} <span>{translate('at the right time.')}</span>
           </h1>
-          <p>{translate("Bright ethics, solid expertise, complete trust.")}</p>
+          <p>{translate('Bright ethics, solid expertise, complete trust.')}</p>
         </div>
         <div className="fbx-c">
           <div className="cx-room">
@@ -213,7 +208,7 @@ function LoginHero() {
             <img src={loginPhoto} alt="" />
             <span className="cx-time">
               <AppIcon name="clock" />
-              08:30 · {translate("No.")} 012
+              08:30 · {translate('No.')} 012
             </span>
           </div>
           <div className="cx-dot cx-ai">
@@ -229,7 +224,7 @@ function LoginHero() {
               <span>
                 <AppIcon name="check" />
               </span>
-              {translate("Clinic team")}
+              {translate('Clinic team')}
             </div>
             <div className="cx-post-ph">
               <img src={teamPhoto} alt="" />
@@ -246,5 +241,5 @@ function LoginHero() {
         <span>MedAssist {appVersion}</span>
       </div>
     </section>
-  );
+  )
 }

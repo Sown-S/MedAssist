@@ -21,7 +21,22 @@ async function load() {
 beforeEach(async () => {
   localStorage.clear()
   current = DOC_A
-  const row = (id, ticket, status, extra = {}) => ({ id, ticket, name: 'Bệnh nhân ' + ticket, status, triage: 'routine', doctor: '', doctorId: null, room: '', labOut: false, calledAt: null, calledById: null, calledByName: '', calledRoom: '', ...extra })
+  const row = (id, ticket, status, extra = {}) => ({
+    id,
+    ticket,
+    name: 'Bệnh nhân ' + ticket,
+    status,
+    triage: 'routine',
+    doctor: '',
+    doctorId: null,
+    room: '',
+    labOut: false,
+    calledAt: null,
+    calledById: null,
+    calledByName: '',
+    calledRoom: '',
+    ...extra
+  })
   server = [row('v1', 1, 'CheckedIn'), row('v2', 2, 'Waiting'), row('v3', 3, 'Waiting', { triage: 'emergency', redFlag: true, redFlagReason: 'Đau ngực dữ dội' })]
   const find = (id) => server.find((v) => v.id === id)
   const queued = (v) => ['Waiting', 'CheckedIn'].includes(v.status) && !v.doctorId
@@ -156,14 +171,30 @@ describe('Ca cờ đỏ khi chạy với server thật', () => {
     await queue.syncQueue()
     const by = Object.fromEntries(queue.getQueue().redFlags.map((r) => [r.visitId, r.outcome]))
     expect(by).toEqual({ v1: 'seen', v3: 'queued', n1: 'referred', d2: 'referred', c1: 'left' })
-    expect(queue.getQueue().redFlags.filter(queue.isPendingFlag).map((r) => r.visitId)).toEqual(['v3'])
+    expect(
+      queue
+        .getQueue()
+        .redFlags.filter(queue.isPendingFlag)
+        .map((r) => r.visitId)
+    ).toEqual(['v3'])
   })
 })
 
 describe('Hàng chờ có cả lượt đã kết thúc trong ngày', () => {
   beforeEach(async () => {
     server.push(
-      { id: 'x1', ticket: 4, name: 'Chờ thanh toán', status: 'Prescribed', triage: 'emergency', doctor: DOC_A.name, doctorId: DOC_A.id, room: DOC_A.room, calledAt: '2026-10-31T08:00:00Z', calledById: DOC_A.id },
+      {
+        id: 'x1',
+        ticket: 4,
+        name: 'Chờ thanh toán',
+        status: 'Prescribed',
+        triage: 'emergency',
+        doctor: DOC_A.name,
+        doctorId: DOC_A.id,
+        room: DOC_A.room,
+        calledAt: '2026-10-31T08:00:00Z',
+        calledById: DOC_A.id
+      },
       { id: 'x2', ticket: 5, name: 'Đã xong', status: 'Finished', triage: 'routine', doctor: DOC_A.name, doctorId: DOC_A.id, room: DOC_A.room },
       { id: 'x3', ticket: 6, name: 'Đã huỷ', status: 'Cancelled', triage: 'routine', calledAt: '2026-10-31T08:00:00Z', calledById: DOC_A.id }
     )

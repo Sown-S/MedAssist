@@ -5,7 +5,6 @@ import { getSettings } from './settingsStore'
 import { apiGet, apiPost, apiRequest, ApiError } from './client'
 import { ymd } from '../lib/format'
 
-
 // Tồn sau mỗi phiếu (cột “Tồn cuối” của thẻ kho).
 function recomputeBalances(moves) {
   const sorted = [...moves].sort((a, b) => a.at.localeCompare(b.at) || a.id.localeCompare(b.id))
@@ -179,5 +178,12 @@ export function receiveStock({ drugId, lot, expiry, qty, cost }) {
 }
 
 // Lý do điều chỉnh tồn trong dữ liệu cũ (chỉ để hiển thị).
-const REASONS = { lost: 'Lost', damaged: 'Broken / damaged', expired: 'Expired, not yet disposed', entry: 'Data entry error at receipt', dispense: 'Dispensing error', other: 'Other (explain in note)' }
+const REASONS = {
+  lost: 'Lost',
+  damaged: 'Broken / damaged',
+  expired: 'Expired, not yet disposed',
+  entry: 'Data entry error at receipt',
+  dispense: 'Dispensing error',
+  other: 'Other (explain in note)'
+}
 export const reasonLabel = (k) => REASONS[k] ?? ''

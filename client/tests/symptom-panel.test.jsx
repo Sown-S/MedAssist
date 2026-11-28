@@ -11,7 +11,13 @@ const aiSubs = new Set()
 const setAi = (next) => act(() => ((ai = next), aiSubs.forEach((f) => f())))
 vi.mock('../src/renderer/src/api/connectivity', async () => {
   const { useSyncExternalStore } = await import('react')
-  return { useAiHealth: () => useSyncExternalStore((f) => (aiSubs.add(f), () => aiSubs.delete(f)), () => ai) }
+  return {
+    useAiHealth: () =>
+      useSyncExternalStore(
+        (f) => (aiSubs.add(f), () => aiSubs.delete(f)),
+        () => ai
+      )
+  }
 })
 const { default: SymptomPanel } = await import('../src/renderer/src/features/clinical/SymptomPanel.jsx')
 
@@ -81,7 +87,15 @@ function Harness({ onExtract, initial = {} }) {
 }
 const syms = () => JSON.parse(screen.getByTestId('syms').textContent)
 const mainButton = () => screen.queryByText('Read description & suggest')?.closest('button') ?? null
-const result = { proposals: [{ symptom_code: 'fever_high', state: 'PRESENT' }, { symptom_code: 'cough_dry', state: 'ABSENT' }], unsure: [], vitalProposals: [], textChanged: false }
+const result = {
+  proposals: [
+    { symptom_code: 'fever_high', state: 'PRESENT' },
+    { symptom_code: 'cough_dry', state: 'ABSENT' }
+  ],
+  unsure: [],
+  vitalProposals: [],
+  textChanged: false
+}
 
 // onExtract điều khiển tay: báo tiến trình và trả kết quả khi test muốn.
 function controlled() {

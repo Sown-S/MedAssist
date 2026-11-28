@@ -57,9 +57,7 @@ function show(field, v, ctx) {
 function Change({ c, ctx, onDrop }) {
   const [open, setOpen] = useState(false)
   const fields = Object.keys(c.values ?? {}).filter((k) => !KEY_COLS[c.kind]?.includes(k))
-  const changed = c.active_values
-    ? Object.keys(c.values).filter((k) => !KEY_COLS[c.kind]?.includes(k) && JSON.stringify(c.values[k]) !== JSON.stringify(c.active_values[k]))
-    : []
+  const changed = c.active_values ? Object.keys(c.values).filter((k) => !KEY_COLS[c.kind]?.includes(k) && JSON.stringify(c.values[k]) !== JSON.stringify(c.active_values[k])) : []
   return (
     <div className="kb-change">
       <div className="kb-change-head">
@@ -119,7 +117,11 @@ const textOf = (c, ctx) => {
   const v = c.values ?? {}
   return [c.key, v.symptom_name, v.name_vi, v.icd10_code, v.title, v.rule_name, ctx.names.condition[v.condition_code], ctx.names.symptom[v.symptom_code]].filter(Boolean).join(' ').toLowerCase()
 }
-const fold = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd')
+const fold = (t) =>
+  t
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
 
 export function ChangeList({ detail, ctx, onDrop }) {
   const [kind, setKind] = useState('all')
@@ -162,9 +164,7 @@ export function ChangeList({ detail, ctx, onDrop }) {
       {list.length ? (
         list.map((c) => <Change key={c.kind + c.key} c={c} ctx={ctx} onDrop={onDrop} />)
       ) : (
-        <p className="muted small py-8 px-2">
-          {translate(kind !== 'all' && !count(kind) ? 'This release has no change of this type.' : 'No change matches the search.')}
-        </p>
+        <p className="muted small py-8 px-2">{translate(kind !== 'all' && !count(kind) ? 'This release has no change of this type.' : 'No change matches the search.')}</p>
       )}
     </div>
   )

@@ -7,11 +7,7 @@ import CountUp from './CountUp'
 export function MiniStat({ icon = 'chart', value, label, tone = 'p', alert, active, onClick, children }) {
   const Tag = onClick ? 'button' : 'div'
   return (
-    <Tag
-      className={'sum t-' + tone + (alert ? ' alert' : '') + (onClick ? ' click' : '') + (active ? ' on' : '')}
-      onClick={onClick}
-      {...(onClick ? { type: 'button', 'aria-pressed': !!active } : {})}
-    >
+    <Tag className={'sum t-' + tone + (alert ? ' alert' : '') + (onClick ? ' click' : '') + (active ? ' on' : '')} onClick={onClick} {...(onClick ? { type: 'button', 'aria-pressed': !!active } : {})}>
       <div className={'ico ' + tone}>
         <Icon name={icon} />
       </div>

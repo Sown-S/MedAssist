@@ -17,7 +17,10 @@ export function checkShape(schema, data, label) {
   const r = schema.safeParse(data)
   if (!r.success && !warned.has(label)) {
     warned.add(label)
-    report(label, r.error.issues.slice(0, 5).map((i) => `${i.path.join('.')}: ${i.message}`))
+    report(
+      label,
+      r.error.issues.slice(0, 5).map((i) => `${i.path.join('.')}: ${i.message}`)
+    )
   }
   return data
 }

@@ -11,12 +11,7 @@ const Figure = ({ value }) => (value === undefined ? <i className="skel-n" aria-
 export function HomeTile({ value, label, sub, icon = 'chart', tone = 'b', alert, onClick, title }) {
   const Tag = onClick ? 'button' : 'div'
   return (
-    <Tag
-      className={'tile rt htile ' + tone + (alert ? ' alert' : '') + (onClick ? ' click' : '')}
-      onClick={onClick}
-      title={title}
-      {...(onClick ? { type: 'button' } : {})}
-    >
+    <Tag className={'tile rt htile ' + tone + (alert ? ' alert' : '') + (onClick ? ' click' : '')} onClick={onClick} title={title} {...(onClick ? { type: 'button' } : {})}>
       <span className="htile-h">
         <span className="htile-ic">
           <Icon name={icon} />

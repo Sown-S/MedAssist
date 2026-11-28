@@ -26,7 +26,22 @@ export function stockTotals(rows) {
 export function exportStock(rows) {
   exportCsv(
     `stock-${ymd()}.csv`,
-    ['Drug', 'Active ingredient', 'ATC code', 'Unit', 'Usable stock', 'Expired stock', 'Threshold', 'Days of cover', 'Suggested reorder', 'Nearest expiry', 'Purchase price', 'Selling price', 'Stock value', 'Status'],
+    [
+      'Drug',
+      'Active ingredient',
+      'ATC code',
+      'Unit',
+      'Usable stock',
+      'Expired stock',
+      'Threshold',
+      'Days of cover',
+      'Suggested reorder',
+      'Nearest expiry',
+      'Purchase price',
+      'Selling price',
+      'Stock value',
+      'Status'
+    ],
     rows.map(({ d, s }) => [
       d.name,
       d.ingredient,

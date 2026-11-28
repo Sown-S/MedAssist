@@ -133,7 +133,11 @@ describe('Bảng: paginate, Pager, SortTh', () => {
 
   it('Pager: nút trang, ‹ › và ô nhảy tới trang', () => {
     const onPage = vi.fn()
-    const p = paginate(Array.from({ length: 200 }, (_, i) => i), 1, 10)
+    const p = paginate(
+      Array.from({ length: 200 }, (_, i) => i),
+      1,
+      10
+    )
     render(<Pager {...p} onPage={onPage} />)
     expect(screen.getByRole('button', { name: '‹' }).disabled).toBe(true)
     fireEvent.click(screen.getByRole('button', { name: '›' }))

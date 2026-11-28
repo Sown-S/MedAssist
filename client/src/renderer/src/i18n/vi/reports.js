@@ -12,9 +12,8 @@ export default {
   'Rule-only (model unavailable)': 'Chỉ theo luật (mô hình không chạy)',
   'Average AI assessment time': 'Thời gian đánh giá AI trung bình',
   'Free-text extractions completed': 'Trích xuất từ lời kể thành công',
-  'Precision, recall and F1 are measured on the frozen test set, not on clinic data.':
-    'Precision, recall và F1 được đo trên bộ test đã đóng băng, không tính trên dữ liệu phòng khám.',
+  'Precision, recall and F1 are measured on the frozen test set, not on clinic data.': 'Precision, recall và F1 được đo trên bộ test đã đóng băng, không tính trên dữ liệu phòng khám.',
   'Reports & Statistics': 'Báo cáo & Thống kê',
-  'Last 7 days': "7 ngày gần nhất",
-  'Doctors vs suggestions': "Bác sĩ so với gợi ý",
+  'Last 7 days': '7 ngày gần nhất',
+  'Doctors vs suggestions': 'Bác sĩ so với gợi ý'
 }

@@ -31,8 +31,7 @@ async function shrinkLogo(file) {
   canvas.width = Math.max(1, Math.round(w * k))
   canvas.height = Math.max(1, Math.round(h * k))
   canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height)
-  for (const url of [canvas.toDataURL('image/png'), canvas.toDataURL('image/webp', 0.9)])
-    if (/^data:image\/(png|webp);base64,/.test(url) && url.length <= LOGO_MAX_CHARS) return url
+  for (const url of [canvas.toDataURL('image/png'), canvas.toDataURL('image/webp', 0.9)]) if (/^data:image\/(png|webp);base64,/.test(url) && url.length <= LOGO_MAX_CHARS) return url
   return null
 }
 

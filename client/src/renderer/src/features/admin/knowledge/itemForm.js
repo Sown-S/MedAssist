@@ -32,7 +32,14 @@ export function initial(kind, base, sources) {
   const src = v.source_id ?? sources[0]?.source_id ?? ''
   switch (kind) {
     case 'symptoms':
-      return { symptom_name: v.symptom_name ?? '', short_name: v.short_name ?? '', aliases: (v.aliases ?? []).join('\n'), detection: v.detection ?? 'both', category: v.category ?? '', applicable_sex: sexOf(v.applicable_sex) }
+      return {
+        symptom_name: v.symptom_name ?? '',
+        short_name: v.short_name ?? '',
+        aliases: (v.aliases ?? []).join('\n'),
+        detection: v.detection ?? 'both',
+        category: v.category ?? '',
+        applicable_sex: sexOf(v.applicable_sex)
+      }
     case 'conditions':
       return { name_vi: v.name_vi ?? '', icd10_code: v.icd10_code ?? '', disease_group: v.disease_group ?? '', description: v.description ?? '', applicable_sex: sexOf(v.applicable_sex) }
     case 'relations':
@@ -56,7 +63,14 @@ const opt = (s) => (s?.trim() ? s.trim() : null)
 export function bodyOf(kind, f) {
   switch (kind) {
     case 'symptoms':
-      return { symptom_name: f.symptom_name.trim(), short_name: opt(f.short_name), aliases: aliasList(f.aliases), detection: f.detection, category: opt(f.category), applicable_sex: sexOf(f.applicable_sex) }
+      return {
+        symptom_name: f.symptom_name.trim(),
+        short_name: opt(f.short_name),
+        aliases: aliasList(f.aliases),
+        detection: f.detection,
+        category: opt(f.category),
+        applicable_sex: sexOf(f.applicable_sex)
+      }
     case 'conditions':
       return { name_vi: f.name_vi.trim(), icd10_code: opt(f.icd10_code), disease_group: opt(f.disease_group), description: opt(f.description), applicable_sex: sexOf(f.applicable_sex) }
     case 'relations':
@@ -72,8 +86,7 @@ export function problem(kind, key, f, creating) {
   if (creating && kind !== 'relations') {
     if (!SLUG_RE.test(key)) return translate('Code: lowercase letters without accents, digits and underscores between words')
     if (key.length > KEY_MAX[kind]) return translate('Code is too long')
-    if (kind === 'rules' && !key.startsWith(RULE_PREFIX[f.rule_type]))
-      return translate('Rule code must start with') + ' ' + RULE_PREFIX[f.rule_type]
+    if (kind === 'rules' && !key.startsWith(RULE_PREFIX[f.rule_type])) return translate('Rule code must start with') + ' ' + RULE_PREFIX[f.rule_type]
   }
   if (kind === 'symptoms') {
     if (!f.symptom_name.trim()) return translate('Enter the symptom name')

@@ -170,7 +170,9 @@ export default function DashboardPage({ onNavigate }) {
       </div>
 
       <BellPortal>
-        <ErrorBoundary inline><ClusterAlerts onOpenReport={() => navigate('/reports')} /></ErrorBoundary>
+        <ErrorBoundary inline>
+          <ClusterAlerts onOpenReport={() => navigate('/reports')} />
+        </ErrorBoundary>
       </BellPortal>
       {e1 && <ErrorBlock message={translate('Could not load today’s figures') + ': ' + e1} onRetry={reloadSummary} />}
       {accountsError && <ErrorBlock message={translate('Could not load staff accounts') + ': ' + translate(accountsError)} />}
@@ -179,7 +181,14 @@ export default function DashboardPage({ onNavigate }) {
         <StatCard value={fig(summary?.visits.total)} label="Visits today" icon="users" tone="b" sub={translate('all rooms, since opening')} onClick={() => navigate('/reports')} />
         <StatCard value={fig(byStatus && countOf(byStatus, 'Waiting', 'CheckedIn'))} label="Waiting for consultation" icon="clock" tone="g" sub={translate('checked in or waiting at the desk')} />
         <StatCard value={fig(byStatus && countOf(byStatus, 'Prescribed'))} label="Awaiting payment" icon="banknote" tone="a" sub={translate('prescribed, not paid yet')} />
-        <StatCard value={fig(summary?.visits.red_flags)} label="Red-flag referrals" icon="ambulance" tone="r" alert={summary?.visits.red_flags > 0} sub={translate(summary?.visits.red_flags > 0 ? 'referred today' : 'No referrals today')} />
+        <StatCard
+          value={fig(summary?.visits.red_flags)}
+          label="Red-flag referrals"
+          icon="ambulance"
+          tone="r"
+          alert={summary?.visits.red_flags > 0}
+          sub={translate(summary?.visits.red_flags > 0 ? 'referred today' : 'No referrals today')}
+        />
       </div>
 
       {!ready && <LoadingBlock />}
@@ -252,7 +261,9 @@ export default function DashboardPage({ onNavigate }) {
               </div>
               <div className="card-b">
                 {week ? (
-                  <ErrorBoundary inline label="The chart could not be shown."><LineChart points={fillDays(week.revenue.by_day, days7).map((x) => ({ label: x.day, value: x.amt }))} fmt={vnd} height={190} /></ErrorBoundary>
+                  <ErrorBoundary inline label="The chart could not be shown.">
+                    <LineChart points={fillDays(week.revenue.by_day, days7).map((x) => ({ label: x.day, value: x.amt }))} fmt={vnd} height={190} />
+                  </ErrorBoundary>
                 ) : (
                   <p className="muted small">{translate('Not available — could not load the report.')}</p>
                 )}

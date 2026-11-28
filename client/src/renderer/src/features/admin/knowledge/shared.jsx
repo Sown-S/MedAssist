@@ -19,11 +19,8 @@ export const StatusBadge = ({ status }) => <span className={'badge ' + (STATUS_T
 const RULE_TYPE_LABEL = { RED_FLAG: 'Red flag', PRIORITY_FLOOR: 'Priority floor' }
 const RuleTypeBadge = ({ type }) => <span className={'badge ' + (type === 'RED_FLAG' ? 'b-danger' : 'b-warning')}>{RULE_TYPE_LABEL[type] ?? type}</span>
 
-
 export function errorText(e) {
-  const d = (e?.details ?? [])
-    .map((x) => [x.field ?? x.path, x.message ?? x.msg].filter(Boolean).join(': '))
-    .filter(Boolean)
+  const d = (e?.details ?? []).map((x) => [x.field ?? x.path, x.message ?? x.msg].filter(Boolean).join(': ')).filter(Boolean)
   return [e?.message || translate('Something went wrong'), ...d].join(' — ')
 }
 

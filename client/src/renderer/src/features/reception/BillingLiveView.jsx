@@ -125,10 +125,7 @@ export default function BillingLiveView({ mode, readOnly, onPay }) {
 function InvoiceHistory({ readOnly, onPay, reloadKey }) {
   const [date, setDate] = useState(ymd(new Date()))
   const [withCancelled, setWithCancelled] = useState(false)
-  const inv = useQuery(
-    { queryKey: ['billing', 'invoices', date, withCancelled, reloadKey], queryFn: () => listInvoices(date, withCancelled), placeholderData: keepPreviousData },
-    queryClient
-  )
+  const inv = useQuery({ queryKey: ['billing', 'invoices', date, withCancelled, reloadKey], queryFn: () => listInvoices(date, withCancelled), placeholderData: keepPreviousData }, queryClient)
   const list = inv.data ?? null
   const error = inv.error
 

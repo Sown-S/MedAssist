@@ -21,7 +21,9 @@ function ding() {
     o.start()
     o.stop(ctx.currentTime + 0.65)
     setTimeout(() => ctx.close(), 900)
-  } catch {/* máy không phát được âm thanh — chỉ hiện trên màn hình */}
+  } catch {
+    /* máy không phát được âm thanh — chỉ hiện trên màn hình */
+  }
 }
 
 // Mỗi called_at mới (mời / gọi lại) giữa hai lần tải là một lần báo.

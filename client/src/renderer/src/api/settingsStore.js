@@ -66,7 +66,9 @@ function read(key) {
 function write(key, v) {
   try {
     localStorage.setItem(key, JSON.stringify(v))
-  } catch {/* không lưu được thì chỉ giữ trong phiên */}
+  } catch {
+    /* không lưu được thì chỉ giữ trong phiên */
+  }
 }
 // Gộp sâu với mặc định để cài đặt mới thêm ở bản sau không làm hỏng dữ liệu đã lưu.
 function merge(def, saved) {
@@ -150,7 +152,12 @@ export function changedPaths(draft, base = state.values) {
 // thông tin phòng khám in trên phiếu, phí khám mặc định, cảnh báo cụm ca, thời gian tự đăng xuất.
 const SERVER_SETTINGS = [
   { key: 'inventory.near_expiry_days', paths: ['ops.nearDays'], get: (v) => Math.round(Number(v.ops.nearDays)), set: (v, x) => ({ ...v, ops: { ...v.ops, nearDays: x } }) },
-  { key: 'inventory.min_remaining_shelf_days', paths: ['ops.shelfBufferDays'], get: (v) => Math.round(Number(v.ops.shelfBufferDays)), set: (v, x) => ({ ...v, ops: { ...v.ops, shelfBufferDays: x } }) },
+  {
+    key: 'inventory.min_remaining_shelf_days',
+    paths: ['ops.shelfBufferDays'],
+    get: (v) => Math.round(Number(v.ops.shelfBufferDays)),
+    set: (v, x) => ({ ...v, ops: { ...v.ops, shelfBufferDays: x } })
+  },
   { key: 'billing.default_consultation_fee', paths: ['ops.consultFee'], get: (v) => Math.round(Number(v.ops.consultFee)), set: (v, x) => ({ ...v, ops: { ...v.ops, consultFee: x } }) },
   {
     key: 'clinic.profile',

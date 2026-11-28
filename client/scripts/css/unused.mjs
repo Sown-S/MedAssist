@@ -12,7 +12,10 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const SRC = join(ROOT, 'src/renderer')
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]))
 const files = walk(SRC)
-const code = files.filter((f) => /\.(jsx?|html)$/.test(f)).map((f) => readFileSync(f, 'utf8')).join('\n')
+const code = files
+  .filter((f) => /\.(jsx?|html)$/.test(f))
+  .map((f) => readFileSync(f, 'utf8'))
+  .join('\n')
 
 const tokens = new Set(code.split(/[^\w-]+/))
 const prefixes = [...code.matchAll(/['"`\s]([a-z][\w-]*-)['"`]\s*\+|([a-z][\w-]*-)\$\{/gi)].map((m) => m[1] ?? m[2])
@@ -20,7 +23,13 @@ const prefixes = [...code.matchAll(/['"`\s]([a-z][\w-]*-)['"`]\s*\+|([a-z][\w-]*
 const EXTERNAL = [/^lucide/]
 const live = (c) => tokens.has(c) || prefixes.some((p) => c.startsWith(p)) || EXTERNAL.some((r) => r.test(c))
 // Class trong :not(...) không làm selector chết (class lạ trong :not luôn đúng) nên bỏ qua.
-const classesOf = (sel) => [...sel.replace(/\[[^\]]*\]/g, '').replace(/:not\([^)]*\)/g, '').matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)].map((m) => m[1])
+const classesOf = (sel) =>
+  [
+    ...sel
+      .replace(/\[[^\]]*\]/g, '')
+      .replace(/:not\([^)]*\)/g, '')
+      .matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)
+  ].map((m) => m[1])
 
 export function scan({ remove = false } = {}) {
   const report = []

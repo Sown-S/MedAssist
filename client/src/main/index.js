@@ -56,8 +56,7 @@ function registerIpc() {
   // API mã hoá bất đồng bộ (Electron 45+); giải mã được cả dữ liệu đã mã hoá bằng encryptString của bản cũ.
   // Linux không có keyring: API mới vẫn báo "có" với kiểu basic_text (khoá cố định, coi như chữ thường) → coi như
   // không mã hoá được, giữ token trong bộ nhớ như trước.
-  const canEncrypt = async () =>
-    (await safeStorage.isAsyncEncryptionAvailable()) && !(process.platform === 'linux' && safeStorage.getSelectedStorageBackend?.() === 'basic_text')
+  const canEncrypt = async () => (await safeStorage.isAsyncEncryptionAvailable()) && !(process.platform === 'linux' && safeStorage.getSelectedStorageBackend?.() === 'basic_text')
   const save = async (key, value) => {
     const all = readJson('secure.json')
     all[key] = (await safeStorage.encryptStringAsync(String(value))).toString('base64')
@@ -106,9 +105,7 @@ function registerIpc() {
   // Không nhận đường dẫn từ renderer: chỉ mở đúng trang Releases của dự án.
   ipcMain.handle('update:open', (_e, which) => shell.openExternal(which === 'all' ? ALL_RELEASES_URL : RELEASES_URL))
   // Renderer ghi lỗi: chỉ nhận chuỗi, logger tự cắt độ dài và che token.
-  ipcMain.handle('log:write', (_e, level, message, extra) =>
-    log.write(String(level), String(message ?? ''), { stack: extra?.stack, context: extra?.context, source: 'renderer' })
-  )
+  ipcMain.handle('log:write', (_e, level, message, extra) => log.write(String(level), String(message ?? ''), { stack: extra?.stack, context: extra?.context, source: 'renderer' }))
   // Lưu thông tin lỗi: hộp thoại chọn chỗ lưu, ghi một file .txt (phiên bản + môi trường + nhật ký).
   ipcMain.handle('log:export', async (e) => {
     const stamp = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '')

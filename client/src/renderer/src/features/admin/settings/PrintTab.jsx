@@ -34,9 +34,7 @@ export function PrintTab({ form, draft, readOnly }) {
               </div>
             </fieldset>
             <div>
-              <div className="small muted mb-6">
-                Header preview
-              </div>
+              <div className="small muted mb-6">Header preview</div>
               <div className="set-print-preview" dangerouslySetInnerHTML={{ __html: printHeaderHtml(draft) }} />
               {val('print.footer') && <div className="set-print-preview foot">{val('print.footer')}</div>}
             </div>

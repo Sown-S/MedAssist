@@ -25,10 +25,7 @@ export default function InvoiceItems({ visitId, inv, editable, cat, orders, act,
   const unbilled = inv?.unbilled_items ?? []
   const consultServices = cat.services.filter((s) => s.kind === 'Service' && s.group_key === 'consult' && s.is_active !== false)
   // Dòng hoá đơn → dòng chỉ định tương ứng (để huỷ). Dòng gói không huỷ riêng ở quầy.
-  const orderItemOf = (x) =>
-    orders
-      .find((o) => o.order_id === x.service_order_id)
-      ?.items.find((it) => it.status === 'Ordered' && !it.in_package && it.item_name === x.item_name)
+  const orderItemOf = (x) => orders.find((o) => o.order_id === x.service_order_id)?.items.find((it) => it.status === 'Ordered' && !it.in_package && it.item_name === x.item_name)
   const drugItems = (inv?.items ?? []).filter((x) => x.item_type === 'Drug')
 
   // Gửi lại toàn bộ dòng nhập tay; dòng từ chỉ định server tự giữ.
@@ -51,9 +48,7 @@ export default function InvoiceItems({ visitId, inv, editable, cat, orders, act,
 
   return (
     <div>
-      <div className="sec-t mt-0">
-        Services
-      </div>
+      <div className="sec-t mt-0">Services</div>
       <div className="tbl-wrap" tabIndex={0}>
         <table>
           <thead>
@@ -79,7 +74,19 @@ export default function InvoiceItems({ visitId, inv, editable, cat, orders, act,
                 )}
               </td>
               <td className="r num">
-                {editable ? <input className="input num w-120 h-34 text-right" type="number" min="0" step="1000" value={fee} onChange={(e) => setFee(e.target.value)} aria-label={translate('Consultation fee')} /> : fmt(inv.consultation_fee)}
+                {editable ? (
+                  <input
+                    className="input num w-120 h-34 text-right"
+                    type="number"
+                    min="0"
+                    step="1000"
+                    value={fee}
+                    onChange={(e) => setFee(e.target.value)}
+                    aria-label={translate('Consultation fee')}
+                  />
+                ) : (
+                  fmt(inv.consultation_fee)
+                )}
               </td>
               <td>
                 <div className="acts">
@@ -103,7 +110,11 @@ export default function InvoiceItems({ visitId, inv, editable, cat, orders, act,
                   <td>
                     <div className="acts">
                       {editable && it && !it.result && (
-                        <button className="btn btn-ghost btn-sm" title={translate('The patient did not have this done — remove it from the invoice')} onClick={() => setCancelLine({ itemId: it.item_id, name: it.item_name })}>
+                        <button
+                          className="btn btn-ghost btn-sm"
+                          title={translate('The patient did not have this done — remove it from the invoice')}
+                          onClick={() => setCancelLine({ itemId: it.item_id, name: it.item_name })}
+                        >
                           {translate('Cancel order')}
                         </button>
                       )}
@@ -139,7 +150,13 @@ export default function InvoiceItems({ visitId, inv, editable, cat, orders, act,
           <div className="txt">
             <b>{translate('Ordered outside the catalog — no price yet')}</b>
             {unbilled.map((u) => (
-              <button key={u.item_id} className="btn btn-ghost btn-sm" disabled={!editable} onClick={() => setCustom({ name: u.item_name, amount: '' })} title={translate('Add it below with its price')}>
+              <button
+                key={u.item_id}
+                className="btn btn-ghost btn-sm"
+                disabled={!editable}
+                onClick={() => setCustom({ name: u.item_name, amount: '' })}
+                title={translate('Add it below with its price')}
+              >
                 + {u.item_name}
               </button>
             ))}
@@ -169,8 +186,22 @@ export default function InvoiceItems({ visitId, inv, editable, cat, orders, act,
                 ))}
             </optgroup>
           </select>
-          <input className="input flex-220 h-40" type="text" placeholder={translate('Other service, e.g. ultrasound at partner clinic')} value={custom.name} onChange={(e) => setCustom({ ...custom, name: e.target.value })} />
-          <input className="input num w-120 h-40" type="number" min="0" step="1000" placeholder={translate('Amount')} value={custom.amount} onChange={(e) => setCustom({ ...custom, amount: e.target.value })} />
+          <input
+            className="input flex-220 h-40"
+            type="text"
+            placeholder={translate('Other service, e.g. ultrasound at partner clinic')}
+            value={custom.name}
+            onChange={(e) => setCustom({ ...custom, name: e.target.value })}
+          />
+          <input
+            className="input num w-120 h-40"
+            type="number"
+            min="0"
+            step="1000"
+            placeholder={translate('Amount')}
+            value={custom.amount}
+            onChange={(e) => setCustom({ ...custom, amount: e.target.value })}
+          />
           <button className="btn btn-outline btn-sm" onClick={addCustom}>
             <Icon name="plus" />
             {translate('Add')}

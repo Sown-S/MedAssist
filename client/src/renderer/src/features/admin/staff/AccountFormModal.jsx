@@ -70,8 +70,7 @@ export default function AccountFormModal({ form, setForm, editing, me, rooms, fo
             {editing?.id === me.id && <p className="muted small">You cannot change your own role — ask another administrator.</p>}
             {editing && form.roleKey !== editing.roleKey && (
               <p className="muted small sp-warn">
-                <span>Role change:</span> <span>{ROLES[editing.roleKey].label}</span> → <span>{ROLES[form.roleKey].label}</span>.{' '}
-                <span>You will be asked for your password.</span>
+                <span>Role change:</span> <span>{ROLES[editing.roleKey].label}</span> → <span>{ROLES[form.roleKey].label}</span>. <span>You will be asked for your password.</span>
               </p>
             )}
             {!editing && <p className="muted small">A temporary password is generated after you create the account — it is shown once so you can send it to the staff member.</p>}

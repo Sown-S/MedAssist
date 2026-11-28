@@ -42,7 +42,12 @@ test('mời bệnh nhân, chẩn đoán và hoàn tất khám', async ({ page })
   await expect(save).toBeDisabled()
   await page.locator('#v-spo2_pct').fill('98')
   await save.click()
-  await expect(page.locator('.toast').filter({ hasText: /^Đã lưu sinh hiệu/ }).last()).toBeVisible({ timeout: 10_000 })
+  await expect(
+    page
+      .locator('.toast')
+      .filter({ hasText: /^Đã lưu sinh hiệu/ })
+      .last()
+  ).toBeVisible({ timeout: 10_000 })
   await expect(save).toBeDisabled()
 
   await page.getByRole('button', { name: 'Khám bệnh (SOAP)' }).first().click()
@@ -53,7 +58,13 @@ test('mời bệnh nhân, chẩn đoán và hoàn tất khám', async ({ page })
 
   await page.getByRole('button', { name: 'Hoàn tất khám', exact: true }).first().click()
   const confirm = page.locator('.modal').getByRole('button', { name: /Xác nhận|Hoàn tất/ })
-  if (await confirm.first().isVisible().catch(() => false)) await confirm.last().click()
+  if (
+    await confirm
+      .first()
+      .isVisible()
+      .catch(() => false)
+  )
+    await confirm.last().click()
   // Lượt khám rời "Trong phòng tôi".
   await expect(page.locator('.qa-g').first().locator('.qi')).toHaveCount(0, { timeout: 20_000 })
 })

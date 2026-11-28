@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import Icon from '../../components/Icon'
 import { translate } from '../../i18n'
 
-
 // Hàng lựa chọn dạng băng chuyền: hiện 3 ô, nút ‹ › để chuyển qua lại thay vì xuống dòng.
 export default function PickCarousel({ label, children }) {
   const ref = useRef(null)

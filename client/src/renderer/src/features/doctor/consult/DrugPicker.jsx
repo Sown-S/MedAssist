@@ -12,9 +12,7 @@ export default function DrugPicker({ onPick, disabled, drugs, inputId, title }) 
   const [q, setQ] = useState('')
   const [open, setOpen] = useState(false)
   const needle = q.trim().toLowerCase()
-  const matches = needle
-    ? (drugs ?? inv.drugs).filter((d) => d.active && [d.name, d.ingredient, d.atc].some((x) => (x ?? '').toLowerCase().includes(needle))).slice(0, 8)
-    : []
+  const matches = needle ? (drugs ?? inv.drugs).filter((d) => d.active && [d.name, d.ingredient, d.atc].some((x) => (x ?? '').toLowerCase().includes(needle))).slice(0, 8) : []
 
   function pick(d) {
     onPick(d)

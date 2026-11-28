@@ -83,19 +83,11 @@ export default function PaymentModal({ open, onClose, patient, initialTab = 'dis
             <div className="utabs bleed-top">
               <button className={tab === 'dispense' ? 'on' : ''} onClick={() => setTab('dispense')}>
                 {translate('Dispensing')}
-                {waiting.length > 0 && (
-                  <span className="badge b-warning ml-8">
-                    {waiting.length}
-                  </span>
-                )}
+                {waiting.length > 0 && <span className="badge b-warning ml-8">{waiting.length}</span>}
               </button>
               <button className={tab === 'pay' ? 'on' : ''} onClick={() => setTab('pay')}>
                 {translate('Invoice & payment')}
-                {!paid && inv && (
-                  <span className="badge b-warning ml-8">
-                    {translate('Awaiting payment')}
-                  </span>
-                )}
+                {!paid && inv && <span className="badge b-warning ml-8">{translate('Awaiting payment')}</span>}
               </button>
             </div>
 

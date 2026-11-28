@@ -16,7 +16,33 @@ const LOOKS = [
   { accent: 'teal', theme: 'dark', sidebar: 'dark' },
   { accent: 'sunset', theme: 'light', sidebar: 'light' }
 ]
-const PROPS = ['display', 'position', 'width', 'height', 'margin', 'padding', 'color', 'background-color', 'background-image', 'border', 'border-radius', 'box-shadow', 'font-size', 'font-weight', 'line-height', 'gap', 'grid-template-columns', 'flex', 'opacity', 'transform', 'filter', 'z-index', 'overflow', 'text-transform', 'letter-spacing']
+const PROPS = [
+  'display',
+  'position',
+  'width',
+  'height',
+  'margin',
+  'padding',
+  'color',
+  'background-color',
+  'background-image',
+  'border',
+  'border-radius',
+  'box-shadow',
+  'font-size',
+  'font-weight',
+  'line-height',
+  'gap',
+  'grid-template-columns',
+  'flex',
+  'opacity',
+  'transform',
+  'filter',
+  'z-index',
+  'overflow',
+  'text-transform',
+  'letter-spacing'
+]
 
 test.setTimeout(600_000)
 test('fingerprint', async ({ page }) => {

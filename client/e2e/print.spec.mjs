@@ -20,10 +20,13 @@ for (const [name, width] of SAMPLES)
     const file = join(ROOT, 'tests/__print__', `${name}.html`)
     const [win] = await Promise.all([
       app.waitForEvent('window'),
-      app.evaluate(({ BrowserWindow }, { file, width }) => {
-        const w = new BrowserWindow({ width, height: 900, useContentSize: true, show: true, webPreferences: { sandbox: true } })
-        w.loadFile(file)
-      }, { file, width })
+      app.evaluate(
+        ({ BrowserWindow }, { file, width }) => {
+          const w = new BrowserWindow({ width, height: 900, useContentSize: true, show: true, webPreferences: { sandbox: true } })
+          w.loadFile(file)
+        },
+        { file, width }
+      )
     ])
     await win.waitForLoadState('load')
     for (const w of [400, 600, 700]) await win.addStyleTag({ url: FONT(w) })

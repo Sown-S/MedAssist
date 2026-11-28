@@ -1,7 +1,19 @@
 // Hàng chờ trong ngày và ca cờ đỏ: lấy từ GET /queue (useQueueSync), mọi thao tác gọi API rồi đồng bộ lại.
 // Máy chỉ giữ vài trường riêng của phiên này (dấu “đã xem” ca cờ đỏ, resumedFromLabs).
 import { useEffect, useSyncExternalStore } from 'react'
-import { fetchQueue, fetchStale, cancelStale as apiCancelStale, labReturn as apiLabReturn, checkIn as apiCheckIn, cancelVisit as apiCancelVisit, startExam as apiStartExam, releaseVisit as apiRelease, callNext as apiCallNext, callVisit as apiCallVisit, cancelCall as apiCancelCall } from './clinicApi'
+import {
+  fetchQueue,
+  fetchStale,
+  cancelStale as apiCancelStale,
+  labReturn as apiLabReturn,
+  checkIn as apiCheckIn,
+  cancelVisit as apiCancelVisit,
+  startExam as apiStartExam,
+  releaseVisit as apiRelease,
+  callNext as apiCallNext,
+  callVisit as apiCallVisit,
+  cancelCall as apiCancelCall
+} from './clinicApi'
 import { reopenPrescription as apiReopen } from './examApi'
 import { VI } from '../i18n/vi'
 import { failure, errorMessage } from './errors'
@@ -106,25 +118,23 @@ const flagOutcome = (v) => (v.outcome === 'Referred' ? 'referred' : isQueued(v) 
 export const isPendingFlag = (r) => r.outcome === 'queued'
 function liveRedFlags(visits, prev = []) {
   const old = new Map(prev.map((r) => [r.id, r]))
-  return visits
-    .filter(isRedFlag)
-    .map((v) => {
-      const id = 'rf-' + v.id
-      return {
-        id,
-        visitId: v.id,
-        patientId: v.patientId,
-        name: v.name,
-        gender: v.gender,
-        age: v.age,
-        signs: v.redFlagReason || v.reason || '',
-        at: v.arrivedAt,
-        by: '',
-        outcome: flagOutcome(v),
-        ack: old.get(id)?.ack ?? false,
-        doctorReview: old.get(id)?.doctorReview ?? null
-      }
-    })
+  return visits.filter(isRedFlag).map((v) => {
+    const id = 'rf-' + v.id
+    return {
+      id,
+      visitId: v.id,
+      patientId: v.patientId,
+      name: v.name,
+      gender: v.gender,
+      age: v.age,
+      signs: v.redFlagReason || v.reason || '',
+      at: v.arrivedAt,
+      by: '',
+      outcome: flagOutcome(v),
+      ack: old.get(id)?.ack ?? false,
+      doctorReview: old.get(id)?.doctorReview ?? null
+    }
+  })
 }
 
 // Lỗi API → { ok: false, error } (câu tiếng Việt của server).
@@ -186,8 +196,7 @@ export function takePatient(id, user, { force = false } = {}) {
   const resume = atLabs(v)
   const reopen = inRoom(v)
   const busy = inRoomOf(user).filter((x) => x.id !== id)
-  if (busy.length && !(force && v.priority))
-    return { ok: false, busy: busy[0], target: v, error: 'Finish the patient in your room first — finalize the visit or send them for lab tests.' }
+  if (busy.length && !(force && v.priority)) return { ok: false, busy: busy[0], target: v, error: 'Finish the patient in your room first — finalize the visit or send them for lab tests.' }
   // Server quyết định ai nhận được; phòng lấy từ GET /queue.
   if (reopen) return { ok: true, visit: v }
   if (resume)

@@ -7,9 +7,7 @@ export function OpsTab({ form }) {
   const { fp, num, val, set } = form
   return (
     <div className="card">
-      <div className="sec-t mt-0">
-        Inventory
-      </div>
+      <div className="sec-t mt-0">Inventory</div>
       <div className="set-grid">
         <Field {...fp('ops.nearDays')} hint="Batches expiring within this period are flagged on Home and in Stock & expiry.">
           <div className="seg">
@@ -52,8 +50,7 @@ export function OpsTab({ form }) {
               const on = val('ops.methods').includes(m.key)
               return (
                 <label key={m.key}>
-                  <input type="checkbox" checked={on} onChange={() => set('ops.methods', on ? val('ops.methods').filter((x) => x !== m.key) : [...val('ops.methods'), m.key])} />{' '}
-                  <span>{m.label}</span>
+                  <input type="checkbox" checked={on} onChange={() => set('ops.methods', on ? val('ops.methods').filter((x) => x !== m.key) : [...val('ops.methods'), m.key])} /> <span>{m.label}</span>
                 </label>
               )
             })}

@@ -14,7 +14,9 @@ export function printHeaderHtml(set = getSettings()) {
   return (
     '<div class="ph">' +
     (p.showLogo && c.logo ? '<img src="' + c.logo + '" alt="">' : '') +
-    '<div><b>' + esc(c.name || 'Tên phòng khám — chưa nhập trong Cài đặt') + '</b>' +
+    '<div><b>' +
+    esc(c.name || 'Tên phòng khám — chưa nhập trong Cài đặt') +
+    '</b>' +
     lines.map((l) => '<div>' + esc(l) + '</div>').join('') +
     '</div></div>'
   )

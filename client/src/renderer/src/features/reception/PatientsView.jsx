@@ -78,21 +78,8 @@ export default function PatientsView({ readOnly, onCheckIn }) {
             <input className="input" type="search" value={f.q} onChange={set('q')} placeholder={translate('Full name (with or without accents)')} aria-label={translate('Full name')} />
           </div>
           <input className="input w-160 h-40" value={f.phone} onChange={set('phone')} placeholder={translate('Phone')} aria-label={translate('Phone')} inputMode="numeric" />
-          <input
-            className="input w-150 h-40"
-            value={f.idNumber}
-            onChange={set('idNumber')}
-            placeholder={translate('ID card')}
-            aria-label={translate('ID card')}
-            inputMode="numeric"
-          />
-          <input
-            className="input w-200 h-40"
-            value={f.code}
-            onChange={set('code')}
-            placeholder={translate('Patient code, e.g. BN-3F2A9C1B')}
-            aria-label={translate('Record code')}
-          />
+          <input className="input w-150 h-40" value={f.idNumber} onChange={set('idNumber')} placeholder={translate('ID card')} aria-label={translate('ID card')} inputMode="numeric" />
+          <input className="input w-200 h-40" value={f.code} onChange={set('code')} placeholder={translate('Patient code, e.g. BN-3F2A9C1B')} aria-label={translate('Record code')} />
           <input
             className="input num w-110 h-40"
             value={f.birthYear}
@@ -126,9 +113,7 @@ export default function PatientsView({ readOnly, onCheckIn }) {
                     <td>
                       <div className="who-cell">
                         <div className="ava">{initials(p.name)}</div>
-                        <b className="clip maxw-260">
-                          {p.name}
-                        </b>
+                        <b className="clip maxw-260">{p.name}</b>
                       </div>
                     </td>
                     <td className="r num">

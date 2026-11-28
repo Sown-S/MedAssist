@@ -17,7 +17,6 @@ import PregnancyField from '../clinical/PregnancyField'
 import { useIntakeVisit } from './intake/useIntakeVisit'
 import IntakeClinical from './intake/IntakeClinical'
 
-
 const SAVED_FLASH_MS = 650
 
 // Sinh hiệu đề xuất + lời kể của lần trích xuất ra chúng (xem extractionStale).

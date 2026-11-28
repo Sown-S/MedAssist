@@ -21,7 +21,13 @@ export const RX = {
   pain: [{ generic: 'Ibuprofen', strength: '400 mg', form: 'viên', qty: 10, usage: 'Uống khi đau, sau ăn, tối đa 3 lần/ngày' }]
 }
 
-const key = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/\s+/g, '')
+const key = (s) =>
+  String(s ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/gi, 'd')
+    .toLowerCase()
+    .replace(/\s+/g, '')
 // Thuốc đang dùng cùng hoạt chất và hàm lượng; nhiều thuốc khớp thì ưu tiên đúng dạng bào chế rồi tới thuốc còn tồn.
 export function drugForTemplate(t, drugs) {
   const hits = drugs.filter((d) => d.active !== false && key(d.ingredient) === key(t.generic) && key(d.strength) === key(t.strength))

@@ -100,16 +100,8 @@ export default function AssessmentCard({ a, decisions, onAccept, onDismiss }) {
           <Icon name="alert" /> {translate('The AI assessment could not be completed — examine and diagnose as usual.')}
         </p>
       )}
-      {a.ai_status === 'Pending' && (
-        <p className="muted small mt-8">
-          {translate('Waiting for the result — you can keep examining; it appears here automatically.')}
-        </p>
-      )}
-      {a.ai_status === 'Preliminary' && (
-        <p className="muted small mt-8">
-          {translate('Preliminary ranking by the approved rules — the AI explanation will appear here automatically.')}
-        </p>
-      )}
+      {a.ai_status === 'Pending' && <p className="muted small mt-8">{translate('Waiting for the result — you can keep examining; it appears here automatically.')}</p>}
+      {a.ai_status === 'Preliminary' && <p className="muted small mt-8">{translate('Preliminary ranking by the approved rules — the AI explanation will appear here automatically.')}</p>}
 
       {a.candidates.length > 0 && (
         <div className="sugs">
@@ -202,9 +194,7 @@ export default function AssessmentCard({ a, decisions, onAccept, onDismiss }) {
       )}
 
       {['Ready', 'Degraded'].includes(a.ai_status) && !a.candidates.length && (
-        <p className="muted small mt-8">
-          {translate('No condition in the approved knowledge base matches the symptoms recorded at check-in.')}
-        </p>
+        <p className="muted small mt-8">{translate('No condition in the approved knowledge base matches the symptoms recorded at check-in.')}</p>
       )}
       {a.complete_now.length > 0 && (
         <p className="hint-w">

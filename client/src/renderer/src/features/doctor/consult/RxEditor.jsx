@@ -125,13 +125,38 @@ export default function RxEditor({ rx, tried, srvDrugs, issueOf, issues, short, 
                         </select>
                       </td>
                       <td>
-                        <input className="input num" type="text" inputMode="numeric" value={it.dose?.days ?? ''} onChange={(e) => setDose(it, { days: e.target.value })} placeholder="7" aria-label={translate('Days')} />
+                        <input
+                          className="input num"
+                          type="text"
+                          inputMode="numeric"
+                          value={it.dose?.days ?? ''}
+                          onChange={(e) => setDose(it, { days: e.target.value })}
+                          placeholder="7"
+                          aria-label={translate('Days')}
+                        />
                       </td>
                       <td>
-                        <input className="input num" type="number" min="1" step="1" placeholder={translate('Qty')} title={unitLabel(it.unit)} value={it.qty} onChange={(e) => setLine(it.id, { qty: e.target.value })} aria-label={translate('Qty')} />
+                        <input
+                          className="input num"
+                          type="number"
+                          min="1"
+                          step="1"
+                          placeholder={translate('Qty')}
+                          title={unitLabel(it.unit)}
+                          value={it.qty}
+                          onChange={(e) => setLine(it.id, { qty: e.target.value })}
+                          aria-label={translate('Qty')}
+                        />
                       </td>
                       <td className="minw-220">
-                        <input className="input" type="text" list="rx-usages" placeholder="Directions — filled in from the dose above, or type for “as needed” drugs" value={it.usage} onChange={(e) => setLine(it.id, { usage: e.target.value })} />
+                        <input
+                          className="input"
+                          type="text"
+                          list="rx-usages"
+                          placeholder="Directions — filled in from the dose above, or type for “as needed” drugs"
+                          value={it.usage}
+                          onChange={(e) => setLine(it.id, { usage: e.target.value })}
+                        />
                       </td>
                       <td>
                         <button className="btn btn-ghost btn-icon" title={translate('Remove')} aria-label={translate('Remove')} onClick={() => onRemove(it.id)}>

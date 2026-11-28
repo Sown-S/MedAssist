@@ -28,7 +28,9 @@ export default function SoapPanel({ visit, symptoms, onSymptoms, onRerunAi, d, s
         <ConfirmedSymptoms list={symptoms} />
       </div>
 
-      <ErrorBoundary inline label="The AI suggestion could not be shown."><AssessmentCard a={ai} decisions={aiDecision} onAccept={(c) => decideAi(c, 'accepted')} onDismiss={(c) => decideAi(c, 'dismissed')} /></ErrorBoundary>
+      <ErrorBoundary inline label="The AI suggestion could not be shown.">
+        <AssessmentCard a={ai} decisions={aiDecision} onAccept={(c) => decideAi(c, 'accepted')} onDismiss={(c) => decideAi(c, 'dismissed')} />
+      </ErrorBoundary>
 
       <div className="soap mt-14">
         <div className="field">

@@ -123,7 +123,10 @@ export function LabListModal({ onResume, onClose }) {
     .filter((v) => v.labOrders?.length && isMine(v, user))
     .map((v) => {
       const rows = v.labOrders.flatMap(labRows)
-      const lastAt = v.labOrders.map((o) => o.at).sort().pop()
+      const lastAt = v.labOrders
+        .map((o) => o.at)
+        .sort()
+        .pop()
       const state = atLabs(v) && !v.day ? 'out' : rows.every((r) => r.result) || v.labResult ? 'done' : 'pending'
       return { v, rows, lastAt, state }
     })
@@ -211,7 +214,11 @@ export function LabListModal({ onResume, onClose }) {
             </table>
           </div>
         ) : (
-          <EmptyState icon="flask" title={all.length ? translate('No lab orders match the filters.') : translate('You have not ordered any lab tests yet.')} text={translate('Lab orders appear here after you use “Order lab tests” in the consultation room.')} />
+          <EmptyState
+            icon="flask"
+            title={all.length ? translate('No lab orders match the filters.') : translate('You have not ordered any lab tests yet.')}
+            text={translate('Lab orders appear here after you use “Order lab tests” in the consultation room.')}
+          />
         )}
       </div>
       <div className="modal-f">

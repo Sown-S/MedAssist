@@ -1,6 +1,8 @@
 // Tiện ích dùng chung cho dữ liệu bệnh nhân: tính tuổi từ ngày sinh dd/mm/yyyy, điều kiện hỏi mang thai.
 export function ageOf(dob) {
-  const m = String(dob ?? '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/)
+  const m = String(dob ?? '')
+    .trim()
+    .match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/)
   if (!m) return ''
   // Ngày phải có thật trên lịch (31/02, tháng 13… là gõ nhầm).
   const real = new Date(+m[3], +m[2] - 1, +m[1])

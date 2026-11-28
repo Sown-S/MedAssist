@@ -9,8 +9,7 @@ export function BatchTable({ drug, stock, onReceive }) {
       <div className="inv-batch-head">
         <b>Batches in stock</b>
         <span className="muted small">
-          <span>Usable</span> <b className="num">{stock.usable}</b> · <span>Expired</span> <b className="num">{stock.expired}</b> ·{' '}
-          <span>Quantities in</span> <b>{unitLabel(drug.unit)}</b>
+          <span>Usable</span> <b className="num">{stock.usable}</b> · <span>Expired</span> <b className="num">{stock.expired}</b> · <span>Quantities in</span> <b>{unitLabel(drug.unit)}</b>
         </span>
       </div>
       {stock.batches.length === 0 ? (
@@ -41,7 +40,11 @@ export function BatchTable({ drug, stock, onReceive }) {
                 <tr key={b.id} className={b.days < 0 ? 'inv-expired' : ''}>
                   <td className="num">
                     {b.lot}
-                    {i === stock.batches.findIndex((x) => x.days >= 0) && <Badge tone="info" className="inv-fefo">FEFO next</Badge>}
+                    {i === stock.batches.findIndex((x) => x.days >= 0) && (
+                      <Badge tone="info" className="inv-fefo">
+                        FEFO next
+                      </Badge>
+                    )}
                   </td>
                   <td>
                     <ExpiryCell batch={b} />
@@ -50,9 +53,7 @@ export function BatchTable({ drug, stock, onReceive }) {
                   <td className="num">{fmtDate(b.receivedAt)}</td>
                   <td className="r num">{fmtMoney(b.cost)}</td>
                   <td className="r num">{fmtMoney(b.qty * b.cost)}</td>
-                  <td className="acts-td">
-                    {b.days < 0 ? <Badge tone="danger">Expired</Badge> : <Badge tone="success">Usable</Badge>}
-                  </td>
+                  <td className="acts-td">{b.days < 0 ? <Badge tone="danger">Expired</Badge> : <Badge tone="success">Usable</Badge>}</td>
                 </tr>
               ))}
             </tbody>

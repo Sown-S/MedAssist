@@ -15,7 +15,11 @@ export default function LineChart({ points, fmt = String, height = 200, compareL
   const prev = n > 1 ? vs[n - 2] : null
   const d = prev == null ? 0 : last - prev
   const up = d >= 0
-  const pct = prev ? Math.abs((d / prev) * 100).toFixed(1).replace('.', ',') : null
+  const pct = prev
+    ? Math.abs((d / prev) * 100)
+        .toFixed(1)
+        .replace('.', ',')
+    : null
   return (
     <>
       <div className="lc-h">

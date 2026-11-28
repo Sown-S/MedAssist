@@ -144,7 +144,7 @@ function measure(sel, need) {
     centre: hit ? hit.tagName.toLowerCase() + (hit.id ? '#' + hit.id : '') + (hit.className ? '.' + String(hit.className).split(' ')[0] : '') : null,
     hasNeed: !need || !!el.querySelector(need),
     textLen: body.trim().length,
-    bg: getComputedStyle(el).backgroundColor + ' ' + getComputedStyle(el).backgroundImage.slice(0, 40),
+    bg: getComputedStyle(el).backgroundColor + ' ' + getComputedStyle(el).backgroundImage.slice(0, 40)
   }
 }
 

@@ -18,11 +18,9 @@ const ERRORS = {
   ROOM_CODE_TAKEN: 'This room code already exists.',
   ROOM_IN_USE: 'A doctor still works in this room — move the doctor to another room first.'
 }
-const apiError = (e) =>
-  e instanceof ApiError ? (ERRORS[e.code] ?? e.details?.[0]?.message ?? e.message) : 'Cannot reach the clinic server. Check the server address and the network connection.'
+const apiError = (e) => (e instanceof ApiError ? (ERRORS[e.code] ?? e.details?.[0]?.message ?? e.message) : 'Cannot reach the clinic server. Check the server address and the network connection.')
 
-export const listRooms = async ({ includeInactive = false } = {}) =>
-  (await apiGet(`/api/v1/rooms${includeInactive ? '?include_inactive=true' : ''}`)).map(fromServer)
+export const listRooms = async ({ includeInactive = false } = {}) => (await apiGet(`/api/v1/rooms${includeInactive ? '?include_inactive=true' : ''}`)).map(fromServer)
 export const examRooms = (list) => list.filter((r) => r.type === 'Exam' && r.active)
 
 export async function createRoom({ code, name, type = 'Exam' }) {

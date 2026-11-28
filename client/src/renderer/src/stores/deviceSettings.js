@@ -30,6 +30,8 @@ export function setDevice(patch) {
   state = { papers: { ...state.papers, ...patch.papers }, queue: { ...state.queue, ...patch.queue } }
   try {
     localStorage.setItem(KEY, JSON.stringify(state))
-  } catch {/* không lưu được thì chỉ giữ trong phiên */}
+  } catch {
+    /* không lưu được thì chỉ giữ trong phiên */
+  }
   listeners.forEach((fn) => fn())
 }

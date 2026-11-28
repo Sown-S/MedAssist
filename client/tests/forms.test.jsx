@@ -54,7 +54,10 @@ describe('useZodForm', () => {
 })
 
 describe('Schema đổi mật khẩu', () => {
-  const issues = (v) => passwordSchema(8).safeParse(v).error?.issues.map((i) => `${i.path[0]}: ${i.message}`) ?? []
+  const issues = (v) =>
+    passwordSchema(8)
+      .safeParse(v)
+      .error?.issues.map((i) => `${i.path[0]}: ${i.message}`) ?? []
   it('bắt mật khẩu ngắn và hai mật khẩu mới không khớp', () => {
     expect(issues({ old: 'a', np: 'short', np2: 'short' })).toEqual(['np: The new password is too short.'])
     expect(issues({ old: 'a', np: 'longenough', np2: 'longenougx' })).toEqual(['np2: The two new passwords do not match.'])

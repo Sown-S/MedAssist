@@ -96,7 +96,7 @@ export default function KnowledgeLive({ reviewOnly = false }) {
                   <div className="rows">
                     {list.map((g) => (
                       <div className="r" key={g.key}>
-                        <div className={('ico ' + tone) + ' w-30 h-30'}>
+                        <div className={'ico ' + tone + ' w-30 h-30'}>
                           <Icon name={icon} />
                         </div>
                         <div className="t">
@@ -107,11 +107,7 @@ export default function KnowledgeLive({ reviewOnly = false }) {
                     ))}
                     {!list.length && <p className="muted small">—</p>}
                   </div>
-                  {type === 'RED_FLAG' && (
-                    <p className="muted small mt-10">
-                      Red-flag and priority-floor rules are decided by these rules alone, never by the AI model.
-                    </p>
-                  )}
+                  {type === 'RED_FLAG' && <p className="muted small mt-10">Red-flag and priority-floor rules are decided by these rules alone, never by the AI model.</p>}
                 </div>
               </div>
             )
@@ -135,11 +131,7 @@ export default function KnowledgeLive({ reviewOnly = false }) {
                   }}
                 >
                   <span>{t.label}</span>
-                  {t.key === 'review' && open?.status === 'PendingApproval' && (
-                    <span className="badge b-danger ml-6">
-                      1
-                    </span>
-                  )}
+                  {t.key === 'review' && open?.status === 'PendingApproval' && <span className="badge b-danger ml-6">1</span>}
                 </button>
               ))}
             </div>

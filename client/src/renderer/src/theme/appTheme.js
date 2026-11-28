@@ -45,7 +45,12 @@ export function getUiScale() {
     return 1
   }
 }
-export const getAccent = () => read('accent', ACCENTS.map((a) => a.key), 'default')
+export const getAccent = () =>
+  read(
+    'accent',
+    ACCENTS.map((a) => a.key),
+    'default'
+  )
 export const getReduceMotion = () => read('motion', ['reduce', 'auto'], 'auto') === 'reduce'
 
 const media = typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null

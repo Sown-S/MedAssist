@@ -34,8 +34,7 @@ function patientMeta(s, t) {
     ${s.allergies ? `<p class="meta">${esc(t('Drug allergy'))}: <b>${esc(t(s.allergies))}</b></p>` : ''}
     ${s.history ? `<p class="meta">${esc(t('Chronic conditions'))}: ${esc(t(s.history))}</p>` : ''}`
 }
-const sign = (name, role, t) =>
-  `<div class="sig">${esc(dmy(new Date().toISOString()))}<br><b>${esc(t(role))}</b><small>${esc(t('(signature, full name)'))}</small><b>${esc(name)}</b></div>`
+const sign = (name, role, t) => `<div class="sig">${esc(dmy(new Date().toISOString()))}<br><b>${esc(t(role))}</b><small>${esc(t('(signature, full name)'))}</small><b>${esc(name)}</b></div>`
 const labsText = (s) =>
   (s.labOrders ?? [])
     .flatMap(labRows)
@@ -79,8 +78,7 @@ export default function DocumentModal({ subject, onClose, mode = 'print', target
   const setR = (p) => setRef((x) => ({ ...x, ...p }))
   const reasons = REFER_REASONS.includes(ref.reason) ? REFER_REASONS : [...REFER_REASONS, ref.reason]
 
-  function log() {
-  }
+  function log() {}
 
   // Người ký: bác sĩ, hoặc người ghi nhận ở quầy.
   function print(by = old?.referred_by_name ?? user.name, role = desk || old?.referred_by_role === 'Nurse' ? 'Recorded by' : 'Doctor') {
@@ -102,11 +100,7 @@ export default function DocumentModal({ subject, onClose, mode = 'print', target
     log()
   }
 
-  const problem = !ref.to.trim()
-    ? 'Enter where the patient is referred to and the diagnosis.'
-    : !desk && !ref.diagnosis.trim()
-      ? 'Enter where the patient is referred to and the diagnosis.'
-      : null
+  const problem = !ref.to.trim() ? 'Enter where the patient is referred to and the diagnosis.' : !desk && !ref.diagnosis.trim() ? 'Enter where the patient is referred to and the diagnosis.' : null
 
   // Đúng các trường server nhận (ReferralIn); lý do ghi tiếng Việt.
   const body = () => ({
@@ -137,13 +131,7 @@ export default function DocumentModal({ subject, onClose, mode = 'print', target
       if (mode === 'amend') print(user.name, 'Doctor')
       else print()
       await syncQueue()
-      showToast(
-        mode === 'amend'
-          ? 'Referral letter updated'
-          : desk
-            ? 'Referral recorded — send the patient to hospital now; the visit is closed'
-            : 'Referred — the visit is closed (no invoice)'
-      )
+      showToast(mode === 'amend' ? 'Referral letter updated' : desk ? 'Referral recorded — send the patient to hospital now; the visit is closed' : 'Referred — the visit is closed (no invoice)')
       onDone?.()
       onClose()
     } catch (e) {
@@ -234,8 +222,7 @@ export default function DocumentModal({ subject, onClose, mode = 'print', target
           </button>
         ) : (
           <button className="btn btn-primary" disabled={busy} onClick={submit}>
-            <Icon name="printer" />{' '}
-            {mode === 'doctor' ? 'Print & end the visit (referred)' : mode === 'amend' ? 'Save & print' : 'Record the referral & print'}
+            <Icon name="printer" /> {mode === 'doctor' ? 'Print & end the visit (referred)' : mode === 'amend' ? 'Save & print' : 'Record the referral & print'}
           </button>
         )}
       </div>
@@ -262,7 +249,8 @@ function FacilityInput({ value, onChange }) {
   }, [value])
   return (
     <div className="fac-input">
-      <input className="input"
+      <input
+        className="input"
         type="text"
         autoFocus
         value={value}

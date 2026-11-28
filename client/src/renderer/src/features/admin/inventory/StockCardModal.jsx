@@ -37,7 +37,16 @@ export default function StockCardModal({ drug, moves, onClose }) {
               exportCsv(
                 `stock-card-${drug.id}.csv`,
                 ['Time', 'Voucher no.', 'Type', 'Lot', 'Quantity', 'Balance', 'By', 'Note'],
-                list.map((m) => [fmtDateTime(m.at), m.ref, translate(MOVE_TYPES[m.type]), m.lot, m.qty, m.balance, m.by, [m.reason && translate(reasonLabel(m.reason)), m.note && translate(m.note)].filter(Boolean).join(' — ')])
+                list.map((m) => [
+                  fmtDateTime(m.at),
+                  m.ref,
+                  translate(MOVE_TYPES[m.type]),
+                  m.lot,
+                  m.qty,
+                  m.balance,
+                  m.by,
+                  [m.reason && translate(reasonLabel(m.reason)), m.note && translate(m.note)].filter(Boolean).join(' — ')
+                ])
               )
             }
           >

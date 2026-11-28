@@ -4,8 +4,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { ApiError } from './client'
 import { fetchServices, fetchPackages, fetchServiceOrders } from './serviceApi'
 
-const refText = (x) =>
-  x.ref_text || (x.ref_low != null || x.ref_high != null ? `${x.ref_low ?? ''}–${x.ref_high ?? ''}${x.unit ? ' ' + x.unit : ''}` : '')
+const refText = (x) => x.ref_text || (x.ref_low != null || x.ref_high != null ? `${x.ref_low ?? ''}–${x.ref_high ?? ''}${x.unit ? ' ' + x.unit : ''}` : '')
 
 // Giữ item_id làm code để khoá kết quả "<order_id>:<item_id>" khớp labRows.
 // Dịch vụ khám trong gói (group_key "consult") không có kết quả → không đưa vào danh sách xét nghiệm.
@@ -18,20 +17,21 @@ export const toLabOrder = (o) => ({
   conclusion: o.conclusion ?? '',
   packageName: o.package_name ?? '',
   other: '',
-  tests: o.items.filter((x) => x.group_key !== 'consult').map((x) => ({
-    code: x.item_id,
-    itemId: x.item_id,
-    name: x.item_name,
-    sample: x.sample ?? '',
-    result: x.result ?? '',
-    cancelled: x.status === 'Cancelled',
-    inPackage: x.in_package,
-    ref: refText(x)
-  }))
+  tests: o.items
+    .filter((x) => x.group_key !== 'consult')
+    .map((x) => ({
+      code: x.item_id,
+      itemId: x.item_id,
+      name: x.item_name,
+      sample: x.sample ?? '',
+      result: x.result ?? '',
+      cancelled: x.status === 'Cancelled',
+      inPackage: x.in_package,
+      ref: refText(x)
+    }))
 })
 
-export const apiMessage = (e) =>
-  e instanceof ApiError ? e.details?.[0]?.message ?? e.message : 'Cannot reach the clinic server. Check the server address and the network connection.'
+export const apiMessage = (e) => (e instanceof ApiError ? (e.details?.[0]?.message ?? e.message) : 'Cannot reach the clinic server. Check the server address and the network connection.')
 
 // visitId = null → không nạp.
 export function useServiceOrders(visitId) {

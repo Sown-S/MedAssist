@@ -4,11 +4,18 @@ import Icon from '../components/Icon'
 import { translate } from '../i18n'
 import { useServerVersion } from '../api/connectivity'
 
-const clean = (v) => String(v ?? '').trim().replace(/^v/i, '')
+const clean = (v) =>
+  String(v ?? '')
+    .trim()
+    .replace(/^v/i, '')
 // So sánh 0.2.10 > 0.2.9 theo từng số; phần không phải số coi như 0.
 function compareVersions(a, b) {
-  const pa = clean(a).split('.').map((x) => parseInt(x, 10) || 0)
-  const pb = clean(b).split('.').map((x) => parseInt(x, 10) || 0)
+  const pa = clean(a)
+    .split('.')
+    .map((x) => parseInt(x, 10) || 0)
+  const pb = clean(b)
+    .split('.')
+    .map((x) => parseInt(x, 10) || 0)
   for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
     const d = (pa[i] ?? 0) - (pb[i] ?? 0)
     if (d) return d > 0 ? 1 : -1
@@ -108,7 +115,11 @@ export function VersionNoticeList({ notices, onAction }) {
           <div className="vnote-body">
             <b className="vnote-t">{translate(mismatch.appOlder ? 'A newer app version is available' : 'The clinic server is not up to date')}</b>
             <p className="vnote-d">
-              {translate(mismatch.appOlder ? 'The server has moved to a newer version. Update the app so your work is saved correctly.' : 'Some new features may not work yet. Ask your administrator to update the server.')}
+              {translate(
+                mismatch.appOlder
+                  ? 'The server has moved to a newer version. Update the app so your work is saved correctly.'
+                  : 'Some new features may not work yet. Ask your administrator to update the server.'
+              )}
             </p>
             <div className="vnote-foot">
               <div className="vnote-vers" aria-label={translate('Versions')}>
@@ -173,7 +184,8 @@ export function VersionNoticeList({ notices, onAction }) {
               {translate('MedAssist was updated to')} <span className="num">{updated.to}</span>
             </b>
             <p className="vnote-d">
-              {translate('Previous version')} <b className="num">{updated.from}</b>. {translate('If something stopped working after the update, save the error details (Settings › Account) and tell the team — older versions stay available to reinstall.')}
+              {translate('Previous version')} <b className="num">{updated.from}</b>.{' '}
+              {translate('If something stopped working after the update, save the error details (Settings › Account) and tell the team — older versions stay available to reinstall.')}
             </p>
             <div className="vnote-foot">
               <span />

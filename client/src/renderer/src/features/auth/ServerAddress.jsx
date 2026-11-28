@@ -49,7 +49,15 @@ export default function ServerAddress({ onSaved, onClose, variant }) {
         </div>
         <div className={'srv-input' + (st === 'bad' ? ' bad' : st === 'good' ? ' good' : '')}>
           <Icon name="globe" />
-          <input id="srv" value={value} spellCheck={false} placeholder="https://192.168.1.10" aria-label={translate('Clinic server address')} onChange={(e) => (setValue(e.target.value), setStatus({ state: 'idle' }))} onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), test())} />
+          <input
+            id="srv"
+            value={value}
+            spellCheck={false}
+            placeholder="https://192.168.1.10"
+            aria-label={translate('Clinic server address')}
+            onChange={(e) => (setValue(e.target.value), setStatus({ state: 'idle' }))}
+            onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), test())}
+          />
           {value && (
             <button type="button" className="srv-clear" title={translate('Clear')} onClick={() => (setValue(''), setStatus({ state: 'idle' }))}>
               <Icon name="x" />
@@ -89,7 +97,8 @@ export default function ServerAddress({ onSaved, onClose, variant }) {
       <div className="srv-row">
         <span className={'srv-field' + (status.state === 'fail' ? ' bad' : status.state === 'ok' ? ' good' : '')}>
           <Icon name="monitor" />
-          <input className="input"
+          <input
+            className="input"
             type="text"
             value={value}
             spellCheck={false}

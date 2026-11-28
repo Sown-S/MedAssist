@@ -5,7 +5,8 @@ export default {
   'Both sexes': 'Cả nam và nữ',
   'Women only': 'Chỉ nữ',
   'Men only': 'Chỉ nam',
-  'Hidden from patients of the other sex at check-in and in the doctor’s lists; “Other” patients see everything.': 'Ẩn với bệnh nhân khác giới khi tiếp đón và trong danh sách của bác sĩ; bệnh nhân giới tính “Khác” vẫn thấy đủ.',
+  'Hidden from patients of the other sex at check-in and in the doctor’s lists; “Other” patients see everything.':
+    'Ẩn với bệnh nhân khác giới khi tiếp đón và trong danh sách của bác sĩ; bệnh nhân giới tính “Khác” vẫn thấy đủ.',
   'AI suggestions skip it for patients of the other sex; doctors can still pick it with “Show all”.': 'Gợi ý AI bỏ qua với bệnh nhân khác giới; bác sĩ vẫn chọn được bằng “Hiện tất cả”.',
   Filters: 'Điều kiện lọc',
   Age: 'Tuổi',
@@ -107,8 +108,7 @@ export default {
   Reset: 'Đặt lại',
   'System settings': 'Cài đặt hệ thống',
   'Future roadmap': 'Định hướng phát triển tương lai',
-  'Items outside the current project scope — noted for future expansion after graduation':
-    'Các hạng mục nằm ngoài phạm vi đồ án hiện tại — ghi nhận để mở rộng sau khi ra trường',
+  'Items outside the current project scope — noted for future expansion after graduation': 'Các hạng mục nằm ngoài phạm vi đồ án hiện tại — ghi nhận để mở rộng sau khi ra trường',
   'Drug interaction and dose checking': 'Kiểm tra tương tác và liều thuốc',
   'Checking each prescription for drug–drug interactions, cross-allergies, contraindications with chronic conditions and dose limits, against a pharmacist-reviewed interaction catalog — the current version only shows a read-only allergy / chronic-condition reminder; the doctor reviews the prescription.':
     'Kiểm tra từng đơn về tương tác thuốc – thuốc, dị ứng chéo, chống chỉ định với bệnh nền và giới hạn liều theo danh mục tương tác do dược sĩ duyệt — phiên bản hiện tại chỉ có khung nhắc dị ứng / bệnh nền chỉ đọc; bác sĩ tự rà soát đơn.',
@@ -122,8 +122,7 @@ export default {
   'Lets patients book appointments and view results via web/app — the project currently serves internal staff only (3 roles).':
     'Cho bệnh nhân tự đặt lịch, xem kết quả qua Web/App — đồ án hiện chỉ phục vụ nhân viên nội bộ (3 vai trò).',
   'Hardware: waiting-room queue display & barcode scanners': 'Phần cứng: gọi số phòng chờ & súng quét mã vạch',
-  'Requires physical devices for testing — outside the software-only scope of the project.':
-    'Cần thiết bị vật lý thực tế để kiểm thử — ngoài phạm vi phần mềm thuần tuý của đồ án.',
+  'Requires physical devices for testing — outside the software-only scope of the project.': 'Cần thiết bị vật lý thực tế để kiểm thử — ngoài phạm vi phần mềm thuần tuý của đồ án.',
   'Automated doctor KPIs / commissions': 'KPI / hoa hồng bác sĩ tự động',
   'Calculating commission percentages by visits / ordered services — depends on clinic-specific financial policy, outside the technical scope.':
     'Tính % chiết khấu theo số ca khám / dịch vụ chỉ định — cần quy chế tài chính cụ thể của phòng khám, ngoài phạm vi kỹ thuật.',
@@ -141,7 +140,8 @@ export default {
   'Recorded in the change log': 'Ghi vào nhật ký thay đổi',
   Preview: 'Xem trước',
   'Save draft': 'Lưu nháp',
-  'Warning: this is a red-flag rule. Turning it off means doctors will NOT be alerted for this emergency sign.': 'Cảnh báo: đây là quy tắc cấp cứu. Tắt quy tắc này nghĩa là bác sĩ sẽ KHÔNG được cảnh báo về dấu hiệu cấp cứu này.',
+  'Warning: this is a red-flag rule. Turning it off means doctors will NOT be alerted for this emergency sign.':
+    'Cảnh báo: đây là quy tắc cấp cứu. Tắt quy tắc này nghĩa là bác sĩ sẽ KHÔNG được cảnh báo về dấu hiệu cấp cứu này.',
   'Submit for doctor review': 'Gửi bác sĩ duyệt',
   'Version history': 'Lịch sử phiên bản',
   'Draft saved': 'Đã lưu nháp',
@@ -209,10 +209,12 @@ export default {
   'Medical supplies only': 'Chỉ vật tư y tế',
   'In use': 'Đang sử dụng',
   'Re-activate': 'Dùng lại',
-  'Selling prices here fill invoices automatically; ATC codes mark antibiotics (J01) as prescription-only; the essential flag drives the checkout warning.': 'Giá bán ở đây tự điền vào hoá đơn; mã ATC dùng để nhận diện kháng sinh (J01) là thuốc kê đơn; cờ thiết yếu dùng cho cảnh báo khi thu tiền.',
+  'Selling prices here fill invoices automatically; ATC codes mark antibiotics (J01) as prescription-only; the essential flag drives the checkout warning.':
+    'Giá bán ở đây tự điền vào hoá đơn; mã ATC dùng để nhận diện kháng sinh (J01) là thuốc kê đơn; cờ thiết yếu dùng cho cảnh báo khi thu tiền.',
   'Discontinue drug': 'Ngừng sử dụng thuốc',
   'Re-activate drug': 'Dùng lại thuốc',
-  'This drug still has stock. Once discontinued it can no longer be prescribed or received; remaining stock stays visible until written off or adjusted.': 'Thuốc này vẫn còn tồn. Sau khi ngừng sử dụng sẽ không kê hay nhập thêm được; tồn còn lại vẫn hiển thị cho tới khi huỷ hoặc điều chỉnh.',
+  'This drug still has stock. Once discontinued it can no longer be prescribed or received; remaining stock stays visible until written off or adjusted.':
+    'Thuốc này vẫn còn tồn. Sau khi ngừng sử dụng sẽ không kê hay nhập thêm được; tồn còn lại vẫn hiển thị cho tới khi huỷ hoặc điều chỉnh.',
   'The drug can no longer be prescribed or received. History is kept.': 'Thuốc sẽ không kê hay nhập thêm được nữa. Lịch sử vẫn được giữ.',
   'The drug can be prescribed and received again.': 'Thuốc được kê và nhập kho trở lại.',
   'Drug discontinued': 'Đã ngừng sử dụng thuốc',
@@ -233,17 +235,22 @@ export default {
   'Needs review': 'Cần xem lại',
   'A package includes a discontinued service': 'Có gói khám chứa dịch vụ đã ngừng',
   'Active ingredient, ATC code, unit, prices, essential / controlled flags': 'Hoạt chất, mã ATC, đơn vị, giá, cờ thiết yếu / kiểm soát',
-  'Sample reference list (gender, ethnicity, occupation, relationship, blood type) — patient forms do not use it yet': 'Danh sách mẫu tham khảo (giới tính, dân tộc, nghề nghiệp, quan hệ, nhóm máu) — form bệnh nhân chưa dùng',
-  'This list is sample data kept on this computer only. Patient forms do not read it — gender is fixed as Female / Male / Other — so changes here have no effect yet.': 'Đây là dữ liệu mẫu chỉ lưu trên máy này. Form bệnh nhân không đọc danh sách này (giới tính cố định Nữ / Nam / Khác), nên sửa ở đây hiện chưa có tác dụng.',
-  '34 province-level units after the July 2025 reorganisation; wards / communes imported from the official list': '34 đơn vị hành chính cấp tỉnh sau sắp xếp từ 07/2025; xã / phường nhập từ danh sách chính thức',
+  'Sample reference list (gender, ethnicity, occupation, relationship, blood type) — patient forms do not use it yet':
+    'Danh sách mẫu tham khảo (giới tính, dân tộc, nghề nghiệp, quan hệ, nhóm máu) — form bệnh nhân chưa dùng',
+  'This list is sample data kept on this computer only. Patient forms do not read it — gender is fixed as Female / Male / Other — so changes here have no effect yet.':
+    'Đây là dữ liệu mẫu chỉ lưu trên máy này. Form bệnh nhân không đọc danh sách này (giới tính cố định Nữ / Nam / Khác), nên sửa ở đây hiện chưa có tác dụng.',
+  '34 province-level units after the July 2025 reorganisation; wards / communes imported from the official list':
+    '34 đơn vị hành chính cấp tỉnh sau sắp xếp từ 07/2025; xã / phường nhập từ danh sách chính thức',
   'ICD-10 diagnosis codes (WHO / Ministry of Health). Codes added by hand are marked as custom.': 'Mã chẩn đoán ICD-10 (WHO / Bộ Y tế). Mã thêm tay được đánh dấu “Bổ sung”.',
-  'Billable services with unit price and price history — old invoices keep the price at the time they were issued': 'Dịch vụ thu phí có đơn giá và lịch sử giá — hoá đơn cũ giữ nguyên đơn giá tại thời điểm lập',
+  'Billable services with unit price and price history — old invoices keep the price at the time they were issued':
+    'Dịch vụ thu phí có đơn giá và lịch sử giá — hoá đơn cũ giữ nguyên đơn giá tại thời điểm lập',
   'Packages made of services and lab tests from the catalogs, with a package price': 'Gói gồm các dịch vụ và xét nghiệm trong danh mục, kèm giá gói',
   'Lab and imaging tests with unit, reference range, sample type and price': 'Xét nghiệm và chẩn đoán hình ảnh: đơn vị, khoảng tham chiếu, loại mẫu, giá',
   'Units used for drugs, measurements and services': 'Đơn vị dùng cho thuốc, đo lường và dịch vụ',
   'Routes of administration': 'Đường dùng thuốc',
   'How a drug is given — used on prescriptions and prescription templates': 'Cách dùng thuốc — dùng trên đơn thuốc và mẫu đơn',
-  'Ready-made prescriptions by diagnosis — drugs come from the drug catalog, advice from the advice list': 'Đơn thuốc soạn sẵn theo chẩn đoán — thuốc lấy từ danh mục thuốc, lời dặn lấy từ danh mục lời dặn',
+  'Ready-made prescriptions by diagnosis — drugs come from the drug catalog, advice from the advice list':
+    'Đơn thuốc soạn sẵn theo chẩn đoán — thuốc lấy từ danh mục thuốc, lời dặn lấy từ danh mục lời dặn',
   'Standard advice printed on prescriptions': 'Lời dặn chuẩn in trên đơn thuốc',
   Ethnicity: 'Dân tộc',
   Occupation: 'Nghề nghiệp',
@@ -291,7 +298,8 @@ export default {
   'Search code or name…': 'Tìm mã hoặc tên…',
   'No records match': 'Không có bản ghi phù hợp',
   'Try another keyword or filter, or import the list from a file.': 'Thử từ khoá, bộ lọc khác hoặc nhập danh sách từ file.',
-  'Records are never deleted — discontinued codes stay readable on old records and invoices. Every change is written to the activity history.': 'Bản ghi không bao giờ bị xoá — mã ngừng sử dụng vẫn hiển thị đúng trên hồ sơ, hoá đơn cũ. Mọi thay đổi đều ghi vào Lịch sử hoạt động.',
+  'Records are never deleted — discontinued codes stay readable on old records and invoices. Every change is written to the activity history.':
+    'Bản ghi không bao giờ bị xoá — mã ngừng sử dụng vẫn hiển thị đúng trên hồ sơ, hoá đơn cũ. Mọi thay đổi đều ghi vào Lịch sử hoạt động.',
   'The code can no longer be chosen for new records. Existing records keep it.': 'Mã này không chọn được cho hồ sơ mới nữa. Hồ sơ đã có vẫn giữ nguyên.',
   'The code can be chosen again.': 'Mã này được chọn lại bình thường.',
   'Record discontinued': 'Đã ngừng sử dụng',
@@ -338,8 +346,7 @@ export default {
   'The image must be smaller than 5 MB': 'Ảnh phải nhỏ hơn 5 MB',
   'Cannot read this image': 'Không đọc được ảnh này',
   'The logo is still too large after resizing — choose a simpler image': 'Logo vẫn quá lớn sau khi thu nhỏ — hãy chọn ảnh đơn giản hơn',
-  'No connection to the clinic server — clinic details and shared settings cannot be saved now.':
-    'Mất kết nối máy chủ phòng khám — chưa lưu được thông tin phòng khám và cài đặt dùng chung.',
+  'No connection to the clinic server — clinic details and shared settings cannot be saved now.': 'Mất kết nối máy chủ phòng khám — chưa lưu được thông tin phòng khám và cài đặt dùng chung.',
   'Enter the clinic name — it is printed on every document.': 'Nhập tên phòng khám — tên này được in trên mọi giấy tờ.',
   'Invalid email address.': 'Email không hợp lệ.',
   'A tax code has 10 digits (or 10 digits + "-" + 3 digits for a branch).': 'Mã số thuế gồm 10 chữ số (chi nhánh: 10 chữ số + "-" + 3 chữ số).',
@@ -429,24 +436,29 @@ export default {
   'Stock alerts, case clusters, payments': 'Cảnh báo kho, cụm ca, thanh toán',
   Optional: 'Không bắt buộc',
   'Export CSV': 'Xuất CSV',
-  "Red-flag rules in use": "Luật cấp cứu đang áp dụng",
-  "Turn off now": "Tắt ngay",
-  "Read-only: the clinic server numbers documents when they are saved (e.g. invoices HD-20261017-0001) and issues queue numbers, so two computers never get the same number.": "Chỉ xem: server phòng khám tự đánh số chứng từ khi lưu (VD hoá đơn HD-20261017-0001) và cấp số thứ tự, nên hai máy không bao giờ trùng số.",
-  "Saved on this computer only — e.g. the front-desk PC prints receipts on an 80 mm thermal printer, the doctor’s PC prints prescriptions on A5.": "Chỉ lưu trên máy này — VD máy quầy in hoá đơn bằng máy in nhiệt 80 mm, máy bác sĩ in đơn khổ A5.",
-  "Patient call board (front desk)": "Bảng gọi bệnh nhân (quầy tiếp đón)",
-  "Show patient names": "Hiện họ tên bệnh nhân",
-  "Turn off if this screen faces the waiting room — only the number and room are shown.": "Tắt nếu màn hình quay ra phòng chờ — chỉ hiện số và phòng.",
-  "Next patients shown": "Số bệnh nhân kế tiếp hiển thị",
-  "Print a test page": "In trang thử",
-  "Sign-in lock": "Khoá đăng nhập",
-  "Fixed on the clinic server — shown for reference only. Administrators can unlock earlier in Staff accounts.": "Cố định trên server phòng khám — chỉ hiển thị để tham khảo. Quản trị viên có thể mở khoá sớm ở Tài khoản nhân viên.",
-  "5 wrong passwords within 15 minutes (20 from one computer) → the account is locked for 5 minutes.": "Sai mật khẩu 5 lần trong 15 phút (20 lần từ một máy) → tài khoản bị khoá 5 phút.",
-  "The server address is saved on this computer only — each clinic PC sets its own. Home › System status uses this same check.": "Địa chỉ server chỉ lưu trên máy này — mỗi máy của phòng khám tự đặt. Ô Trạng thái hệ thống ở Trang chủ dùng chung phép kiểm tra này.",
+  'Red-flag rules in use': 'Luật cấp cứu đang áp dụng',
+  'Turn off now': 'Tắt ngay',
+  'Read-only: the clinic server numbers documents when they are saved (e.g. invoices HD-20261017-0001) and issues queue numbers, so two computers never get the same number.':
+    'Chỉ xem: server phòng khám tự đánh số chứng từ khi lưu (VD hoá đơn HD-20261017-0001) và cấp số thứ tự, nên hai máy không bao giờ trùng số.',
+  'Saved on this computer only — e.g. the front-desk PC prints receipts on an 80 mm thermal printer, the doctor’s PC prints prescriptions on A5.':
+    'Chỉ lưu trên máy này — VD máy quầy in hoá đơn bằng máy in nhiệt 80 mm, máy bác sĩ in đơn khổ A5.',
+  'Patient call board (front desk)': 'Bảng gọi bệnh nhân (quầy tiếp đón)',
+  'Show patient names': 'Hiện họ tên bệnh nhân',
+  'Turn off if this screen faces the waiting room — only the number and room are shown.': 'Tắt nếu màn hình quay ra phòng chờ — chỉ hiện số và phòng.',
+  'Next patients shown': 'Số bệnh nhân kế tiếp hiển thị',
+  'Print a test page': 'In trang thử',
+  'Sign-in lock': 'Khoá đăng nhập',
+  'Fixed on the clinic server — shown for reference only. Administrators can unlock earlier in Staff accounts.':
+    'Cố định trên server phòng khám — chỉ hiển thị để tham khảo. Quản trị viên có thể mở khoá sớm ở Tài khoản nhân viên.',
+  '5 wrong passwords within 15 minutes (20 from one computer) → the account is locked for 5 minutes.': 'Sai mật khẩu 5 lần trong 15 phút (20 lần từ một máy) → tài khoản bị khoá 5 phút.',
+  'The server address is saved on this computer only — each clinic PC sets its own. Home › System status uses this same check.':
+    'Địa chỉ server chỉ lưu trên máy này — mỗi máy của phòng khám tự đặt. Ô Trạng thái hệ thống ở Trang chủ dùng chung phép kiểm tra này.',
   'Returned to stock': 'Hoàn kho',
   'Unlocks by itself at': 'Tự mở khoá lúc',
   'Enter a number': 'Nhập số',
   'Expiry safety buffer': 'Khoảng an toàn hạn dùng',
-  'When a prescription is confirmed, only batches that stay valid until today + the course length (or this many days, whichever is longer) are used.': 'Khi chốt đơn, chỉ dùng lô còn hạn tới hôm nay + số ngày dùng thuốc (hoặc số ngày này, lấy số lớn hơn).',
+  'When a prescription is confirmed, only batches that stay valid until today + the course length (or this many days, whichever is longer) are used.':
+    'Khi chốt đơn, chỉ dùng lô còn hạn tới hôm nay + số ngày dùng thuốc (hoặc số ngày này, lấy số lớn hơn).',
   'Enter 0–365 days.': 'Nhập 0–365 ngày.',
   // Cảnh báo cụm ca (tab Vận hành)
   'Case cluster alerts': 'Cảnh báo cụm ca',
@@ -456,8 +468,7 @@ export default {
   'Physicians and administrators see a warning on their dashboard when a diagnosis or confirmed symptom clusters in this many recent days.':
     'Bác sĩ và quản trị viên thấy cảnh báo trên trang tổng quan khi một chẩn đoán hoặc triệu chứng đã xác nhận tăng đột biến trong số ngày gần nhất này.',
   'Fewer cases than this never raise an alert.': 'Ít ca hơn số này thì không cảnh báo.',
-  'The count must be at least this many times the average of the previous periods of the same length.':
-    'Số ca phải gấp ít nhất bấy nhiêu lần trung bình các kỳ trước có cùng độ dài.',
+  'The count must be at least this many times the average of the previous periods of the same length.': 'Số ca phải gấp ít nhất bấy nhiêu lần trung bình các kỳ trước có cùng độ dài.',
   'Enter 1–30 days.': 'Nhập 1–30 ngày.',
   'Enter a whole number from 2 to 1000.': 'Nhập số nguyên từ 2 đến 1000.',
   'Enter a number from 1 to 10.': 'Nhập số từ 1 đến 10.',
@@ -536,13 +547,11 @@ export default {
   'Condition (when this rule applies)': 'Điều kiện (khi nào luật áp dụng)',
   'Preview:': 'Xem trước:',
   'No active source yet — add one in the Sources tab first.': 'Chưa có nguồn đang dùng — thêm nguồn ở tab Nguồn trước.',
-  'Saved as a draft in the open release. It is only used after a doctor approves the release.':
-    'Lưu thành bản nháp trong bản phát hành đang mở. Chỉ được dùng sau khi bác sĩ duyệt bản phát hành.',
+  'Saved as a draft in the open release. It is only used after a doctor approves the release.': 'Lưu thành bản nháp trong bản phát hành đang mở. Chỉ được dùng sau khi bác sĩ duyệt bản phát hành.',
   'In use + drafts': 'Đang dùng + bản nháp',
   'Drafts / awaiting approval': 'Bản nháp / chờ duyệt',
   'Retired only': 'Chỉ mục đã ngừng',
-  'The open release is waiting for a doctor — changes are locked until it is approved or rejected.':
-    'Bản phát hành đang chờ bác sĩ duyệt — không sửa được cho tới khi được duyệt hoặc bị từ chối.',
+  'The open release is waiting for a doctor — changes are locked until it is approved or rejected.': 'Bản phát hành đang chờ bác sĩ duyệt — không sửa được cho tới khi được duyệt hoặc bị từ chối.',
   'To change the knowledge base, open a release first.': 'Muốn sửa kho tri thức, hãy mở một bản phát hành trước.',
   'Open a release': 'Mở bản phát hành',
   'Search by code or name…': 'Tìm theo mã hoặc tên…',
@@ -645,36 +654,41 @@ export default {
   'Changed at': 'Thời điểm đổi',
   'Old price': 'Giá cũ',
   'New price': 'Giá mới',
-  'Invoices and lab orders store the price at the time they are made, so changing the price here does not change old documents.': 'Hoá đơn và phiếu chỉ định lưu giá tại thời điểm lập, nên đổi giá ở đây không làm thay đổi chứng từ cũ.',
+  'Invoices and lab orders store the price at the time they are made, so changing the price here does not change old documents.':
+    'Hoá đơn và phiếu chỉ định lưu giá tại thời điểm lập, nên đổi giá ở đây không làm thay đổi chứng từ cũ.',
   'The code cannot be changed after it is created.': 'Không đổi được mã sau khi đã tạo.',
   // Quản trị — màn chưa có dữ liệu server
   'No activity recorded yet.': 'Chưa có hoạt động nào.',
   'Administrative & medical catalogs shared across the system — click a row to open it': 'Danh mục hành chính & y tế dùng chung toàn hệ thống — bấm vào dòng để mở',
   '/ Drugs & supplies': '/ Danh mục thuốc & vật tư',
   'Master data shared by prescribing and invoices. Stock levels are in Inventory › Stock & expiry.': 'Dữ liệu gốc dùng chung cho kê đơn và hoá đơn. Số lượng tồn xem ở Kho › Tồn kho & hạn dùng.',
-  'Stock is issued on a FEFO basis (first expired, first out). Expired batches are excluded from “On hand” and can no longer be prescribed or sold. Suggested reorder = threshold + 30 days of consumption − usable stock.': 'Xuất kho theo FEFO (hết hạn trước, xuất trước). Lô đã hết hạn không tính vào “Tồn kho” và không được kê hay bán nữa. Gợi ý đặt thêm = ngưỡng + lượng dùng 30 ngày − tồn dùng được.',
-  'Stock by batch, expiry dates and every stock movement. Drug master data lives in Catalog management › Drugs & supplies.': 'Tồn theo lô, hạn dùng và mọi lần nhập xuất. Thông tin gốc của thuốc nằm ở Quản lý danh mục › Thuốc & vật tư.',
-  'Settings sections': "Các mục cài đặt",
-  'Open →': "Mở →",
+  'Stock is issued on a FEFO basis (first expired, first out). Expired batches are excluded from “On hand” and can no longer be prescribed or sold. Suggested reorder = threshold + 30 days of consumption − usable stock.':
+    'Xuất kho theo FEFO (hết hạn trước, xuất trước). Lô đã hết hạn không tính vào “Tồn kho” và không được kê hay bán nữa. Gợi ý đặt thêm = ngưỡng + lượng dùng 30 ngày − tồn dùng được.',
+  'Stock by batch, expiry dates and every stock movement. Drug master data lives in Catalog management › Drugs & supplies.':
+    'Tồn theo lô, hạn dùng và mọi lần nhập xuất. Thông tin gốc của thuốc nằm ở Quản lý danh mục › Thuốc & vật tư.',
+  'Settings sections': 'Các mục cài đặt',
+  'Open →': 'Mở →',
   // Tên ngắn, từ đồng nghĩa, dấu hiệu khi khám, phạm vi trọng tâm (0.2.5)
   'Short name (optional)': 'Tên ngắn (không bắt buộc)',
   'Shown in check-in and consultation lists; empty = the full name.': 'Hiện ở danh sách tiếp đón và khám bệnh; để trống thì dùng tên đầy đủ.',
   'How it is found': 'Cách phát hiện',
-  '“Found on examination” is hidden at check-in, only the doctor records it, and it cannot be used in rules.': '“Dấu hiệu khi khám” không hiện ở màn tiếp đón, chỉ bác sĩ ghi, và không dùng được trong luật.',
+  '“Found on examination” is hidden at check-in, only the doctor records it, and it cannot be used in rules.':
+    '“Dấu hiệu khi khám” không hiện ở màn tiếp đón, chỉ bác sĩ ghi, và không dùng được trong luật.',
   'Synonyms (optional, one per line)': 'Từ đồng nghĩa (không bắt buộc, mỗi dòng một từ)',
-  'Words patients use for this symptom; helps reading the patient’s description. No two symptoms may share a synonym.': 'Cách bệnh nhân hay gọi triệu chứng này, giúp đọc lời kể chính xác hơn. Hai triệu chứng không được trùng từ đồng nghĩa.',
+  'Words patients use for this symptom; helps reading the patient’s description. No two symptoms may share a synonym.':
+    'Cách bệnh nhân hay gọi triệu chứng này, giúp đọc lời kể chính xác hơn. Hai triệu chứng không được trùng từ đồng nghĩa.',
   'Duplicate synonym': 'Từ đồng nghĩa bị trùng',
   'Short name is at most 30 characters': 'Tên ngắn tối đa 30 ký tự',
   'At most 15 synonyms': 'Tối đa 15 từ đồng nghĩa',
   'Each synonym is at most 60 characters': 'Mỗi từ đồng nghĩa tối đa 60 ký tự',
-  'Both': 'Cả hai',
+  Both: 'Cả hai',
   'Reported by patient': 'Bệnh nhân kể',
   'Found on examination': 'Dấu hiệu khi khám',
-  'synonyms': 'từ đồng nghĩa',
+  synonyms: 'từ đồng nghĩa',
   'e.g. Fever': 'VD: Sốt',
   'all rooms, since opening': 'tất cả phòng, từ đầu ngày',
   'checked in or waiting at the desk': 'đã check-in hoặc đang chờ ở quầy',
   'prescribed, not paid yet': 'đã kê đơn, chưa thanh toán',
   'referred today': 'ca chuyển tuyến hôm nay',
-  'No referrals today': 'Hôm nay chưa có ca chuyển tuyến',
+  'No referrals today': 'Hôm nay chưa có ca chuyển tuyến'
 }

@@ -148,11 +148,7 @@ export default function ConsultForm({ visit, user, onDone, onNext, onVisitSaved 
           onRemove={setDeleteTarget}
         />
 
-        {tried && problem && (
-          <p className="small text-warning m-0 mt-12">
-            {translate(problem)}
-          </p>
-        )}
+        {tried && problem && <p className="small text-warning m-0 mt-12">{translate(problem)}</p>}
       </div>
 
       <ConsultActionBar

@@ -204,7 +204,19 @@ export default function PrescriptionsLive({ initialDoctorId = '', initialDoctorN
                 {!list.length && (
                   <tr>
                     <td colSpan="7">
-                      <EmptyState icon="clipboard" title={error ? translate('Failed to load data') : !loaded ? translate('Loading…') : all.length ? translate('No prescriptions match the filters.') : translate('No prescriptions in this period.')} text="Try another period or clear the filters." />
+                      <EmptyState
+                        icon="clipboard"
+                        title={
+                          error
+                            ? translate('Failed to load data')
+                            : !loaded
+                              ? translate('Loading…')
+                              : all.length
+                                ? translate('No prescriptions match the filters.')
+                                : translate('No prescriptions in this period.')
+                        }
+                        text="Try another period or clear the filters."
+                      />
                     </td>
                   </tr>
                 )}

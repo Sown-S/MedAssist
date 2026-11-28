@@ -51,8 +51,22 @@ export default function DoctorHome({ go }) {
       hint: ready[0] ? translate('Next') + ': ' + no(ready[0].ticket) + ' — ' + ready[0].name : waiting.length ? translate('Nobody checked in yet') : translate('No one is waiting.'),
       run: () => setWaitOpen('')
     },
-    { tone: 'b', icon: 'door-open', title: 'In my room', value: when(queueLoaded, mine.length, loadFailed), hint: mine[0] ? mine[0].name : translate('No patient in your room'), run: () => go('consult', mine[0]?.id) },
-    { tone: 'a', icon: 'flask-conical', title: 'Lab tests', value: when(queueLoaded, labs.length, loadFailed), hint: `${labs.length} ${translate('patients out for lab tests')}`, run: () => setLabOpen(true) },
+    {
+      tone: 'b',
+      icon: 'door-open',
+      title: 'In my room',
+      value: when(queueLoaded, mine.length, loadFailed),
+      hint: mine[0] ? mine[0].name : translate('No patient in your room'),
+      run: () => go('consult', mine[0]?.id)
+    },
+    {
+      tone: 'a',
+      icon: 'flask-conical',
+      title: 'Lab tests',
+      value: when(queueLoaded, labs.length, loadFailed),
+      hint: `${labs.length} ${translate('patients out for lab tests')}`,
+      run: () => setLabOpen(true)
+    },
     {
       tone: 'v',
       icon: 'file-text',

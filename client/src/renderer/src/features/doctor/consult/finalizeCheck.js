@@ -21,11 +21,7 @@ export function finalizeCheck(visit, d) {
 
 // Bệnh sử / khám / hướng xử trí gộp thành ghi chú lâm sàng gửi kèm chẩn đoán (server giới hạn 4000 ký tự).
 export const clinicalNotes = (d) =>
-  [
-    d.hpi.trim() && 'Bệnh sử: ' + d.hpi.trim(),
-    typeof d.exam === 'string' && d.exam.trim() && 'Khám: ' + d.exam.trim(),
-    typeof d.plan === 'string' && d.plan.trim() && 'Hướng xử trí: ' + d.plan.trim()
-  ]
+  [d.hpi.trim() && 'Bệnh sử: ' + d.hpi.trim(), typeof d.exam === 'string' && d.exam.trim() && 'Khám: ' + d.exam.trim(), typeof d.plan === 'string' && d.plan.trim() && 'Hướng xử trí: ' + d.plan.trim()]
     .filter(Boolean)
     .join('\n')
     .slice(0, 4000)

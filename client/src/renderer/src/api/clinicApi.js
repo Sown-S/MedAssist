@@ -7,7 +7,9 @@ import { VITAL_KEYS } from '../domain/vitals'
 const V1 = '/api/v1'
 
 export const isoDob = (dmy) => {
-  const m = String(dmy ?? '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/)
+  const m = String(dmy ?? '')
+    .trim()
+    .match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/)
   return m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : null
 }
 export const dmyDob = (iso) => {
@@ -96,8 +98,7 @@ export async function createPatient(f, { confirmDuplicate = false } = {}) {
   try {
     return { ok: true, patient: toPatient(await apiPost(`${V1}/patients`, body)) }
   } catch (e) {
-    if (e instanceof ApiError && e.code === 'POSSIBLE_DUPLICATE')
-      return { ok: false, duplicates: e.details.map(toPatientSummary) }
+    if (e instanceof ApiError && e.code === 'POSSIBLE_DUPLICATE') return { ok: false, duplicates: e.details.map(toPatientSummary) }
     if (e instanceof ApiError && e.code === 'DUPLICATE_ID_NUMBER') {
       const owner = await getPatient(e.details[0].patient_id)
       return { ok: false, duplicates: [owner], idTaken: true }
@@ -128,7 +129,13 @@ export async function updatePatient(id, f) {
 }
 
 // Lý do khám (bắt buộc) = câu đầu của lời kể; lời kể đầy đủ dùng cho AI trích xuất triệu chứng.
-export const chiefComplaintOf = (text) => (String(text ?? '').trim().split(/[.\n]/)[0].trim() || 'Khám bệnh').slice(0, 2000)
+export const chiefComplaintOf = (text) =>
+  (
+    String(text ?? '')
+      .trim()
+      .split(/[.\n]/)[0]
+      .trim() || 'Khám bệnh'
+  ).slice(0, 2000)
 
 // pregnancy: 'yes' | 'no' | '' — ghi vào lượt khám này (mỗi lượt hỏi lại, không lấy từ lần trước).
 export async function createVisit(patientId, { text, vitals, pregnancy = '' }) {
@@ -159,11 +166,7 @@ export const releaseVisit = (visitId) => apiRequest(`${V1}/visits/${visitId}/rel
 
 // Hàng đợi chỉ có thông tin tóm tắt; phiếu khám cần thêm sinh hiệu, lời kể, triệu chứng đã xác nhận và hồ sơ.
 export async function getVisitDetail(visitId, patientId) {
-  const [v, symptoms, p] = await Promise.all([
-    apiGet(`${V1}/visits/${visitId}`),
-    getVisitSymptoms(visitId),
-    getPatient(patientId)
-  ])
+  const [v, symptoms, p] = await Promise.all([apiGet(`${V1}/visits/${visitId}`), getVisitSymptoms(visitId), getPatient(patientId)])
   return toVisitDetail(v, symptoms, p)
 }
 // Gộp lượt khám (GET /visits/{id}), triệu chứng đã chuẩn hoá và hồ sơ đã qua toPatient — tách riêng để test hợp đồng.

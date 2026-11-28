@@ -91,7 +91,10 @@ describe('Thu tiền (billingApi)', () => {
       created_at: '2026-11-01T08:00:00+07:00',
       paid_at: '2026-11-01T08:05:00+07:00',
       total_amount: '180000.00',
-      items: [{ item_name: 'Khám bệnh', quantity: 1, subtotal: '80000.00' }, { item_name: 'Paracetamol 500mg', quantity: 10, subtotal: '100000.00' }]
+      items: [
+        { item_name: 'Khám bệnh', quantity: 1, subtotal: '80000.00' },
+        { item_name: 'Paracetamol 500mg', quantity: 10, subtotal: '100000.00' }
+      ]
     }
     const r = receiptOf(inv, { name: 'B', ticket: 7, byName: 'Lễ tân' })
     expect(r).toMatchObject({ id: 'HD-1', method: 'transfer', total: 180000 })
@@ -130,7 +133,17 @@ describe('Phiếu chỉ định từ server (toLabOrder)', () => {
 })
 
 describe('Lượt trong hàng chờ (toQueueVisit)', () => {
-  const base = { visit_id: 'v1', queue_number: 1, patient_id: 'p1', status: 'Finished', triage_priority: 'Routine', is_red_flag: false, visit_date: '2026-11-02T01:00:00Z', checked_in_at: '2026-11-02T01:05:00Z', exam_started_at: '2026-11-02T01:30:00Z' }
+  const base = {
+    visit_id: 'v1',
+    queue_number: 1,
+    patient_id: 'p1',
+    status: 'Finished',
+    triage_priority: 'Routine',
+    is_red_flag: false,
+    visit_date: '2026-11-02T01:00:00Z',
+    checked_in_at: '2026-11-02T01:05:00Z',
+    exam_started_at: '2026-11-02T01:30:00Z'
+  }
 
   it('lượt đã kết thúc: giờ trạng thái lấy finished_at, kèm outcome và người chuyển tuyến', () => {
     const v = toQueueVisit({ ...base, finished_at: '2026-11-02T02:00:00Z', outcome: 'Referred', referred_by_role: 'Nurse' })
@@ -138,7 +151,14 @@ describe('Lượt trong hàng chờ (toQueueVisit)', () => {
   })
 
   it('lượt còn mở: không có finished_at → giờ bắt đầu khám, outcome rỗng', () => {
-    expect(toQueueVisit({ ...base, status: 'Examining', is_red_flag: true })).toMatchObject({ statusAt: '2026-11-02T01:30:00Z', finishedAt: null, outcome: null, referredByRole: null, redFlag: true, triage: 'emergency' })
+    expect(toQueueVisit({ ...base, status: 'Examining', is_red_flag: true })).toMatchObject({
+      statusAt: '2026-11-02T01:30:00Z',
+      finishedAt: null,
+      outcome: null,
+      referredByRole: null,
+      redFlag: true,
+      triage: 'emergency'
+    })
   })
 
   it('intake_saved = false → lượt đang tiếp đón; server cũ không gửi trường này → coi như đã lưu', () => {

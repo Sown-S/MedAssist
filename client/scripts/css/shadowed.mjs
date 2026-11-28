@@ -15,7 +15,11 @@ const ctx = (node) => {
   for (let p = node.parent; p && p.type !== 'root'; p = p.parent) if (p.type === 'atrule') out.unshift(`@${p.name} ${p.params}`)
   return out.join(' ')
 }
-const norm = (sel) => sel.replace(/\s+/g, ' ').replace(/\s*([>+~,])\s*/g, '$1').trim()
+const norm = (sel) =>
+  sel
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([>+~,])\s*/g, '$1')
+    .trim()
 
 export function scan({ remove = false } = {}) {
   const roots = order.map((f) => ({ f, root: postcss.parse(readFileSync(f, 'utf8'), { from: f }) }))

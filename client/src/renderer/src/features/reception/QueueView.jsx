@@ -19,7 +19,12 @@ import Badge from '../../components/Badge'
 // Số phút chờ bắt đầu thành vàng / đỏ, theo từng chặng.
 const WAIT_LIMITS = { Waiting: [30, 60], CheckedIn: [15, 30], Examining: [30, 45], labs: [30, 60], Prescribed: [10, 20] }
 // Ca cờ đỏ theo kết quả lượt khám (outcome của liveRedFlags): [lớp badge, nhãn].
-const FLAG_BADGE = { referred: ['b-danger', 'Transferred — doctors alerted'], seen: ['b-success', 'Seen at the clinic'], queued: ['b-warning', 'Top of the queue (Emergency)'], left: ['b-warning', 'Left'] }
+const FLAG_BADGE = {
+  referred: ['b-danger', 'Transferred — doctors alerted'],
+  seen: ['b-success', 'Seen at the clinic'],
+  queued: ['b-warning', 'Top of the queue (Emergency)'],
+  left: ['b-warning', 'Left']
+}
 
 export default function QueueView({ readOnly, onPay }) {
   const { visits, redFlags } = useQueue()

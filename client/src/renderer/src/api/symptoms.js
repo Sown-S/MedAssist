@@ -63,7 +63,10 @@ export const isExamCode = (code) => isExamSign(symptomOf(code))
 export const fitsSex = (item, gender) => !gender || gender === 'Other' || !item?.sex || item.sex === 'Any' || item.sex === gender
 
 export function useSymptomCatalog() {
-  const s = useSyncExternalStore((fn) => (listeners.add(fn), () => listeners.delete(fn)), () => snapshot)
+  const s = useSyncExternalStore(
+    (fn) => (listeners.add(fn), () => listeners.delete(fn)),
+    () => snapshot
+  )
   useEffect(() => {
     if (s.status === 'idle') loadSymptomCatalog()
   }, [s.status])
@@ -101,7 +104,10 @@ export function groupSymptoms(list) {
 // (KB-2026.10 có “… hoặc …” trong phần lớn tên, nên gõ “ho” từng khớp gần hết danh mục).
 // Thứ tự: tên mở đầu đúng các từ đã gõ → tên có đủ các từ nguyên vẹn → còn lại (từ cuối có thể đang gõ dở).
 const CONNECTORS = new Set(['hoac'])
-const wordsOf = (label) => fold(label).split(/[^a-z0-9]+/).filter((w) => w && !CONNECTORS.has(w))
+const wordsOf = (label) =>
+  fold(label)
+    .split(/[^a-z0-9]+/)
+    .filter((w) => w && !CONNECTORS.has(w))
 // Xét tên đầy đủ, tên ngắn và từ đồng nghĩa, lấy hạng tốt nhất. Cùng hạng thì khớp theo tên đứng trước khớp theo
 // từ đồng nghĩa (hạng + 0.5).
 function rankIn(label, q) {
@@ -110,7 +116,9 @@ function rankIn(label, q) {
   return q.every((w, j) => words[j] === w) ? 0 : q.every((w) => words.includes(w)) ? 1 : 2
 }
 export function searchSymptoms(list, query) {
-  const q = fold(query).split(/[^a-z0-9]+/).filter(Boolean)
+  const q = fold(query)
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean)
   if (!q.length) return []
   const hits = []
   list.forEach((s, i) => {

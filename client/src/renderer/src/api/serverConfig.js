@@ -14,14 +14,18 @@ export async function loadServerConfig() {
   try {
     const cfg = desktop ? await window.api.config.get() : JSON.parse(localStorage.getItem('medassist_server') ?? '{}')
     if (cfg?.serverUrl) baseUrl = cfg.serverUrl
-  } catch {/* giữ địa chỉ mặc định */}
+  } catch {
+    /* giữ địa chỉ mặc định */
+  }
 }
 
 export const getBaseUrl = () => baseUrl
 export const subscribeBaseUrl = (fn) => (listeners.add(fn), () => listeners.delete(fn))
 
 export function normalizeUrl(input) {
-  const s = String(input ?? '').trim().replace(/\/+$/, '')
+  const s = String(input ?? '')
+    .trim()
+    .replace(/\/+$/, '')
   try {
     const u = new URL(/^https?:\/\//i.test(s) ? s : 'https://' + s)
     if (!['http:', 'https:'].includes(u.protocol) || !u.hostname) return null

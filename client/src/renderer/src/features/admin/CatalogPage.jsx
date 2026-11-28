@@ -99,7 +99,7 @@ export default function CatalogPage({ onNavigate }) {
                 results.map((r, i) => (
                   <div
                     key={i}
-                    className={('r clickable' + (r.active ? '' : ' dim')) + ' pointer'}
+                    className={'r clickable' + (r.active ? '' : ' dim') + ' pointer'}
                     onClick={() => onNavigate(r.page, r.page.startsWith('cat-') ? { q: r.code, openId: r.id } : { q: r.name })}
                   >
                     <span className="tag">{info(r.key).title}</span>
@@ -141,9 +141,7 @@ export default function CatalogPage({ onNavigate }) {
                               </div>
                               <div className="minw-0">
                                 <b>{x.title}</b>
-                                <span className="clip d-block maxw-420">
-                                  {x.desc}
-                                </span>
+                                <span className="clip d-block maxw-420">{x.desc}</span>
                               </div>
                             </div>
                           </td>

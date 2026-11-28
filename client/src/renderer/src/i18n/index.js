@@ -32,7 +32,9 @@ export function setLang(next) {
   store.lang = next
   try {
     localStorage.setItem(KEY, next)
-  } catch {/* không lưu được thì chỉ áp dụng cho phiên này */}
+  } catch {
+    /* không lưu được thì chỉ áp dụng cho phiên này */
+  }
   document.documentElement.lang = next
   store.listeners.forEach((fn) => fn())
 }
@@ -52,7 +54,7 @@ export function translate(s) {
   let out = VI[core]
   if (out === undefined) {
     const hit = PATTERNS.find(([re]) => re.test(core))
-    if (!hit) return reportMissing(core), s
+    if (!hit) return (reportMissing(core), s)
     out = core.replace(hit[0], hit[1])
   }
   return lead + out + tail

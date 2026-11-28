@@ -177,7 +177,11 @@ export default function Reception() {
         )}
 
         <OfflineBanner className="mt-0 mb-14">
-          <span>{translate('You can still look up patients and view the queue as last loaded. Registering, check-in and payments are locked until the connection returns, so nothing is saved twice or lost.')}</span>
+          <span>
+            {translate(
+              'You can still look up patients and view the queue as last loaded. Registering, check-in and payments are locked until the connection returns, so nothing is saved twice or lost.'
+            )}
+          </span>
         </OfflineBanner>
         {simulateOffline && online && (
           <div className="banner w mt-0 mb-14">

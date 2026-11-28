@@ -50,7 +50,10 @@ export const PATTERNS = [
     /^Catalog (added|updated|discontinued|re-activated|imported) — (.+?): (.+)$/,
     (_, verb, title, rest) =>
       ({ added: 'Thêm vào', updated: 'Cập nhật', discontinued: 'Ngừng sử dụng trong', 're-activated': 'Dùng lại trong', imported: 'Nhập file vào' })[verb] +
-      ' danh mục ' + (VI[title] ?? title).replace(/^Danh mục /, '') + ': ' + rest
+      ' danh mục ' +
+      (VI[title] ?? title).replace(/^Danh mục /, '') +
+      ': ' +
+      rest
   ],
   [/^(\d+) drugs without ATC code$/, '$1 thuốc chưa có mã ATC'],
   // Kho (cảnh báo dashboard, tủ thuốc)
@@ -88,5 +91,5 @@ export const PATTERNS = [
   [/^Symptom (.+): (\d+) cases in (\d+) days \(previous periods averaged (.+)\)$/, 'Triệu chứng $1: $2 ca trong $3 ngày (trung bình các kỳ trước $4)'],
   // Phiên bản (VersionBanners)
   [/^Trying again in (\d+) s$/, 'Thử lại sau $1 giây'],
-  [/^MedAssist (.+) is available$/, 'Đã có MedAssist $1'],
+  [/^MedAssist (.+) is available$/, 'Đã có MedAssist $1']
 ]

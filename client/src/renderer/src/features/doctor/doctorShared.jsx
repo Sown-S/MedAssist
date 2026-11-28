@@ -11,7 +11,6 @@ import { deleteDraft } from '../../stores/draftStore'
 import { vitalsText } from '../../domain/vitals'
 import { dmy, hhmm } from '../../lib/format'
 
-
 const no = (t) => String(t).padStart(3, '0')
 
 // Bị chặn vì còn người đang khám → hỏi lại: quay về người đó, hoặc (chỉ ca ưu tiên) vẫn mời và ghi nhật ký.
@@ -174,9 +173,7 @@ export function PatientBrief({ v, past }) {
           {last.rx?.length > 0 && <small>{last.rx.map((x) => `${x.name} × ${x.qty}`).join(', ')}</small>}
         </div>
       ) : (
-        <p className="muted small m-0 mt-8">
-          First visit — no earlier records in the system.
-        </p>
+        <p className="muted small m-0 mt-8">First visit — no earlier records in the system.</p>
       )}
     </div>
   )
@@ -284,9 +281,7 @@ export function LeaveVisitModal({ visit, onClose, onDone }) {
           </div>
         </div>
         <div className="field">
-          <label>
-            Note {reason === 'other' && <span className="req">*</span>}
-          </label>
+          <label>Note {reason === 'other' && <span className="req">*</span>}</label>
           <input className="input" type="text" value={note} onChange={(e) => setNote(e.target.value)} placeholder="e.g. Called twice, no answer; advised to come back if the fever persists" />
         </div>
       </div>

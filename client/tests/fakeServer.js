@@ -7,18 +7,143 @@ const today = new Date().toISOString()
 const day = today.slice(0, 10)
 
 const QUEUE = [
-  { visit_id: 'v-exam', queue_number: 1, patient_id: 'p1', patient_name: 'Nguyễn Văn An', gender: 'Male', date_of_birth: '1990-05-01', chief_complaint: 'Ho, sốt', status: 'Examining', triage_priority: 'Routine', is_red_flag: false, ai_status: 'Ready', visit_date: today, checked_in_at: today, exam_started_at: today, physician_id: DOC_A.id, physician_name: DOC_A.name, room_name: DOC_A.room },
-  { visit_id: 'v-wait', queue_number: 2, patient_id: 'p2', patient_name: 'Trần Thị Bình', gender: 'Female', date_of_birth: '1985-02-10', chief_complaint: 'Đau họng', status: 'Waiting', triage_priority: 'Routine', is_red_flag: false, ai_status: 'Ready', visit_date: today, checked_in_at: null, exam_started_at: null, physician_id: null, physician_name: null, intake_saved: true },
+  {
+    visit_id: 'v-exam',
+    queue_number: 1,
+    patient_id: 'p1',
+    patient_name: 'Nguyễn Văn An',
+    gender: 'Male',
+    date_of_birth: '1990-05-01',
+    chief_complaint: 'Ho, sốt',
+    status: 'Examining',
+    triage_priority: 'Routine',
+    is_red_flag: false,
+    ai_status: 'Ready',
+    visit_date: today,
+    checked_in_at: today,
+    exam_started_at: today,
+    physician_id: DOC_A.id,
+    physician_name: DOC_A.name,
+    room_name: DOC_A.room
+  },
+  {
+    visit_id: 'v-wait',
+    queue_number: 2,
+    patient_id: 'p2',
+    patient_name: 'Trần Thị Bình',
+    gender: 'Female',
+    date_of_birth: '1985-02-10',
+    chief_complaint: 'Đau họng',
+    status: 'Waiting',
+    triage_priority: 'Routine',
+    is_red_flag: false,
+    ai_status: 'Ready',
+    visit_date: today,
+    checked_in_at: null,
+    exam_started_at: null,
+    physician_id: null,
+    physician_name: null,
+    intake_saved: true
+  },
   // Lễ tân khác đang tiếp đón (chưa Lưu & cấp số): chưa vào hàng chờ.
-  { visit_id: 'v-intake', queue_number: 3, patient_id: 'p3', patient_name: 'Phạm Văn Dũng', gender: 'Male', date_of_birth: '1970-01-01', chief_complaint: 'Đau lưng', status: 'Waiting', triage_priority: 'Routine', is_red_flag: false, ai_status: 'Pending', visit_date: today, checked_in_at: null, exam_started_at: null, physician_id: null, physician_name: null, intake_saved: false },
+  {
+    visit_id: 'v-intake',
+    queue_number: 3,
+    patient_id: 'p3',
+    patient_name: 'Phạm Văn Dũng',
+    gender: 'Male',
+    date_of_birth: '1970-01-01',
+    chief_complaint: 'Đau lưng',
+    status: 'Waiting',
+    triage_priority: 'Routine',
+    is_red_flag: false,
+    ai_status: 'Pending',
+    visit_date: today,
+    checked_in_at: null,
+    exam_started_at: null,
+    physician_id: null,
+    physician_name: null,
+    intake_saved: false
+  },
   // Bác sĩ B chỉ định xét nghiệm, bệnh nhân đang đi làm (vẫn Examining, lab_out_at có giá trị).
-  { visit_id: 'v-lab', queue_number: 4, patient_id: 'p4', patient_name: 'Hoàng Thị Em', gender: 'Female', date_of_birth: '1995-04-04', chief_complaint: 'Sốt', status: 'Examining', triage_priority: 'Routine', is_red_flag: false, ai_status: 'Ready', visit_date: today, checked_in_at: today, exam_started_at: today, lab_out_at: today, physician_id: DOC_B.id, physician_name: DOC_B.name, room_name: DOC_B.room, intake_saved: true },
+  {
+    visit_id: 'v-lab',
+    queue_number: 4,
+    patient_id: 'p4',
+    patient_name: 'Hoàng Thị Em',
+    gender: 'Female',
+    date_of_birth: '1995-04-04',
+    chief_complaint: 'Sốt',
+    status: 'Examining',
+    triage_priority: 'Routine',
+    is_red_flag: false,
+    ai_status: 'Ready',
+    visit_date: today,
+    checked_in_at: today,
+    exam_started_at: today,
+    lab_out_at: today,
+    physician_id: DOC_B.id,
+    physician_name: DOC_B.name,
+    room_name: DOC_B.room,
+    intake_saved: true
+  },
   // include_closed=true: lượt hôm nay đã kết thúc.
-  { visit_id: 'v-paid-wait', queue_number: 5, patient_id: 'p5', patient_name: 'Lê Văn Cường', gender: 'Male', date_of_birth: '1970-01-01', chief_complaint: 'Sốt', status: 'Prescribed', triage_priority: 'Routine', is_red_flag: false, ai_status: 'Ready', visit_date: today, checked_in_at: today, exam_started_at: today, physician_id: DOC_B.id, physician_name: DOC_B.name, room_name: DOC_B.room },
-  { visit_id: 'v-referred', queue_number: 6, patient_id: 'p6', patient_name: 'Phạm Thị Dung', gender: 'Female', date_of_birth: '1960-03-03', chief_complaint: 'Khó thở nặng', status: 'Finished', triage_priority: null, is_red_flag: false, ai_status: null, visit_date: today, checked_in_at: null, exam_started_at: null, finished_at: today, outcome: 'Referred', referred_by_role: 'Nurse', physician_id: null, physician_name: null }
+  {
+    visit_id: 'v-paid-wait',
+    queue_number: 5,
+    patient_id: 'p5',
+    patient_name: 'Lê Văn Cường',
+    gender: 'Male',
+    date_of_birth: '1970-01-01',
+    chief_complaint: 'Sốt',
+    status: 'Prescribed',
+    triage_priority: 'Routine',
+    is_red_flag: false,
+    ai_status: 'Ready',
+    visit_date: today,
+    checked_in_at: today,
+    exam_started_at: today,
+    physician_id: DOC_B.id,
+    physician_name: DOC_B.name,
+    room_name: DOC_B.room
+  },
+  {
+    visit_id: 'v-referred',
+    queue_number: 6,
+    patient_id: 'p6',
+    patient_name: 'Phạm Thị Dung',
+    gender: 'Female',
+    date_of_birth: '1960-03-03',
+    chief_complaint: 'Khó thở nặng',
+    status: 'Finished',
+    triage_priority: null,
+    is_red_flag: false,
+    ai_status: null,
+    visit_date: today,
+    checked_in_at: null,
+    exam_started_at: null,
+    finished_at: today,
+    outcome: 'Referred',
+    referred_by_role: 'Nurse',
+    physician_id: null,
+    physician_name: null
+  }
 ]
 
-const PATIENT = (id) => ({ patient_id: id, patient_code: 'BN000001', full_name: QUEUE.find((q) => q.patient_id === id)?.patient_name ?? 'Bệnh nhân', date_of_birth: '1990-05-01', gender: 'Male', phone: '0901234567', id_number: null, address: null, medical_history: null, allergy_notes: null, created_at: today, updated_at: today })
+const PATIENT = (id) => ({
+  patient_id: id,
+  patient_code: 'BN000001',
+  full_name: QUEUE.find((q) => q.patient_id === id)?.patient_name ?? 'Bệnh nhân',
+  date_of_birth: '1990-05-01',
+  gender: 'Male',
+  phone: '0901234567',
+  id_number: null,
+  address: null,
+  medical_history: null,
+  allergy_notes: null,
+  created_at: today,
+  updated_at: today
+})
 
 const zero = { total: 0, full: 0, rule_only: 0, failed: 0, skipped: 0, pending: 0, avg_latency_ms: null }
 const SUMMARY = {
@@ -31,7 +156,22 @@ const SUMMARY = {
 
 // Đơn của bác sĩ B (phòng đang trống) còn chờ thanh toán, chưa cấp thuốc → thu hồi được.
 const PRESCRIPTIONS = [
-  { prescription_id: 'rx1', visit_id: 'v-paid-wait', visit_date: today, queue_number: 5, patient_code: 'BN000005', patient_name: 'Lê Văn Cường', physician_id: DOC_B.id, physician_name: DOC_B.name, status: 'Confirmed', confirmed_at: today, items: [{ drug_name: 'Paracetamol 500mg', unit: 'viên', quantity: 10, dosage: '1 viên', frequency: '3 lần/ngày', duration_days: 3, dispense_status: 'Pending' }], drug_total: '20000', invoice_status: 'Pending', invoice_total: '120000' }
+  {
+    prescription_id: 'rx1',
+    visit_id: 'v-paid-wait',
+    visit_date: today,
+    queue_number: 5,
+    patient_code: 'BN000005',
+    patient_name: 'Lê Văn Cường',
+    physician_id: DOC_B.id,
+    physician_name: DOC_B.name,
+    status: 'Confirmed',
+    confirmed_at: today,
+    items: [{ drug_name: 'Paracetamol 500mg', unit: 'viên', quantity: 10, dosage: '1 viên', frequency: '3 lần/ngày', duration_days: 3, dispense_status: 'Pending' }],
+    drug_total: '20000',
+    invoice_status: 'Pending',
+    invoice_total: '120000'
+  }
 ]
 
 // Danh mục thuốc như server: tên thương mại khác tên hoạt chất (đơn mẫu phải tra theo hoạt chất + hàm lượng).
@@ -47,11 +187,33 @@ const HISTORY = {
   limit: 10,
   offset: 0,
   items: [
-    { visit_id: 'v-exam', visit_date: today, status: 'Examining', chief_complaint: 'Ho, sốt', triage_priority: 'Routine', is_red_flag: false, physician_name: DOC_A.name, diagnoses: [], prescription: null },
     {
-      visit_id: 'v-old', visit_date: '2026-10-20T08:00:00Z', status: 'Finished', chief_complaint: 'Đau họng', triage_priority: 'Routine', is_red_flag: false, physician_name: DOC_A.name,
+      visit_id: 'v-exam',
+      visit_date: today,
+      status: 'Examining',
+      chief_complaint: 'Ho, sốt',
+      triage_priority: 'Routine',
+      is_red_flag: false,
+      physician_name: DOC_A.name,
+      diagnoses: [],
+      prescription: null
+    },
+    {
+      visit_id: 'v-old',
+      visit_date: '2026-10-20T08:00:00Z',
+      status: 'Finished',
+      chief_complaint: 'Đau họng',
+      triage_priority: 'Routine',
+      is_red_flag: false,
+      physician_name: DOC_A.name,
       diagnoses: [{ diagnosis_name: 'Viêm họng cấp', icd10_code: 'J02.9', is_primary: true }],
-      prescription: { prescription_id: 'rx-old', status: 'Dispensed', confirmed_at: '2026-10-20T08:30:00Z', item_count: 1, items: [{ drug_label: 'Paracetamol 500 mg (Panadol)', quantity: 10, unit: 'viên', dosage: '1 viên', frequency: '3 lần/ngày', duration_days: 3, dispense_status: 'Dispensed' }] }
+      prescription: {
+        prescription_id: 'rx-old',
+        status: 'Dispensed',
+        confirmed_at: '2026-10-20T08:30:00Z',
+        item_count: 1,
+        items: [{ drug_label: 'Paracetamol 500 mg (Panadol)', quantity: 10, unit: 'viên', dosage: '1 viên', frequency: '3 lần/ngày', duration_days: 3, dispense_status: 'Dispensed' }]
+      }
     }
   ]
 }

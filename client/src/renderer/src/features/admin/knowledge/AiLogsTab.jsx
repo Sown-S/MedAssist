@@ -52,9 +52,7 @@ export default function AiLogsTab() {
 
   return (
     <div>
-      <p className="muted small mt-0">
-        Every AI run with the knowledge release, model and prompt versions, timing and the doctor’s decision. No patient data is shown.
-      </p>
+      <p className="muted small mt-0">Every AI run with the knowledge release, model and prompt versions, timing and the doctor’s decision. No patient data is shown.</p>
       <div className="fg3">
         <div className="field">
           <label>From</label>
@@ -142,37 +140,38 @@ export default function AiLogsTab() {
               </tbody>
             </table>
           </div>
-          {open && (() => {
-            const x = data.items.find((i) => i.assessment_id === open)
-            if (!x) return null
-            return (
-              <div className="card mt-10">
-                <div className="pref-row inline">
-                  <span>Knowledge release</span>
-                  <b className="num">{x.knowledge_release_label ?? '—'}</b>
+          {open &&
+            (() => {
+              const x = data.items.find((i) => i.assessment_id === open)
+              if (!x) return null
+              return (
+                <div className="card mt-10">
+                  <div className="pref-row inline">
+                    <span>Knowledge release</span>
+                    <b className="num">{x.knowledge_release_label ?? '—'}</b>
+                  </div>
+                  <div className="pref-row inline">
+                    <span>Model / prompt</span>
+                    <b className="num">
+                      {x.model_name ?? '—'} · {x.prompt_version ?? '—'}
+                    </b>
+                  </div>
+                  <div className="pref-row inline">
+                    <span>Time: rules / model / total</span>
+                    <b className="num">
+                      {sec(x.latency_phase1_ms)} · {sec(x.latency_llm_ms)} · {sec(x.latency_total_ms)}
+                    </b>
+                  </div>
+                  <div className="pref-row inline">
+                    <span>Started → finished</span>
+                    <b className="num">
+                      {fmtDateTime(x.started_at)} → {fmtDateTime(x.completed_at)}
+                    </b>
+                  </div>
+                  <ErrorNote>{x.error_detail}</ErrorNote>
                 </div>
-                <div className="pref-row inline">
-                  <span>Model / prompt</span>
-                  <b className="num">
-                    {x.model_name ?? '—'} · {x.prompt_version ?? '—'}
-                  </b>
-                </div>
-                <div className="pref-row inline">
-                  <span>Time: rules / model / total</span>
-                  <b className="num">
-                    {sec(x.latency_phase1_ms)} · {sec(x.latency_llm_ms)} · {sec(x.latency_total_ms)}
-                  </b>
-                </div>
-                <div className="pref-row inline">
-                  <span>Started → finished</span>
-                  <b className="num">
-                    {fmtDateTime(x.started_at)} → {fmtDateTime(x.completed_at)}
-                  </b>
-                </div>
-                <ErrorNote>{x.error_detail}</ErrorNote>
-              </div>
-            )
-          })()}
+              )
+            })()}
           {!data.items.length && <p className="muted">No runs match.</p>}
         </div>
       )}

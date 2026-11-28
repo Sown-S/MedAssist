@@ -100,7 +100,11 @@ export default function Doctor() {
               </button>
             </div>
           )}
-          {view === 'home' && <ErrorBoundary inline><ClusterAlerts /></ErrorBoundary>}
+          {view === 'home' && (
+            <ErrorBoundary inline>
+              <ClusterAlerts />
+            </ErrorBoundary>
+          )}
         </BellPortal>
 
         {/* Đổi màn bằng menu bên trái (layout/SideNav.jsx); phòng khám của bác sĩ hiện ở cuối menu. */}

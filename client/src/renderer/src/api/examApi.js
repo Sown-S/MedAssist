@@ -23,7 +23,13 @@ export const confirmPrescription = (visitId) => apiPost(`${V1}/visits/${visitId}
 export const completeExam = (visitId) => apiPost(`${V1}/visits/${visitId}/complete-exam`, {})
 export const reopenPrescription = (visitId, reason) => apiPost(`${V1}/visits/${visitId}/prescription/reopen`, { reason })
 
-const same = (a, b) => String(a ?? '').trim().toLowerCase() === String(b ?? '').trim().toLowerCase()
+const same = (a, b) =>
+  String(a ?? '')
+    .trim()
+    .toLowerCase() ===
+  String(b ?? '')
+    .trim()
+    .toLowerCase()
 
 // Đồng bộ chẩn đoán trên phiếu với server mà không tạo trùng khi chốt lại: giữ cái đã có, rút lại cái đã bỏ, thêm cái mới
 // (chẩn đoán chính trước). candidates: gợi ý AI đang hiện, để gắn condition_code khi bác sĩ chọn đúng bệnh gợi ý.

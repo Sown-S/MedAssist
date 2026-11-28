@@ -207,9 +207,7 @@ export default function DrugCabinetView({ go }) {
                         <td className="num">
                           {s.nextExpiry ? fmtDate(s.nextExpiry.expiry) : '—'}
                           {s.nextExpiry && s.nextExpiry.days <= near && (
-                            <div className={'small ' + (s.nextExpiry.days <= 30 ? 'text-danger' : 'text-warning')}>
-                              {translate(s.nextExpiry.days + ' days left')}
-                            </div>
+                            <div className={'small ' + (s.nextExpiry.days <= 30 ? 'text-danger' : 'text-warning')}>{translate(s.nextExpiry.days + ' days left')}</div>
                           )}
                         </td>
                         <td className="r num">{fmtMoney(d.price)}</td>

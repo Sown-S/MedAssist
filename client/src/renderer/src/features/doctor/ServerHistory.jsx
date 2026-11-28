@@ -169,18 +169,8 @@ function VisitDetail({ visitId }) {
   useEffect(() => {
     getVisitRecord(visitId).then(setR, (e) => setErr(e.message))
   }, [visitId])
-  if (err)
-    return (
-      <div className="hint-w span-all">
-        {err}
-      </div>
-    )
-  if (!r)
-    return (
-      <p className="muted small span-all">
-        {translate('Loading…')}
-      </p>
-    )
+  if (err) return <div className="hint-w span-all">{err}</div>
+  if (!r) return <p className="muted small span-all">{translate('Loading…')}</p>
   const v = r.visit
   const vit = v.vital_signs ? vitalsText(v.vital_signs) : ''
   const payLabel = (st) => (st === 'Paid' ? 'Paid' : st === 'Cancelled' ? 'Cancelled' : 'Awaiting payment')

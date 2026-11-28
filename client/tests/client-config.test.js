@@ -6,7 +6,22 @@ let handle
 let calls
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
 const CONFIG = {
-  clinic: { name: 'Phòng khám An Bình', address: '12 Lê Lợi', phone: '0236', email: '', tax_code: '0401234567', license_no: 'GP-01', license_date: '01/02/2020', license_issuer: 'Sở Y tế Đà Nẵng', director: 'BS. A', director_license: 'CCHN-1', logo: '', print_header: 'Mở cửa 7h–20h', print_footer: '', show_logo: false },
+  clinic: {
+    name: 'Phòng khám An Bình',
+    address: '12 Lê Lợi',
+    phone: '0236',
+    email: '',
+    tax_code: '0401234567',
+    license_no: 'GP-01',
+    license_date: '01/02/2020',
+    license_issuer: 'Sở Y tế Đà Nẵng',
+    director: 'BS. A',
+    director_license: 'CCHN-1',
+    logo: '',
+    print_header: 'Mở cửa 7h–20h',
+    print_footer: '',
+    show_logo: false
+  },
   idle_logout_minutes: 30
 }
 
@@ -62,7 +77,12 @@ describe('Cấu hình dùng chung (client-config)', () => {
     handle = (path) => (path === '/api/v1/auth/client-config' ? [200, CONFIG] : [200, {}])
     const s = await openApp()
     await s.loadClientConfig()
-    const draft = { ...s.getSettings(), clinic: { ...s.getSettings().clinic, director: 'BS. B' }, print: { showLogo: true, header: 'Mở cửa 7h–20h', footer: 'Cảm ơn quý khách' }, security: { idleMinutes: 60 } }
+    const draft = {
+      ...s.getSettings(),
+      clinic: { ...s.getSettings().clinic, director: 'BS. B' },
+      print: { showLogo: true, header: 'Mở cửa 7h–20h', footer: 'Cảm ơn quý khách' },
+      security: { idleMinutes: 60 }
+    }
     expect(await s.saveServerSettings(draft)).toEqual({ ok: true })
     const puts = calls.filter((c) => c.method === 'PUT')
     expect(puts.map((c) => c.path)).toEqual(['/api/v1/admin/settings/clinic.profile', '/api/v1/admin/settings/security.idle_logout_minutes'])

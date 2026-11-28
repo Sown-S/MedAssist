@@ -12,11 +12,7 @@ const V1 = '/api/v1'
 const getAwaiting = async () => checkShape(listOf(AwaitingPaymentItem), await apiGet(`${V1}/billing/awaiting`), 'GET /billing/awaiting')
 // Hoá đơn của một ngày (bỏ trống = hôm nay). Hoá đơn bị huỷ do sửa chỉ trả khi includeCancelled.
 export const listInvoices = async (date, includeCancelled = false) =>
-  checkShape(
-    listOf(InvoiceHistoryItem),
-    await apiGet(`${V1}/billing/invoices?${new URLSearchParams({ ...(date ? { date } : {}), include_cancelled: includeCancelled })}`),
-    'GET /billing/invoices'
-  )
+  checkShape(listOf(InvoiceHistoryItem), await apiGet(`${V1}/billing/invoices?${new URLSearchParams({ ...(date ? { date } : {}), include_cancelled: includeCancelled })}`), 'GET /billing/invoices')
 export async function getInvoice(visitId) {
   try {
     return await apiGet(`${V1}/visits/${visitId}/invoice`)
@@ -28,8 +24,7 @@ export async function getInvoice(visitId) {
 // consultation_fee / paraclinical_items bỏ trống = giữ nguyên.
 export const editInvoice = (visitId, body) => apiRequest(`${V1}/visits/${visitId}/invoice`, 'PATCH', body)
 export const payInvoice = (visitId, method) => apiPost(`${V1}/visits/${visitId}/invoice/pay`, { payment_method: method })
-export const dispenseItem = (itemId, action, skipReason) =>
-  apiRequest(`${V1}/prescription-items/${itemId}/dispense`, 'PATCH', { action, ...(action === 'Skipped' ? { skip_reason: skipReason } : {}) })
+export const dispenseItem = (itemId, action, skipReason) => apiRequest(`${V1}/prescription-items/${itemId}/dispense`, 'PATCH', { action, ...(action === 'Skipped' ? { skip_reason: skipReason } : {}) })
 export const dispenseAll = (visitId) => apiPost(`${V1}/visits/${visitId}/dispense-all`, {})
 
 export const toServerMethod = (m) => (m === 'transfer' ? 'BankingTransfer' : 'Cash')

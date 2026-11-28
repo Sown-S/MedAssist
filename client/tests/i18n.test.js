@@ -77,7 +77,7 @@ function walk(node, fn) {
 const TEXT_PROPS = new Set(['title', 'text', 'placeholder', 'aria-label'])
 // Thuộc tính hiển thị trong object dữ liệu: { key: 'near', label: 'Near expiry' }.
 const DATA_PROPS = new Set(['label', 'hint', 'msg', 'title', 'placeholder', 'text', 'desc', 'note'])
-const propName = (n) => (n.computed ? null : n.key.name ?? n.key.value)
+const propName = (n) => (n.computed ? null : (n.key.name ?? n.key.value))
 const isString = (n) => n?.type === 'Literal' && typeof n.value === 'string'
 
 function displayStrings(file) {
@@ -99,8 +99,7 @@ describe('Bản dịch tiếng Việt (vi.js)', () => {
     const missing = []
     for (const file of sourceFiles(SRC))
       for (const { text, line } of displayStrings(file))
-        if (/[A-Za-z]/.test(text) && !KEEP.has(text) && !VIETNAMESE.test(text) && !translated(text))
-          missing.push(`${relative(SRC, file).replace(/\\/g, '/')}:${line}  ${text}`)
+        if (/[A-Za-z]/.test(text) && !KEEP.has(text) && !VIETNAMESE.test(text) && !translated(text)) missing.push(`${relative(SRC, file).replace(/\\/g, '/')}:${line}  ${text}`)
     expect(missing, 'Thêm bản dịch vào i18n/vi.js (hoặc vào KEEP nếu cố ý không dịch)').toEqual([])
   })
 
@@ -141,8 +140,7 @@ describe('Bản dịch tiếng Việt (vi.js)', () => {
     const wrong = []
     for (const file of sourceFiles(SRC)) {
       const rel = relative(SRC, file).replace(/\\/g, '/')
-      for (const { text, line } of displayStrings(file))
-        if (ONLY_IN[text] && !ONLY_IN[text].some((dir) => rel.startsWith(dir))) wrong.push(`${rel}:${line}  "${text}" → "${VI[text]}"`)
+      for (const { text, line } of displayStrings(file)) if (ONLY_IN[text] && !ONLY_IN[text].some((dir) => rel.startsWith(dir))) wrong.push(`${rel}:${line}  "${text}" → "${VI[text]}"`)
     }
     expect(wrong, 'Dùng cụm tiếng Anh rõ nghĩa hơn cho ngữ cảnh này').toEqual([])
   })

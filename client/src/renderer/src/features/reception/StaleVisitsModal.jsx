@@ -36,7 +36,11 @@ export default function StaleVisitsModal({ readOnly, onClose, onPay }) {
       <div className="modal-b">
         <div className="banner i mb-14">
           <Icon name="info" />
-          <div className="txt">{translate('These visits were not finished or not paid. Close each one with a reason, or collect payment if the patient came back. A patient with an open visit cannot be checked in again.')}</div>
+          <div className="txt">
+            {translate(
+              'These visits were not finished or not paid. Close each one with a reason, or collect payment if the patient came back. A patient with an open visit cannot be checked in again.'
+            )}
+          </div>
         </div>
         {stale.length ? (
           <div className="tbl-wrap" tabIndex={0}>
@@ -50,9 +54,7 @@ export default function StaleVisitsModal({ readOnly, onClose, onPay }) {
                   <th className="r" />
                 </tr>
               </thead>
-              <tbody>
-                {stale.map(row)}
-              </tbody>
+              <tbody>{stale.map(row)}</tbody>
             </table>
           </div>
         ) : (
@@ -94,7 +96,11 @@ export default function StaleVisitsModal({ readOnly, onClose, onPay }) {
                   {translate('Collect payment')}
                 </button>
               )}
-              <button className="btn btn-ghost btn-sm" disabled={readOnly} onClick={() => (setClosing(closing === v.id ? null : v.id), setReason(paying ? 'unpaid_left' : 'left_waiting'), setNote(''))}>
+              <button
+                className="btn btn-ghost btn-sm"
+                disabled={readOnly}
+                onClick={() => (setClosing(closing === v.id ? null : v.id), setReason(paying ? 'unpaid_left' : 'left_waiting'), setNote(''))}
+              >
                 {translate('Close visit')}
               </button>
             </div>

@@ -34,7 +34,10 @@ function useServerSearch(q, picked) {
   useEffect(() => {
     if (!id) return setDetail(null)
     let stop = false
-    getPatient(id).then((p) => !stop && setDetail(p), () => {})
+    getPatient(id).then(
+      (p) => !stop && setDetail(p),
+      () => {}
+    )
     return () => {
       stop = true
     }

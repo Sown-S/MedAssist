@@ -183,6 +183,7 @@ client/
 - **Mọi đọc/ghi dữ liệu đi qua `api/*`**; trang không tự gọi `fetch` hay `localStorage`.
 - `components/` chỉ chứa thành phần giao diện không gắn nghiệp vụ; thứ chỉ một khu vực dùng để trong `features/<khu vực>/`, thứ tiếp đón và bác sĩ cùng dùng để ở `features/clinical/`. Lớp nền không import từ `features/`; khu vực chỉ import khu vực khác theo danh sách trong `tests/architecture.test.js`.
 - `api/` chỉ chứa mã gọi server; lưu trên máy để ở `stores/`, giao diện ở `theme/`, tiện ích nghiệp vụ ở `domain/`.
+- **Định dạng code**: Prettier (`.prettierrc.json`) bắt buộc cho JS / JSX — `npm run lint` (và CI) chạy `format:check`; sửa bằng `npm run format`. CSS không qua Prettier (viết gọn mỗi luật một dòng, Stylelint kiểm).
 - Chú thích trong code viết **tiếng Việt**; chuỗi giao diện viết **tiếng Anh** (được dịch, §7).
 
 ---

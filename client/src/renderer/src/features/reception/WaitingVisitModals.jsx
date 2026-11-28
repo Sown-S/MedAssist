@@ -85,13 +85,7 @@ export function EditWaitingModal({ visit, onClose }) {
   }
   if (referring)
     return (
-      <DocumentModal
-        subject={{ ...visit, signs: [f.reason.trim()].filter(Boolean).join(' — ') }}
-        mode="desk"
-        target={{ visitId: visit.id }}
-        onDone={onClose}
-        onClose={() => setReferring(false)}
-      />
+      <DocumentModal subject={{ ...visit, signs: [f.reason.trim()].filter(Boolean).join(' — ') }} mode="desk" target={{ visitId: visit.id }} onDone={onClose} onClose={() => setReferring(false)} />
     )
 
   return (
@@ -166,9 +160,7 @@ export function CancelVisitModal({ visit, onClose }) {
     <Modal open onClose={onClose}>
       <ModalHeader title={translate('Cancel visit') + ' — ' + ticketNo(visit.ticket) + ' ' + visit.name} onClose={onClose} />
       <div className="modal-b">
-        <p className="muted small mt-0">
-          The visit leaves the queue and is kept as “left without finishing” with your reason. The patient record is not deleted.
-        </p>
+        <p className="muted small mt-0">The visit leaves the queue and is kept as “left without finishing” with your reason. The patient record is not deleted.</p>
         {pendingFlag && (
           <div className="banner d mb-10">
             <Icon name="ban" />
@@ -183,9 +175,7 @@ export function CancelVisitModal({ visit, onClose }) {
           ))}
         </div>
         <div className="field mt-10">
-          <label>
-            Note {reason === 'other' && <span className="req">*</span>}
-          </label>
+          <label>Note {reason === 'other' && <span className="req">*</span>}</label>
           <input className="input" type="text" value={note} onChange={(e) => setNote(e.target.value)} placeholder="e.g. Said they would come back tomorrow" />
         </div>
       </div>

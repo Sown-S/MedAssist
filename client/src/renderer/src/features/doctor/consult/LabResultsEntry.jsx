@@ -58,12 +58,25 @@ export default function LabResultsEntry({ visit, labOrders, labResults, resultOf
                           {r.ref && <span className="muted small"> · {r.ref}</span>}
                         </td>
                         <td>
-                          <input className="input h-36" type="text" value={resultOf(r)} onChange={(e) => onResult(r.key, e.target.value)} placeholder="Result, e.g. 13.2 G/L (high)" aria-label={r.name} />
+                          <input
+                            className="input h-36"
+                            type="text"
+                            value={resultOf(r)}
+                            onChange={(e) => onResult(r.key, e.target.value)}
+                            placeholder="Result, e.g. 13.2 G/L (high)"
+                            aria-label={r.name}
+                          />
                         </td>
                         <td>
                           <div className="acts">
                             {!r.result && !(labResults[r.key] ?? '').trim() && (
-                              <button type="button" className="btn btn-ghost btn-icon" title={translate('The patient did not have this done')} aria-label={translate('The patient did not have this done')} onClick={() => onCancelRow(r)}>
+                              <button
+                                type="button"
+                                className="btn btn-ghost btn-icon"
+                                title={translate('The patient did not have this done')}
+                                aria-label={translate('The patient did not have this done')}
+                                onClick={() => onCancelRow(r)}
+                              >
                                 <Icon name="x" />
                               </button>
                             )}

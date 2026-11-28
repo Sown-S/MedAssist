@@ -44,7 +44,14 @@ export default function LoginSettings({ onServer }) {
               {[...LANGUAGES]
                 .sort((a) => (a.code === 'vi' ? -1 : 1))
                 .map((l) => (
-                  <button key={l.code} type="button" role="radio" aria-checked={getLang() === l.code} className={getLang() === l.code ? 'on' : ''} onClick={() => getLang() !== l.code && setLang(l.code)}>
+                  <button
+                    key={l.code}
+                    type="button"
+                    role="radio"
+                    aria-checked={getLang() === l.code}
+                    className={getLang() === l.code ? 'on' : ''}
+                    onClick={() => getLang() !== l.code && setLang(l.code)}
+                  >
                     {l.name}
                   </button>
                 ))}

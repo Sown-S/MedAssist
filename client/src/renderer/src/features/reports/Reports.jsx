@@ -96,7 +96,13 @@ export default function Reports() {
                 {period === 'today' && <span className="plain">{translate('Last 7 days')}</span>}
               </div>
               <div className="card-b">
-                {byDay ? <ErrorBoundary inline label="The chart could not be shown."><LineChart points={fillDays(byDay, chartRange).map((x) => ({ label: x.day, value: x.amt }))} fmt={vnd} height={220} /></ErrorBoundary> : <LoadingBlock />}
+                {byDay ? (
+                  <ErrorBoundary inline label="The chart could not be shown.">
+                    <LineChart points={fillDays(byDay, chartRange).map((x) => ({ label: x.day, value: x.amt }))} fmt={vnd} height={220} />
+                  </ErrorBoundary>
+                ) : (
+                  <LoadingBlock />
+                )}
               </div>
             </div>
           </div>

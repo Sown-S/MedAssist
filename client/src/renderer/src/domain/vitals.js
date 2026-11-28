@@ -15,7 +15,10 @@ export const vitalDef = (k) => VITAL_KEYS.find((x) => x.key === k)
 
 const toNum = (x) => {
   if (x === null || x === undefined) return null
-  const s = String(x).replace(/°C|%|kg|cm/gi, '').replace(',', '.').trim()
+  const s = String(x)
+    .replace(/°C|%|kg|cm/gi, '')
+    .replace(',', '.')
+    .trim()
   if (!s || s === '—') return null
   const v = Number(s)
   return Number.isFinite(v) ? v : null
@@ -35,7 +38,9 @@ export const vitalsToForm = (v) => Object.fromEntries(VITAL_KEYS.map((d) => [d.k
 export function normalizeVitals(v) {
   if (!v) return {}
   if (VITAL_KEYS.some((d) => d.key in v)) return vitalsFromForm(v)
-  const [pulse, bp] = String(v.pulseBp ?? '').split('·').map((s) => s.trim())
+  const [pulse, bp] = String(v.pulseBp ?? '')
+    .split('·')
+    .map((s) => s.trim())
   const [sys, dia] = String(bp ?? '').split('/')
   return vitalsFromForm({
     temperature_c: v.temp,

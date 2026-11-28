@@ -89,9 +89,7 @@ export default function PaymentSummary({ visitId, inv, paid, editable, items, pa
                 {inv.invoice_code} · {translate(paid ? 'Paid' : 'Awaiting payment')}
               </span>
             </div>
-            <b className="num fs-lg text-primary-ink">
-              {fmt(inv.total_amount)}
-            </b>
+            <b className="num fs-lg text-primary-ink">{fmt(inv.total_amount)}</b>
           </div>
         </div>
       </div>

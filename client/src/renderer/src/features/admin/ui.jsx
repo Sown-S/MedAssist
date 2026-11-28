@@ -5,15 +5,7 @@ import EmptyState from '../../components/EmptyState'
 
 export function Switch({ checked, onChange, disabled, title }) {
   return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      title={title}
-      disabled={disabled}
-      className={'ai-switch' + (checked ? ' on' : '')}
-      onClick={() => !disabled && onChange(!checked)}
-    >
+    <button type="button" role="switch" aria-checked={checked} title={title} disabled={disabled} className={'ai-switch' + (checked ? ' on' : '')} onClick={() => !disabled && onChange(!checked)}>
       <span />
     </button>
   )
@@ -44,12 +36,7 @@ export function ConfirmDialog({ open, title, message, children, confirmLabel = '
             <label>
               Reason for this change <span className="req">*</span>
             </label>
-            <textarea className="input"
-              rows={3}
-              value={note}
-              placeholder={notePlaceholder ?? 'Recorded in the change log (at least 5 characters)'}
-              onChange={(e) => setNote(e.target.value)}
-            />
+            <textarea className="input" rows={3} value={note} placeholder={notePlaceholder ?? 'Recorded in the change log (at least 5 characters)'} onChange={(e) => setNote(e.target.value)} />
           </div>
         )}
       </div>
@@ -57,11 +44,7 @@ export function ConfirmDialog({ open, title, message, children, confirmLabel = '
         <button className="btn btn-outline" onClick={onCancel}>
           Cancel
         </button>
-        <button
-          className={'btn ' + (danger ? 'btn-danger' : 'btn-primary')}
-          disabled={blocked}
-          onClick={() => onConfirm(note.trim())}
-        >
+        <button className={'btn ' + (danger ? 'btn-danger' : 'btn-primary')} disabled={blocked} onClick={() => onConfirm(note.trim())}>
           {confirmLabel}
         </button>
       </div>

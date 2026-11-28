@@ -46,5 +46,4 @@ export const dropDraft = (kind, key) => apiRequest(`${BASE}/${kind}/${keyPath(ke
 
 // Xem trước mục phụ thuộc rồi gửi lại đúng danh sách đó; lệch thì server từ chối DEPENDENTS_CHANGED.
 export const previewDeactivate = (kind, key) => apiGet(`${BASE}/${kind}/${keyPath(key)}/dependents`)
-export const deactivate = (kind, key, reason, dependents) =>
-  apiPost(`${BASE}/${kind}/${keyPath(key)}/deactivate`, { reason, confirm_dependents: dependents })
+export const deactivate = (kind, key, reason, dependents) => apiPost(`${BASE}/${kind}/${keyPath(key)}/deactivate`, { reason, confirm_dependents: dependents })

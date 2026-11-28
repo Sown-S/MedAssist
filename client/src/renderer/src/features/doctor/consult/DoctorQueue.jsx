@@ -147,8 +147,8 @@ export default function DoctorQueue({ visits, user, mine, current, onSelect, tak
                             {g.key === 'labs' && v.labReturnedAt
                               ? translate('Results are ready — resume the visit')
                               : g.key === 'other' || (g.key === 'labs' && !isMine(v, user))
-                                  ? v.doctor
-                                  : translate(v.reason)}
+                                ? v.doctor
+                                : translate(v.reason)}
                           </div>
                           {(v.allergies || (g.key === 'waiting' && v.status === ST.WAITING) || (v.released && g.key === 'waiting')) && (
                             <div className="meta">
@@ -178,7 +178,7 @@ export default function DoctorQueue({ visits, user, mine, current, onSelect, tak
                         )}
                         {((g.key === 'waiting' && v.status === ST.CHECKED_IN) || (g.key === 'labs' && isMine(v, user))) && (
                           <button
-                            className={('btn btn-sm ' + (v.labReturnedAt ? 'btn-primary' : 'btn-outline')) + ' self-center'}
+                            className={'btn btn-sm ' + (v.labReturnedAt ? 'btn-primary' : 'btn-outline') + ' self-center'}
                             onClick={(e) => {
                               e.stopPropagation()
                               take(v)

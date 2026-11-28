@@ -11,7 +11,8 @@ export default {
   'Dispense all': 'Cấp hết',
   'drugs to dispense': 'thuốc chờ cấp',
   'Reason (e.g. patient declined, out of stock)': 'Lý do (VD bệnh nhân không lấy, hết hàng)',
-  'Stock was already deducted (FEFO) when the doctor confirmed the prescription. “Dispensed” does not deduct again; “Skip” returns the stock to the same batches and re-issues the invoice.': 'Kho đã được trừ (FEFO) khi bác sĩ chốt đơn. “Đã cấp” không trừ lần nữa; “Bỏ qua” hoàn kho về đúng lô và lập lại hoá đơn.',
+  'Stock was already deducted (FEFO) when the doctor confirmed the prescription. “Dispensed” does not deduct again; “Skip” returns the stock to the same batches and re-issues the invoice.':
+    'Kho đã được trừ (FEFO) khi bác sĩ chốt đơn. “Đã cấp” không trừ lần nữa; “Bỏ qua” hoàn kho về đúng lô và lập lại hoá đơn.',
   'No medication to dispense for this visit.': 'Lượt khám này không có thuốc cần cấp.',
   'Skipped — stock returned and the invoice re-issued': 'Đã bỏ qua — đã hoàn kho và lập lại hoá đơn',
   'All drugs recorded as dispensed': 'Đã ghi nhận cấp hết thuốc',
@@ -35,7 +36,8 @@ export default {
   'Check that the transfer has arrived in the clinic’s bank account before confirming.': 'Kiểm tra tiền đã về tài khoản của phòng khám trước khi xác nhận.',
   'Enter a reason (at least 3 characters).': 'Nhập lý do (ít nhất 3 ký tự).',
   'Cancel order line': 'Huỷ dòng chỉ định',
-  'The patient did not have this test or service done. It is removed from the invoice; the order keeps the line as cancelled.': 'Bệnh nhân không làm xét nghiệm / dịch vụ này. Dòng được bỏ khỏi hoá đơn; phiếu chỉ định vẫn giữ dòng ở trạng thái đã huỷ.',
+  'The patient did not have this test or service done. It is removed from the invoice; the order keeps the line as cancelled.':
+    'Bệnh nhân không làm xét nghiệm / dịch vụ này. Dòng được bỏ khỏi hoá đơn; phiếu chỉ định vẫn giữ dòng ở trạng thái đã huỷ.',
   'Reason *': 'Lý do *',
   'e.g. Patient declined the ultrasound': 'VD: bệnh nhân không đồng ý siêu âm',
   'Keep it': 'Giữ lại',
@@ -49,5 +51,5 @@ export default {
   'Order cancelled — the invoice was re-issued': 'Đã huỷ chỉ định — hoá đơn đã được lập lại',
   'Invoice & payment': 'Hoá đơn & thanh toán',
   'Skip & return stock': 'Bỏ qua & hoàn kho',
-  'Cancel visit & return stock': 'Huỷ lượt & hoàn kho',
+  'Cancel visit & return stock': 'Huỷ lượt & hoàn kho'
 }

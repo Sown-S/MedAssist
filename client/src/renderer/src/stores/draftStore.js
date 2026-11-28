@@ -17,7 +17,9 @@ function read() {
 function wipeDisk() {
   try {
     localStorage.removeItem(KEY)
-  } catch {/* không truy cập được thì thôi */}
+  } catch {
+    /* không truy cập được thì thôi */
+  }
 }
 
 let day = ymd()
@@ -49,7 +51,9 @@ function persist() {
     try {
       if (Object.keys(drafts).length) localStorage.setItem(KEY, JSON.stringify({ day, owner, drafts }))
       else wipeDisk()
-    } catch {/* không lưu được thì chỉ giữ trong phiên */}
+    } catch {
+      /* không lưu được thì chỉ giữ trong phiên */
+    }
   }, 400)
 }
 

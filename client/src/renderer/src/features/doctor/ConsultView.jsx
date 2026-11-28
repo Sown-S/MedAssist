@@ -40,13 +40,13 @@ export default function ConsultView({ visitId, onSelect }) {
         </ServerVisit>
       ) : (
         <div className="doc-main">
-        <div className="card">
-          <EmptyState icon="stethoscope" title="No patient in your room" text="Call the next patient, or pick someone from the queue on the left.">
-            <button className="btn btn-primary mt-14" onClick={next} disabled={!waitingOrder(visits).length}>
-              <Icon name="megaphone" /> Call next patient
-            </button>
-          </EmptyState>
-        </div>
+          <div className="card">
+            <EmptyState icon="stethoscope" title="No patient in your room" text="Call the next patient, or pick someone from the queue on the left.">
+              <button className="btn btn-primary mt-14" onClick={next} disabled={!waitingOrder(visits).length}>
+                <Icon name="megaphone" /> Call next patient
+              </button>
+            </EmptyState>
+          </div>
         </div>
       )}
       {closing && <LeaveVisitModal visit={closing} onClose={() => setClosing(null)} onDone={() => setClosing(null)} />}

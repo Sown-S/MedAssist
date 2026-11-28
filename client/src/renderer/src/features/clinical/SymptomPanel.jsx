@@ -228,7 +228,8 @@ export default function SymptomPanel({ value, onChange, text, onText, disabled =
           )}
           {askAgain.length > 0 && (
             <div className="hint-w">
-              <Icon name="triangle-alert" /> {translate('Not sure — ask the patient again:')} {askAgain.map((u) => (symptomOf(u.symptom_code) ? translate(displayName(symptomOf(u.symptom_code))) : u.name || u.symptom_code)).join(', ')}
+              <Icon name="triangle-alert" /> {translate('Not sure — ask the patient again:')}{' '}
+              {askAgain.map((u) => (symptomOf(u.symptom_code) ? translate(displayName(symptomOf(u.symptom_code))) : u.name || u.symptom_code)).join(', ')}
             </div>
           )}
 

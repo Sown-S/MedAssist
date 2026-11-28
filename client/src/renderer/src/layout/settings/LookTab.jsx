@@ -65,7 +65,15 @@ export default function LookTab() {
         <p className="hint">{translate(mode === 'dark' ? 'In dark mode the menu bar follows the dark palette.' : 'Only the left menu bar changes; pages stay light.')}</p>
         <div className="pick-grid" role="radiogroup" aria-label={translate('Menu bar color')}>
           {SIDEBAR_THEMES.map((t) => (
-            <button key={t.key} type="button" role="radio" aria-checked={sidebar === t.key} disabled={mode === 'dark'} className={'pick' + (sidebar === t.key ? ' on' : '')} onClick={() => pickSidebar(t.key)}>
+            <button
+              key={t.key}
+              type="button"
+              role="radio"
+              aria-checked={sidebar === t.key}
+              disabled={mode === 'dark'}
+              className={'pick' + (sidebar === t.key ? ' on' : '')}
+              onClick={() => pickSidebar(t.key)}
+            >
               <MiniApp mode="light" accent={accentColor} sidebar={tint(t)} />
               <span className="pick-l">
                 <span className="sw-dot" style={{ background: t.bg }} />

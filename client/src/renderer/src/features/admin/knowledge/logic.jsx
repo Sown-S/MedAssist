@@ -79,9 +79,7 @@ export function logicProblem(node, depth = 1) {
 export function cleanLogic(node) {
   if (node.op) return { op: node.op, args: node.args.map(cleanLogic) }
   if (node.type === 'symptom') return { type: 'symptom', symptom_code: node.symptom_code, state: node.state }
-  return node.type === 'vital'
-    ? { type: 'vital', vital: node.vital, cmp: node.cmp, value: Number(node.value) }
-    : { type: 'age', unit: node.unit, cmp: node.cmp, value: Number(node.value) }
+  return node.type === 'vital' ? { type: 'vital', vital: node.vital, cmp: node.cmp, value: Number(node.value) } : { type: 'age', unit: node.unit, cmp: node.cmp, value: Number(node.value) }
 }
 
 export function LogicEditor({ node, onChange, onRemove, symptoms, names, depth = 1 }) {

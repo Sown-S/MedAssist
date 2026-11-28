@@ -61,11 +61,7 @@ export function ReviewPanel({ data, names, onChanged }) {
             <ReleaseBadge status={pending.status} />
           </div>
           <div className="card-b">
-            {pending.description && (
-              <p className="small muted mb-10">
-                {pending.description}
-              </p>
-            )}
+            {pending.description && <p className="small muted mb-10">{pending.description}</p>}
             <ChangeList detail={detail} ctx={ctx} />
             <div className="d-flex justify-end gap-8 mt-16">
               <button className="btn btn-danger-outline" onClick={() => setRejecting(true)}>

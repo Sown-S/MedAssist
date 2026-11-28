@@ -88,9 +88,7 @@ export function AuthProvider({ children }) {
     }
   }, [user])
 
-  return (
-    <AuthContext.Provider value={{ user, notice, authenticate, startSession, logout, signOutAfterPasswordChange, refreshUser }}>{children}</AuthContext.Provider>
-  )
+  return <AuthContext.Provider value={{ user, notice, authenticate, startSession, logout, signOutAfterPasswordChange, refreshUser }}>{children}</AuthContext.Provider>
 }
 
 export function useAuth() {

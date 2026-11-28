@@ -88,8 +88,7 @@ export function RowForm({ catalogKey, row, all, cats, inv, onClose }) {
 
         {catalogKey === 'packages' && (
           <p className="hint">
-            <span>Separate price</span> <b className="num">{fmtMoney(packageTotal(f, cats))}</b> · <span>Package price</span>{' '}
-            <b className="num">{fmtMoney(Number(f.price) || 0)}</b>
+            <span>Separate price</span> <b className="num">{fmtMoney(packageTotal(f, cats))}</b> · <span>Package price</span> <b className="num">{fmtMoney(Number(f.price) || 0)}</b>
             {packageTotal(f, cats) > (Number(f.price) || 0) && (
               <>
                 {' · '}
@@ -190,10 +189,9 @@ function FieldInput({ fd, value, onChange, cats, inv }) {
 
 function PackageItems({ value, onChange, cats }) {
   const [pick, setPick] = useState('')
-  const options = [
-    ...cats.services.filter((r) => r.active).map((r) => ({ ref: 'service:' + r.code, r })),
-    ...cats.labs.filter((r) => r.active).map((r) => ({ ref: 'lab:' + r.code, r }))
-  ].filter((o) => !value.some((v) => v.ref === o.ref))
+  const options = [...cats.services.filter((r) => r.active).map((r) => ({ ref: 'service:' + r.code, r })), ...cats.labs.filter((r) => r.active).map((r) => ({ ref: 'lab:' + r.code, r }))].filter(
+    (o) => !value.some((v) => v.ref === o.ref)
+  )
   return (
     <div className="cat-lines">
       {value.map((it, i) => {
@@ -202,13 +200,7 @@ function PackageItems({ value, onChange, cats }) {
           <div className="cat-line" key={it.ref}>
             <span className="num">{it.ref.split(':')[1]}</span>
             <span className="cat-line-name">{r?.name ?? it.ref}</span>
-            <input
-              type="number"
-              min="1"
-              className="ai-inline-input"
-              value={it.qty}
-              onChange={(e) => onChange(value.map((v, j) => (j === i ? { ...v, qty: Math.max(1, +e.target.value || 1) } : v)))}
-            />
+            <input type="number" min="1" className="ai-inline-input" value={it.qty} onChange={(e) => onChange(value.map((v, j) => (j === i ? { ...v, qty: Math.max(1, +e.target.value || 1) } : v)))} />
             <span className="num muted">{fmtMoney((r?.price ?? 0) * it.qty)}</span>
             <button type="button" className="btn btn-ghost btn-sm" onClick={() => onChange(value.filter((_, j) => j !== i))}>
               <Icon name="trash" />

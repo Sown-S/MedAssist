@@ -15,7 +15,7 @@ import Skeleton from '../../components/Skeleton'
 // Phiếu lưu ở server (ERD v2.1) — server tự đánh dấu đi xét nghiệm và đưa tiền dịch vụ vào hoá đơn.
 
 // 'none' (chẩn đoán hình ảnh) = không lấy mẫu.
-const sampleLabel = (k) => (k === 'none' ? '' : SAMPLES.find((s) => s.key === k)?.label ?? '')
+const sampleLabel = (k) => (k === 'none' ? '' : (SAMPLES.find((s) => s.key === k)?.label ?? ''))
 // Xét nghiệm trước, rồi dịch vụ chẩn đoán / thủ thuật (bỏ nhóm khám bệnh).
 const ORDER_GROUPS = [...LAB_GROUPS, ...SERVICE_GROUPS.filter((g) => g.key !== 'consult')]
 
@@ -53,10 +53,7 @@ export default function LabOrderModal({ open, visit, diagnosis, onClose, onSent 
   const [saving, setSaving] = useState(false)
 
   // { code, name, group, sample, price }
-  const labs = useMemo(
-    () => orderable(cat.services).map((s) => ({ code: s.service_id, name: s.name, group: s.group_key, sample: s.sample ?? '', price: s.price })),
-    [cat.services]
-  )
+  const labs = useMemo(() => orderable(cat.services).map((s) => ({ code: s.service_id, name: s.name, group: s.group_key, sample: s.sample ?? '', price: s.price })), [cat.services])
   const packages = cat.packages.filter((p) => p.is_active !== false)
   const inPkg = new Set(packages.find((p) => p.package_id === pkg)?.items.map((x) => x.service_id) ?? [])
 

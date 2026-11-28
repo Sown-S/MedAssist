@@ -232,7 +232,8 @@ export default function ItemFormModal({ open, kind, group, data, names, onClose,
             <>
               <div className="field">
                 <label>Rule type</label>
-                <select className="input"
+                <select
+                  className="input"
                   value={f.rule_type}
                   disabled={!creating}
                   onChange={(e) => {
@@ -269,9 +270,7 @@ export default function ItemFormModal({ open, kind, group, data, names, onClose,
             </>
           )}
         </div>
-        {!sources.length && ['relations', 'excerpts', 'rules'].includes(kind) && (
-          <p className="small sp-warn">No active source yet — add one in the Sources tab first.</p>
-        )}
+        {!sources.length && ['relations', 'excerpts', 'rules'].includes(kind) && <p className="small sp-warn">No active source yet — add one in the Sources tab first.</p>}
         <ErrorNote>{err}</ErrorNote>
         <p className="muted small foot-note">Saved as a draft in the open release. It is only used after a doctor approves the release.</p>
       </div>

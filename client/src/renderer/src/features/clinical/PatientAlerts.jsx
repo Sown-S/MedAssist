@@ -22,7 +22,9 @@ export default function PatientAlerts({ p, compact = false }) {
           {translate('Drug allergy')}: {translate(allergies)}
         </div>
       ) : (
-        <div className="a muted">{translate('Drug allergy')}: {translate('none recorded')}</div>
+        <div className="a muted">
+          {translate('Drug allergy')}: {translate('none recorded')}
+        </div>
       )}
       <div className="a">
         <Icon name="heart-pulse" />

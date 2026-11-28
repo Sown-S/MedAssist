@@ -21,7 +21,17 @@ export function DobInput({ value, onChange, className = 'input' }) {
       <button type="button" className="dob-cal" tabIndex={-1} title={translate('Choose from calendar')} onClick={() => picker.current?.showPicker()}>
         <Icon name="calendar" />
       </button>
-      <input ref={picker} type="date" className="dob-native" tabIndex={-1} aria-hidden="true" min="1900-01-01" max={ymd()} value={clinic.isoDob(value) ?? ''} onChange={(e) => onChange(clinic.dmyDob(e.target.value))} />
+      <input
+        ref={picker}
+        type="date"
+        className="dob-native"
+        tabIndex={-1}
+        aria-hidden="true"
+        min="1900-01-01"
+        max={ymd()}
+        value={clinic.isoDob(value) ?? ''}
+        onChange={(e) => onChange(clinic.dmyDob(e.target.value))}
+      />
     </div>
   )
 }

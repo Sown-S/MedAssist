@@ -105,11 +105,7 @@ export default function RoomsPage({ onNavigate }) {
               </div>
             </div>
             {form.id && <p className="muted small">The code and type of a room cannot be changed.</p>}
-            {formErr && (
-              <div className="banner d mb-12">
-                {translate(formErr)}
-              </div>
-            )}
+            {formErr && <div className="banner d mb-12">{translate(formErr)}</div>}
             <div className="d-flex gap-8 justify-end">
               <button type="button" className="btn btn-ghost" onClick={() => setForm(null)}>
                 Cancel

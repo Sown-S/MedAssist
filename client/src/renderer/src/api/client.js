@@ -130,7 +130,7 @@ export async function checkHealth() {
     const svc = (key, name, x, up) => {
       if (x == null) return { key, name, ok: null, state: 'Not reported', detail: 'The server does not report this yet' }
       const ok = typeof x === 'string' ? x === 'connected' : !!x.ok
-      return { key, name, ok, state: ok ? up : 'Unavailable', detail: typeof x === 'string' ? '' : x.detail ?? '' }
+      return { key, name, ok, state: ok ? up : 'Unavailable', detail: typeof x === 'string' ? '' : (x.detail ?? '') }
     }
     return {
       checkedAt: new Date().toISOString(),

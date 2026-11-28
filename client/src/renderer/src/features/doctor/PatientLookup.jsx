@@ -96,11 +96,7 @@ export default function PatientLookup() {
             />
           </div>
           <ErrorNote>{err}</ErrorNote>
-          {!q.trim() && !p && (
-            <p className="muted small m-0 mt-8">
-              {translate('Type at least part of a name, phone number or record ID.')}
-            </p>
-          )}
+          {!q.trim() && !p && <p className="muted small m-0 mt-8">{translate('Type at least part of a name, phone number or record ID.')}</p>}
         </div>
       </div>
 
@@ -110,9 +106,7 @@ export default function PatientLookup() {
             <h3>
               <Icon name="users" />
               {translate('Search results')}
-              <span className="muted fw-400">
-                · {results.length}
-              </span>
+              <span className="muted fw-400">· {results.length}</span>
             </h3>
             {p && (
               <button className="btn btn-ghost btn-sm" onClick={() => setListOpen(false)}>
@@ -147,7 +141,12 @@ export default function PatientLookup() {
                         <td className="num">{r.code}</td>
                         <td className="num">
                           {r.dob}
-                          {ageOf(r.dob) !== '' && <span className="muted"> · {ageOf(r.dob)} {translate('yrs')}</span>}
+                          {ageOf(r.dob) !== '' && (
+                            <span className="muted">
+                              {' '}
+                              · {ageOf(r.dob)} {translate('yrs')}
+                            </span>
+                          )}
                         </td>
                         <td className="num">{r.phone || '—'}</td>
                         <td className="r">
@@ -168,9 +167,7 @@ export default function PatientLookup() {
                 </table>
               </div>
             ) : (
-              !err && (
-                <EmptyState icon="user-search" title={translate('No patient matches.')} text={translate('Check the spelling, or search by phone number or record ID instead.')} />
-              )
+              !err && <EmptyState icon="user-search" title={translate('No patient matches.')} text={translate('Check the spelling, or search by phone number or record ID instead.')} />
             )}
           </div>
         </div>
@@ -178,9 +175,7 @@ export default function PatientLookup() {
         <div className="lookup-grid">
           <div className="card pt-card">
             <div className="pt-id">
-              <span className="ava w-48 h-48 fs-md">
-                {initials(p.name)}
-              </span>
+              <span className="ava w-48 h-48 fs-md">{initials(p.name)}</span>
               <div>
                 <b>{p.name}</b>
                 <span className="muted">

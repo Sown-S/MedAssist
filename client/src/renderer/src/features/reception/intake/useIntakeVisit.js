@@ -83,5 +83,19 @@ export function useIntakeVisit({ form, setForm, existing, setExisting, pregnancy
       )
   }
 
-  return { visit, visitId: () => visitRef.current?.visit_id, dupes, setDupes, idTaken, setIdTaken, openVisit, setOpenVisit, ensureVisit, adoptOpenVisit, cancelIfUnsaved, markSaved: () => (saved.current = true), reset }
+  return {
+    visit,
+    visitId: () => visitRef.current?.visit_id,
+    dupes,
+    setDupes,
+    idTaken,
+    setIdTaken,
+    openVisit,
+    setOpenVisit,
+    ensureVisit,
+    adoptOpenVisit,
+    cancelIfUnsaved,
+    markSaved: () => (saved.current = true),
+    reset
+  }
 }

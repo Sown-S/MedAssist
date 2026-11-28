@@ -20,7 +20,13 @@ export default function Dashboard({ go, readOnly, onPay }) {
   const serverRx = usePrescriptions({})
   const today = ymd(new Date())
   // GET /billing/invoices đã lọc theo hôm nay (hoá đơn đã thu tính theo giờ thu).
-  const invoices = (serverInvoices ?? []).map((x) => ({ status: x.payment_status.toLowerCase(), method: x.payment_method === 'BankingTransfer' ? 'transfer' : 'cash', createdAt: x.created_at, paidAt: x.paid_at, total: Number(x.total_amount) }))
+  const invoices = (serverInvoices ?? []).map((x) => ({
+    status: x.payment_status.toLowerCase(),
+    method: x.payment_method === 'BankingTransfer' ? 'transfer' : 'cash',
+    createdAt: x.created_at,
+    paidAt: x.paid_at,
+    total: Number(x.total_amount)
+  }))
   const todayInv = invoices.filter((x) => x.status !== 'cancelled')
   const unpaid = awaiting.list.map(fromAwaiting)
   const processing = todayInv.filter((x) => x.status === 'pending' && x.method === 'transfer').length
@@ -38,7 +44,15 @@ export default function Dashboard({ go, readOnly, onPay }) {
     { go: 'queue', icon: 'users', tone: 'g', title: 'Waiting queue', value: when(queueLoaded, waiting, loadFailed), sub: translate(waiting ? 'patients waiting for a doctor' : 'No one is waiting.') },
     (() => {
       const pending = redFlags.filter((r) => isPendingFlag(r) && !r.doctorReview).length
-      return { go: 'queue', icon: 'siren', tone: 'r', title: 'Emergency cases', value: when(queueLoaded, redFlags.length, loadFailed), alert: pending > 0, sub: pending ? `${pending} ${translate('waiting for a doctor to review')}` : translate('No case needs action') }
+      return {
+        go: 'queue',
+        icon: 'siren',
+        tone: 'r',
+        title: 'Emergency cases',
+        value: when(queueLoaded, redFlags.length, loadFailed),
+        alert: pending > 0,
+        sub: pending ? `${pending} ${translate('waiting for a doctor to review')}` : translate('No case needs action')
+      }
     })(),
     { go: 'prescriptions', icon: 'file-text', tone: 'b', title: 'Prescriptions today', value: when(serverRx.loaded, rxCount, !!serverRx.error), sub: translate('written by doctors today') },
     {
@@ -111,9 +125,7 @@ export default function Dashboard({ go, readOnly, onPay }) {
                 <div className="rows">
                   {unpaid.slice(0, HOME_ROWS).map((v) => (
                     <div className="r" key={v.id}>
-                      <span className="stt num w-40 fw-700">
-                        {ticketNo(v.ticket)}
-                      </span>
+                      <span className="stt num w-40 fw-700">{ticketNo(v.ticket)}</span>
                       <div className="t">
                         <b>{v.name}</b>
                         <span>

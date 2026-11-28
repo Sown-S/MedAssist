@@ -31,7 +31,14 @@ export default function useNotifications(user) {
         })),
       ...visits
         .filter((v) => atLabs(v) && v.labReturnedAt && isMine(v, user))
-        .map((v) => ({ id: 'lb' + v.id, icon: 'flask', title: translate('Back from lab') + ' — ' + v.name, note: translate('Results are ready — resume the visit'), time: hhmm(v.labReturnedAt), to: consult() }))
+        .map((v) => ({
+          id: 'lb' + v.id,
+          icon: 'flask',
+          title: translate('Back from lab') + ' — ' + v.name,
+          note: translate('Results are ready — resume the visit'),
+          time: hhmm(v.labReturnedAt),
+          to: consult()
+        }))
     ]
   } else if (user.roleKey === 'reception') {
     // Lễ tân: lượt tồn từ ngày trước và ca cờ đỏ chưa hướng dẫn xong.
@@ -61,10 +68,11 @@ export default function useNotifications(user) {
         {
           id: 'stock',
           title: low.length + ' ' + translate('drugs low or out of stock'),
-          note: low
-            .slice(0, 4)
-            .map((d) => d.name)
-            .join(', ') + (low.length > 4 ? '…' : ''),
+          note:
+            low
+              .slice(0, 4)
+              .map((d) => d.name)
+              .join(', ') + (low.length > 4 ? '…' : ''),
           time: '',
           to: doctor ? '/doctor?view=drugs' : null
         }
