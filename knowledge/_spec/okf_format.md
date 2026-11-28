@@ -74,4 +74,6 @@ Mỗi mục trong `symptoms` của `symptoms/symptom_catalog.md` có thể bổ 
 
 Hồ sơ bệnh (`conditions/**/*.md`) cũng nhận `applicable_sex` cùng quy ước. Node 2 bỏ bệnh không hợp giới tính bệnh nhân khỏi danh sách gợi ý; bác sĩ vẫn chọn được khi chẩn đoán tay.
 
+Hồ sơ bệnh còn nhận `applicable_age_min` và `applicable_age_max`: số nguyên năm tuổi, mặc định để trống (không giới hạn). Bệnh áp dụng khi `applicable_age_min <= tuổi < applicable_age_max`; `applicable_age_min` từ 0 đến 120, `applicable_age_max` từ 1 đến 150 và lớn hơn `applicable_age_min`. Chỉ đặt cho bệnh gần như không gặp ngoài khoảng tuổi đó (vd viêm khớp thiếu niên tự phát: `applicable_age_max: 16`). Node 2 bỏ bệnh ngoài khoảng tuổi; bệnh nhân chưa có tuổi thì không lọc.
+
 Importer chuẩn hóa khóa so trùng alias bằng cách hạ chữ thường và gộp khoảng trắng. Mỗi alias phải duy nhất trong một mã và không được dùng chung giữa hai mã. Các mã dùng trong `condition_logic` của luật `rf_*` hoặc `pf_*` không được có `detection: exam`. Trong đợt bổ sung cho nhóm trọng tâm, các mã cờ đỏ, mã gộp và mã có nhãn trong 29 ca trích xuất v1.4 được giữ `both`.

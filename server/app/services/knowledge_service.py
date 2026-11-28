@@ -44,7 +44,15 @@ KINDS: dict[str, tuple[Any, tuple[str, ...], tuple[str, ...], str]] = {
     "conditions": (
         Condition,
         ("condition_code",),
-        ("name_vi", "icd10_code", "disease_group", "description", "applicable_sex"),
+        (
+            "name_vi",
+            "icd10_code",
+            "disease_group",
+            "description",
+            "applicable_sex",
+            "applicable_age_min",
+            "applicable_age_max",
+        ),
         "condition",
     ),
     "relations": (

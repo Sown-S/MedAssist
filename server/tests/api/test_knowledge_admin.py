@@ -475,3 +475,29 @@ def test_applicable_sex_on_symptoms_and_conditions(client, admin, doctor, login,
     assert {s["symptom_code"]: s["applicable_sex"] for s in reader.active_symptoms()}[sym] == "Female"
     catalog = _ok(client.get("/api/v1/symptoms", headers=login("yta")))
     assert {s["symptom_code"]: s["applicable_sex"] for s in catalog}[sym] == "Female"
+
+
+def test_applicable_age_on_conditions(client, admin, doctor, tag):
+    rid = _release(client, admin)
+    cond = f"ka_age_{tag}"
+    got = _ok(client.put(f"{BASE}/conditions/{cond}", headers=admin, json={"name_vi": "Bệnh thử tuổi"}))
+    assert (got["values"]["applicable_age_min"], got["values"]["applicable_age_max"]) == (None, None)
+    for bad in (
+        {"applicable_age_min": 16, "applicable_age_max": 16},
+        {"applicable_age_max": 200},
+        {"applicable_age_min": "1"},
+    ):
+        r = client.put(f"{BASE}/conditions/{cond}", headers=admin, json={"name_vi": "Bệnh thử tuổi", **bad})
+        assert r.status_code == 422, bad
+    _ok(
+        client.put(
+            f"{BASE}/conditions/{cond}", headers=admin, json={"name_vi": "Bệnh thử tuổi", "applicable_age_max": 16}
+        )
+    )
+
+    _ok(client.post(f"{BASE}/releases/{rid}/submit", headers=admin))
+    _ok(client.post(f"{BASE}/releases/{rid}/approve", headers=doctor))
+    reader = DbKnowledgeReader()
+    reader.refresh()
+    row = {c["condition_code"]: c for c in reader.active_conditions()}[cond]
+    assert (row["applicable_age_min"], row["applicable_age_max"]) == (None, 16)
