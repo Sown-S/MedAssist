@@ -4,10 +4,9 @@ import { join, relative, resolve } from 'path'
 import * as espree from 'espree'
 import { VI, PATTERNS } from '../src/renderer/src/i18n/vi.js'
 
-// Đọc mã nguồn giao diện để kiểm tra vi.js: mọi chuỗi tiếng Anh hiển thị (chữ JSX, title / placeholder / aria-label,
-// translate('…')) phải có bản dịch, và vi.js không có khoá trùng. Chuỗi trong biến / mảng dữ liệu không kiểm ở đây.
+// Mọi chuỗi tiếng Anh hiển thị trong mã nguồn phải có bản dịch, và vi.js không trùng khoá.
 const SRC = resolve(__dirname, '../src/renderer/src')
-const VI_FILE = join(SRC, 'i18n/vi.js')
+const VI_DIR = join(SRC, 'i18n/vi')
 
 // Cố ý không dịch: tên riêng, mã, phím tắt, đơn vị.
 const KEEP = new Set([
@@ -40,7 +39,13 @@ const KEEP = new Set([
   'v',
   '· v',
   'hash',
-  '· prev'
+  '· prev',
+  // Ví dụ trong placeholder: tên thuốc, hàm lượng, mã ATC; nhãn mã chuẩn
+  'ICD-10',
+  'Paracetamol',
+  'Panadol',
+  '500 mg',
+  'N02BE01'
 ])
 // Có dấu tiếng Việt hoặc placeholder “vd: …” = đã viết sẵn bằng tiếng Việt.
 const VIETNAMESE = /[àáảãạăằắẳẵặâầấẩẫậđèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ]|^vd: /i
@@ -68,6 +73,9 @@ function walk(node, fn) {
 }
 
 const TEXT_PROPS = new Set(['title', 'text', 'placeholder', 'aria-label'])
+// Thuộc tính hiển thị trong object dữ liệu: { key: 'near', label: 'Near expiry' }.
+const DATA_PROPS = new Set(['label', 'hint', 'msg', 'title', 'placeholder', 'text', 'desc', 'note'])
+const propName = (n) => (n.computed ? null : (n.key.name ?? n.key.value))
 const isString = (n) => n?.type === 'Literal' && typeof n.value === 'string'
 
 function displayStrings(file) {
@@ -75,7 +83,8 @@ function displayStrings(file) {
   walk(parse(file), (n) => {
     if (n.type === 'JSXText') out.push({ text: n.value, line: n.loc.start.line })
     else if (n.type === 'JSXAttribute' && TEXT_PROPS.has(n.name.name) && isString(n.value)) out.push({ text: n.value.value, line: n.loc.start.line })
-    else if (n.type === 'CallExpression' && ['translate', 't'].includes(n.callee.name) && isString(n.arguments[0])) out.push({ text: n.arguments[0].value, line: n.loc.start.line })
+    else if (n.type === 'CallExpression' && ['translate', 't', 'showToast'].includes(n.callee.name) && isString(n.arguments[0])) out.push({ text: n.arguments[0].value, line: n.loc.start.line })
+    else if (n.type === 'Property' && DATA_PROPS.has(propName(n)) && isString(n.value)) out.push({ text: n.value.value, line: n.loc.start.line })
   })
   // Runtime dịch bỏ khoảng trắng đầu / cuối; JSX gộp xuống dòng thành một dấu cách.
   return out.map((x) => ({ ...x, text: x.text.replace(/\s+/g, ' ').trim() }))
@@ -88,22 +97,24 @@ describe('Bản dịch tiếng Việt (vi.js)', () => {
     const missing = []
     for (const file of sourceFiles(SRC))
       for (const { text, line } of displayStrings(file))
-        if (/[A-Za-z]/.test(text) && !KEEP.has(text) && !VIETNAMESE.test(text) && !translated(text))
-          missing.push(`${relative(SRC, file).replace(/\\/g, '/')}:${line}  ${text}`)
+        if (/[A-Za-z]/.test(text) && !KEEP.has(text) && !VIETNAMESE.test(text) && !translated(text)) missing.push(`${relative(SRC, file).replace(/\\/g, '/')}:${line}  ${text}`)
     expect(missing, 'Thêm bản dịch vào i18n/vi.js (hoặc vào KEEP nếu cố ý không dịch)').toEqual([])
   })
 
-  it('vi.js không có khoá trùng', () => {
+  it('vi.js không có khoá trùng (kể cả giữa các file trong i18n/vi/)', () => {
     const seen = new Map()
     const dup = []
-    walk(parse(VI_FILE), (n) => {
-      if (n.type !== 'VariableDeclarator' || n.id.name !== 'VI') return
-      for (const p of n.init.properties) {
-        const key = p.key.type === 'Literal' ? p.key.value : p.key.name
-        if (seen.has(key)) dup.push(`${key} (dòng ${seen.get(key)} và ${p.loc.start.line})`)
-        else seen.set(key, p.loc.start.line)
-      }
-    })
+    for (const name of readdirSync(VI_DIR)) {
+      walk(parse(join(VI_DIR, name)), (n) => {
+        if (n.type !== 'ExportDefaultDeclaration' || n.declaration.type !== 'ObjectExpression') return
+        for (const p of n.declaration.properties) {
+          const key = p.key.type === 'Literal' ? p.key.value : p.key.name
+          const at = `${name}:${p.loc.start.line}`
+          if (seen.has(key)) dup.push(`${key} (${seen.get(key)} và ${at})`)
+          else seen.set(key, at)
+        }
+      })
+    }
     expect(dup).toEqual([])
   })
 
@@ -117,18 +128,16 @@ describe('Bản dịch tiếng Việt (vi.js)', () => {
     expect(Object.keys(VI).filter((k) => !src.includes(k))).toEqual([])
   })
 
-  // Khoá là câu tiếng Anh nên một từ chỉ có một bản dịch: từ nhiều nghĩa chỉ dùng ở khu vực của nghĩa đó,
-  // nơi khác dùng cụm rõ nghĩa hơn (VD cân nặng là “Body weight”).
+  // Khoá là câu tiếng Anh nên một từ chỉ có một bản dịch; từ nhiều nghĩa dùng cụm rõ nghĩa hơn.
   it('từ nhiều nghĩa chỉ dùng đúng khu vực', () => {
     const ONLY_IN = {
-      Weight: ['pages/admin/ai/', 'pages/admin/knowledge/'], // "Trọng số" của luật AI
-      Item: ['pages/admin/ai/'] // "Đối tượng" được đánh giá
+      Weight: ['features/admin/ai/', 'features/admin/knowledge/'], // "Trọng số" của luật AI
+      Item: ['features/admin/ai/'] // "Đối tượng" được đánh giá
     }
     const wrong = []
     for (const file of sourceFiles(SRC)) {
       const rel = relative(SRC, file).replace(/\\/g, '/')
-      for (const { text, line } of displayStrings(file))
-        if (ONLY_IN[text] && !ONLY_IN[text].some((dir) => rel.startsWith(dir))) wrong.push(`${rel}:${line}  "${text}" → "${VI[text]}"`)
+      for (const { text, line } of displayStrings(file)) if (ONLY_IN[text] && !ONLY_IN[text].some((dir) => rel.startsWith(dir))) wrong.push(`${rel}:${line}  "${text}" → "${VI[text]}"`)
     }
     expect(wrong, 'Dùng cụm tiếng Anh rõ nghĩa hơn cho ngữ cảnh này').toEqual([])
   })
@@ -161,5 +170,24 @@ describe('Dịch chữ trong component bọc children', () => {
     setLang?.('vi')
     const out = localizeProps('button', { children: [false, ['icon', ' See the patient now']] })
     expect(out.children[1][1].trim()).toBe('Mời khám ngay')
+  })
+})
+
+describe('Chuỗi chưa dịch lúc chạy', () => {
+  it('ghi lại câu giao diện chưa có bản dịch, bỏ qua dữ liệu và mã', async () => {
+    const { setLang, translate, missingTranslations } = await import('../src/renderer/src/i18n/index.js')
+    setLang('vi')
+    try {
+      expect(translate('Save')).not.toBe('Save')
+      translate('Some brand new sentence nobody translated')
+      translate('Nguyễn Văn An')
+      translate('BN00123')
+      const missing = missingTranslations()
+      expect(missing).toContain('Some brand new sentence nobody translated')
+      expect(missing).not.toContain('Nguyễn Văn An')
+      expect(missing).not.toContain('BN00123')
+    } finally {
+      setLang('en')
+    }
   })
 })

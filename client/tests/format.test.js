@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest'
-import { ymd, hhmm, dmy, fmtDate, fmtDateTime, fmtNum, money, fmtMoney, vnd, fold } from '../src/renderer/src/utils/format.js'
+import { ymd, hhmm, dmy, fmtDate, fmtDateTime, fmtNum, money, fmtMoney, vnd, fold } from '../src/renderer/src/lib/format.js'
 
 const at = new Date(2026, 2, 4, 7, 5, 9) // 04/03/2026 07:05:09 giờ máy
 
-describe('utils/format', () => {
+describe('lib/format', () => {
   it('ngày giờ', () => {
     expect(ymd(at)).toBe('2026-03-04')
     expect(ymd()).toMatch(/^\d{4}-\d{2}-\d{2}$/)

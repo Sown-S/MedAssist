@@ -1,0 +1,126 @@
+import { useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { queryClient } from '../../lib/queryClient'
+import Modal, { ModalHeader } from '../../components/Modal'
+import Icon from '../../components/Icon'
+import { useToast } from '../../context/ToastContext'
+import { useAuth } from '../../context/AuthContext'
+import { useServiceCatalog } from '../../api/serviceStore'
+import { fetchServiceOrders } from '../../api/serviceApi'
+import CancelOrderItemModal from '../clinical/CancelOrderItemModal'
+import { getPrescription } from '../../api/examApi'
+import { getInvoice } from '../../api/billingApi'
+import { syncQueue } from '../../api/queueStore'
+import { translate } from '../../i18n'
+import DispenseTab from './DispenseTab'
+import InvoiceItems from './InvoiceItems'
+import PaymentSummary from './PaymentSummary'
+import Skeleton from '../../components/Skeleton'
+
+// Mọi thao tác gọi API rồi tải lại vì server là nguồn sự thật.
+
+const NO_ORDERS = []
+
+export default function PaymentModal({ open, onClose, patient, initialTab = 'dispense' }) {
+  const { showToast } = useToast()
+  const { user } = useAuth()
+  const cat = useServiceCatalog()
+  const [cancelLine, setCancelLine] = useState(null)
+  const [tab, setTab] = useState(initialTab === 'pay' ? 'pay' : 'dispense')
+  const visitId = patient?.id
+
+  // Đơn thuốc, hoá đơn và phiếu chỉ định của lượt (TanStack Query); thao tác xong thì tải lại.
+  const q = useQuery(
+    {
+      queryKey: ['payment', visitId],
+      queryFn: () => Promise.all([getPrescription(visitId), getInvoice(visitId), fetchServiceOrders(visitId)]),
+      enabled: !!(open && visitId),
+      staleTime: 0
+    },
+    queryClient
+  )
+  const [rx, inv, orders] = q.data ?? [null, undefined, NO_ORDERS] // inv: undefined = đang tải, null = không có hoá đơn
+  const err = q.error?.message ?? ''
+  const load = () => q.refetch()
+
+  async function act(fn, ok) {
+    try {
+      const r = await fn()
+      await load()
+      syncQueue()
+      if (ok) showToast(translate(ok))
+      return r
+    } catch (e) {
+      showToast(e.message, 'error')
+      return null
+    }
+  }
+
+  if (!open || !patient) return null
+  const items = rx?.items ?? []
+  const waiting = items.filter((l) => l.dispense_status === 'Pending')
+  const paid = inv?.payment_status === 'Paid'
+  const editable = inv?.payment_status === 'Pending'
+  const ticket = patient.ticket ? String(patient.ticket).padStart(3, '0') : ''
+
+  return (
+    <Modal open onClose={onClose} wide>
+      <ModalHeader title={translate('Dispensing & payment') + ' · ' + (ticket ? ticket + ' ' : '') + patient.name} onClose={onClose} />
+      <div className="modal-b">
+        {err && (
+          <div className="banner d mb-12">
+            <Icon name="triangle-alert" />
+            <div className="txt">{err}</div>
+          </div>
+        )}
+        {inv === undefined && !err ? (
+          <Skeleton rows={3} />
+        ) : (
+          <>
+            <div className="utabs bleed-top">
+              <button className={tab === 'dispense' ? 'on' : ''} onClick={() => setTab('dispense')}>
+                {translate('Dispensing')}
+                {waiting.length > 0 && <span className="badge b-warning ml-8">{waiting.length}</span>}
+              </button>
+              <button className={tab === 'pay' ? 'on' : ''} onClick={() => setTab('pay')}>
+                {translate('Invoice & payment')}
+                {!paid && inv && <span className="badge b-warning ml-8">{translate('Awaiting payment')}</span>}
+              </button>
+            </div>
+
+            <div className="pt-14">
+              {/* Dựng cả hai tab, chỉ ẩn tab không chọn để đổi tab không mất phần đang nhập. */}
+              <DispenseTab active={tab === 'dispense'} visitId={visitId} items={items} waiting={waiting} paid={paid} rx={rx} patient={patient} ticket={ticket} user={user} act={act} />
+
+              {tab === 'pay' && !inv && <p className="muted small">{translate('No invoice for this visit.')}</p>}
+              {inv && (
+                <div className={'panel' + (tab === 'pay' ? ' on' : '')}>
+                  <InvoiceItems visitId={visitId} inv={inv} editable={editable} cat={cat} orders={orders} act={act} onCancelLine={setCancelLine} />
+                  <PaymentSummary visitId={visitId} inv={inv} paid={paid} editable={editable} items={items} patient={patient} user={user} act={act} onClose={onClose} />
+                </div>
+              )}
+            </div>
+          </>
+        )}
+      </div>
+      <div className="modal-f">
+        <span className="sp" />
+        <button className="btn btn-outline" onClick={onClose}>
+          {translate('Close')}
+        </button>
+      </div>
+      {cancelLine && (
+        <CancelOrderItemModal
+          item={cancelLine}
+          onClose={() => setCancelLine(null)}
+          onDone={async () => {
+            setCancelLine(null)
+            await load()
+            syncQueue()
+            showToast(translate('Order cancelled — the invoice was re-issued'))
+          }}
+        />
+      )}
+    </Modal>
+  )
+}

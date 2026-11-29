@@ -1,6 +1,4 @@
-// Ngân sách hiệu năng: mở mỗi trang chính không có tác vụ chặn luồng giao diện quá 300 ms (long task) và DOM dưới
-// 3000 phần tử. Đo hiện tại (11/2026): không long task nào > 50 ms, trang lớn nhất ~900 phần tử — danh sách dài đều
-// đã phân trang nên chưa cần danh sách ảo (virtual list).
+// Không long task > 300 ms, DOM < 3000 phần tử; danh sách dài đã phân trang nên chưa cần virtual list.
 import { test, expect, login, nav } from './app.mjs'
 
 const PAGES = {

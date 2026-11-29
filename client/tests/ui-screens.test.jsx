@@ -1,19 +1,18 @@
 import { describe, it, expect, afterAll, afterEach, beforeAll, beforeEach, vi } from 'vitest'
 import { screen, cleanup, waitFor, fireEvent, within } from '@testing-library/react'
 import { renderPage } from './render.jsx'
-import Reception from '../src/renderer/src/pages/Reception.jsx'
-import Doctor from '../src/renderer/src/pages/Doctor.jsx'
-import Admin from '../src/renderer/src/pages/Admin.jsx'
-import SideNav from '../src/renderer/src/components/SideNav.jsx'
+import Reception from '../src/renderer/src/features/reception/Reception.jsx'
+import Doctor from '../src/renderer/src/features/doctor/Doctor.jsx'
+import Admin from '../src/renderer/src/features/admin/Admin.jsx'
+import SideNav from '../src/renderer/src/layout/SideNav.jsx'
 import { AdminNavProvider } from '../src/renderer/src/context/AdminNavContext.jsx'
 import { useAuth } from '../src/renderer/src/context/AuthContext.jsx'
-import PaymentModal from '../src/renderer/src/components/PaymentModal.jsx'
+import PaymentModal from '../src/renderer/src/features/payment/PaymentModal.jsx'
 import { syncQueue } from '../src/renderer/src/api/queueStore.js'
 import { DOC_A, DOC_B, DESK, ADMIN } from './helpers'
 import { installFakeServer, resetCalls, calls } from './fakeServer'
 
-// Test giao diện trên server giả (fakeServer.js): mọi màn chính của 3 vai trò dựng được mà không rơi vào lưới bắt lỗi,
-// và vài thao tác chính gọi đúng API. Lưới an toàn khi sửa / chia nhỏ các file lớn.
+// Mọi màn chính của 3 vai trò dựng được trên server giả; lưới an toàn khi sửa file lớn.
 const FAIL = 'Something went wrong on this screen'
 
 // Trang Quản trị kèm menu bên trái dùng chung (như trong App.jsx).
@@ -27,15 +26,18 @@ function AdminWithMenu() {
   )
 }
 
-// Giữ fetch giả suốt cả file: bộ đếm giờ còn sót của test trước (polling hàng đợi, /health) không được gọi ra mạng thật
-// — nếu máy đang bật server, nó trả 401 và làm phiên của test sau bị đăng xuất.
+// Giữ fetch giả cả file: bộ đếm giờ còn sót có thể gọi server thật đang bật và đăng xuất test sau.
 beforeAll(() => installFakeServer())
 beforeEach(() => resetCalls())
 afterEach(() => cleanup())
 afterAll(() => vi.unstubAllGlobals())
 
-// Chờ trang dựng xong; bỏ qua ô thông báo (luôn có sẵn dấu ✓) để không coi là đã dựng khi chưa đăng nhập xong.
-const pageText = () => [...document.body.querySelectorAll('body > div > :not(.toasts)')].map((el) => el.textContent).join('').trim()
+// Bỏ qua ô thông báo vì nó luôn có dấu ✓.
+const pageText = () =>
+  [...document.body.querySelectorAll('body > div > :not(.toasts)')]
+    .map((el) => el.textContent)
+    .join('')
+    .trim()
 async function rendered() {
   await waitFor(() => expect(pageText()).not.toBe(''))
   expect(screen.queryByText(FAIL)).toBeNull()
@@ -62,7 +64,6 @@ describe('Các màn chính dựng được', () => {
     }
   })
 
-  // Mỗi tab là một file riêng — bấm qua hết để chắc tab nào cũng dựng được.
   it.each([
     ['Settings', ['Printing & numbering', 'Security', 'Connection & AI', 'Patient call board', 'Operations', 'Clinic']],
     ['Stock & expiry', ['Stock movements', 'Stock by batch']]

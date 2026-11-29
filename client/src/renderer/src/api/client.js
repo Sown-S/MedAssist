@@ -3,8 +3,7 @@ import { reportWarning } from '../lib/errorReport'
 
 // Địa chỉ server lấy từ serverConfig; token giữ trong kho mã hoá của hệ điều hành.
 
-// Lỗi theo định dạng chung của backend: { error: { code, message, details, request_id } }. Giao diện rẽ nhánh theo code;
-// message (tiếng Việt) làm dự phòng; details[].field để đánh dấu ô sai.
+// Lỗi backend dạng { error: { code, message, details, request_id } }: rẽ nhánh theo code, message làm dự phòng.
 export class ApiError extends Error {
   constructor(status, body) {
     const e = body?.error ?? {}
@@ -16,9 +15,7 @@ export class ApiError extends Error {
   }
 }
 
-// Mỗi lần gọi server chờ tối đa 45 giây (server treo / mạng chập chờn thì nút không quay mãi). Quá 5 giây thì bật cờ
-// "đang chậm" để giao diện báo người dùng là app vẫn đang chờ, không treo. Tải file (xuất nhật ký) gọi fetch riêng, không
-// áp giới hạn này.
+// Chờ tối đa 45 giây để nút không quay mãi; quá 5 giây bật cờ "đang chậm" để báo app vẫn đang chờ.
 const REQUEST_TIMEOUT_MS = 45000
 const SLOW_AFTER_MS = 5000
 // Thanh tiến trình mảnh trên cùng: chỉ hiện khi có yêu cầu chờ quá 300 ms (thao tác nhanh không bị nháy).
@@ -119,8 +116,7 @@ export function apiRequest(path, method, body) {
   return realRequest(path, { method, ...(body !== undefined ? { body: JSON.stringify(body) } : {}) })
 }
 
-// GET /health: đọc được cả dạng { database: 'connected' } lẫn { database: { ok, detail }, ai, version }; mục server
-// không báo → ok = null.
+// Đọc được cả hai dạng trả về của /health; mục server không báo → ok = null.
 export async function checkHealth() {
   const t0 = performance.now()
   try {
@@ -130,7 +126,7 @@ export async function checkHealth() {
     const svc = (key, name, x, up) => {
       if (x == null) return { key, name, ok: null, state: 'Not reported', detail: 'The server does not report this yet' }
       const ok = typeof x === 'string' ? x === 'connected' : !!x.ok
-      return { key, name, ok, state: ok ? up : 'Unavailable', detail: typeof x === 'string' ? '' : x.detail ?? '' }
+      return { key, name, ok, state: ok ? up : 'Unavailable', detail: typeof x === 'string' ? '' : (x.detail ?? '') }
     }
     return {
       checkedAt: new Date().toISOString(),

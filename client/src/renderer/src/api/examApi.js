@@ -1,5 +1,4 @@
-// Kết thúc khám: đồng bộ chẩn đoán → lưu đơn nháp → xác nhận (server trừ kho FEFO, lượt sang Prescribed, lập hoá đơn).
-// Không kê thuốc thì dùng “Hoàn tất khám”.
+// Kết thúc khám: đồng bộ chẩn đoán → lưu nháp → xác nhận (server trừ kho, lập hoá đơn).
 import { apiGet, apiPost, apiRequest, ApiError } from './client'
 import { conditionOf, parseDiagnosis } from './conditionCatalog'
 
@@ -23,10 +22,15 @@ export const confirmPrescription = (visitId) => apiPost(`${V1}/visits/${visitId}
 export const completeExam = (visitId) => apiPost(`${V1}/visits/${visitId}/complete-exam`, {})
 export const reopenPrescription = (visitId, reason) => apiPost(`${V1}/visits/${visitId}/prescription/reopen`, { reason })
 
-const same = (a, b) => String(a ?? '').trim().toLowerCase() === String(b ?? '').trim().toLowerCase()
+const same = (a, b) =>
+  String(a ?? '')
+    .trim()
+    .toLowerCase() ===
+  String(b ?? '')
+    .trim()
+    .toLowerCase()
 
-// Đồng bộ chẩn đoán trên phiếu với server mà không tạo trùng khi chốt lại: giữ cái đã có, rút lại cái đã bỏ, thêm cái mới
-// (chẩn đoán chính trước). candidates: gợi ý AI đang hiện, để gắn condition_code khi bác sĩ chọn đúng bệnh gợi ý.
+// Đồng bộ không tạo trùng: giữ cái có, rút cái bỏ, thêm cái mới; candidates để gắn condition_code.
 export async function syncDiagnoses(visitId, { primary, extra, notes, candidates, assessmentId }) {
   const want = [{ ...parseDiagnosis(primary), primary: true, notes }, ...extra.map((x) => ({ ...parseDiagnosis(x), primary: false, notes: null }))].filter((x) => x.name)
   const have = (await listDiagnoses(visitId)).filter((x) => x.confirmed_by_physician)

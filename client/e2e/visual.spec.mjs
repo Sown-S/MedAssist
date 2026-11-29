@@ -1,5 +1,4 @@
-// So sánh ảnh chụp các màn ổn định ở các màu phòng khám và giao diện sáng / tối, để phát hiện giao diện bị vỡ.
-// Ảnh gốc chụp trên Linux (CI). Đổi giao diện có chủ đích thì chạy lại: xvfb-run -a npx playwright test e2e/visual.spec.mjs --update-snapshots
+// Ảnh gốc chụp trên Linux (CI). Cố ý đổi giao diện: xvfb-run -a npx playwright test e2e/visual.spec.mjs --update-snapshots
 import { test, expect, login, nav } from './app.mjs'
 
 const LOOKS = [

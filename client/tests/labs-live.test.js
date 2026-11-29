@@ -1,8 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { DOC_A, DOC_B } from './helpers'
 
-// queueStore khi nối server , với “server” nhỏ trong bộ nhớ làm đúng luật backend: đi xét nghiệm
-// là cột lab_out_at do server giữ (lập phiếu chỉ định đặt, lab-return / release / huỷ / chốt đơn xoá) — máy không tự lưu cờ.
+// Đi xét nghiệm là lab_out_at do server giữ, máy không tự lưu cờ.
 let server
 let api
 let queue
