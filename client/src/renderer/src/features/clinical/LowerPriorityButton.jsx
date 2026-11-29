@@ -2,8 +2,7 @@ import { useState } from 'react'
 import Icon from '../../components/Icon'
 import ConfirmModal from '../../components/ConfirmModal'
 
-// Đánh giá lại cho phép hạ mức (POST /visits/{id}/assessment {allow_lower: true}): lưu thường chỉ nâng mức,
-// gõ nhầm sinh hiệu làm bật cờ đỏ thì sửa lại rồi bấm nút này. Có hộp xác nhận vì có thể gỡ cờ đỏ.
+// Lưu thường chỉ nâng mức; nút này cho hạ mức khi sửa sinh hiệu nhập nhầm, có xác nhận vì có thể gỡ cờ đỏ.
 export default function LowerPriorityButton({ onConfirm, disabled = false, className = 'btn btn-outline btn-sm' }) {
   const [asking, setAsking] = useState(false)
   const [busy, setBusy] = useState(false)

@@ -1,9 +1,6 @@
-/* Token giao diện (biến CSS) của mọi chế độ: màu chính, nền, chữ, trạng thái, bo góc, bóng, cỡ chữ — sáng / tối, màu thanh menu,
-   màu phòng khám (data-accent). Gom từ các file theo đúng thứ tự cũ nên giá trị không đổi. Đổi màu giao diện → sửa ở đây.
-   Biến riêng của một thành phần (đặt trên lớp của thành phần đó) vẫn nằm cạnh thành phần. */
+/* Mọi token giao diện ở một chỗ: đổi màu → sửa ở đây. Biến riêng của một thành phần vẫn nằm cạnh thành phần. */
 
-/* Màu cố định dùng chung (không đổi theo chế độ sáng / tối): trắng, đen, bóng đổ, đỏ cảnh báo dạng kênh RGB để thêm độ trong:
-   rgb(var(--shade-rgb) / .12). */
+/* Màu cố định không đổi theo chế độ; dạng kênh RGB để thêm độ trong: rgb(var(--shade-rgb) / .12). */
 :root{
   --white:#fff;
   --black:#000;
@@ -13,8 +10,7 @@
   --red-rgb:239 68 68;
 }
 
-/* Bảng màu phụ (không đổi theo chế độ): màu thương hiệu cố định, ô số liệu trang chủ, màn đăng nhập tối, giấy in xem trước,
-   thanh tải, nhãn ngôn ngữ. Đặt tên ở đây để mọi file dùng chung một giá trị. */
+/* Bảng màu phụ không đổi theo chế độ, đặt tên ở đây để mọi file dùng chung một giá trị. */
 :root{
   --brand-blue:#1877F2;
   --brand-teal:#12B5A6;
@@ -52,14 +48,8 @@
   --field-bg:#FFFFFF;
 }
 
-/* Hệ thống thiết kế lấy NGUYÊN VĂN từ bản mẫu MedAssist-giao-dien-mau/index.html (trừ bảng tuỳ chọn xem mẫu và chế độ khung).
-   Đây là chuẩn duy nhất về màu, cỡ chữ, khoảng cách, bo góc, chiều cao, animation. Sửa giao diện → sửa ở đây cho khớp bản mẫu,
-   phần riêng của app (không có trong bản mẫu) đặt ở styles/app/. */
-/* ======================================================================
-   BẢN MẪU GIAO DIỆN — chỉ thay "lớp áo". Menu, màn hình, tab, hộp thoại,
-   nút và trường dữ liệu bám đúng client trong repo (đọc, không sửa repo).
-   Nguyên tắc màu: chỉ ngoại lệ mới có màu, trạng thái bình thường là chữ xám.
-   ====================================================================== */
+/* Hệ thiết kế chuẩn về màu, cỡ chữ, khoảng cách, bo góc; phần riêng của app đặt ở styles/app/. */
+/* ===== Hệ thiết kế: chỉ ngoại lệ mới có màu, trạng thái bình thường là chữ xám ===== */
 :root{
   --primary:#1877F2;
   --primary-hover:#0F63D1;
@@ -108,8 +98,7 @@
   --sidebar-muted:#7F91A4;
 }
 
-/* Cầu nối: tên biến cũ của app trỏ về token của bản mẫu, để phần riêng của app (không có trong bản mẫu) dùng đúng bảng màu.
-   Thêm vào đây chỉ những gì bản mẫu không có; mọi thứ bản mẫu đã định nghĩa thì dùng nguyên lớp của bản mẫu. */
+/* Cầu nối: tên biến cũ của app trỏ về token của hệ thiết kế; chỉ thêm những gì hệ thiết kế chưa có. */
 :root{
   --font:'Be Vietnam Pro',system-ui,sans-serif;
   --bg-solid:var(--bg);
@@ -125,7 +114,7 @@
   --success-ink:var(--success);
 }
 
-/* ===== Chế độ tối (Cài đặt › Giao diện) — bảng màu xám xanh, không đen tuyệt đối, chữ không trắng gắt ===== */
+/* ===== Chế độ tối: xám xanh, không đen tuyệt đối, chữ không trắng gắt ===== */
 :root[data-theme="dark"]{
   --bg:#0B1118;
   --surface:#121A23;
@@ -160,7 +149,7 @@
   --warn-ink:#FF8A8A;
 }
 
-/* ===== Giao diện sáng có chiều sâu: tông xám xanh mát, 3 tầng nền / thẻ / ô con, bóng 2 lớp, chữ đậm hơn ===== */
+/* ===== Sáng có chiều sâu: 3 tầng nền / thẻ / ô con, bóng 2 lớp ===== */
 :root:not([data-theme="dark"]){
   --bg:#EAEEF4;
   --surface-2:#F5F7FB;
@@ -173,14 +162,13 @@
   --shadow:0 1px 2px rgba(16,24,40,.06),0 6px 18px -8px rgba(16,24,40,.14);
 }
 
-/* ===== Logo: nét chuyển xanh dương → xanh ngọc. Sáng: nét dày hơn, bóng xanh mềm để nổi. Tối: màu sáng hơn, phát sáng nhẹ ===== */
+/* ===== Logo: sáng thì nét dày + bóng mềm, tối thì sáng hơn + phát sáng nhẹ ===== */
 :root{
   --logo-a:#1877F2;
   --logo-b:#0FA89A;
 }
 
-/* Màu phòng khám (Cài đặt › Màu phòng khám): mặc định xanh dương y tế; "teal" = xanh ngọc; "sunset" = hoàng hôn (theo trend GTA VI).
-   Mọi màu nhấn, thanh bên tối, logo đều lấy từ bộ biến này nên đổi theme vẫn cùng một tông. Màu trạng thái giữ nguyên. */
+/* Màu phòng khám (data-accent): mọi màu nhấn, thanh bên tối, logo lấy từ đây; màu trạng thái giữ nguyên. */
 :root{
   --p-rgb:24 119 242;
   --p2-rgb:59 130 246;
@@ -237,9 +225,7 @@
   --sidebar-active-ink:#DCC4FF;
 }
 
-/* Màu phòng khám có chất màu dải (Xanh dương y tế / Xanh ngọc / Hoàng hôn): nút chính, banner gọi bệnh nhân, lời chào,
-   thanh bên tối, hoa văn chấm, thanh tải. Theme Mặc định (data-accent="default") giữ nguyên giao diện gốc, không áp các luật này.
-   Màu trạng thái giữ nguyên ở mọi theme. */
+/* Theme có dải màu (blue / teal / sunset); default giữ giao diện gốc, không áp các luật này. */
 :root[data-accent="blue"]{
   --g-btn:linear-gradient(90deg,#1877F2,#0EA5E9);
   --g-btn-hi:linear-gradient(90deg,#2B86F5,#22B4EE);

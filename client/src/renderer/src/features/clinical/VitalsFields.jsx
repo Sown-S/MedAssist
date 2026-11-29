@@ -1,10 +1,10 @@
 import { VITAL_KEYS, vitalDef } from '../../domain/vitals'
 import { translate } from '../../i18n'
 
-// errorKeys: các khoá đang lỗi (tô đỏ). requireWeight: trẻ < 12 tuổi bắt buộc cân nặng (cần cho liều thuốc).
+// requireWeight: trẻ < 12 tuổi bắt buộc cân nặng (cần cho liều thuốc).
 const ORDER = ['heart_rate_bpm', 'systolic_bp_mmhg', 'diastolic_bp_mmhg', 'temperature_c', 'spo2_pct', 'respiratory_rate_bpm', 'weight_kg', 'height_cm']
 
-// Nhãn ngắn một dòng (tên đầy đủ hiện khi rê chuột); đơn vị nằm trong ô, bên phải — các ô thẳng hàng nhau.
+// Đơn vị nằm trong ô để các ô thẳng hàng.
 const SHORT = { systolic_bp_mmhg: 'BP systolic', diastolic_bp_mmhg: 'BP diastolic' }
 
 export default function VitalsFields({ value, onChange, errorKeys = new Set(), requireWeight = false }) {

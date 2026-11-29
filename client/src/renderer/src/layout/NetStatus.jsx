@@ -4,13 +4,9 @@ import { translate } from '../i18n'
 import { subscribePending, isRequestPending } from '../api/client'
 import { useServerOnline, useServerSlow, subscribeNextProbe, getNextProbeAt, probeNow } from '../api/connectivity'
 
-// Trạng thái kết nối dùng chung cho mọi vai trò:
-// - TopProgress: thanh mảnh trên cùng khi có yêu cầu chờ quá 300 ms (không phải % giả, chỉ báo “đang chờ”).
-// - SlowNotice: thông báo nổi khi một yêu cầu chờ quá 5 giây.
-// - OfflineBanner: mất kết nối → banner cố định, đếm ngược tới lần thử lại, nút “Thử lại ngay”; có lại → “Đã kết nối lại”.
+// TopProgress khi chờ quá 300 ms, SlowNotice khi quá 5 giây, OfflineBanner khi mất kết nối.
 
-// Thanh tải kiểu YouTube ở mép dưới thanh trên: đổi trang hoặc có yêu cầu đang chờ → thanh xanh mảnh chạy dần tới ~85%;
-// xong → chạy nốt tới 100% rồi mờ đi. navKey đổi (đổi mục thanh bên) thì luôn chạy một lượt ngắn.
+// Chạy dần tới ~85% khi đang chờ, xong thì tới 100% rồi mờ; navKey đổi thì luôn chạy một lượt ngắn.
 export function TopProgress({ navKey }) {
   const pending = useSyncExternalStore(subscribePending, isRequestPending)
   const [phase, setPhase] = useState('idle') // idle | run | done

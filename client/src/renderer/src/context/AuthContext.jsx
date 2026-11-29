@@ -29,8 +29,7 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
   const [notice, setNotice] = useState('') // lý do bị đăng xuất, hiện ở màn đăng nhập
 
-  // Chưa đặt user ở bước này để còn xử lý bắt buộc đổi mật khẩu. Vai trò lấy từ server, không tin vai trò chọn ở màn
-  // đăng nhập; server tự ghi nhật ký đăng nhập.
+  // Vai trò lấy từ server, không tin vai trò chọn ở màn đăng nhập; chưa đặt user để còn xử lý bắt đổi mật khẩu.
   function authenticate(username, password, roleKey) {
     return authApi.login(username, password, roleKey)
   }
@@ -40,7 +39,7 @@ export function AuthProvider({ children }) {
     setUser(toSessionUser(account))
     loadClientConfig()
   }
-  // Tự đăng xuất / hết phiên / bắt đổi mật khẩu: giữ bản nháp phiếu khám để đăng nhập lại là khám tiếp.
+  // Giữ bản nháp phiếu khám để đăng nhập lại là khám tiếp.
   function endSession(notice = '') {
     authApi.logout()
     setNotice(notice)

@@ -1,7 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 
-// Thông tin phòng khám và thời gian tự đăng xuất dùng chung mọi máy: server là nguồn chính (GET /auth/client-config),
-// máy giữ bản lấy được gần nhất để in / tự đăng xuất khi mất kết nối. Mỗi test nạp lại settingsStore như lúc mở app.
+// Server là nguồn chính, máy giữ bản gần nhất cho lúc mất kết nối; mỗi test nạp lại settingsStore như lúc mở app.
 let handle
 let calls
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })

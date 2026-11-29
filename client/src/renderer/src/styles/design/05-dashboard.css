@@ -1,5 +1,5 @@
 /* ======== 22-home ======== */
-/* Trang chủ ba vai trò: lời chào, ô số liệu, bảng điều khiển, hàng chờ theo bước, popup ở chuông */
+/* Trang chủ ba vai trò: lời chào, ô số liệu, bảng điều khiển, popup ở chuông */
 
 /* ---- Lời chào ---- */
 
@@ -17,7 +17,7 @@
 
 /* Trang chủ bác sĩ: 6 ô xếp 3 cột, bảng điều khiển dạng hàng ngang */
 
-/* ---- Màn khám: cột hàng chờ theo mẫu (nhóm xổ xuống, chữ hoa mảnh, mũi tên ›) ---- */
+/* ---- Màn khám: cột hàng chờ (nhóm xổ xuống, mũi tên ›) ---- */
 
 /* ---- Trang chủ quản trị: 5 ô, biểu đồ doanh thu dạng đường ---- */
 .lc-d .icn{width:16px;height:16px;}
@@ -29,7 +29,7 @@
 /* ---- Trang chủ lấp đầy màn hình: hai thẻ dưới kéo dài tới đáy, ô và chữ to hơn ---- */
 
 /* ======== 24-modals ======== */
-/* Hộp thoại theo mẫu: form tiếp đón 2 cột, trợ giúp có bảng phím tắt, popup cạnh chuông */
+/* Hộp thoại: form tiếp đón 2 cột, trợ giúp có bảng phím tắt, popup cạnh chuông */
 
 /* ---- Khung hộp thoại chung ---- */
 
@@ -55,7 +55,7 @@
 .cluster-pop .cl-more{border:0;background:none;padding:0;color:var(--primary-ink);font:inherit;font-size:13px;cursor:pointer;text-align:left;}
 
 /* ======== 25-pages ======== */
-/* Các trang danh sách theo mẫu: bảng, ô tóm tắt có icon, tab dạng nút liền, Hàng chờ của lễ tân */
+/* Trang danh sách: bảng, ô tóm tắt, tab dạng nút liền, Hàng chờ lễ tân */
 
 /* ---- Tiêu đề trang ---- */
 
@@ -70,7 +70,7 @@
 /* ---- Bệnh nhân (lễ tân) ---- */
 
 /* ======== 26-reports-charts ======== */
-/* Báo cáo theo mẫu: thanh ngang mảnh, biểu đồ đường doanh thu, lưới hai cột */
+/* Báo cáo: thanh ngang mảnh, biểu đồ doanh thu, lưới hai cột */
 .grid-2e{margin-bottom:20px;align-items:stretch;}
 .grid-2e>.card{display:flex;flex-direction:column;margin:0;}
 .lc-h b{font-variant-numeric:tabular-nums;}
@@ -78,7 +78,7 @@
 .lc-d.down .icn{transform:scaleY(-1);}
 
 /* ======== 28-doctor-pages ======== */
-/* Tủ thuốc, Hồ sơ bệnh nhân, Duyệt tri thức theo mẫu */
+/* Tủ thuốc, Hồ sơ bệnh nhân, Duyệt tri thức */
 .tag{border:1px solid var(--border);}
 .tag.w{border-color:transparent;}
 .tag.p{border-color:transparent;}
@@ -103,7 +103,7 @@
 
 .kb-table{width:100%;}
 .kb-table td:first-child{max-width:190px;word-break:break-all;}
-/* Cài đặt: menu dọc bên trái như mẫu */
+/* Cài đặt: menu dọc bên trái */
 .set-main{min-width:0;display:flex;flex-direction:column;gap:16px;}
 .set-main>.card{margin:0;}
 /* Tài khoản */

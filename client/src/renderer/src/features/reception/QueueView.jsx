@@ -68,7 +68,6 @@ export default function QueueView({ readOnly, onPay }) {
 
   const meta = (v) => [v.age !== '' ? v.age + ' ' + translate('yrs') : null, translate(v.gender)].filter(Boolean).join(' · ')
 
-  // Nút thao tác gọn trên từng dòng (giữ đúng các việc như trước).
   const iconBtn = (icon, title, onClick, disabled) => (
     <button className="btn btn-ghost btn-icon" title={translate(title)} aria-label={translate(title)} disabled={disabled} onClick={onClick}>
       <Icon name={icon} />

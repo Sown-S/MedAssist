@@ -2,7 +2,6 @@ import { describe, it, expect } from 'vitest'
 import { wholeQty } from '../src/renderer/src/features/doctor/consult/rxDraft.js'
 import { finalizeCheck } from '../src/renderer/src/features/doctor/consult/finalizeCheck.js'
 
-// Số lượng trên đơn là số nguyên dương: số lẻ / chữ lẫn số bị chặn khi chốt, không bị cắt thành số nguyên rồi lưu.
 describe('Số lượng thuốc trên đơn', () => {
   it('chỉ nhận số nguyên dương', () => {
     expect(wholeQty('10')).toBe(10)

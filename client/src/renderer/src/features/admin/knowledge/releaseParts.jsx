@@ -10,7 +10,7 @@ import Skeleton from '../../../components/Skeleton'
 import { ErrorNote } from '../../../components/DataState'
 import Icon from '../../../components/Icon'
 
-// Phần dùng chung của màn soạn bản phát hành (admin) và màn duyệt (bác sĩ): trạng thái, danh sách thay đổi, lịch sử.
+// Dùng chung cho màn soạn (admin) và màn duyệt (bác sĩ).
 const RELEASE_STATUS = { Draft: 'Being drafted', PendingApproval: 'Awaiting approval', Active: 'Approved', Retired: 'Superseded' }
 const RELEASE_TONE = { Draft: '', PendingApproval: 'b-info', Active: 'b-success', Retired: 'b-neutral' }
 export const ReleaseBadge = ({ status }) => <span className={'badge ' + (RELEASE_TONE[status] ?? '')}>{RELEASE_STATUS[status] ?? status}</span>
@@ -36,7 +36,7 @@ const FIELD_LABEL = {
   reason_text: 'Reason shown to doctors',
   condition_logic: 'Rule condition'
 }
-// Cột khoá của từng loại — không so sánh vì khoá không đổi giữa các phiên bản.
+// Không so sánh cột khoá vì khoá không đổi giữa các phiên bản.
 const KEY_COLS = {
   symptoms: ['symptom_code'],
   conditions: ['condition_code'],
@@ -110,8 +110,7 @@ function Change({ c, ctx, onDrop }) {
   )
 }
 
-// Danh sách thay đổi của một bản phát hành: dòng tổng (mỗi loại có bao nhiêu mục mới / sửa — loại 0 mục vẫn hiện,
-// để thấy ngay VD “Bệnh: 0”), lọc theo loại, tìm theo tên / mã, mỗi mục mở được toàn bộ trường.
+// Loại 0 mục vẫn hiện để thấy ngay kiểu "Bệnh: 0".
 const KINDS = ['conditions', 'symptoms', 'relations', 'excerpts', 'rules']
 const textOf = (c, ctx) => {
   const v = c.values ?? {}

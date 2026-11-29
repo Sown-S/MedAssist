@@ -6,7 +6,7 @@ const EFFECTS = {
   restart: { label: 'Requires restart', cls: 'b-warning' }
 }
 
-// Nhãn tiếng Anh (dịch khi hiển thị, dùng cả cho nhật ký) + thời điểm có hiệu lực của từng cài đặt.
+// Nhãn tiếng Anh vì dùng cả cho nhật ký; dịch khi hiển thị.
 export const FIELDS = {
   'clinic.name': ['Clinic name', 'now'],
   'clinic.address': ['Address', 'now'],
@@ -35,7 +35,7 @@ export const FIELDS = {
   'ops.clusterRatio': ['Ratio to previous periods', 'now']
 }
 
-// Ô con là một <input>/<select>/<textarea> thì nhãn nối vào ô (htmlFor) để trình đọc màn hình đọc được tên ô.
+// Nối nhãn vào ô con để trình đọc màn hình đọc được tên ô.
 const FORM_TAGS = new Set(['input', 'select', 'textarea'])
 
 export function Field({ path, hint, error, changed, wide, children }) {

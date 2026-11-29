@@ -10,8 +10,7 @@ import { exportCatalog } from './catalogs/catalogCsv'
 import { fmtDateTime, ymd, fmtNum } from '../../lib/format'
 import Badge from '../../components/Badge'
 
-// Trang trung tâm của Quản lý danh mục; Thuốc & vật tư có trang riêng (dùng chung dữ liệu với Kho).
-// Dịch vụ, Xét nghiệm, Gói khám lấy từ server.
+// Thuốc & vật tư có trang riêng vì dùng chung dữ liệu với Kho.
 const SERVER_KEYS = ['services', 'packages', 'labs']
 const ORDER = [{ group: 'Medical catalogs', keys: ['@drugs', ...SERVER_KEYS] }]
 const latest = (list, k = 'updatedAt') => list.reduce((m, r) => (r[k] > m ? r[k] : m), '')

@@ -3,9 +3,7 @@ import { useQueue, isMine, inRoom, atLabs, isPendingFlag } from '../api/queueSto
 import { useInventory, stockOf } from '../api/inventoryStore'
 import { hhmm } from '../lib/format'
 
-// Thông báo của chuông, tính tại máy từ hàng chờ và kho (không có API thông báo riêng).
-// live: việc cần làm ngay theo vai trò — chấm đỏ trên chuông còn bật tới khi xử lý xong.
-// all: live + cảnh báo thuốc sắp hết / hết hàng.
+// Tính tại máy từ hàng chờ và kho vì không có API thông báo; live = việc cần làm ngay, all thêm cảnh báo kho.
 export default function useNotifications(user) {
   const { redFlags, visits, stale = [] } = useQueue()
   const inv = useInventory()

@@ -12,7 +12,7 @@ import { installFakeServer, overrideRoute } from './fakeServer'
 const KEY = 'medassist_consult_drafts_v1'
 const flush = () => new Promise((ok) => setTimeout(ok, 450)) // draftStore gom lần ghi 400 ms
 
-// ===== Việc 4: bản nháp phiếu khám + chặn đăng xuất khi còn ca =====
+// ===== Bản nháp phiếu khám + chặn đăng xuất khi còn ca =====
 describe('Bản nháp phiếu khám trên máy (draftStore)', () => {
   let store
   beforeEach(async () => {
@@ -110,7 +110,7 @@ describe('Đăng xuất của bác sĩ', () => {
   })
 })
 
-// ===== Việc 5: giới hạn chờ 45 giây, báo chậm sau 10 giây =====
+// ===== Giới hạn chờ 45 giây, báo đang chậm =====
 describe('Gọi server có giới hạn thời gian', () => {
   let client
   beforeEach(async () => {
@@ -153,7 +153,7 @@ describe('Gọi server có giới hạn thời gian', () => {
   })
 })
 
-// ===== Việc 6: Dashboard Admin không hiện NaN =====
+// ===== Dashboard Admin không hiện NaN =====
 describe('Dashboard Admin', () => {
   beforeAll(() => installFakeServer())
   afterEach(() => cleanup())

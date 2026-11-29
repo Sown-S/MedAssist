@@ -42,7 +42,7 @@ export default function Doctor() {
   const go = (v, visit) => setParams(v === 'home' ? {} : { view: v, ...(visit ? { visit } : {}) })
   const { showToast } = useToast()
   const { take, dialog } = useTakePatient((id) => go('consult', id))
-  // Ca cờ đỏ là lượt Cấp cứu đang chờ — bác sĩ mời vào khám ngay, chuyển tuyến làm trong phòng khám.
+  // Ca cờ đỏ là lượt Cấp cứu đang chờ: mời khám ngay, chuyển tuyến làm trong phòng khám.
   async function seeNow(r) {
     const v = visits.find((x) => x.id === r.visitId)
     if (!v) return
@@ -63,7 +63,7 @@ export default function Doctor() {
           </div>
         )}
 
-        {/* Popup cạnh chuông: ca cờ đỏ chưa bác sĩ nào xem (mới nhất, kèm số ca còn lại) và cảnh báo cụm ca ở Trang chủ. */}
+        {/* Popup cạnh chuông: ca cờ đỏ chưa ai xem và cảnh báo cụm ca. */}
         <BellPortal>
           {topRF && (
             <div className="bell-pop redflag-alert" role="alert">
@@ -107,7 +107,6 @@ export default function Doctor() {
           )}
         </BellPortal>
 
-        {/* Đổi màn bằng menu bên trái (layout/SideNav.jsx); phòng khám của bác sĩ hiện ở cuối menu. */}
         {view === 'home' && <DoctorHome go={go} />}
         {view === 'consult' && <ConsultView visitId={visitId} onSelect={(id) => go('consult', id)} />}
         {view === 'prescriptions' && <PrescriptionsLive initialDoctorId={user.id} initialDoctorName={user.name} onRecalled={(id) => go('consult', id)} />}

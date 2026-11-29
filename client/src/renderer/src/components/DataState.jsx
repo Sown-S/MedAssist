@@ -2,7 +2,7 @@ import Icon from './Icon'
 import Skeleton from './Skeleton'
 import { translate } from '../i18n'
 
-// Trạng thái dữ liệu dùng chung: đang tải (khung skeleton) và lỗi tải (banner đỏ, có nút thử lại nếu truyền onRetry).
+// Trạng thái dùng chung: khung skeleton khi tải, banner đỏ có nút thử lại khi lỗi.
 export function LoadingBlock({ rows = 5, cols = 4, label }) {
   return (
     <div className="card">
@@ -29,7 +29,7 @@ export function ErrorBlock({ message, onRetry, title }) {
   )
 }
 
-// Thông báo lỗi ngắn trong form/hộp thoại: cùng kiểu banner của bản mẫu (icon + chữ), tone 'd' (lỗi) hoặc 'w' (cảnh báo).
+// Banner lỗi ngắn trong form; tone 'd' (lỗi) | 'w' (cảnh báo).
 export function ErrorNote({ children, tone = 'd', className = '' }) {
   if (!children) return null
   return (

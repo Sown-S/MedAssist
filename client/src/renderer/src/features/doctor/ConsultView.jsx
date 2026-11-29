@@ -8,7 +8,6 @@ import DoctorQueue, { useQueueGroups } from './consult/DoctorQueue'
 import ConsultForm from './consult/ConsultForm'
 import EmptyState from '../../components/EmptyState'
 
-// Màn Khám của bác sĩ: cột hàng đợi (consult/DoctorQueue) + phiếu khám người đang trong phòng (consult/ConsultForm).
 export default function ConsultView({ visitId, onSelect }) {
   const { user } = useAuth()
   const { visits } = useQueue()

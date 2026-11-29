@@ -93,7 +93,7 @@ export default function Login() {
     <div className="login view">
       <LoginHero />
       <section className="login-right">
-        {/* Góc phải trên: chuông cập nhật (bản mới / lệch version với máy chủ) và cài đặt (ngôn ngữ, giao diện, máy chủ). */}
+        {/* Chuông cập nhật và nút cài đặt ở góc phải trên. */}
         <div className="login-tools">
           <UpdateBell />
           <LoginSettings onServer={() => setServerOpen((v) => !v)} />
@@ -175,9 +175,7 @@ export default function Login() {
   )
 }
 
-// Nửa trái màn đăng nhập (kiểu trang đăng nhập Facebook): logo, tiêu đề lớn, ảnh ghép giới thiệu hệ thống.
-// Ảnh do nhóm cung cấp (Tài liệu sửa đổi), xếp chồng kiểu trang đăng nhập Facebook: phòng khám (sau trái), bác sĩ khám (giữa),
-// thẻ đội ngũ (đè góc dưới trái), bác sĩ cầm hồ sơ (vòng tròn). Các thẻ là minh hoạ tĩnh.
+// Nửa trái màn đăng nhập: logo, tiêu đề, ảnh ghép do nhóm cung cấp (minh hoạ tĩnh).
 function LoginHero() {
   return (
     <section className="login-left" aria-hidden="true">

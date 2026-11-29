@@ -2,8 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { DOC_A, DOC_B, DESK } from './helpers'
 import { VI } from '../src/renderer/src/i18n/vi.js'
 
-// Quầy và phòng khám khi nối server , với “server” là vài mảng trong bộ nhớ làm đúng luật backend.
-// Kiểm tra: gọi đúng API, chặn sớm khi thiếu dữ liệu, gửi lý do tiếng Việt và báo đúng câu lỗi của server.
+// "Server" là vài mảng trong bộ nhớ làm đúng luật backend.
 let server
 let stale
 let api

@@ -17,9 +17,7 @@ import InvoiceItems from './InvoiceItems'
 import PaymentSummary from './PaymentSummary'
 import Skeleton from '../../components/Skeleton'
 
-// Cấp phát và thu tiền khi chạy với server: mọi thao tác gọi API rồi tải lại — server là nguồn sự thật.
-// Dòng cận lâm sàng sinh từ phiếu chỉ định (service_order_id) quầy không sửa, chỉ huỷ chỉ định;
-// chỉ định ngoài danh mục chưa có giá nằm ở unbilled_items để quầy thêm tay.
+// Mọi thao tác gọi API rồi tải lại vì server là nguồn sự thật.
 
 const NO_ORDERS = []
 
@@ -91,7 +89,7 @@ export default function PaymentModal({ open, onClose, patient, initialTab = 'dis
             </div>
 
             <div className="pt-14">
-              {/* Hai tab luôn được dựng, chỉ ẩn tab không chọn: đổi tab không mất phần đang nhập dở (phí khám, dịch vụ, lý do bỏ qua…). */}
+              {/* Dựng cả hai tab, chỉ ẩn tab không chọn để đổi tab không mất phần đang nhập. */}
               <DispenseTab active={tab === 'dispense'} visitId={visitId} items={items} waiting={waiting} paid={paid} rx={rx} patient={patient} ticket={ticket} user={user} act={act} />
 
               {tab === 'pay' && !inv && <p className="muted small">{translate('No invoice for this visit.')}</p>}

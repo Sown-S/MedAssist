@@ -15,14 +15,13 @@ import Skeleton from '../../components/Skeleton'
 import { ErrorNote } from '../../components/DataState'
 import Badge from '../../components/Badge'
 
-// Lịch sử khám từ server (FR04); bấm một lượt để xem đầy đủ. excludeVisitId = lượt đang khám;
-// onLoaded(history) để trang cha lấy thông tin bệnh nhân.
+// excludeVisitId = lượt đang khám; onLoaded để trang cha lấy thông tin bệnh nhân.
 const PAGE = 10
 
 export default function ServerHistory({ patientId, excludeVisitId, onLoaded }) {
   const [withCancelled, setWithCancelled] = useState(false)
   const [open, setOpen] = useState(null)
-  // Từng trang 10 lượt (useInfiniteQuery): “Xem thêm” nạp trang kế; đổi bệnh nhân hoặc bộ lọc thì nạp lại từ đầu.
+  // Mỗi trang 10 lượt; đổi bệnh nhân hoặc bộ lọc thì nạp lại từ đầu.
   const q = useInfiniteQuery(
     {
       queryKey: ['history-pages', patientId, withCancelled],

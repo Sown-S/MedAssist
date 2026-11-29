@@ -1,5 +1,4 @@
-// Bản dịch tiếng Việt — Dùng chung: khung app, menu, thành phần giao diện, chuỗi xuất hiện ở nhiều khu vực.
-// Khoá chỉ dùng ở một khu vực nằm ở file của khu vực đó; khoá dùng ở nhiều khu vực nằm ở common.js.
+// Dùng chung: khung app, menu, thành phần giao diện, chuỗi xuất hiện ở nhiều khu vực.
 export default {
   Disconnected: 'Mất kết nối',
   'Slow response': 'Phản hồi chậm',
@@ -197,7 +196,7 @@ export default {
   Done: 'Xong',
   'This staff code is already used.': 'Mã nhân viên này đã được dùng.',
   'The current password is incorrect.': 'Mật khẩu hiện tại không đúng.',
-  // Phân quyền vai trò (bản mở rộng)
+  // Phân quyền vai trò
   Unsaved: 'Chưa lưu',
   Inventory: 'Kho',
   Rules: 'Quy tắc',
@@ -351,7 +350,7 @@ export default {
   // Vận hành
   Mon: 'T2',
   Thu: 'T5',
-  // Chuỗi cũ còn thiếu
+  // Chuỗi khác còn thiếu
   'Usable stock': 'Tồn dùng được',
   Precision: 'Độ chính xác (Precision)',
   Recall: 'Độ phủ (Recall)',
@@ -691,11 +690,11 @@ export default {
   Run: 'Lượt chạy',
   Assessment: 'Đánh giá',
   attempts: 'lần thử',
-  // Chỉ định cận lâm sàng, kết quả, danh mục dịch vụ trên server (ERD v2.1)
+  // Chỉ định cận lâm sàng, kết quả, danh mục dịch vụ
   Package: 'Gói khám',
   'The patient did not have this done': 'Bệnh nhân không làm mục này',
   'A service in this package is not in the catalog.': 'Có dịch vụ trong gói không còn trong danh mục.',
-  // Chuyển tuyến, mời vào phòng, đề xuất sinh hiệu (ERD v2.0)
+  // Chuyển tuyến, mời vào phòng, đề xuất sinh hiệu
   'Refer & end the visit': 'Chuyển tuyến & kết thúc lượt',
   'Save & print': 'Lưu & in',
   'You are already calling a patient who has not come in yet — start the exam or mark them not here first.': 'Bạn đang mời một bệnh nhân chưa vào phòng — bắt đầu khám hoặc báo không có mặt trước.',

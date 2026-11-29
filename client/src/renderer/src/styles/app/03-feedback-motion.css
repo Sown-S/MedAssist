@@ -35,7 +35,7 @@ tr.row-new>td{animation:rownew 2.4s ease-out}
   .net-toast,.net-banner,.ov.show,.ov.show .modal,.content.view>*,tr.row-new>td,.qi.row-new,.btn .done-ic{animation:none}
 }
 
-/* Màn khởi động khi React đã chạy (BootGate): phần lỗi / đổi địa chỉ. Khung chính đã có trong index.html. */
+/* Phần lỗi / đổi địa chỉ của BootGate; khung chính đã có trong index.html. */
 .boot .muted{margin:0;font-size:var(--fs-sm)}
 .boot .banner{width:100%}
 .boot-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}

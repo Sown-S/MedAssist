@@ -1,7 +1,7 @@
 import { Switch } from '../ui'
 import { useDevice, setDevice } from '../../../stores/deviceSettings'
 
-// Cài đặt riêng máy này — lưu ngay, không qua nút Lưu chung. Khổ giấy nằm ở tab In ấn (nhóm “Riêng máy này”).
+// Lưu ngay, không qua nút Lưu chung.
 export function DeviceTab() {
   const dev = useDevice()
   return (

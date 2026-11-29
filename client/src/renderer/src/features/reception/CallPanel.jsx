@@ -7,8 +7,7 @@ import { ticketNo } from '../../domain/ticket'
 import { callText } from './useCallAnnouncer'
 import { useDevice } from '../../stores/deviceSettings'
 
-// Bảng gọi bệnh nhân ở quầy. Bác sĩ chỉ mời (call-next); bệnh nhân chưa check-in thì check-in rồi mời vào;
-// không có mặt → bỏ lời mời (DELETE /visits/{id}/call), bệnh nhân giữ chỗ.
+// Bác sĩ chỉ mời; quầy check-in rồi gọi vào. Không có mặt → bỏ lời mời, bệnh nhân giữ chỗ.
 export default function CallPanel({ readOnly, variant }) {
   const { showToast } = useToast()
   const { visits } = useQueue()
@@ -30,7 +29,7 @@ export default function CallPanel({ readOnly, variant }) {
     showToast(r.ok ? translate('Invitation cancelled — the patient keeps their place in the queue') + ' — ' + ticketNo(v.ticket) : translate(r.error), r.ok ? 'ok' : 'error')
   }
 
-  // Trang Hàng chờ: dải xanh lớn (người cần gọi) + hàng "Tiếp theo trong hàng chờ" như mẫu.
+  // Dải xanh lớn cho người cần gọi + hàng "Tiếp theo trong hàng chờ".
   if (variant === 'banner')
     return (
       <>

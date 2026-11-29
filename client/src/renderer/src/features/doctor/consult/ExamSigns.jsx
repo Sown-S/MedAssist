@@ -12,10 +12,7 @@ const SEARCH_FROM = 10
 const TRI = { PRESENT: 'y', ABSENT: 'n', UNKNOWN: 'u' }
 const toMap = (list) => Object.fromEntries((list ?? []).filter((x) => x.state !== 'UNKNOWN' && isExamCode(x.symptom_code)).map((x) => [x.symptom_code, x.state]))
 
-// "Dấu hiệu khi khám" (O): mã detection = exam, chỉ bác sĩ ghi. Lưu qua PUT /visits/{id}/symptoms — API thay toàn bộ danh
-// sách, nên gửi kèm nguyên các triệu chứng lễ tân đã xác nhận (giữ trạng thái và nguồn), chỉ thay phần dấu hiệu khi khám.
-// symptoms: danh sách đã xác nhận hiện tại (server trả); onSaved(list) nhận danh sách mới; onRerun() khi đã chạy lại AI.
-// Chờ danh mục nạp xong mới dựng phần thân: cần detection để biết mã nào là dấu hiệu khi khám.
+// PUT thay toàn bộ danh sách nên gửi kèm triệu chứng lễ tân đã xác nhận, chỉ thay phần dấu hiệu khi khám.
 export default function ExamSigns(props) {
   const catalog = useSymptomCatalog()
   if (catalog.status !== 'ready') return null
@@ -55,8 +52,7 @@ function ExamSignsBody({ visitId, symptoms, onSaved, onRerun, signs }) {
       setSaved(next)
       setDraft(next)
       onSaved?.(list)
-      // Chạy lại AI để gợi ý tính cả dấu hiệu vừa ghi. Không chạy lại được (409 NOT_YOUR_VISIT: bác sĩ không phải người đang
-      // khám lượt này; 403: server cũ chưa cho bác sĩ chạy lại) → dấu hiệu vẫn đã lưu, báo gợi ý AI chưa tính chúng.
+      // Chạy lại AI thất bại thì dấu hiệu vẫn đã lưu, chỉ báo gợi ý chưa tính chúng.
       try {
         await triggerAssessment(visitId)
         onRerun?.()

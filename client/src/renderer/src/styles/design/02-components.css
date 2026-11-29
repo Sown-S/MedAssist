@@ -41,7 +41,7 @@
 /* Toast, spinner, ô trống */
 .spinner{width:16px;height:16px;border-radius:50%;border:2px solid rgb(var(--shade-rgb) / 0.12);border-top-color:currentColor;animation:spin .7s linear infinite;display:inline-block;}
 @keyframes spin{to{transform:rotate(360deg);}}
-/* Spinner trong nút theo màu chữ của nút (dùng được cho nút đậm lẫn nút ghost); nút đang chạy không bị mờ như disabled. */
+/* Spinner theo màu chữ của nút; nút đang chạy không mờ như disabled. */
 .btn-spinner{width:13px;height:13px;border-color:currentColor;border-right-color:transparent;opacity:.85;vertical-align:-2px;margin-right:7px;}
 .btn[aria-busy="true"]:disabled{opacity:.8;cursor:progress;}
 @media (prefers-reduced-motion: reduce){.spinner{animation-duration:1.6s;}}

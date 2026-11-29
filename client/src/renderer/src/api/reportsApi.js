@@ -1,6 +1,4 @@
-// Báo cáo vận hành (GET /reports/summary). Server trả số thô, client tự định dạng tiền và phần trăm.
-// Không có Precision / Recall: phòng khám không có nhãn đúng — các chỉ số đó đo trên bộ test trong evaluation/.
-// Chỉ số tổng hợp, không có dữ liệu bệnh nhân nên Admin xem được.
+// Server trả số thô, client tự định dạng; không có Precision / Recall vì phòng khám không có nhãn đúng.
 import { apiGet } from './client'
 import { ymd } from '../lib/format'
 
@@ -24,7 +22,7 @@ export function rangeOf(period) {
 
 export const reportPath = ([from, to]) => `/api/v1/reports/summary?date_from=${from}&date_to=${to}`
 
-// Nhật ký AI (GET /admin/ai-logs): chỉ có metadata, không có bệnh nhân, triệu chứng hay đầu ra thô của LLM.
+// Nhật ký AI chỉ có metadata, không có dữ liệu bệnh nhân hay đầu ra thô của LLM.
 export const AI_RUN_TYPES = ['Assessment', 'Extraction']
 export const AI_STATUSES = ['Queued', 'Running', 'Completed', 'Degraded', 'Failed', 'Skipped']
 export const AI_MODES = ['Full', 'RuleOnly']

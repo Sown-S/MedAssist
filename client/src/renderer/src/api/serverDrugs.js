@@ -1,4 +1,4 @@
-// Danh mục thuốc + tồn kho từ server. Kê đơn phải dùng drug_id của server nên ô tìm thuốc ở màn khám dùng danh mục này.
+// Kê đơn phải dùng drug_id của server nên ô tìm thuốc dùng danh mục này.
 import { useQuery } from '@tanstack/react-query'
 import { apiGet } from './client'
 import { fold } from '../lib/format'
@@ -11,8 +11,7 @@ const KEY = ['drugs', 'prescribing']
 keepForSession('drugs')
 const NONE = []
 
-// Tên thương mại + hàm lượng; không có tên thương mại riêng thì dùng tên hoạt chất.
-// Tên đã có sẵn hàm lượng (vd "Acetylcystein 100 mg") thì không ghép thêm lần nữa.
+// Tên thương mại + hàm lượng, thiếu tên thương mại thì dùng hoạt chất; tên đã có hàm lượng thì không ghép lại.
 const nameOf = (d) => {
   const base = d.trade_name && d.trade_name !== d.generic_name ? d.trade_name : d.generic_name
   return base && d.strength && base.includes(d.strength) ? base : [base, d.strength].filter(Boolean).join(' ')
@@ -56,7 +55,6 @@ export function useServerDrugs({ enabled = true } = {}) {
   return { drugs: q.data ?? NONE, loaded: q.data !== undefined, error: q.error ?? null }
 }
 
-// Dòng thuốc chép từ đơn cũ không có drug_id → tìm theo tên. Lịch sử khám / hoá đơn ghi nhãn của server:
-// "<hoạt chất> <hàm lượng>" hoặc "<hoạt chất> <hàm lượng> (<tên thương mại>)".
+// Dòng chép từ đơn cũ không có drug_id → tìm theo nhãn "<hoạt chất> <hàm lượng> (<tên thương mại>)".
 const labelsOf = (d) => [d.name, `${d.ingredient} ${d.strength}`, `${d.ingredient} ${d.strength} (${d.tradeName})`]
 export const findServerDrug = (name, drugs) => drugs.find((d) => labelsOf(d).some((x) => fold(x) === fold(name))) ?? null

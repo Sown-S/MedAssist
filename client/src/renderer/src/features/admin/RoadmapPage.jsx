@@ -1,4 +1,4 @@
-// Danh sách “ngoài phạm vi” của Proposal (mục 6.2) và các mục Architecture ghi vào lộ trình, để làm rõ ranh giới dự án.
+// Mục ngoài phạm vi của Proposal và Architecture, để làm rõ ranh giới dự án.
 import Icon from '../../components/Icon'
 import { translate } from '../../i18n'
 

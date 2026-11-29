@@ -27,9 +27,8 @@ const PAGES = {
 
 export default function Admin() {
   const { user } = useAuth()
-  // Bác sĩ vào khu Admin bằng tài khoản của mình chỉ thấy mục Duyệt tri thức (server ghi đúng người duyệt).
+  // Bác sĩ vào khu Admin chỉ thấy Duyệt tri thức, để server ghi đúng người duyệt.
   const reviewer = user?.roleKey === 'doctor'
-  // Trang đang mở và cơ chế hỏi trước khi rời trang chưa lưu nằm ở AdminNavContext (menu bên trái dùng chung).
   const { page, params, navigate, setLeaveGuard } = useAdminNav()
   const Current = PAGES[page] ?? (page.startsWith('cat-') ? CatalogDetailPage : DashboardPage)
 

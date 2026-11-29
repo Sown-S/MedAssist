@@ -3,7 +3,7 @@ import { SLUG_RE, KEY_MAX, RULE_PREFIX } from '../../../api/knowledgeApi'
 import { cleanLogic, logicProblem } from './logic'
 import { fold } from '../../../lib/format'
 
-// Giới hạn giống server (knowledge_validators): tên ngắn ≤ 30 ký tự, tối đa 15 từ đồng nghĩa, mỗi từ ≤ 60 ký tự.
+// Giới hạn giống server: tên ngắn ≤ 30 ký tự, tối đa 15 từ đồng nghĩa, mỗi từ ≤ 60 ký tự.
 export const SHORT_NAME_MAX = 30
 const ALIAS_MAX = 60
 export const ALIASES_MAX = 15
@@ -12,7 +12,7 @@ export const DETECTIONS = [
   ['reported', 'Reported by patient'],
   ['exam', 'Found on examination']
 ]
-// Giới tính áp dụng của bệnh / triệu chứng (server 0.2.6): Any | Female | Male — lọc gợi ý và danh sách theo giới tính bệnh nhân.
+// Giới tính áp dụng: Any | Female | Male, dùng để lọc gợi ý theo bệnh nhân.
 export const SEXES = [
   ['Any', 'Both sexes'],
   ['Female', 'Female'],

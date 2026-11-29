@@ -26,7 +26,7 @@ const EXPIRY_FILTERS = [
   { key: 'near', label: 'Near expiry (clinic threshold)' },
   { key: 'expired', label: 'Has expired batches' }
 ]
-// Nhóm điều trị theo chữ cái đầu của mã ATC — lọc theo nhóm bệnh mà không cần bảng thuốc–bệnh riêng.
+// Lọc theo nhóm ATC thay cho bảng thuốc – bệnh riêng.
 const ATC_CLASSES = {
   A: 'Alimentary tract & metabolism',
   B: 'Blood & blood-forming organs',
@@ -55,7 +55,7 @@ const GROUPS = [
   { key: 'supply', label: 'Medical supplies' }
 ]
 
-// Tủ thuốc (bác sĩ chỉ xem): tồn dùng được, hạn gần nhất, giá, cảnh báo tương tác — để kê đúng thuốc đang có.
+// Bác sĩ chỉ xem, để kê đúng thuốc đang có.
 export default function DrugCabinetView({ go }) {
   const { user } = useAuth()
   const { showToast } = useToast()

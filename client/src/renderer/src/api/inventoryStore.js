@@ -1,5 +1,4 @@
-// Kho thuốc đọc từ server: danh mục thuốc, tồn theo lô, thẻ kho (nạp theo từng thuốc). Xuất kho FEFO, chặn lô hết hạn,
-// trừ / hoàn kho đều do server làm khi xác nhận đơn và cấp phát.
+// Kho thuốc từ server; FEFO, chặn lô hết hạn, trừ / hoàn kho đều do server làm.
 import { useSyncExternalStore } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { queryClient } from '../lib/queryClient'
@@ -19,8 +18,7 @@ function recomputeBalances(moves) {
   return sorted.reverse()
 }
 
-// Danh mục thuốc + lô trong cache TanStack Query (['inventory']); thẻ kho nạp theo từng thuốc vào ['inventory', 'moves'].
-// loaded: đã nạp danh mục thuốc và lô từ server (trước đó ô Tủ thuốc hiện khung xương).
+// Danh mục + lô ở ['inventory'], thẻ kho từng thuốc ở ['inventory', 'moves'].
 const KEY = ['inventory']
 const MOVES_KEY = ['inventory', 'moves']
 keepForSession('inventory')
@@ -35,8 +33,7 @@ export function useInventory() {
   return useSyncExternalStore(watchInventory, getInventory)
 }
 
-// Server không có API “mọi phiếu kho”: thẻ kho nạp theo từng thuốc khi mở (loadMovesFor).
-// Trừ / hoàn kho do server làm khi bác sĩ xác nhận đơn và lễ tân cấp phát.
+// Server không có API mọi phiếu kho nên thẻ kho nạp theo từng thuốc khi mở.
 const liveName = (d) => [d.trade_name && d.trade_name !== d.generic_name ? d.trade_name : d.generic_name, d.strength].filter(Boolean).join(' ')
 export const fromServerDrug = (d, cost = 0) => ({
   id: d.drug_id,
@@ -150,7 +147,7 @@ export function findDrugByName(name, drugs = getInventory().drugs) {
   return drugs.find((d) => norm(d.name) === n) ?? drugs.find((d) => n.startsWith(norm(d.name)) || norm(d.name).startsWith(n))
 }
 
-// data dùng tên trường của server (generic_name, trade_name, strength, …). Trả { ok, id } hoặc { ok: false, error }.
+// data theo tên trường server; trả { ok, id } hoặc { ok: false, error }.
 export async function saveDrugLive(id, body) {
   try {
     const r = id ? await apiRequest(`/api/v1/drugs/${id}`, 'PATCH', body) : await apiPost('/api/v1/drugs', body)

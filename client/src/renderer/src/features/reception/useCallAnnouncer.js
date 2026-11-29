@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { useQueue, invitesOf } from '../../api/queueStore'
 
-// Máy quầy phát tiếng “ding” mỗi lần bác sĩ mời bệnh nhân, để lễ tân gọi bệnh nhân vào đúng phòng.
-// Gắn ở cấp trang Tiếp đón nên ở màn nào cũng nghe; chỉ báo lần gọi phát sinh sau khi mở trang.
+// Gắn ở cấp trang Tiếp đón để màn nào cũng nghe; chỉ báo lần gọi sau khi mở trang.
 
 // “P.101” → “phòng 101”
 const roomWords = (room) => (room ? 'phòng ' + room.replace(/^p(hòng)?\.?\s*/i, '') : 'phòng khám')

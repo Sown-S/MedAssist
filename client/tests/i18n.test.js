@@ -4,9 +4,7 @@ import { join, relative, resolve } from 'path'
 import * as espree from 'espree'
 import { VI, PATTERNS } from '../src/renderer/src/i18n/vi.js'
 
-// Đọc mã nguồn giao diện để kiểm tra vi.js: mọi chuỗi tiếng Anh hiển thị phải có bản dịch, và vi.js không có khoá trùng.
-// Chuỗi được kiểm: chữ JSX, title / placeholder / aria-label, translate('…'), showToast('…') và các thuộc tính hiển thị
-// trong mảng / object dữ liệu (label, hint, msg, title, placeholder, text, desc, note — vd danh sách bộ lọc).
+// Mọi chuỗi tiếng Anh hiển thị trong mã nguồn phải có bản dịch, và vi.js không trùng khoá.
 const SRC = resolve(__dirname, '../src/renderer/src')
 const VI_DIR = join(SRC, 'i18n/vi')
 
@@ -130,8 +128,7 @@ describe('Bản dịch tiếng Việt (vi.js)', () => {
     expect(Object.keys(VI).filter((k) => !src.includes(k))).toEqual([])
   })
 
-  // Khoá là câu tiếng Anh nên một từ chỉ có một bản dịch: từ nhiều nghĩa chỉ dùng ở khu vực của nghĩa đó,
-  // nơi khác dùng cụm rõ nghĩa hơn (VD cân nặng là “Body weight”).
+  // Khoá là câu tiếng Anh nên một từ chỉ có một bản dịch; từ nhiều nghĩa dùng cụm rõ nghĩa hơn.
   it('từ nhiều nghĩa chỉ dùng đúng khu vực', () => {
     const ONLY_IN = {
       Weight: ['features/admin/ai/', 'features/admin/knowledge/'], // "Trọng số" của luật AI

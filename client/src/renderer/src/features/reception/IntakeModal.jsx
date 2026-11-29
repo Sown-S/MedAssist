@@ -19,14 +19,13 @@ import IntakeClinical from './intake/IntakeClinical'
 
 const SAVED_FLASH_MS = 650
 
-// Sinh hiệu đề xuất + lời kể của lần trích xuất ra chúng (xem extractionStale).
+// Kèm lời kể của lần trích xuất để biết đề xuất đã cũ chưa.
 const NO_VITALS = { list: [], from: null }
 
 const VITALS_EMPTY = Object.fromEntries(VITAL_KEYS.map((d) => [d.key, '']))
 const EMPTY = { name: '', dob: '', gender: '', phone: '', idNumber: '', history: '', allergies: '', ...VITALS_EMPTY, pregnancy: '', reason: '', ticket: '' }
 
-// patient = null: đăng ký bệnh nhân mới (kiểm tra trùng trước khi tạo) rồi cấp số.
-// patient có sẵn: tiếp đón bệnh nhân cũ, thông tin hành chính chỉ đọc. Mức ưu tiên do luật đặt, lễ tân không nâng tay.
+// patient = null → đăng ký mới (kiểm trùng trước); có sẵn → hành chính chỉ đọc. Ưu tiên do luật đặt, lễ tân không nâng tay.
 export default function IntakeModal({ open, onClose, onRedFlag, patient = null }) {
   const { showToast } = useToast()
   const [form, setForm] = useState(EMPTY)
@@ -56,8 +55,7 @@ export default function IntakeModal({ open, onClose, onRedFlag, patient = null }
   const invalid = Object.values(errors).some(Boolean)
   const age = existing ? ageOf(existing.dob) : ageOf(form.dob)
   const child = age !== '' && age < 12
-  // Đổi giới tính (hoặc trích xuất thêm) mà có triệu chứng không hợp giới tính (vd khí hư âm đạo với nam) → bỏ khỏi danh sách,
-  // không để triệu chứng đang bị ẩn vẫn được lưu.
+  // Bỏ triệu chứng không hợp giới tính để triệu chứng đang bị ẩn không bị lưu.
   const sex = existing ? existing.gender : form.gender
   const pregnancyAsked = askPregnancy(sex, age)
   useEffect(() => {
@@ -72,7 +70,7 @@ export default function IntakeModal({ open, onClose, onRedFlag, patient = null }
 
   useEffect(() => {
     if (!open) return
-    // Mang thai hỏi lại ở mỗi lượt khám — không điền sẵn từ lần trước.
+    // Mang thai hỏi lại mỗi lượt, không điền sẵn từ lần trước.
     setForm(EMPTY)
     setSyms({})
     setEditing(false)
@@ -82,7 +80,7 @@ export default function IntakeModal({ open, onClose, onRedFlag, patient = null }
     resetVisit()
   }, [open, patient, resetVisit])
 
-  // Chuyển tuyến cấp cứu cần hồ sơ bệnh nhân — bệnh nhân mới thì tạo hồ sơ trước.
+  // Chuyển tuyến cần hồ sơ nên bệnh nhân mới phải tạo hồ sơ trước.
   async function ensurePatientId() {
     if (existing) return existing.id
     setTouched(true)
@@ -171,7 +169,7 @@ export default function IntakeModal({ open, onClose, onRedFlag, patient = null }
     <Modal open={open} onClose={close} wide="xl">
       <ModalHeader title={existing ? translate('New visit') + ' — ' + existing.name : 'Register new patient & create visit'} onClose={close} />
 
-      {/* Hai cột như mẫu: trái thông tin bệnh nhân, phải triệu chứng và sinh hiệu. */}
+      {/* Trái thông tin bệnh nhân, phải triệu chứng và sinh hiệu. */}
       <div className="modal-b flush">
         <div className="intake">
           <section>

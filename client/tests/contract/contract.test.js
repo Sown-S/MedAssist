@@ -1,8 +1,4 @@
-// Test hợp đồng client ↔ server.
-// 1. Mỗi fixture (response thật chụp từ server, xem scripts/contract/capture_fixtures.py) phải khớp schema OpenAPI
-//    hiện hành (tests/contract/openapi.json, CI server kiểm bản chụp này khớp code server).
-// 2. Mỗi hàm chuyển đổi chỉ được đọc trường có trong schema: dữ liệu đưa vào được bọc Proxy ghi lại mọi trường bị đọc,
-//    đọc trường không có trong schema (vd p.code thay vì patient_code) là test đỏ — đúng loại lỗi đã gặp ở bản 0.2.6.
+// Fixture thật phải khớp OpenAPI; hàm chuyển đổi đọc trường ngoài schema (qua Proxy) là test đỏ.
 import { describe, it, expect } from 'vitest'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
@@ -99,7 +95,6 @@ function track(value, schema, path, misses) {
   })
 }
 
-// Chạy hàm chuyển đổi trên fixture được theo dõi; trả về kết quả và các trường đọc mà schema không có.
 function run(fixtureName, pick, mapper) {
   const fx = fixtures[fixtureName]
   const schema = responseSchema(fx)
@@ -154,7 +149,7 @@ describe('Hàm chuyển đổi chỉ đọc trường có trong schema', () => {
   })
 })
 
-// 3. Schema zod dùng lúc chạy (api/schemas.gen.js) sinh từ đúng openapi.json này và nhận response thật.
+// schemas.gen.js phải sinh đúng từ openapi.json này.
 describe('Schema zod lúc chạy', () => {
   it('schemas.gen.js khớp openapi.json (sinh lại: node scripts/contract/gen_zod.mjs)', async () => {
     const { generate } = await import('../../scripts/contract/gen_zod.mjs')

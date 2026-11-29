@@ -5,9 +5,7 @@ import { COLOR_MODES, ACCENTS, getColorMode, setColorMode, getAccent, setAccent 
 import { getBaseUrl } from '../../api/serverConfig'
 import { useServerOnline } from '../../api/connectivity'
 
-// Nút cài đặt ở góc phải trên màn đăng nhập (cạnh chuông cập nhật): ngôn ngữ, giao diện sáng/tối, màu phòng khám, máy chủ.
-// Lựa chọn áp dụng ngay và lưu trên máy này — cùng chỗ lưu với Cài đặt trong app.
-// onServer: mở / đóng khung đổi địa chỉ máy chủ ngay dưới form đăng nhập.
+// Lựa chọn áp dụng ngay và lưu trên máy, cùng chỗ với Cài đặt trong app.
 export default function LoginSettings({ onServer }) {
   const [open, setOpen] = useState(false)
   const [mode, setMode] = useState(getColorMode)

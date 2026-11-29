@@ -1,8 +1,7 @@
 /* Ghi chú lỗi / cảnh báo sinh hiệu dưới ô nhập (form tiếp đón) */
 .vit-note{margin:4px 0 8px}
 
-/* Dòng trạng thái (Cài đặt › Kết nối server) và khối tên + mô tả hai dòng (cũng dùng trong hộp đăng xuất của bác sĩ).
-   CSS này mất khi viết lại giao diện ở 0.2.5 → chữ “Server API”, “Cơ sở dữ liệu”… dính liền vào giá trị. */
+/* Dòng trạng thái và khối tên + mô tả hai dòng; thiếu thì nhãn dính liền vào giá trị. */
 .alert-txt{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
 .alert-txt b{font-size:14px;font-weight:600;color:var(--ink)}
 .alert-txt span{font-size:12.5px;color:var(--ink-3);overflow-wrap:anywhere}
@@ -10,7 +9,7 @@
 .status-row:last-of-type{border-bottom:none}
 .status-row .badge{flex:none}
 
-/* Lịch sử hoạt động: phần chi tiết mở bên dưới dòng, trải hết chiều ngang (thay cho khối JSON trong cột hẹp). */
+/* Chi tiết mở dưới dòng, trải hết chiều ngang. */
 .tbl-wrap tr.pointer.on>td{background:var(--primary-soft)}
 .tbl-wrap tr.audit-open>td{background:var(--surface-2);padding:12px 16px 14px}
 .audit-detail p{margin:0 0 8px}
@@ -19,9 +18,7 @@
 .audit-detail .audit-kv tr:last-child td{border-bottom:0}
 .audit-detail .audit-kv td:first-child{color:var(--ink-3);white-space:nowrap}
 
-/* Vào trang / đổi mục trên thanh bên (components/usePageEnter.js gắn lại .pg-stage lên .content.view):
-   các khối của trang hiện lần lượt từ trên xuống, mỗi khối trồi lên 8px và mờ dần, trễ hơn khối trước 50 ms (tối đa 5);
-   hàng ô số liệu hiện lần lượt từ trái sang. Trang chỉ có một lớp bọc (.rhome, .vflow) thì áp lên các con của lớp bọc. */
+/* Vào trang: các khối hiện lần lượt, trễ 50 ms mỗi khối (tối đa 5); usePageEnter gắn lại .pg-stage. */
 @keyframes homein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .content.view>*{animation:none}
 .content.view.pg-stage>*,.content.view.pg-stage>:only-child>*{animation:homein .32s var(--ease) backwards}
@@ -40,16 +37,14 @@
 :root[data-theme="dark"] .skel-n{background:linear-gradient(90deg,var(--night-skeleton) 0%,#334155 50%,var(--night-skeleton) 100%);background-size:200% 100%}
 @media (prefers-reduced-motion:reduce){.content.view.pg-stage>*,.content.view.pg-stage>:only-child>*,.content.view.pg-stage .kpis>*,.content.view.pg-stage .grid-3.dk>*{animation:none}.skel-n{animation:none}}
 
-/* Vừa đăng nhập: thanh bên trượt vào từ trái, thanh trên trượt xuống (0,3 s), cùng lúc nội dung trang chủ hiện ra.
-   Chỉ chạy khi khung làm việc được dựng (sau đăng nhập); đổi mục trên thanh bên thì hai thanh đứng yên. */
+/* Chỉ chạy khi khung làm việc được dựng sau đăng nhập; đổi mục thì hai thanh đứng yên. */
 @keyframes sidein{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
 @keyframes topin{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
 .app>.side{animation:sidein .32s var(--ease) backwards}
 .app .main>.top{animation:topin .3s var(--ease) 40ms backwards}
 @media (prefers-reduced-motion:reduce){.app>.side,.app .main>.top{animation:none}}
 
-/* Logo nhịp tim ở thanh bên (components/BrandPulse.jsx): nét điện tim vẽ lại theo nhịp, chấm cuối nảy lên.
-   Nhịp: bình thường 3 s · đang tải 1,4 s · chậm / AI hỏng 1,2 s (cam) · mất máy chủ 0,9 s (đỏ). Màu chuyển dần 0,6 s. */
+/* Logo nhịp tim (BrandPulse.jsx): 3 s bình thường · 1,4 s đang tải · 1,2 s cam · 0,9 s đỏ. */
 @property --logo-a{syntax:'<color>';inherits:true;initial-value:#1877F2}
 @property --logo-b{syntax:'<color>';inherits:true;initial-value:#0FA89A}
 .brand-pulse{display:inline-flex;line-height:0;--beat:3s;transition:--logo-a .6s ease,--logo-b .6s ease}
@@ -66,28 +61,24 @@
 :root[data-motion="reduce"] .brand-pulse .logo path,:root[data-motion="reduce"] .brand-pulse .logo circle{animation:none;stroke-dashoffset:0}
 @media (prefers-reduced-motion:reduce){.brand-pulse .logo path,.brand-pulse .logo circle{animation:none;stroke-dashoffset:0}}
 
-/* Thanh bên: logo canh theo cột biểu tượng menu, chữ MedAssist thẳng hàng với chữ các mục menu. */
-/* Logo + chữ MedAssist nằm giữa đầu thanh bên. Thu / mở thanh bên: logo giữ nguyên cỡ, chữ co dần (max-width) và mờ đi
-   nên logo trượt mượt về giữa cùng lúc thanh bên co lại (0,25 s), không nhảy to nhỏ. */
+/* Thu / mở thanh bên: logo giữ cỡ, chữ co dần để logo trượt mượt về giữa, không nhảy. */
 .side .brand,.app.collapsed .side .brand{justify-content:center;padding:0;transition:gap .25s var(--ease)}
 .app:not(.collapsed) .side .brand{gap:8px}
 .side .brand .logo,.app.collapsed .side .brand .logo{width:46px;height:28px}
 .side .brand .t{max-width:170px;transition:max-width .25s var(--ease),opacity .18s ease}
 .app.collapsed .side .brand .t{width:auto;max-width:0;opacity:0}
 
-/* Rê chuột lên biểu tượng: phóng to nhẹ (1,12 lần) — menu thanh bên, nút trên thanh trên, ô số liệu, thẻ bảng điều khiển. */
 .side .nav svg.lucide,.top .tb .btn-icon svg.lucide,.htile-ic svg.lucide,.quick .qa .ico svg.lucide,.top .tb .btn-icon{transition:transform .18s cubic-bezier(.3,.7,.3,1.4)}
 .side .nav:hover svg.lucide,.top .tb .btn-icon:hover svg.lucide,.htile.click:hover .htile-ic svg.lucide,.quick .qa:hover .ico svg.lucide{transform:scale(1.12)}
 @media (prefers-reduced-motion:reduce){.side .nav:hover svg.lucide,.top .tb .btn-icon:hover svg.lucide,.htile.click:hover .htile-ic svg.lucide,.quick .qa:hover .ico svg.lucide{transform:none}}
 :root[data-motion="reduce"] :is(.side .nav,.top .tb .btn-icon,.htile.click,.quick .qa):hover svg.lucide{transform:none}
 
-/* Thanh trên: rê chuột lên nút biểu tượng chỉ hiện nền nhạt, giữ nguyên màu biểu tượng (không đổi sang đen). */
+/* Rê chuột nút thanh trên chỉ hiện nền nhạt, giữ màu biểu tượng. */
 .top .tb .btn-icon:hover{color:var(--ink-2)}
 :root[data-theme="dark"] .top .tb .btn-icon:hover{color:inherit}
 
-/* Khung chờ: bỏ kiểu .skel cũ của design/02-components.css (một vạch 14px làm các hàng tràn ra ngoài thẻ, đè lên nội dung bên dưới). */
+/* Bỏ .skel cũ: vạch 14px làm hàng tràn ra ngoài thẻ. */
 .skel{height:auto;background:none;animation:none;border-radius:0}
-/* Dòng chữ đang tải + ba chấm nhảy lên xuống (components/Skeleton.jsx, prop label), thay cho các vạch mờ. */
 .skel-wait{display:flex;align-items:baseline;justify-content:center;gap:2px;padding:24px 12px;font-size:16px;font-weight:500;color:var(--ink-2);animation:rowin .2s var(--ease)}
 .dots{display:inline-flex;gap:3px;margin-left:3px}
 .dots i{width:5px;height:5px;border-radius:50%;background:currentColor;animation:dotjump 1s ease-in-out infinite}
@@ -96,8 +87,7 @@
 :root[data-motion="reduce"] .dots i{animation:none;opacity:.7}
 @media (prefers-reduced-motion:reduce){.dots i{animation:none;opacity:.7}}
 
-/* Tri thức (Cấu hình AI và Duyệt tri thức): đổi tab thì nội dung tab trồi lên nhẹ; khi dữ liệu về, các dòng hiện lần lượt
-   (mỗi dòng trễ 25 ms, tối đa 12 dòng đầu) thay vì bật ra một lượt. */
+/* Dòng hiện lần lượt khi dữ liệu về (trễ 25 ms, tối đa 12 dòng) thay vì bật ra một lượt. */
 @keyframes rowin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .kb-live .utabs~*{animation:rowin .24s var(--ease) backwards}
 .kb-live tbody>tr,.kb-live .rows>.r{animation:rowin .3s var(--ease) backwards}
@@ -117,9 +107,9 @@
 /* Ô thả xuống: chữ canh giữa theo chiều dọc. */
 select.input,select.select{display:inline-flex;align-items:center}
 
-/* Ô thả xuống: giữ bề rộng theo mục dài nhất (như ô gốc) để chọn mục khác không làm các ô bên cạnh nhảy chỗ. */
+/* Giữ bề rộng theo mục dài nhất để đổi mục không làm ô bên cạnh nhảy chỗ. */
 select.input,select.select{field-sizing:fixed}
-/* Ô tóm tắt: nhãn có số ở giữa (vd “Lô hết hạn trong 30 ngày”) nằm trên một dòng; số lớn tự thu nhỏ theo bề rộng ô. */
+/* Nhãn có số ở giữa nằm một dòng; số lớn tự co theo bề rộng ô. */
 .summary .sum span span{display:inline;margin:0;font-size:inherit;color:inherit}
 .summary .sum>div{min-width:0;flex:1;container-type:inline-size}
 .summary .sum b{display:block;font-size:min(24px,13cqi);white-space:nowrap}
@@ -128,11 +118,10 @@ select.input,select.select{field-sizing:fixed}
 .qa-g.open .qa-h .qa-ic{color:var(--ink-2)}
 .qa-g.open .qa-h .cnt{background:var(--surface-2);color:var(--ink-2)}
 .qtop .qinv{font-size:var(--fs-base);font-weight:600;letter-spacing:0}
-/* Trang chủ lễ tân: nút xem thêm bệnh nhân chờ thu tiền */
 .rows-more{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:8px;padding:9px 12px;border:1px dashed var(--border);border-radius:var(--radius);background:none;color:var(--primary-ink);font:inherit;font-size:var(--fs-sm);font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}
 .rows-more:hover{background:var(--primary-soft);border-color:color-mix(in srgb,var(--primary) 35%,var(--border))}
 .rows-more svg.lucide{width:16px;height:16px}
-/* Thanh tải mảnh 2px (dòng 140): sáng = dải xanh dương → xanh ngọc; thanh bên tối = xanh chính; giao diện tối = dải dịu, phát sáng nhẹ */
+/* Thanh tải 2px: sáng = dải xanh dương → xanh ngọc, tối = dải dịu. */
 :root[data-sidebar="dark"]:not([data-theme="dark"]) .net-bar i{background:var(--primary);box-shadow:0 0 5px color-mix(in srgb,var(--primary) 45%,transparent)}
 :root[data-theme="dark"] .net-bar{overflow:visible}
 :root[data-theme="dark"] .net-bar i{background:linear-gradient(90deg,#3A7FD6,#1FA996);box-shadow:0 0 7px rgba(31,169,150,.45),0 0 14px rgba(58,127,214,.2)}
@@ -162,9 +151,9 @@ select.input,select.select{field-sizing:fixed}
 .lset-sw button{justify-content:flex-start;padding:0 10px}
 .lset-sw .sw-dot{width:12px;height:12px;border-radius:50%;flex:none}
 :root:not([data-accent="default"]) .fbx-t h1 span{background:var(--g-text);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;-webkit-box-decoration-break:clone;box-decoration-break:clone;filter:drop-shadow(0 6px 14px color-mix(in srgb,var(--g-glow) 55%,transparent))}
-/* Bảng cuộn được bằng bàn phím (tabIndex trên .tbl-wrap) và dòng bấm được (Lịch sử hoạt động): viền khi đứng bằng Tab */
+/* Viền khi đứng bằng Tab trên bảng cuộn được và dòng bấm được. */
 .tbl-wrap:focus-visible,tbody tr[tabindex]:focus-visible{outline:2px solid color-mix(in srgb,var(--primary) 45%,transparent);outline-offset:-2px}
-/* WCAG AA: chữ trắng trên nút chính phải đạt tương phản 4.5:1 — xanh #1877F2 chỉ đạt 4.23, đậm hơn một chút (#1670E6, 4.67) */
+/* WCAG AA: #1877F2 trên chữ trắng chỉ đạt 4.23:1 nên dùng #1670E6 (4.67:1). */
 :root[data-accent="default"]:not([data-theme="dark"]) .btn-primary:not(:hover):not(:disabled){background:#1670E6}
 :root[data-accent="default"][data-theme="dark"] .btn-primary:not(:hover):not(:disabled){background:#2A6FD8}
 /* Thông báo phiên bản: ghi chú phát hành gập/mở */

@@ -1,9 +1,4 @@
-// Kiểm tra nhanh bản build trên Electron thật (Chromium của Electron, không phải jsdom như vitest):
-//   1. Không có máy chủ  → màn khởi động phải hiện, phủ kín cửa sổ, báo "không tới được máy chủ".
-//   2. Bật máy chủ giả   → bấm "Thử lại" → màn đăng nhập phải hiện, phủ kín cửa sổ.
-// Bắt được lỗi kiểu "trắng màn hình" (CSS vỡ trên Chromium của Electron, từng gặp ở bản 31) mà test jsdom không thấy.
-// Chạy: npm run smoke (build --mode eval rồi chạy file này). Trên Linux không có màn hình: xvfb-run -a npm run smoke.
-// Không cần thư viện thêm: nói chuyện với cửa sổ qua Chrome DevTools Protocol (WebSocket có sẵn trong Node 22).
+// Kiểm bản build trên Electron thật để bắt lỗi trắng màn hình mà jsdom không thấy. Chạy: npm run smoke (Linux: xvfb-run -a).
 import { spawn } from 'node:child_process'
 import { createServer } from 'node:http'
 import { createRequire } from 'node:module'
@@ -126,8 +121,7 @@ class Cdp {
   }
 }
 
-// Chạy trong cửa sổ: phần tử `sel` có nội dung, phủ bao nhiêu cửa sổ, và điểm giữa cửa sổ có rơi vào nó không
-// (rơi vào html/body/#root nghĩa là chỗ đó trống — đúng kiểu trắng màn hình).
+// Điểm giữa cửa sổ rơi vào html / body / #root nghĩa là chỗ đó trống, đúng kiểu trắng màn hình.
 function measure(sel, need) {
   const el = document.querySelector(sel)
   if (!el) return null

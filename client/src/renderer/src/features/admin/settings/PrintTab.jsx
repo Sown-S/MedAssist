@@ -7,8 +7,7 @@ import { printHtml, printHeaderHtml } from '../../../lib/print'
 import { Field } from './Field'
 import { fmtMoney } from '../../../lib/format'
 
-// Tab “In ấn”: logo, dòng tiêu đề, chân trang dùng chung mọi máy (clinic.profile, lưu bằng nút Lưu, khoá khi mất kết nối);
-// khổ giấy theo máy in của máy này (deviceSettings, lưu ngay).
+// Logo, tiêu đề, chân trang dùng chung mọi máy (lưu bằng nút Lưu); khổ giấy riêng máy này (lưu ngay).
 export function PrintTab({ form, draft, readOnly }) {
   const { fp, text, val, set } = form
   const dev = useDevice()

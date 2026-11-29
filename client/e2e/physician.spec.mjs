@@ -6,19 +6,17 @@ test('mời bệnh nhân, chẩn đoán và hoàn tất khám', async ({ page })
   await nav(page, 'Khám bệnh & Kê đơn')
   const invite = page.getByRole('button', { name: 'Mời bệnh nhân tiếp theo' }).first()
   await expect(invite).toBeVisible()
-  // Thông báo ca cấp cứu mới (nếu có) che một phần màn hình: đóng đi.
-  // (.bp-acts còn dùng cho thẻ cảnh báo cụm ca bệnh — chỉ bấm nút Bỏ qua của thông báo ca cấp cứu.)
+  // Chỉ bấm Bỏ qua của thông báo ca cấp cứu (.bp-acts còn dùng cho cảnh báo cụm ca).
   const dismiss = page.locator('.bp-acts').getByRole('button', { name: 'Bỏ qua', exact: true }).first()
   for (let i = 0; i < 5 && (await dismiss.isVisible().catch(() => false)); i++) await dismiss.click()
 
-  // Thứ tự: đã có người được mời (thẻ "Đã mời — chờ bệnh nhân vào phòng") thì bắt đầu khám; phòng trống thì mời người kế tiếp.
+  // Đã có người được mời thì bắt đầu khám; phòng trống thì mời người kế.
   const mine = page.locator('.qa-g').first()
   const startExam = page.getByRole('button', { name: 'Bắt đầu khám' })
   if ((await mine.locator('.qi').count()) === 0) {
     if (!(await startExam.isVisible().catch(() => false))) await invite.click()
     await expect(startExam).toBeVisible()
-    // Server có thể mời người chưa check-in (đã cấp số, chưa có mặt ở quầy) — nút Bắt đầu khám bị khoá tới khi lễ tân
-    // check-in. Làm thay lễ tân qua API rồi tiếp tục như ở phòng khám thật.
+    // Server có thể mời người chưa check-in; làm thay lễ tân qua API.
     if (await startExam.isDisabled()) {
       const desk = await apiAs('nurse')
       const called = (await desk.get('/api/v1/queue')).find((v) => v.status === 'Waiting' && v.called_at && v.called_by_name)
@@ -30,8 +28,7 @@ test('mời bệnh nhân, chẩn đoán và hoàn tất khám', async ({ page })
   await expect(mine.locator('.qi').first()).toBeVisible({ timeout: 20_000 })
   await mine.locator('.qi').first().click()
 
-  // Đo lại sinh hiệu trong phòng: Lưu sinh hiệu → máy chủ tính lại mức ưu tiên ngay (không chờ chốt đơn).
-  // SpO2 88% là cờ đỏ; trả về 98% rồi lưu lại (bệnh nhân mời vào có thể đã là ca cấp cứu vì triệu chứng → chỉ kiểm thông báo).
+  // Bệnh nhân có thể đã là ca cấp cứu vì triệu chứng nên chỉ kiểm thông báo.
   await page.getByRole('button', { name: 'Sinh hiệu', exact: true }).click()
   const save = page.getByRole('button', { name: 'Lưu sinh hiệu' })
   await expect(save).toBeDisabled()

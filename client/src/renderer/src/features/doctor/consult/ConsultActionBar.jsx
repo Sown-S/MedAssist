@@ -3,7 +3,7 @@ import Icon from '../../../components/Icon'
 import Button from '../../../components/Button'
 import { translate } from '../../../i18n'
 
-// Thanh thao tác cuối phiếu khám. Menu "…" (Bệnh nhân bỏ về, Trả về hàng chờ, In đơn thuốc) đóng khi bấm ra ngoài.
+// Menu "…" đóng khi bấm ra ngoài.
 export default function ConsultActionBar({ canPrint, finalizing, onLeave, onHandOff, onPrint, onRefer, onLab, onFinalize }) {
   const [more, setMore] = useState(false)
   const moreRef = useRef(null)
@@ -37,7 +37,7 @@ export default function ConsultActionBar({ canPrint, finalizing, onLeave, onHand
         )}
       </div>
       <span className="sp" />
-      {/* Chuyển tuyến kết thúc lượt khám — in giấy và đóng lượt, không có hoá đơn. */}
+      {/* Chuyển tuyến kết thúc lượt, không có hoá đơn. */}
       <button className="btn btn-outline btn-sm" onClick={onRefer} title={translate('Refer & end the visit')}>
         <Icon name="send" />
         {translate('Refer to hospital')}

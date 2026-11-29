@@ -1,5 +1,4 @@
-// Bản dịch tiếng Việt — Bác sĩ: khám bệnh, kê đơn, cận lâm sàng, tủ thuốc, hồ sơ.
-// Khoá chỉ dùng ở một khu vực nằm ở file của khu vực đó; khoá dùng ở nhiều khu vực nằm ở common.js.
+// Bác sĩ: khám, kê đơn, cận lâm sàng, tủ thuốc, hồ sơ.
 export default {
   'Usually only in women': 'Thường chỉ gặp ở nữ',
   'Usually only in men': 'Thường chỉ gặp ở nam',

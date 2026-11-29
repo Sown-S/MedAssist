@@ -11,12 +11,11 @@ import { translate } from '../../i18n'
 import { fmt } from './shared'
 import Badge from '../../components/Badge'
 
-// Cột phải tab "Hoá đơn & thanh toán": tổng tiền, hình thức thanh toán, thu tiền (in biên lai), huỷ lượt chưa cấp thuốc.
 export default function PaymentSummary({ visitId, inv, paid, editable, items, patient, user, act, onClose }) {
   const { showToast } = useToast()
   const [cancelling, setCancelling] = useState(false)
   const [cancelReason, setCancelReason] = useState('')
-  // Hình thức thu trên máy này; cấu hình tắt cả hai thì vẫn cho cả Tiền mặt và Chuyển khoản (không thu ngầm bằng tiền mặt).
+  // Cấu hình tắt cả hai hình thức thì vẫn cho cả hai, không thu ngầm bằng tiền mặt.
   const usable = PAYMENT_METHODS.filter((m) => ['cash', 'transfer'].includes(m.key))
   const enabled = usable.filter((m) => getSettings().ops.methods.includes(m.key))
   const methods = enabled.length ? enabled : usable

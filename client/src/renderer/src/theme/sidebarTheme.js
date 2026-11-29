@@ -1,4 +1,3 @@
-// Màu thanh menu bên trái (Sáng / Tối) — cài đặt riêng của máy này, không gửi lên server.
 const KEY = 'medassist_sidebar_theme'
 
 export const SIDEBAR_THEMES = [

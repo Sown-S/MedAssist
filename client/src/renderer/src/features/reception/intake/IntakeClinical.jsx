@@ -5,7 +5,7 @@ import VitalsFields from '../../clinical/VitalsFields'
 import VitalProposals from '../../clinical/VitalProposals'
 import SymptomPanel from '../../clinical/SymptomPanel'
 
-// Cột phải form tiếp đón: lời kể + triệu chứng, sinh hiệu (đề xuất từ lời kể chờ y tá xác nhận, không tự điền).
+// Sinh hiệu đề xuất phải chờ y tá xác nhận, không tự điền.
 export default function IntakeClinical({ sex, syms, setSyms, form, setForm, onExtract, vitalProps, setVitalProps, vit, touched, child }) {
   const vWarn = vit.warnings
   return (

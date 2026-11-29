@@ -1,5 +1,4 @@
-// Đếm mã màu viết thẳng trong luật CSS (ngoài styles/tokens.css). Màu mới nên thêm thành biến trong tokens.css rồi dùng var(--…).
-//   node scripts/css/colors.mjs   → in danh sách
+// Đếm mã màu viết thẳng ngoài tokens.css. Chạy: node scripts/css/colors.mjs
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative, resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'

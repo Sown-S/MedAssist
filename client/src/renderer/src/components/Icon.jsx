@@ -133,10 +133,9 @@ import {
   Zap
 } from 'lucide-react'
 
-// Bộ icon Lucide 0.460.0 — cùng phiên bản bản mẫu index.html dùng, nên nét và hình khớp từng điểm ảnh.
-// Cỡ và độ dày nét do CSS quyết định (svg.lucide), giống bản mẫu. Tên cũ của app được giữ làm bí danh.
+// Lucide 0.460.0, cùng bản với thiết kế mẫu; cỡ và nét do CSS (svg.lucide) quyết định.
 const ICONS = {
-  // tên kiểu bản mẫu (kebab-case của Lucide)
+  // tên Lucide (kebab-case)
   activity: Activity,
   'arrow-left': ArrowLeft,
   'arrow-up': ArrowUp,
@@ -270,7 +269,7 @@ const ICONS = {
   'wifi-off': WifiOff,
   x: X,
   zap: Zap,
-  // bí danh tên cũ của app → icon tương ứng trong bản mẫu
+  // bí danh tên cũ của app
   clipboard: ClipboardList,
   flask: FlaskConical,
   chart: BarChart3,
@@ -303,7 +302,7 @@ const ICONS = {
   chartLine: ChartLine
 }
 
-// Logo nhịp tim: nét chuyển xanh dương → xanh ngọc (màu lấy từ --logo-a / --logo-b, đổi theo nền sáng / tối).
+// Màu logo lấy từ --logo-a / --logo-b để đổi theo nền sáng / tối.
 export function Logo({ className = '' }) {
   const id = 'lg' + useId().replace(/:/g, '')
   return (

@@ -1,13 +1,12 @@
-// Tuỳ chọn giao diện riêng của máy này (không gửi lên server): chế độ màu, màu thanh menu (sidebarTheme.js),
-// cỡ chữ và giảm chuyển động. Ghi lên <html> dưới dạng data-* để CSS đổi bộ biến màu / cỡ chữ.
+// Riêng máy này, không gửi server; ghi lên <html> dạng data-* để CSS đổi bộ biến.
 const KEYS = { mode: 'medassist_color_mode', font: 'medassist_font_size', scale: 'medassist_ui_scale', motion: 'medassist_motion', accent: 'medassist_accent' }
-// Màu phòng khám: màu chủ đạo của nút, liên kết, mục đang chọn, logo và thanh bên tối. Màu trạng thái không đổi.
+// Màu trạng thái không đổi theo màu phòng khám.
 export const ACCENTS = [
-  // Mặc định: giao diện gốc (màu phẳng), là lựa chọn chính; các màu còn lại có chất màu dải, tuỳ sở thích từng người.
+  // Mặc định là giao diện gốc màu phẳng; các màu khác có dải màu, tuỳ sở thích.
   { key: 'default', label: 'Default', color: '#1877F2' },
   { key: 'blue', label: 'Medical blue', color: '#1877F2', grad: 'linear-gradient(135deg,#1877F2,#0EA5E9)' },
   { key: 'teal', label: 'Teal', color: '#0A8F80', soft: '#DDF3EF', side: '#072624', grad: 'linear-gradient(135deg,#0A8F80,#0891B2)' },
-  // Theo trend GTA VI (hoàng hôn Vice City): tím mận, logo dải tím → cam đào.
+  // Hoàng hôn: tím mận, logo dải tím → cam đào.
   { key: 'sunset', label: 'Sunset', color: '#9333EA', soft: '#F3E8FF', side: '#2A1033', grad: 'linear-gradient(135deg,#9333EA,#EC4899,#FB923C)' }
 ]
 export const COLOR_MODES = [
@@ -15,7 +14,7 @@ export const COLOR_MODES = [
   { key: 'dark', label: 'Dark', icon: 'moon' },
   { key: 'system', label: 'Match Windows', icon: 'monitor' }
 ]
-// Cỡ chữ = thu phóng cả giao diện (chữ, ô, icon, khoảng cách cùng tỉ lệ) để bố cục không vỡ ở cỡ lớn.
+// Cỡ chữ = thu phóng cả giao diện để bố cục không vỡ ở cỡ lớn.
 export const UI_SCALES = [0.9, 1, 1.1, 1.2, 1.3]
 
 const read = (k, ok, d) => {
@@ -39,7 +38,7 @@ export function getUiScale() {
   try {
     const v = Number(localStorage.getItem(KEYS.scale))
     if (UI_SCALES.includes(v)) return v
-    // Lựa chọn cũ (Nhỏ / Vừa / Lớn) của bản trước.
+    // Đổi lựa chọn Nhỏ / Vừa / Lớn đã lưu trên máy sang thang mới.
     return { sm: 0.9, lg: 1.1 }[localStorage.getItem(KEYS.font)] ?? 1
   } catch {
     return 1

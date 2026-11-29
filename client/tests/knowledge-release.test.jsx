@@ -6,7 +6,7 @@ import { ReviewPanel } from '../src/renderer/src/features/admin/knowledge/Review
 import { ADMIN, DOC_A } from './helpers'
 import { installFakeServer, resetCalls, calls, overrideRoute } from './fakeServer'
 
-// Bản phát hành tri thức (FR11): admin soạn → gửi duyệt → bác sĩ khác người soạn duyệt / trả lại cả bản.
+// Admin soạn → gửi duyệt → bác sĩ khác người soạn duyệt / trả lại cả bản.
 const BASE = '/api/v1/admin/knowledge'
 const year = new Date().getFullYear()
 const release = (status, extra = {}) => ({ release_id: 'rel1', label: `KB-${year}.08`, status, description: 'Sửa tên triệu chứng', created_at: '2026-11-01T08:00:00Z', ...extra })

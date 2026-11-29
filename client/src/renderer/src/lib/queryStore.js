@@ -1,8 +1,6 @@
 import { queryClient } from './queryClient'
 
-// Dữ liệu server giữ trong cache TanStack Query nhưng cần đọc đồng bộ ngoài React (hàm nghiệp vụ, kiểm tra trước khi
-// gọi API). watch(prefix) báo khi một khoá bắt đầu bằng prefix đổi; dùng với useSyncExternalStore và một hàm đọc có nhớ.
-// Khoá được giữ suốt phiên (gcTime vô hạn) vì có thể không có useQuery nào đang theo dõi.
+// Đọc đồng bộ cache ngoài React; watch(prefix) dùng với useSyncExternalStore. gcTime vô hạn vì có thể không có useQuery nào theo dõi.
 export const sessionPrefixes = new Set()
 export function keepForSession(prefix) {
   sessionPrefixes.add(prefix)
@@ -10,7 +8,7 @@ export function keepForSession(prefix) {
 }
 export const watch = (prefix) => (fn) => queryClient.getQueryCache().subscribe((e) => e.query.queryKey[0] === prefix && fn())
 
-// Hàm đọc có nhớ: chỉ dựng lại kết quả khi một trong các giá trị đầu vào đổi (so ===), để useSyncExternalStore ổn định.
+// Chỉ dựng lại khi đầu vào đổi (so ===) để useSyncExternalStore ổn định.
 export function memoRead(inputs, build) {
   let last = null
   return () => {

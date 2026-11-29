@@ -4,7 +4,6 @@ import { findDrugByName } from '../../../api/inventoryStore'
 import { findServerDrug } from '../../../api/serverDrugs'
 import { RX, drugForTemplate, blankDose, num, perDay, usageOf, nextLineId, lineOf } from './rxDraft'
 
-// Thao tác trên các dòng thuốc của phiếu khám: sửa dòng, liều, thêm thuốc, áp đơn mẫu / lặp lại đơn cũ.
 // d / set là bản nháp phiếu khám của ConsultForm.
 export function useRxLines({ d, set, setD, srvDrugs, invDrugs }) {
   const { showToast } = useToast()
@@ -37,7 +36,7 @@ export function useRxLines({ d, set, setD, srvDrugs, invDrugs }) {
     if (!add.length) return showToast(translate('These drugs are already on the prescription.'), 'error')
     set({ rx: [...d.rx, ...add] })
   }
-  // Đơn mẫu: tra từng dòng ra thuốc của danh mục server (có drug_id) để chốt được; thuốc không có thì bỏ qua và báo.
+  // Thuốc không có trong danh mục server thì bỏ qua và báo.
   function applyTemplate(tk) {
     const missing = []
     const lines = RX[tk].flatMap((t) => {

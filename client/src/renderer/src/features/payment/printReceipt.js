@@ -1,4 +1,4 @@
-// Biên lai thu tiền; khổ giấy theo mục “Hoá đơn” ở Cài đặt › In ấn (mặc định máy in nhiệt 80 mm).
+// Khổ giấy theo mục "Hoá đơn" ở Cài đặt › In ấn (mặc định 80 mm).
 import { printHtml, esc } from '../../lib/print'
 import { PAYMENT_METHODS } from '../../api/settingsStore'
 import { translate } from '../../i18n'

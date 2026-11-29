@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-// Chống chạy hai lần khi bấm đúp / nhấn phím tắt liên tiếp: hàm trả về Promise thì khoá tới khi xong.
+// Hàm trả Promise thì khoá tới khi xong để không chạy hai lần.
 export function useAsyncAction(fn) {
   const [busy, setBusy] = useState(false)
   const lock = useRef(false)

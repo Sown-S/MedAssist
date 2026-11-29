@@ -7,8 +7,7 @@ import { fold } from '../../../lib/format'
 
 const SEX_NOTE = { Female: 'Usually only in women', Male: 'Usually only in men' }
 
-// onPick (tuỳ chọn): gọi khi chọn một mục trong danh sách; không có thì chọn cũng đi qua onChange.
-// gender: giới tính bệnh nhân — mặc định ẩn bệnh không hợp giới tính, có nút "Hiện tất cả"; chọn bệnh như vậy chỉ cảnh báo, không chặn.
+// Mặc định ẩn bệnh không hợp giới tính; chọn bệnh như vậy chỉ cảnh báo, không chặn.
 export default function ICDPicker({ value, onChange, onPick = onChange, gender = '' }) {
   const [openList, setOpenList] = useState(false)
   const [showAll, setShowAll] = useState(false)
@@ -58,8 +57,7 @@ export default function ICDPicker({ value, onChange, onPick = onChange, gender =
   )
 }
 
-// Bệnh đã chọn (theo bệnh trong danh mục ứng với chữ chẩn đoán, kể cả gợi ý AI không có mã ICD) không hợp giới tính → nhắc nhẹ.
-// label: hiện tên bệnh trước lời nhắc (dùng cho danh sách chẩn đoán kèm theo).
+// Bệnh đã chọn không hợp giới tính → nhắc nhẹ.
 export function SexWarning({ text, gender, label = false }) {
   const c = conditionOfText(text)
   if (!c || fitsSex(c, gender)) return null

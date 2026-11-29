@@ -3,8 +3,7 @@ import { ST, statusLabel } from '../../api/queueStore'
 import { translate } from '../../i18n'
 import { fmtDate } from '../../lib/format'
 
-// Bệnh nhân còn một lượt chưa kết thúc: lượt đang chờ hôm nay → mở lại ngay trong form; lượt đã vào khám → báo đang ở bước nào;
-// lượt từ ngày trước → hướng dẫn đóng ở thông báo "lượt chưa đóng".
+// Lượt chờ hôm nay → mở lại trong form; đã vào khám → báo bước hiện tại; từ ngày trước → hướng dẫn đóng.
 export default function OpenVisitBanner({ v, onOpen, onClose }) {
   const canOpen = v.today && v.status === ST.WAITING
   const where = !v.today ? translate('from a previous day') + (v.date ? ' (' + fmtDate(v.date) + ')' : '') : translate(statusLabel(v.status ?? ''))

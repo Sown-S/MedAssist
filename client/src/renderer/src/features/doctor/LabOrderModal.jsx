@@ -11,8 +11,7 @@ import { printHtml, esc } from '../../lib/print'
 import { fold, money, dmy, hhmm } from '../../lib/format'
 import Skeleton from '../../components/Skeleton'
 
-// Xét nghiệm làm thủ công: bác sĩ lập và in phiếu, bệnh nhân cầm phiếu đi làm rồi mang kết quả giấy quay lại.
-// Phiếu lưu ở server (ERD v2.1) — server tự đánh dấu đi xét nghiệm và đưa tiền dịch vụ vào hoá đơn.
+// Phiếu lưu ở server; server tự đánh dấu đi xét nghiệm và đưa tiền dịch vụ vào hoá đơn.
 
 // 'none' (chẩn đoán hình ảnh) = không lấy mẫu.
 const sampleLabel = (k) => (k === 'none' ? '' : (SAMPLES.find((s) => s.key === k)?.label ?? ''))

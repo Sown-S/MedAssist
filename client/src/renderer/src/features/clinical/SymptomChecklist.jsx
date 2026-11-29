@@ -3,11 +3,9 @@ import Icon from '../../components/Icon'
 import { translate } from '../../i18n'
 import { STATES, useSymptomCatalog, fitsSex, groupSymptoms, searchSymptoms, symptomName, isDangerSymptom, isExamSign, displayName, fullNameTitle, DANGER, OUT_OF_SCOPE } from '../../api/symptoms'
 
-// Danh sách triệu chứng cho y tá, từ trên xuống: ô tìm (gõ không dấu) → “Đã xác nhận” → Dấu hiệu nguy hiểm (mở sẵn)
-// → các nhóm khác (đóng sẵn, tiêu đề có số đã chọn). Mục đã chọn vẫn nằm trong nhóm của nó, được tô nổi.
-// Hiện tên ngắn (rê chuột xem tên đầy đủ). Dấu hiệu khi khám (detection = exam) không hiện ở đây: bác sĩ ghi lúc khám.
+// Mục đã chọn vẫn nằm trong nhóm, được tô nổi; dấu hiệu khi khám (detection = exam) không hiện vì bác sĩ ghi.
 const SOURCE_LABEL = { Form: 'Picked by nurse', Extracted: 'From description', Prompt: 'Asked (missing info)' }
-// Kết quả tìm hiện trước bấy nhiêu mục; nhiều hơn thì có nút hiện hết, để không ai tưởng chỉ có bấy nhiêu.
+// Có nút hiện hết để không ai tưởng chỉ có bấy nhiêu.
 const RESULTS_SHOWN = 8
 const nameOf = (s) => (s.key === OUT_OF_SCOPE ? translate('Dangerous sign not in the list') : translate(displayName(s)))
 const titleOf = (s) => (s.key === OUT_OF_SCOPE ? undefined : fullNameTitle(s))
@@ -39,7 +37,7 @@ function Row({ s, value, onSet, disabled }) {
   )
 }
 
-// gender: giới tính bệnh nhân — ẩn triệu chứng không hợp (vd khí hư âm đạo với nam); Khác / chưa chọn thì không lọc.
+// Ẩn triệu chứng không hợp giới tính; Khác / chưa chọn thì không lọc.
 export default function SymptomChecklist({ value, onSet, disabled = false, gender = '' }) {
   const catalog = useSymptomCatalog()
   const [query, setQuery] = useState('')

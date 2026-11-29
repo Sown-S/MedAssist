@@ -7,8 +7,7 @@ import { useAdminNav } from '../context/AdminNavContext'
 import { useQueue, isQueued, isMine, inRoom } from '../api/queueStore'
 import { useServerOnline, useServerSlow } from '../api/connectivity'
 
-// Thanh menu bên trái, dùng chung cho mọi vai trò. Lễ tân và Bác sĩ đổi màn bằng ?view= (như trước);
-// Quản trị đổi trang qua AdminNavContext (vẫn hỏi trước khi rời trang có thay đổi chưa lưu).
+// Lễ tân và Bác sĩ đổi màn bằng ?view=; Quản trị qua AdminNavContext để hỏi trước khi rời trang chưa lưu.
 const MENUS = {
   reception: {
     group: 'Receptionist',
@@ -86,7 +85,6 @@ const readCollapsed = () => {
   }
 }
 
-// Tên mục đang mở — dùng làm tiêu đề trên thanh trên cùng.
 export function useCurrentLabel(user) {
   const location = useLocation()
   const [params] = useSearchParams()
@@ -98,7 +96,7 @@ export function useCurrentLabel(user) {
   return translate(hit?.label ?? 'Home')
 }
 
-// Trạng thái thu gọn menu nằm ở khung ngoài (.app.collapsed) giống bản mẫu.
+// Trạng thái thu gọn menu nằm ở khung ngoài (.app.collapsed).
 export function useSideCollapsed() {
   const [collapsed, setCollapsed] = useState(readCollapsed)
   useEffect(() => {

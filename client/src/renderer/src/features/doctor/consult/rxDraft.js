@@ -6,9 +6,7 @@ import { findServerDrug } from '../../../api/serverDrugs'
 import { getDraft, saveDraft } from '../../../stores/draftStore'
 import { normalizeVitals, vitalsToForm } from '../../../domain/vitals'
 
-// Đơn mẫu theo hoạt chất + hàm lượng (+ dạng bào chế ưu tiên), tra ra thuốc của danh mục server lúc áp dụng: tên hiển thị
-// của server ghép từ tên thương mại nên không so theo tên. Cách dùng viết tiếng Việt vì đơn in cho bệnh nhân.
-// Số lượng / cách dùng chưa đối chiếu tài liệu y khoa — giao diện ghi rõ là đơn tham khảo, bác sĩ tự điều chỉnh.
+// Đơn mẫu tra theo hoạt chất + hàm lượng vì tên server ghép từ tên thương mại; là đơn tham khảo, bác sĩ tự chỉnh.
 const dose = (m, n, a, e, days, meal = 'after') => ({ m: m ? String(m) : '', n: n ? String(n) : '', a: a ? String(a) : '', e: e ? String(e) : '', days: String(days), meal })
 export const RX = {
   throat: [
@@ -28,7 +26,7 @@ const key = (s) =>
     .replace(/đ/gi, 'd')
     .toLowerCase()
     .replace(/\s+/g, '')
-// Thuốc đang dùng cùng hoạt chất và hàm lượng; nhiều thuốc khớp thì ưu tiên đúng dạng bào chế rồi tới thuốc còn tồn.
+// Nhiều thuốc khớp thì ưu tiên đúng dạng bào chế rồi tới thuốc còn tồn.
 export function drugForTemplate(t, drugs) {
   const hits = drugs.filter((d) => d.active !== false && key(d.ingredient) === key(t.generic) && key(d.strength) === key(t.strength))
   const score = (d) => (key(d.form).includes(key(t.form)) ? 2 : 0) + ((d.stock?.usable ?? 0) > 0 ? 1 : 0)
@@ -52,7 +50,7 @@ export const MEALS = [
 export const blankDose = () => ({ m: '', n: '', a: '', e: '', days: '', meal: 'after' })
 
 export const num = (x) => parseFloat(String(x ?? '').replace(',', '.')) || 0
-// Số lượng trên đơn là số nguyên dương; '1.5', '2a' trả 0 (không hợp lệ) thay vì bị cắt thành 1, 2.
+// '1.5', '2a' → 0 (không hợp lệ) thay vì bị cắt thành 1, 2.
 export const wholeQty = (q) => (/^\d+$/.test(String(q ?? '').trim()) ? Number(q) : 0)
 
 // Trẻ dưới 12 tuổi: liều tính theo cân nặng → bắt buộc có cân nặng mới chốt đơn.
@@ -69,7 +67,7 @@ export function usageOf(dose, unit) {
   return parts.join(', ') + (meal ? ` — uống ${meal}` : '') + (num(dose.days) ? ` — ${num(dose.days)} ngày` : '')
 }
 
-// Tồn lấy từ server (chỉ lô còn hạn); lô đủ hạn cho cả liệu trình do server kiểm khi xác nhận đơn.
+// Lô đủ hạn cho cả liệu trình do server kiểm khi xác nhận.
 export function serverStockIssue(item, drugs) {
   const d = (item.drugId && drugs.find((x) => x.id === item.drugId)) || findServerDrug(item.name, drugs)
   if (!d) return drugs.length ? { level: 'danger', text: 'Not in the drug catalog on the server' } : null
@@ -84,11 +82,10 @@ export function serverStockIssue(item, drugs) {
 let seq = 0
 export const nextLineId = () => 'r' + Date.now() + '-' + ++seq
 
-// drugId: id thuốc trên server; dòng chép từ đơn cũ / đơn mẫu không có thì tra theo tên lúc chốt.
+// Thiếu drugId thì tra theo tên lúc chốt.
 export const lineOf = (d) => ({ id: nextLineId(), drugId: d.id, name: d.name, qty: '', unit: d.unit, usage: '', essential: !!d.essential, dose: blankDose() })
 
-// Dòng thuốc → PrescriptionItemIn của server. Liều có cấu trúc: liều từng cữ + số lần / ngày + số ngày;
-// thuốc dùng khi cần: cách dùng ghi tay, số ngày tính từ số lượng nếu được. Trả { item } hoặc { error }.
+// Trả { item } hoặc { error }; thuốc dùng khi cần thì số ngày tính từ số lượng nếu được.
 export function serverItem(l, drugs) {
   const drug = (l.drugId && drugs.find((x) => x.id === l.drugId)) || findServerDrug(l.name, drugs)
   if (!drug) return { error: translate('Not in the drug catalog on the server') + ': ' + l.name }
@@ -125,7 +122,7 @@ function initDraft(v) {
     rx: (v.rx ?? []).map((l, i) => ({ id: 'r' + i, name: l.name, qty: String(l.qty ?? ''), unit: l.unit, usage: l.usage ?? '', essential: !!l.essential, dose: { ...blankDose(), ...l.dose } })),
     vitals: vitalsToForm(normalizeVitals(v.vitals)),
     labResult: v.labResult ?? '',
-    // Kết luận theo từng phiếu { "<order_id>": kết luận } — chỉ giữ phiếu bác sĩ đang sửa.
+    // Chỉ giữ phiếu bác sĩ đang sửa.
     labConclusions: {},
     labResults: Object.fromEntries((v.labOrders ?? []).flatMap(labRows).map((r) => [r.key, r.result]))
   }

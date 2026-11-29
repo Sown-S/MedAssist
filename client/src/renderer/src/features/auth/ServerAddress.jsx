@@ -4,7 +4,7 @@ import Button from '../../components/Button'
 import { translate } from '../../i18n'
 import { getBaseUrl, setBaseUrl, subscribeBaseUrl, normalizeUrl } from '../../api/serverConfig'
 
-// Địa chỉ server của máy này (màn đăng nhập và Cài đặt › Kết nối). Vẫn lưu được khi chưa kết nối (VD server đang khởi động).
+// Vẫn lưu được khi chưa kết nối (vd server đang khởi động).
 export default function ServerAddress({ onSaved, onClose, variant }) {
   const current = useSyncExternalStore(subscribeBaseUrl, getBaseUrl)
   const [value, setValue] = useState(current)
@@ -31,8 +31,7 @@ export default function ServerAddress({ onSaved, onClose, variant }) {
     onSaved?.(r.url)
   }
 
-  // Màn đăng nhập (và màn khởi động): thẻ địa chỉ máy chủ — ô nhập rộng hết thẻ, hai nút bằng nhau bên dưới,
-  // dòng trạng thái đổi màu theo kết quả (xám = chưa kiểm tra, xanh = kết nối được + độ trễ, đỏ = lỗi).
+  // Dòng trạng thái: xám = chưa kiểm, xanh = kết nối được kèm độ trễ, đỏ = lỗi.
   if (variant === 'login') {
     const st = status.state === 'fail' ? 'bad' : status.state === 'ok' ? 'good' : status.state === 'checking' ? 'wait' : 'idle'
     const changed = normalizeUrl(value) !== current

@@ -1,6 +1,6 @@
 import { SIDEBAR_THEMES } from '../../theme/sidebarTheme'
 
-// Bản thu nhỏ của màn hình app theo chế độ màu + màu thanh menu (để chọn bằng mắt, không phải đoán tên màu).
+// Xem trước bằng hình để chọn bằng mắt, không phải đoán tên màu.
 const MODE_COLORS = {
   light: { bg: '#F0F2F5', surface: '#FFFFFF', line: '#E1E4E8', ink: '#C5CCD3' },
   dark: { bg: '#0B1118', surface: '#18222D', line: '#243140', ink: '#3A4A5C' }

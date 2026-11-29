@@ -1,6 +1,4 @@
-// Giữ cấu trúc thư mục đúng hướng phụ thuộc (README §3):
-// - Lớp nền (components, lib, domain, hooks, api, stores, theme, context, i18n) không import từ features/ hay layout/.
-// - Một khu vực trong features/ chỉ dùng khu vực khác khi được liệt kê ở ALLOWED; phần dùng chung để ở clinical/ hoặc auth/.
+// Lớp nền không import features/ hay layout/; khu vực trong features/ chỉ dùng nhau khi có trong ALLOWED.
 import { describe, it, expect } from 'vitest'
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs'
 import { join, dirname, relative, resolve } from 'node:path'

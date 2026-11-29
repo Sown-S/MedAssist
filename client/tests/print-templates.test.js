@@ -1,7 +1,4 @@
-// Mẫu in (phiếu số, biên lai, đơn thuốc, phiếu xét nghiệm) với dữ liệu cố định, tiếng Việt, khổ giấy mặc định.
-// Mỗi mẫu là một file HTML trong tests/__print__/ (so như snapshot): đổi mẫu in thì file đổi theo và hiện trong diff PR.
-// e2e/print.spec.mjs mở đúng các file này trong Electron và chụp ảnh so sánh.
-// Cập nhật khi cố ý đổi mẫu: npx vitest run tests/print-templates.test.js -u
+// So như snapshot trong tests/__print__/; cố ý đổi mẫu thì chạy: npx vitest run tests/print-templates.test.js -u
 import { describe, it, expect, vi, beforeAll, afterAll } from 'vitest'
 
 process.env.TZ = 'Asia/Ho_Chi_Minh'

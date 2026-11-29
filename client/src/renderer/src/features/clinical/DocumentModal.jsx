@@ -13,11 +13,7 @@ import { apiMessage } from '../../api/serviceStore'
 import { printHtml, esc } from '../../lib/print'
 import { dmy } from '../../lib/format'
 
-// Giấy chuyển tuyến. Chuyển tuyến kết thúc lượt khám và lưu ở server (ERD v2.0). mode:
-// 'print' chỉ điền và in, không lưu · 'doctor' chuyển lượt đang khám (PATCH /visits/{id}/refer) · 'desk' lễ tân chuyển lượt
-// đang chờ hoặc cấp cứu ngay ở quầy (POST /visits/emergency-referral) · 'amend' bác sĩ bổ sung giấy đã chuyển ·
-// 'reprint' xem và in lại (không sửa được).
-// target: { visitId, ensurePatient: async () => patientId, chief, vitals }
+// mode: 'print' chỉ in | 'doctor' chuyển lượt đang khám | 'desk' lễ tân chuyển ở quầy | 'amend' bổ sung | 'reprint' in lại.
 const REFER_REASONS = ['Beyond the clinic’s capability', 'Emergency', 'At the patient’s request']
 // Nhãn giao diện ↔ giá trị server.
 const TRANSPORTS = [

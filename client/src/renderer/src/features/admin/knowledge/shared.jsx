@@ -26,8 +26,7 @@ export function errorText(e) {
   return [e?.message || translate('Something went wrong'), ...d].join(' — ')
 }
 
-// Dữ liệu nhỏ (vài trăm dòng) nên tải hết một lần.
-// Cache TanStack Query dưới khoá ['knowledge', …]; reload() làm mới mọi thứ của trang (danh sách, chi tiết bản phát hành…).
+// Dữ liệu chỉ vài trăm dòng nên tải hết một lần; reload() làm mới mọi thứ của trang.
 async function fetchKnowledge() {
   const [releases, sources, ...lists] = await Promise.all([listReleases(), listSources(), ...KINDS.map(listAll)])
   return { releases, sources, items: Object.fromEntries(KINDS.map((k, i) => [k, lists[i]])) }
@@ -38,7 +37,7 @@ export function useKnowledge() {
   return { data: q.data ?? null, error: q.error ?? null, reload: reloadKnowledge }
 }
 
-// Một truy vấn phụ của trang tri thức (key = null → không gọi). error là câu đã ghép chi tiết lỗi (errorText).
+// key = null → không gọi.
 export function useKnowledgeQuery(key, queryFn) {
   const q = useQuery({ queryKey: ['knowledge', ...(key ?? ['off'])], queryFn, enabled: key != null, staleTime: 0 }, queryClient)
   return { data: q.data ?? null, error: q.error ? errorText(q.error) : '' }
@@ -68,7 +67,7 @@ export function useNames(items) {
   }, [items])
 }
 
-// Active hoặc đang soạn — đúng điều server kiểm (UNKNOWN_CODE).
+// Active hoặc đang soạn, đúng điều server kiểm (UNKNOWN_CODE).
 export function usableCodes(rows) {
   return groupByKey(rows ?? [])
     .filter((g) => g.active || g.open)

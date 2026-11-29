@@ -35,11 +35,11 @@ export default function Dashboard({ go, readOnly, onPay }) {
   const revenue = invoices.filter((x) => x.status === 'paid' && ymd(new Date(x.paidAt ?? x.createdAt)) === today).reduce((s, x) => s + x.total, 0)
   const rxCount = serverRx.list.length
   const waiting = visits.filter(isQueued).length
-  // Chưa có dữ liệu → undefined để ô hiện khung xương thay vì số 0; tải lỗi → “—”.
+  // undefined → khung xương thay vì số 0; lỗi → "—".
   const when = (ok, v, failed) => (ok ? v : failed ? '—' : undefined)
   const moneyLoaded = serverInvoices !== null && awaiting.loaded
 
-  // Ô số liệu: nhãn trên, số dưới trái, icon góc dưới phải. Ca cấp cứu chưa bác sĩ xem → ô đỏ nổi bật.
+  // Ca cấp cứu chưa bác sĩ xem → ô đỏ nổi bật.
   const tiles = [
     { go: 'queue', icon: 'users', tone: 'g', title: 'Waiting queue', value: when(queueLoaded, waiting, loadFailed), sub: translate(waiting ? 'patients waiting for a doctor' : 'No one is waiting.') },
     (() => {
@@ -66,7 +66,7 @@ export default function Dashboard({ go, readOnly, onPay }) {
     }
   ]
 
-  // F2 đăng ký mới, F3 tìm bệnh nhân nằm ở đầu trang (lời chào); bảng điều khiển giữ các việc thu tiền.
+  // F2 / F3 nằm ở lời chào đầu trang; bảng điều khiển giữ các việc thu tiền.
   const actions = [
     { icon: 'banknote', title: 'Process payments', sub: 'Cash or bank transfer for finished visits', run: () => go('payments') },
     { icon: 'file-text', title: 'View prescriptions', sub: 'Doctor’s prescriptions — view only', run: () => go('prescriptions') },

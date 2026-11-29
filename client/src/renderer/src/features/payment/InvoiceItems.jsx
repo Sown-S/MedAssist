@@ -6,8 +6,7 @@ import { translate } from '../../i18n'
 import { fmt } from './shared'
 import Badge from '../../components/Badge'
 
-// Cột trái tab "Hoá đơn & thanh toán": phí khám (đổi dịch vụ khám / sửa phí), dòng từ phiếu chỉ định (huỷ chỉ định),
-// chỉ định ngoài danh mục chưa có giá, dịch vụ quầy thêm tay, thuốc theo đơn.
+// Dòng từ phiếu chỉ định chỉ huỷ được, không sửa; chỉ định ngoài danh mục chưa có giá thì quầy thêm tay.
 export default function InvoiceItems({ visitId, inv, editable, cat, orders, act, onCancelLine }) {
   const { showToast } = useToast()
   const [adding, setAdding] = useState('')

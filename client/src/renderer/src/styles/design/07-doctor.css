@@ -7,7 +7,7 @@
 .req{color:var(--warn-ink);}
 
 /* Thu gọn / mở rộng, danh sách chờ, cận lâm sàng, tủ thuốc */
-/* Hiệu ứng thu gọn bằng grid-template-rows 0fr ↔ 1fr — không cần biết trước chiều cao. */
+/* Thu gọn bằng grid-template-rows 0fr ↔ 1fr để không cần biết trước chiều cao. */
 .collapse{display:grid;grid-template-rows:0fr;transition:grid-template-rows .2s ease;}
 .collapse>div{overflow:hidden;min-height:0;}
 .open>.collapse{grid-template-rows:1fr;}
@@ -23,7 +23,7 @@
 .lab-res{margin-top:6px;}
 .lab-res-head{display:flex;flex-wrap:wrap;gap:5px;font-size:12px;color:var(--ink-soft);margin-bottom:4px;}
 .lab-res-sum{font-size:13px;color:var(--ink);margin:6px 0 0;}
-/* Cột cuối: nút huỷ dòng chỉ định — để trống khi không có nút. */
+/* Cột cuối cho nút huỷ dòng, để trống khi không có nút. */
 
 /* ======== 18-doctor-workflow ======== */
 /* Bác sĩ: tóm tắt, liều, tái khám, dòng thời gian, tra cứu, gọi số */

@@ -5,15 +5,14 @@ import * as clinic from '../../../api/clinicApi'
 import { translate } from '../../../i18n'
 import { todayVN } from '../../../lib/format'
 
-// Hồ sơ + lượt khám trên máy chủ của form tiếp đón: tạo khi cần (trích xuất hoặc lưu), mở lại lượt đang chờ,
-// huỷ lượt đã tạo nếu đóng form mà chưa lưu xong.
+// Tạo hồ sơ + lượt khi cần, mở lại lượt đang chờ, huỷ lượt đã tạo nếu đóng form mà chưa lưu.
 export function useIntakeVisit({ form, setForm, existing, setExisting, pregnancyAsked, vitals }) {
   const { showToast } = useToast()
   const [dupes, setDupes] = useState(null)
   const [idTaken, setIdTaken] = useState(false)
   const [visit, setVisit] = useState(null)
   const visitRef = useRef(null)
-  // Lượt đang mở của bệnh nhân (POST /visits trả 409 PATIENT_HAS_OPEN_VISIT); adopted: đã mở lại lượt đó trong form này.
+  // adopted: đã mở lại lượt đang mở của bệnh nhân trong form này.
   const [openVisit, setOpenVisit] = useState(null)
   const adopted = useRef(false)
   const saved = useRef(false)
@@ -73,8 +72,7 @@ export function useIntakeVisit({ form, setForm, existing, setExisting, pregnancy
     showToast(translate('Opened the existing visit') + ' — ' + translate('No.') + ' ' + (ov.queue_number ?? ''))
   }
 
-  // Đóng khi lượt đã tạo mà chưa lưu xong → huỷ lượt đó để không còn lượt “ma” trong hàng chờ.
-  // Lượt mở lại (đã có từ trước) thì không huỷ.
+  // Huỷ lượt chưa lưu xong để không còn lượt "ma" trong hàng chờ; lượt mở lại thì không huỷ.
   function cancelIfUnsaved() {
     if (visitRef.current && !saved.current && !adopted.current)
       clinic.cancelVisit(visitRef.current.visit_id, 'Huỷ khi đang tiếp đón (chưa lưu)').then(

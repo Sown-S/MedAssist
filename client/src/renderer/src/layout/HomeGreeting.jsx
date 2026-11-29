@@ -5,7 +5,6 @@ import { hhmm } from '../lib/format'
 
 const hello = (h) => (h < 11 ? 'Good morning' : h < 13 ? 'Good midday' : h < 18 ? 'Good afternoon' : 'Good evening')
 
-// Đầu trang chủ: đường dẫn, lời chào theo giờ, nhãn ngày giờ (+ nhãn riêng của vai trò) và nút thao tác bên phải.
 export default function HomeGreeting({ crumb, name, extra, children }) {
   const [now, setNow] = useState(() => new Date())
   useEffect(() => {

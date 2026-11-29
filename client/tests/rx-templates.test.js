@@ -2,7 +2,6 @@ import { describe, it, expect } from 'vitest'
 import { toDrug, findServerDrug } from '../src/renderer/src/api/serverDrugs.js'
 import { drugForTemplate, RX } from '../src/renderer/src/features/doctor/consult/rxDraft.js'
 
-// Danh mục như server: tên hiển thị ghép từ tên thương mại + hàm lượng, khác hẳn tên hoạt chất.
 const raw = (id, generic, trade, strength, form) => ({ drug_id: id, generic_name: generic, trade_name: trade, strength, dosage_form: form, unit: 'viên', sale_price: '1000', is_active: true })
 const stock = (usable) => ({ usable_quantity: usable, near_expiry_quantity: 0, expired_quantity: 0 })
 const drugs = [

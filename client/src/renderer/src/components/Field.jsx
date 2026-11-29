@@ -1,8 +1,7 @@
 import { Children, cloneElement, useId } from 'react'
 import styles from './Field.module.css'
 
-// Ô nhập có nhãn: tự nối <label htmlFor>, aria-invalid và aria-describedby (gợi ý + lỗi) vào ô con duy nhất,
-// để trình đọc màn hình đọc được lỗi. error: chuỗi lỗi (tiếng Anh, tự dịch) hoặc object lỗi của react-hook-form.
+// Tự nối htmlFor, aria-invalid, aria-describedby vào ô con để trình đọc màn hình đọc được lỗi.
 export default function Field({ label, hint, error, full = false, className = '', children }) {
   const auto = useId()
   const child = Children.only(children)

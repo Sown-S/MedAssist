@@ -1,5 +1,4 @@
-// Bản dịch tiếng Việt. Khoá = đúng chuỗi tiếng Anh đang hiển thị trên giao diện (đã bỏ khoảng trắng 2 đầu).
-// Chuỗi nào không có ở đây sẽ giữ nguyên tiếng Anh. Chuỗi có phần thay đổi (tên, số...) khai ở PATTERNS.
+// Khoá = chuỗi tiếng Anh đang hiển thị; không có thì giữ tiếng Anh; chuỗi có phần thay đổi khai ở PATTERNS.
 import common from './vi/common'
 import auth from './vi/auth'
 import clinical from './vi/clinical'
@@ -9,7 +8,7 @@ import doctor from './vi/doctor'
 import admin from './vi/admin'
 import reports from './vi/reports'
 
-// Bảng dịch gộp từ các file theo khu vực trong i18n/vi/ (khoá không được trùng giữa các file — test i18n kiểm).
+// Khoá không được trùng giữa các file trong vi/ (test i18n kiểm).
 export const VI = { ...common, ...auth, ...clinical, ...reception, ...payment, ...doctor, ...admin, ...reports }
 
 export const PATTERNS = [
@@ -27,7 +26,7 @@ export const PATTERNS = [
   [/^(\d+) wrong passwords within (\d+) minutes → the account is locked for (\d+) minutes\.$/, 'Sai mật khẩu $1 lần trong $2 phút → khóa tài khoản $3 phút.'],
   [/^This room already belongs to (.+)\. Each consultation room has one doctor\.$/, 'Phòng này đã có bác sĩ $1. Mỗi phòng khám chỉ một bác sĩ.'],
   [/^Rename room (.+)$/, 'Đổi tên phòng $1'],
-  // Lỗi sinh hiệu (domain/vitals.js): "<tên>: <a>–<b> <đơn vị>", "<tên>: whole number", "<tên> <giá trị> <đơn vị>" (cảnh báo mềm)
+  // Lỗi sinh hiệu của domain/vitals.js.
   [/^(Temperature|Heart rate|Respiratory rate|Systolic BP|Diastolic BP|SpO2|Weight|Height): ([\d.]+)–([\d.]+) (.+)$/, (m, a, lo, hi, u) => `${VI[a] ?? a}: ${lo}–${hi} ${u}`],
   [/^(Temperature|Heart rate|Respiratory rate|Systolic BP|Diastolic BP|SpO2|Weight|Height): whole number$/, (m, a) => `${VI[a] ?? a}: số nguyên`],
   [/^(Temperature|Heart rate|Respiratory rate|Systolic BP|Diastolic BP|SpO2|Weight|Height): enter a number$/, (m, a) => `${VI[a] ?? a}: nhập số`],
@@ -45,7 +44,7 @@ export const PATTERNS = [
     /^This account is locked after too many failed sign-ins\. Try again in (\d+) minutes or ask an administrator to unlock it\.$/,
     'Tài khoản đang bị khoá do đăng nhập sai quá nhiều lần. Thử lại sau $1 phút hoặc nhờ quản trị viên mở khoá.'
   ],
-  // Danh mục (nhật ký hoạt động, trạng thái ở trang tổng hợp). Bản dịch dạng hàm để dịch cả tên danh mục.
+  // Dạng hàm để dịch cả tên danh mục.
   [
     /^Catalog (added|updated|discontinued|re-activated|imported) — (.+?): (.+)$/,
     (_, verb, title, rest) =>

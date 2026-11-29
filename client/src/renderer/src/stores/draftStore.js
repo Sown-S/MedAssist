@@ -1,9 +1,5 @@
 import { ymd } from '../lib/format'
-// Phiếu khám đang viết dở, lưu trên máy để tắt app hay app treo không mất. Chỉ giữ trong ngày, chỉ cho người viết:
-// - bác sĩ bấm Đăng xuất (đã xong mọi ca) → xoá;
-// - người khác đăng nhập trên máy này → xoá;
-// - sang ngày mới (mở app, hoặc app để mở qua đêm) → xoá hẳn khỏi đĩa.
-// Tự đăng xuất khi không thao tác / hết phiên thì giữ, để bác sĩ đăng nhập lại là khám tiếp.
+// Giữ phiếu dở trong ngày cho đúng người viết; tự đăng xuất thì giữ, người khác đăng nhập hoặc sang ngày mới thì xoá.
 
 const KEY = 'medassist_consult_drafts_v1'
 

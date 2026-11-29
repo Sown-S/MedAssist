@@ -15,8 +15,7 @@ import DateField from '../../components/DateField'
 import EmptyState from '../../components/EmptyState'
 import Badge from '../../components/Badge'
 
-// Hoá đơn / Đơn thuốc của Lễ tân khi chạy với server: các lượt còn việc ở quầy (GET /billing/awaiting).
-// Tab Hoá đơn có thêm lịch sử theo ngày; đơn cũ xem ở lịch sử của từng bệnh nhân.
+// Các lượt còn việc ở quầy; đơn cũ xem ở lịch sử của từng bệnh nhân.
 export default function BillingLiveView({ mode, readOnly, onPay }) {
   const awaiting = useAwaiting()
   const [q, setQ] = useState('')

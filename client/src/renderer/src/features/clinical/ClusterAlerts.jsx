@@ -3,9 +3,7 @@ import { useApiData } from '../../hooks/useApiData'
 import Icon from '../../components/Icon'
 import { getLang, translate } from '../../i18n'
 
-// Cảnh báo cụm ca (GET /reports/clusters): chỉ Admin và bác sĩ được gọi (điều dưỡng nhận 403 nên không dùng ở Tiếp đón).
-// Gọi một lần khi mở Trang chủ, hiện thành popup cạnh chuông. Không có cảnh báo, lỗi hay mất kết nối → không hiện gì.
-// Đóng popup thì ẩn tới khi danh sách cảnh báo đổi (lưu trong phiên).
+// Chỉ Admin và bác sĩ gọi được (điều dưỡng 403); đóng popup thì ẩn tới khi danh sách cảnh báo đổi.
 const SEEN_KEY = 'medassist_cluster_seen'
 const SHOWN = 2 // dòng hiện sẵn; còn lại bấm "Xem tất cả"
 
@@ -28,8 +26,7 @@ export default function ClusterAlerts({ onOpenReport }) {
     setSeen(signature(report))
   }
   return (
-    // Mức độ màu của popup: đỏ = cấp cứu, vàng = vấn đề cần xử lý (thuốc hết hạn, tồn thấp), xanh = thông tin thường.
-    // Cụm ca là thông tin xu hướng (không cần làm gì ngay) → xanh.
+    // Cụm ca là thông tin xu hướng, không cần làm ngay → màu xanh.
     <div className="bell-pop info cluster-pop" role="status">
       <div className="ico p">
         <Icon name="trending-up" />

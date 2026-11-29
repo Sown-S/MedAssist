@@ -1,4 +1,3 @@
-// Các phần tách ra từ màn lớn (Cài đặt cá nhân, thanh thao tác màn khám, cột lâm sàng form tiếp đón): kiểm riêng từng phần.
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest'
 import { render, screen, cleanup, fireEvent, within } from '@testing-library/react'
 

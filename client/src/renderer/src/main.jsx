@@ -27,8 +27,7 @@ installErrorReporting()
 applySidebarTheme()
 applyAppearance()
 
-// HashRouter vì bản build chạy từ app:// của Electron, không có server phục vụ các route như /doctor.
-// Thông tin phòng khám, tự đăng xuất: nạp nền, không chờ — mất kết nối thì dùng bản đệm trên máy.
+// HashRouter vì app:// không có server phục vụ route; thông tin phòng khám nạp nền, không chờ.
 loadServerConfig().then(() => {
   loadClientConfig()
   ReactDOM.createRoot(document.getElementById('root')).render(

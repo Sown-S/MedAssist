@@ -1,8 +1,7 @@
 import { vi } from 'vitest'
 import { DOC_A, DOC_B } from './helpers'
 
-// Server giả cho test giao diện: thay fetch, trả JSON đúng hình dạng API cho các endpoint màn hình gọi lúc dựng.
-// Endpoint không khai báo: có limit= → trang rỗng { items, total }, còn lại → mảng rỗng.
+// Endpoint không khai báo: có limit= → { items, total } rỗng, còn lại → mảng rỗng.
 const today = new Date().toISOString()
 const day = today.slice(0, 10)
 
@@ -174,7 +173,7 @@ const PRESCRIPTIONS = [
   }
 ]
 
-// Danh mục thuốc như server: tên thương mại khác tên hoạt chất (đơn mẫu phải tra theo hoạt chất + hàm lượng).
+// Tên thương mại khác hoạt chất để test đơn mẫu tra theo hoạt chất + hàm lượng.
 const DRUGS = [
   { drug_id: 'd-amox', generic_name: 'Amoxicilin', trade_name: 'Amoxicilin 500', strength: '500 mg', dosage_form: 'viên nang', unit: 'viên', sale_price: '1500', is_active: true },
   { drug_id: 'd-pana', generic_name: 'Paracetamol', trade_name: 'Panadol', strength: '500 mg', dosage_form: 'viên nén', unit: 'viên', sale_price: '1000', is_active: true }
@@ -232,7 +231,7 @@ const ROUTES = [
   [/^\/api\/v1\/auth\/password-policy$/, () => ({ min_length: 8, require_letters_and_digits: true, max_failed_attempts: 5, failed_window_minutes: 15, lock_minutes: 5 })],
   [/^\/api\/v1\/patients\/[^/?]+$/, (path) => PATIENT(path.split('/').pop())],
   [/^\/api\/v1\/visits\/[^/?]+$/, () => ({ free_text_description: 'Ho, sốt 2 ngày', chief_complaint: 'Ho, sốt', vital_signs: {} })],
-  // Lượt chỉ dùng cho test màn Cấp phát & thu tiền (không có trong hàng đợi): một dòng thuốc chờ cấp, hoá đơn chờ thu.
+  // Lượt chỉ cho test Cấp phát & thu tiền, không có trong hàng đợi.
   [/^\/api\/v1\/visits\/v-pay\/prescription$/, () => PAY_RX],
   [/^\/api\/v1\/visits\/v-pay\/invoice$/, () => PAY_INVOICE],
   [/^\/api\/v1\/visits\/[^/]+\/(assessment|prescription)$/, () => ({ status: 404, body: { error: { code: 'NOT_FOUND', message: 'Không tìm thấy' } } })]
@@ -276,7 +275,7 @@ async function respond(url, init = {}) {
   return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
 }
 
-// Test đổi tạm câu trả lời của một endpoint (VD /health hỏng); hàm ném lỗi = mất mạng. Gọi hàm trả về để bỏ.
+// Hàm ném lỗi = mất mạng; gọi hàm trả về để bỏ.
 export function overrideRoute(re, fn, method = 'GET') {
   const route = [re, fn, method]
   ROUTES.unshift(route)

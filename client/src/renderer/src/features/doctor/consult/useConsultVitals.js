@@ -12,19 +12,17 @@ const sameVitals = (a, b) => {
   return ka.length === kb.length && ka.every((k) => String(a[k]) === String(b[k]))
 }
 
-// Sinh hiệu ở phiếu khám: so với bản đã lưu trên máy chủ, lưu riêng, đánh giá lại cho phép hạ mức,
-// và lưu bù trước khi chốt (ensureSaved). onRerun: tăng lượt chạy lại AI sau khi máy chủ tính lại.
+// So với bản đã lưu, lưu bù trước khi chốt (ensureSaved).
 export function useConsultVitals({ visit, d, vitalErr, onVisitSaved, onRerun }) {
   const { showToast } = useToast()
-  // Sinh hiệu đã gửi lên lượt khám này — mốc so sánh để chốt lại (vd sau lỗi thiếu thuốc) không gửi trùng.
+  // Mốc so sánh để chốt lại không gửi trùng.
   const sentVitals = useRef(null)
   // Sinh hiệu đang có trên máy chủ: lần lưu gần nhất ở phiếu này, nếu chưa lưu thì sinh hiệu lúc tiếp đón.
   const savedVitals = () => (sentVitals.current?.id === visit.id ? sentVitals.current.vitals : vitalsFromForm(vitalsToForm(normalizeVitals(visit.serverVitals ?? {}))))
   const vitalsDirty = !sameVitals(vitalsFromForm(d.vitals), savedVitals())
   const [vitalsTried, setVitalsTried] = useState(false)
 
-  // Lưu sinh hiệu ngay khi bác sĩ đo lại: máy chủ chạy lại luật (Node 1) trong cùng lần lưu và trả mức ưu tiên,
-  // cờ đỏ mới → báo ngay, tải lại hàng đợi (huy hiệu Cấp cứu) và lần đánh giá mới (khung cờ đỏ ở đầu phiếu).
+  // Máy chủ chạy lại luật ngay khi lưu → báo cờ đỏ mới và tải lại hàng đợi, đánh giá.
   async function saveVitals() {
     if (!isServerOnline()) {
       showToast(translate('No connection to the clinic server — the vitals cannot be saved now. Your notes are kept on this computer.'), 'error')
@@ -53,7 +51,6 @@ export function useConsultVitals({ visit, d, vitalErr, onVisitSaved, onRerun }) 
     else showToast('Vitals saved')
   }
 
-  // Lưu thường chỉ nâng mức; gõ nhầm sinh hiệu làm bật cờ đỏ → sửa lại rồi đánh giá lại cho phép hạ mức.
   // Sinh hiệu chưa lưu thì lưu trước để máy chủ tính theo số đúng.
   async function reassessLower() {
     if (vitalsDirty && (await saveVitals()) === false) return
@@ -68,7 +65,7 @@ export function useConsultVitals({ visit, d, vitalErr, onVisitSaved, onRerun }) 
     showToast(translate('Re-assessed') + ' · ' + translate(LEVEL_LABEL[triageOf(r?.priority?.final)]))
   }
 
-  // Sinh hiệu sửa ở tab Sinh hiệu mà chưa bấm Lưu (cân nặng trẻ em in lên đơn) → lưu vào lượt khám trước khi chốt.
+  // Lưu sinh hiệu chưa bấm Lưu trước khi chốt vì cân nặng trẻ em in lên đơn.
   async function ensureSaved() {
     const vitalsNow = vitalsFromForm(d.vitals)
     if (sameVitals(vitalsNow, savedVitals())) return

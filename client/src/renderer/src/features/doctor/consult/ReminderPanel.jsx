@@ -2,8 +2,7 @@ import Icon from '../../../components/Icon'
 import { translate } from '../../../i18n'
 import { askPregnancy, PREGNANCY_LABEL } from '../../../domain/patient'
 
-// Khung nhắc chỉ đọc khi kê đơn (FR03): dị ứng, bệnh nền, mang thai của lượt khám (nữ / khác 12–55 tuổi: đủ 3 trạng thái) —
-// bác sĩ tự đánh giá tương tác thuốc.
+// Chỉ nhắc, bác sĩ tự đánh giá tương tác thuốc.
 export function ReminderPanel({ visit }) {
   return (
     <div className="reminder">

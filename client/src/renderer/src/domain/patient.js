@@ -13,7 +13,7 @@ export function ageOf(dob) {
   return age >= 0 && age < 130 ? age : ''
 }
 
-// Hỏi tình trạng mang thai: nữ hoặc giới tính khác, 12–55 tuổi (server từ chối "đang mang thai" ngoài điều kiện này).
+// Chỉ hỏi mang thai với nữ hoặc giới tính khác, 12–55 tuổi; server cũng chặn ngoài điều kiện này.
 export const askPregnancy = (gender, age) => (gender === 'Female' || gender === 'Other') && age !== '' && age >= 12 && age <= 55
-// Nhãn tình trạng mang thai của lượt khám ('yes' | 'no' | '') — hiện đủ 3 trạng thái để bác sĩ biết khi nào cần hỏi lại.
+// Hiện đủ 3 trạng thái để bác sĩ biết khi nào cần hỏi lại.
 export const PREGNANCY_LABEL = { yes: 'Pregnant', no: 'Not pregnant', '': 'Pregnancy not asked' }

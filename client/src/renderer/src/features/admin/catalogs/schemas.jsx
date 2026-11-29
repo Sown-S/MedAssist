@@ -1,8 +1,7 @@
 import { fmtMoney, fmtDate } from '../../../lib/format'
 import Badge from '../../../components/Badge'
 import { SERVICE_GROUPS, LAB_GROUPS, SAMPLES } from '../../../domain/services'
-// Cấu hình từng danh mục (trường nhập, cột hiển thị, cột file, bộ lọc). Thêm danh mục mới chỉ cần thêm một mục ở đây
-// và dữ liệu mẫu trong catalogStore.
+// Cấu hình từng danh mục; thêm danh mục mới chỉ cần thêm một mục ở đây và dữ liệu mẫu trong catalogStore.
 
 const GENERAL_GROUPS = [
   { key: 'gender', label: 'Gender' },
@@ -56,7 +55,7 @@ export const SCHEMAS = {
     title: 'General',
     group: 'admin',
     desc: 'Sample reference list (gender, ethnicity, occupation, relationship, blood type) — patient forms do not use it yet',
-    // Dữ liệu mẫu trên máy, form bệnh nhân không đọc danh mục này — nói rõ để Admin không tưởng đổi ở đây có tác dụng.
+    // Form bệnh nhân không đọc danh mục này; ghi rõ để Admin không tưởng đổi ở đây có tác dụng.
     localNote: 'This list is sample data kept on this computer only. Patient forms do not read it — gender is fixed as Female / Male / Other — so changes here have no effect yet.',
     filter: { field: 'group', options: GENERAL_GROUPS },
     fields: [

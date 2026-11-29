@@ -1,5 +1,4 @@
-// Danh mục Dịch vụ, Xét nghiệm, Gói khám (ERD v2.1), đổi về hình dạng dòng mà CatalogDetailPage / RowForm dùng.
-// Mã và loại dịch vụ không đổi được sau khi tạo.
+// Đổi danh mục server về dạng dòng mà CatalogDetailPage / RowForm dùng.
 import { useQuery } from '@tanstack/react-query'
 import { queryClient } from '../lib/queryClient'
 import { keepForSession } from '../lib/queryStore'

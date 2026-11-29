@@ -2,8 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { queryClient } from '../../../lib/queryClient'
 import { getHistory } from '../../../api/emrApi'
 
-// Các lần khám trước của bệnh nhân (GET /patients/{id}/history, mới nhất trước), đổi về dạng dòng mà phiếu khám dùng:
-// "Lần khám trước" và nút lặp lại đơn gần nhất.
+// Đổi về dạng dòng cho "Lần khám trước" và nút lặp lại đơn.
 const historyItem = (x) => {
   const dx = x.diagnoses.find((g) => g.is_primary) ?? x.diagnoses[0]
   return {

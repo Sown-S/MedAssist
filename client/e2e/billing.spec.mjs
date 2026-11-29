@@ -4,7 +4,7 @@ import { test, expect, login, nav } from './app.mjs'
 test('cấp hết thuốc và thu tiền mặt', async ({ page }) => {
   await login(page, 'nurse')
   await nav(page, 'Cấp phát & thu tiền')
-  // Chọn dòng còn "Chưa thanh toán" (dòng đã thu nhưng chưa cấp hết thuốc vẫn nằm trong danh sách).
+  // Dòng đã thu nhưng chưa cấp hết thuốc vẫn nằm trong danh sách.
   const row = page.locator('table tr', { hasText: 'Chưa thanh toán' }).getByRole('button', { name: 'Cấp phát & thu tiền' }).first()
   const has = await row.waitFor({ timeout: 8000 }).then(
     () => true,

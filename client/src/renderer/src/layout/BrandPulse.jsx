@@ -4,12 +4,7 @@ import { translate } from '../i18n'
 import { useServerOnline, useServerSlow, useAiHealth } from '../api/connectivity'
 import { subscribePending, isRequestPending } from '../api/client'
 
-// Logo nhịp tim ở thanh bên báo tình trạng hệ thống bằng nhịp đập và màu:
-//   idle  — xanh, đập chậm (mỗi ~3 giây)
-//   busy  — xanh, đập nhanh hơn khi đang chờ dữ liệu quá 300 ms (giống màn khởi động)
-//   warn  — cam: máy chủ chậm phản hồi (yêu cầu chờ quá 5 giây) hoặc dịch vụ AI không chạy
-//   down  — đỏ: máy chủ không phản hồi
-// Màu là thông tin nên vẫn đổi khi bật Giảm hiệu ứng; chỉ nhịp đập tắt (CSS).
+// idle xanh chậm | busy xanh nhanh | warn cam (chậm / AI hỏng) | down đỏ. Giảm hiệu ứng chỉ tắt nhịp, màu vẫn đổi.
 const BUSY_AFTER_MS = 300
 const BUSY_HOLD_MS = 700 // giữ nhịp nhanh thêm một chút để các lượt tải ngắn liên tiếp không làm logo giật
 
@@ -25,7 +20,7 @@ function useBusy() {
 
 export const pulseState = ({ online, slow, ai, busy }) => {
   if (!online) return 'down'
-  // AI tắt hẳn theo cấu hình (disabled) là chủ ý của phòng khám, không phải sự cố → không báo cam.
+  // AI tắt theo cấu hình là chủ ý, không phải sự cố → không báo cam.
   if (slow || (ai && !ai.ok && ai.reason !== 'disabled')) return 'warn'
   return busy ? 'busy' : 'idle'
 }

@@ -6,7 +6,7 @@ import { COLOR_MODES, UI_SCALES, ACCENTS, getColorMode, setColorMode, getUiScale
 import MiniApp from './MiniApp'
 import PickCarousel from './PickCarousel'
 
-// Tab Giao diện: chế độ màu, màu phòng khám, màu thanh menu, cỡ chữ, giảm chuyển động. Chọn là áp dụng và lưu ngay.
+// Chọn là áp dụng và lưu ngay.
 export default function LookTab() {
   const [mode, setMode] = useState(getColorMode)
   const [sidebar, setSidebar] = useState(getSidebarTheme)

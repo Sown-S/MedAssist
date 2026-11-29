@@ -1,13 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-// Phím tắt dùng chung cho mọi vai trò (bảng đầy đủ trong Trợ giúp, mở bằng F1 hoặc ?):
-//   Alt+1…9   mở mục menu thứ 1…9          Ctrl+B   thu gọn / mở rộng thanh menu
-//   F1 hoặc ? mở Trợ giúp & phím tắt       Ctrl+,   mở Cài đặt
-//   Ctrl+F    nhảy tới ô tìm kiếm của trang Ctrl+S   bấm nút Lưu (nút có data-shortcut="save")
-//   Ctrl+N    bấm nút Thêm của trang (nút có data-shortcut="new": thêm phòng, tài khoản, thuốc, nhập kho…)
-//   Mũi tên   di chuyển giữa các mục trong danh sách / nhóm nút (không áp dụng khi đang gõ trong ô nhập)
-//   ↑ ↓ trong bảng: từ một nút ở một dòng sang nút cùng vị trí ở dòng trên / dưới (Enter để bấm)
-// Phím tắt riêng từng màn (F2 tiếp đón, Alt+N mời bệnh nhân…) vẫn nằm ở màn đó.
+// Phím tắt dùng chung mọi vai trò; bảng đầy đủ trong Trợ giúp (F1). Phím riêng từng màn nằm ở màn đó.
 export const OPEN_EVENT = 'medassist:open'
 const openPanel = (what) => window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: what }))
 
@@ -20,8 +13,7 @@ const scope = () => [...document.querySelectorAll('.ov.show .modal')].pop() ?? d
 const GROUP = '[role="radiogroup"],[role="tablist"],.seg,.utabs,.tri,.vtabs,.pset-nav,.queue,.srch,.pick-grid,.scale-pick,.swatches,.lang-pick,.menu,.side nav,.leave-reasons,.lab-pick'
 const ITEM = 'button:not(:disabled),[role="button"],[role="tab"],a[href],.lab-pick-row input'
 
-// Bảng: đang đứng ở một nút trong dòng → ↑ ↓ sang dòng kề, cùng thứ tự nút (dòng kề ít nút hơn thì nút cuối);
-// Home / End: dòng đầu / cuối. ← → vẫn đi giữa các nút trong cùng dòng.
+// ↑ ↓ sang dòng kề, giữ thứ tự nút; Home / End: dòng đầu / cuối.
 const CELL_ITEM = 'button:not(:disabled),a[href],[role="button"],input[type=checkbox]'
 function moveInTable(el, k) {
   const row = el.closest('tbody tr')

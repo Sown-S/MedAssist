@@ -3,8 +3,7 @@ import { apiGet, ApiError, isServerSlow, setSessionExpiredHandler, setPasswordCh
 import { tokenStore } from '../src/renderer/src/api/serverConfig.js'
 import { login } from '../src/renderer/src/api/authApi.js'
 
-// Phiên đăng nhập: đổi token khi hết hạn, về màn đăng nhập khi refresh cũng hỏng, khoá khi sai nhiều lần,
-// bắt đổi mật khẩu, và giới hạn 45 giây chờ server. Mỗi test tự khai server bằng một hàm (path, init) → [status, body].
+// Mỗi test tự khai server bằng một hàm (path, init) → [status, body].
 let handle
 let calls
 const json = (status, body) => new Response(body === undefined ? null : JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })

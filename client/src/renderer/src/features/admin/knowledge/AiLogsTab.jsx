@@ -8,8 +8,7 @@ import Skeleton from '../../../components/Skeleton'
 import { ErrorNote } from '../../../components/DataState'
 import DateField from '../../../components/DateField'
 
-// Mỗi lượt chạy AI kèm phiên bản tri thức / model / prompt, độ trễ và quyết định của bác sĩ — truy vết được mà không lộ
-// bệnh nhân (server không trả họ tên, triệu chứng hay đầu ra thô của LLM).
+// Truy vết theo phiên bản tri thức / model / prompt mà không lộ bệnh nhân.
 const PAGE = 50
 const EMPTY = { from: '', to: '', run_type: '', status: '', mode: '' }
 

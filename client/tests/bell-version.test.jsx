@@ -2,7 +2,6 @@ import { describe, it, expect, afterEach, vi } from 'vitest'
 import { render, screen, cleanup, fireEvent } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 
-// Chuông trên thanh trên cùng chỉ chứa thông báo công việc; thông báo cập nhật nằm ở chuông màn đăng nhập.
 let serverVersion = null
 vi.mock('../src/renderer/src/api/connectivity', () => ({ useServerVersion: () => serverVersion }))
 vi.mock('../src/renderer/src/api/queueStore', () => ({

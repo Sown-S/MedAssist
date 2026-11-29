@@ -5,8 +5,7 @@ import { translate } from '../../i18n'
 import { symptomOf, displayName, fullNameTitle, isExamCode, extractionStale } from '../../api/symptoms'
 import { useAiHealth } from '../../api/connectivity'
 
-// Server tự kết thúc lượt trích xuất sau 30 giây tính từ POST (kể cả lúc xếp hàng). Client đếm từ lúc bấm và chờ thêm
-// 5 giây để bù khoảng hỏi lại 2 giây và độ trễ mạng. Thanh tiến trình chạy theo thời gian, đầy ở mốc 30 giây.
+// Server dừng sau 30 giây; client chờ thêm 5 giây để bù khoảng hỏi lại và độ trễ mạng.
 const SERVER_LIMIT_S = 30
 const EXTRACTION_TIMEOUT_MS = 35000
 // Bước đang chạy lấy từ status server trả về (Queued / Running).
@@ -18,16 +17,14 @@ const STEPS = [
 ]
 const STEP_AT = { saving: 0, queued: 1, running: 2 }
 
-// Nhập triệu chứng có cấu trúc + trích xuất từ lời kể có người xác nhận (HITL — FR12, FR14).
-// value chỉ chứa mục lễ tân đã chọn / xác nhận.
-// Đề xuất của mô hình chỉ là chip chờ xác nhận; chưa xác nhận thì không được dùng.
+// Đề xuất của mô hình chỉ là chip chờ xác nhận; value chỉ chứa mục đã chọn / xác nhận.
 export default function SymptomPanel({ value, onChange, text, onText, disabled = false, textLocked = false, onExtract, onVitals, gender = '' }) {
   // idle | running { phase, queueAhead, startedAt } | done { seconds, count } | failed { timeout, message }
   const [job, setJob] = useState({ status: 'idle' })
   const [now, setNow] = useState(Date.now())
   const [proposals, setProposals] = useState([])
   const [unsure, setUnsure] = useState([])
-  // Lời kể của lần trích xuất đã có kết quả — đề xuất cũ thì khoá xác nhận.
+  // Lời kể của lần trích xuất đã có kết quả, để khoá xác nhận đề xuất cũ.
   const [from, setFrom] = useState(null)
   const ctrl = useRef(null)
   // Kết quả lần đọc gần nhất: bấm “Hủy” lần chạy sau thì quay lại dòng này.
@@ -95,7 +92,7 @@ export default function SymptomPanel({ value, onChange, text, onText, disabled =
     setJob(lastDone.current)
   }
 
-  // Lời kể sửa sau lần đọc (hoặc server báo text_changed) → không xác nhận được, phải trích xuất lại.
+  // Lời kể đổi sau lần đọc → phải trích xuất lại mới xác nhận được.
   const stale = extractionStale(from, text)
   function accept(p) {
     if (stale) return
@@ -220,7 +217,7 @@ export default function SymptomPanel({ value, onChange, text, onText, disabled =
               <Icon name="triangle-alert" /> {translate('The description changed after the last suggestion — run it again.')}
             </div>
           )}
-          {/* Rỗng có thể do mô hình bỏ sót hoặc không khớp được danh mục: không được đọc thành “bệnh nhân không có triệu chứng”. */}
+          {/* Rỗng có thể do mô hình bỏ sót, không được hiểu là bệnh nhân không có triệu chứng. */}
           {job.status === 'done' && !proposals.length && job.count === 0 && !askAgain.length && (
             <div className="hint-w">
               <Icon name="triangle-alert" /> {translate('The model did not recognise any symptom in the description. This does not mean the patient has none — ask again and pick in the list below.')}

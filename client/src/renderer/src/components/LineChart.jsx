@@ -1,8 +1,7 @@
 import Icon from './Icon'
 import { translate } from '../i18n'
 
-// Biểu đồ đường theo mẫu: số của điểm cuối, chênh lệch so với điểm trước, nhãn trên từng điểm.
-// points: [{ label, value }] theo thứ tự thời gian; fmt định dạng số (tiền...).
+// points: [{ label, value }] theo thời gian; fmt định dạng số.
 export default function LineChart({ points, fmt = String, height = 200, compareLabel = 'vs previous day', emptyText = 'No data in this period' }) {
   if (!points.length || points.every((p) => !p.value)) return <div className="lc-empty">{translate(emptyText)}</div>
   const vs = points.map((p) => p.value)

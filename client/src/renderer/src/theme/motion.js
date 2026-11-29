@@ -1,18 +1,15 @@
 import { getReduceMotion } from './appTheme'
 
-// Hiệu ứng chuyển động dùng chung. Mọi hiệu ứng chạy bằng JS phải hỏi motionOff() trước:
-// CSS đã tự tắt theo :root[data-motion="reduce"] / prefers-reduced-motion, còn JS (đếm số) thì không.
+// Hiệu ứng chạy bằng JS phải hỏi motionOff() vì CSS tự tắt còn JS thì không.
 
-// Tắt hiệu ứng khi: người dùng bật "Giảm hiệu ứng" trong Cài đặt, Windows bật giảm chuyển động,
-// hoặc môi trường không có matchMedia (test jsdom) — khi đó hiện ngay giá trị cuối.
+// Tắt khi bật Giảm hiệu ứng, Windows giảm chuyển động, hoặc thiếu matchMedia (jsdom).
 export function motionOff() {
   if (getReduceMotion()) return true
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return true
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
-// Tách phần số trong chuỗi hiển thị để đếm lên mà giữ nguyên định dạng:
-// 12 → {n:12}; "89.000 đ" → {n:89000, pre:'', post:' đ', sep:'.'}; "94,4%" giữ nguyên (số thập phân không đếm).
+// "89.000 đ" → {n:89000, post:' đ', sep:'.'}; số thập phân không đếm.
 export function splitNumber(value) {
   if (typeof value === 'number') return Number.isFinite(value) && Number.isInteger(value) ? { n: value, pre: '', post: '', sep: '' } : null
   if (typeof value !== 'string') return null

@@ -1,6 +1,6 @@
 // Dùng chung cho màn Tài khoản nhân viên: form trống, lọc theo trạng thái, tài khoản bỏ không.
 export const EMPTY = { fullName: '', username: '', roleKey: 'doctor', phone: '', staffCode: '', roomId: null, licenseNo: '' }
-// Không đăng nhập quá số ngày này → coi là tài khoản bỏ không, nên xem xét vô hiệu hoá.
+// Không đăng nhập quá số ngày này → coi là tài khoản bỏ không.
 export const IDLE_DAYS = 30
 
 const daysSince = (iso) => (iso ? Math.floor((Date.now() - new Date(iso).getTime()) / 86400000) : null)

@@ -13,7 +13,7 @@ const DS = {
   Skipped: { label: 'Skipped', cls: 'b-neutral' }
 }
 
-// Tab "Cấp phát": từng dòng thuốc đã cấp / bỏ qua (kèm lý do, hoàn kho), cấp tất cả, in phiếu cấp phát.
+// Bỏ qua cần lý do và hoàn kho.
 export default function DispenseTab({ active, visitId, items, waiting, paid, rx, patient, ticket, user, act }) {
   const { showToast } = useToast()
   const [skipping, setSkipping] = useState(null)

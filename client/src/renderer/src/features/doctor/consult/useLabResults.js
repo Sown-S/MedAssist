@@ -4,7 +4,6 @@ import { labRows } from '../../../api/queueStore'
 import { putServiceResults } from '../../../api/serviceApi'
 import { toLabOrder, apiMessage } from '../../../api/serviceStore'
 
-// Kết quả cận lâm sàng bác sĩ nhập trên phiếu khám (d.labResults / d.labConclusions), ghi về phiếu chỉ định.
 export function useLabResults({ visit, d, set, so }) {
   const { showToast } = useToast()
   const labOrders = so.orders

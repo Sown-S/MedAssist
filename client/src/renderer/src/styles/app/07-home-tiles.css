@@ -84,7 +84,7 @@
 :root[data-motion="reduce"] .ubell-btn.ring svg,:root[data-motion="reduce"] .ubell-dot,:root[data-motion="reduce"] .ubell-pop{animation:none}
 @media (prefers-reduced-motion:reduce){.ubell-btn.ring svg,.ubell-dot,.ubell-pop{animation:none}}
 
-/* Kiểu B: thẻ trắng, màu chỉ ở biểu tượng và con số (tông đậm của màu ô); ô cảnh báo vẫn nền đỏ nhạt */
+/* Kiểu B: thẻ trắng, màu chỉ ở biểu tượng và con số; ô cảnh báo vẫn nền đỏ nhạt. */
 .main .tile.rt.htile .htile-n,.summary .sum b,.main .kpis .kpi .val{color:color-mix(in srgb,var(--tone) 82%,var(--black))}
 .main .tile.rt.htile.alert .htile-n,.summary .sum.alert b,.main .kpis .kpi.alert .val{color:var(--danger)}
 /* màu đỏ chỉ dành cho lúc thật sự cần xử lý: ô tông đỏ khi bình thường dùng màu chữ thường */

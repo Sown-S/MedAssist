@@ -2,8 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { DOC_A, DOC_B } from './helpers'
 import { groupProposals, applicable } from '../src/renderer/src/domain/vitals'
 
-// Mời vào phòng và ca cờ đỏ khi nối server (ERD v2.0). “Server” trong bộ nhớ làm đúng luật: mỗi bác sĩ một lời mời
-// (409 ACTIVE_CALL), hết người → 409 QUEUE_EMPTY, không giành người bác sĩ khác đang mời (CALLED_BY_OTHER).
+// "Server" trong bộ nhớ: mỗi bác sĩ một lời mời, hết người → QUEUE_EMPTY, không giành người bác sĩ khác đang mời.
 let server
 let api
 let queue

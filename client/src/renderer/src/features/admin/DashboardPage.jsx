@@ -19,11 +19,10 @@ import { fmtDateTime, vnd, ymd } from '../../lib/format'
 import EmptyState from '../../components/EmptyState'
 import ErrorBoundary from '../../components/ErrorBoundary'
 
-// by_status chỉ có trạng thái đang có lượt (hôm nay chưa ai check-in thì không có khoá CheckedIn) → thiếu là 0.
+// by_status chỉ có trạng thái đang có lượt → thiếu là 0.
 export const countOf = (byStatus, ...keys) => keys.reduce((n, k) => n + (Number(byStatus?.[k]) || 0), 0)
 
-// Cảnh báo kho tính theo lô: lô đã hết hạn tách riêng với lô sắp hết hạn.
-// failed: đăng nhập thất bại 24 giờ qua trên server, gộp thành một cảnh báo.
+// Lô hết hạn tách riêng lô sắp hết hạn; đăng nhập thất bại 24 giờ gộp thành một cảnh báo.
 function buildAlerts(inv, accounts, failed = []) {
   const { drugs, batches } = inv
   const alerts = []
@@ -65,7 +64,7 @@ function buildAlerts(inv, accounts, failed = []) {
   return alerts.sort((a, b) => (a.level === b.level ? 0 : a.level === 'critical' ? -1 : 1))
 }
 
-// Hoạt động gần đây và đăng nhập thất bại lấy từ nhật ký server. Lỗi tải → bảng trống, phần còn lại vẫn dùng được.
+// Lỗi tải nhật ký → bảng trống, phần còn lại vẫn dùng được.
 const SELF_VIEWS = ['audit_log', 'report']
 function useServerLog() {
   const recent = useServerQuery(['audit', 'recent'], () =>
@@ -120,7 +119,7 @@ function ServerActivity({ items, onOpen }) {
 export default function DashboardPage({ onNavigate }) {
   const navigate = useNavigate()
   const { user } = useAuth()
-  // Số liệu tổng hợp, không có dữ liệu bệnh nhân nên Admin xem được. Lỗi tải → các ô hiện “—”, phần còn lại vẫn dùng được.
+  // Số liệu tổng hợp nên Admin xem được; lỗi tải → "—".
   const days7 = rangeOf('7d')
   const { data: summary, error: e1, reload: reloadSummary } = useApiData(reportPath(rangeOf('today')))
   const { data: week } = useApiData(reportPath(days7))
@@ -130,7 +129,7 @@ export default function DashboardPage({ onNavigate }) {
   const fig = (v) => (summary ? (v ?? NA) : e1 ? NA : undefined)
   const byStatus = summary?.visits.by_status
   const ai = summary?.ai
-  // Không đọc được tài khoản (mất kết nối, server lỗi) thì vẫn hiện phần còn lại, kèm thông báo, thay vì tải mãi.
+  // Không đọc được tài khoản thì vẫn hiện phần còn lại kèm thông báo, không tải mãi.
   const acc = useServerQuery(['accounts'], listAccounts)
   const accounts = acc.data ?? (acc.error ? [] : null)
   const accountsError = acc.error ?? ''

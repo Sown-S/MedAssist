@@ -1,7 +1,6 @@
 import { VI, PATTERNS } from './vi'
 
-// Mã nguồn viết chuỗi giao diện bằng tiếng Anh; khi chọn tiếng Việt, chuỗi được dịch ngay lúc tạo phần tử JSX
-// (jsx-runtime.js), nên trang không phải gọi translate() ở từng chỗ. Bản dịch nằm trong vi.js (gộp từ các file theo khu vực trong vi/).
+// Chuỗi gốc tiếng Anh, dịch ngay lúc tạo phần tử JSX nên trang không phải gọi translate() từng chỗ.
 const KEY = 'medassist_lang'
 export const LANGUAGES = [
   { code: 'en', name: 'English' },
@@ -17,10 +16,10 @@ function readSaved() {
   }
 }
 
-// Trạng thái đặt trên globalThis để jsx-runtime (được Vite đóng gói riêng khi chạy dev) dùng chung với module này.
+// Đặt trên globalThis vì Vite đóng gói jsx-runtime riêng khi dev.
 const store = (globalThis.__medassistI18n ??= { lang: readSaved(), listeners: new Set(), rev: 0 })
 document.documentElement.lang = store.lang
-// Hai đường dịch (JSX và translate) luôn đọc cùng một bảng — tránh việc sau cập nhật nóng mỗi đường giữ một bản vi.js.
+// Hai đường dịch đọc cùng một bảng để sau cập nhật nóng không lệch nhau.
 store.tables = { VI, PATTERNS }
 store.rev ??= 0
 
@@ -60,9 +59,7 @@ export function translate(s) {
   return lead + out + tail
 }
 
-// Chuỗi tiếng Anh chưa có bản dịch gặp lúc chạy (chuỗi ghép động mà test tĩnh không thấy được).
-// Chỉ ghi những chuỗi trông như câu giao diện (chữ hoa đầu, không số, không dấu tiếng Việt) để không lẫn dữ liệu
-// bệnh nhân / mã. Khi chạy dev: cảnh báo một lần mỗi chuỗi trên console; xem cả danh sách bằng missingTranslations().
+// Ghi chuỗi ghép động chưa dịch mà test tĩnh không thấy; chỉ lấy chuỗi trông như câu giao diện để không lẫn dữ liệu bệnh nhân.
 const UI_TEXT = /^[A-Z][A-Za-z’'&,.:;()/ -]*[A-Za-z.?!…)]$/
 const VIETNAMESE = /[àáảãạăằắẳẵặâầấẩẫậđèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ]/i
 store.missing ??= new Set()
@@ -77,9 +74,7 @@ export function missingTranslations() {
 
 const TEXT_PROPS = ['placeholder', 'title', 'aria-label', 'defaultValue']
 
-// Không dịch `value` của ô nhập — đó là dữ liệu người dùng gõ.
-// Dịch chuỗi trong mảng children, kể cả mảng lồng: component bọc lại children (vd <Button><Icon /> Lưu</Button> → button
-// nhận [spinner, [Icon, ' Lưu']]) thì chuỗi nằm trong mảng con. Không đổi gì thì trả lại đúng mảng cũ.
+// Không dịch `value` vì đó là dữ liệu người dùng gõ; dịch cả mảng children lồng nhau.
 function localizeList(list) {
   let out = null
   list.forEach((x, i) => {

@@ -227,7 +227,7 @@ function HistoryModal({ kind, group, names, onClose }) {
   )
 }
 
-// Xem trước các mục phụ thuộc sẽ bị tắt theo (VD tắt triệu chứng → tắt luật dùng nó); bắt buộc lý do.
+// Xem trước mục phụ thuộc sẽ tắt theo; bắt buộc lý do.
 function DeactivateModal({ kind, group, names, onClose, onDone }) {
   const preview = useKnowledgeQuery(group ? ['deactivate-preview', kind, group.key] : null, () => previewDeactivate(kind, group.key))
   const deps = preview.data?.dependents ?? null

@@ -1,6 +1,4 @@
-// Cấp phát thuốc và thu tiền ở quầy (billing_router). Kho đã trừ lúc bác sĩ xác nhận đơn: “Đã cấp” chỉ ghi nhận,
-// “Bỏ qua” hoàn kho và lập lại hoá đơn; sửa hoá đơn Pending = huỷ và lập lại mã mới.
-// Đã thu tiền và cấp phát xong thì lượt khám chuyển Finished.
+// Kho đã trừ lúc xác nhận đơn: "Đã cấp" chỉ ghi nhận, "Bỏ qua" hoàn kho; sửa hoá đơn Pending = huỷ và lập lại.
 import { useQuery } from '@tanstack/react-query'
 import { queryClient } from '../lib/queryClient'
 import { apiGet, apiPost, apiRequest, ApiError } from './client'
@@ -76,8 +74,7 @@ export function useAwaiting({ enabled = true, ms = 4000 } = {}) {
   }
 }
 
-// Hoá đơn hôm nay (không gồm hoá đơn huỷ) cho thẻ tổng quan của Lễ tân.
-// null = chưa tải xong lần đầu.
+// Hoá đơn hôm nay (trừ hoá đơn huỷ) cho thẻ tổng quan; null = chưa tải lần đầu.
 export function useTodayInvoices({ enabled = true, ms = 10000 } = {}) {
   const q = useQuery(
     {

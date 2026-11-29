@@ -4,7 +4,7 @@ import { exportCsv } from '../../../lib/csv'
 import { unitLabel } from '../../../domain/units'
 import { fmtDate, ymd } from '../../../lib/format'
 
-// Thẻ tổng của tab Tồn kho: giá trị tồn dùng được, số thuốc dưới ngưỡng / hết, lô hết hạn và sắp hết hạn theo 30 / 60 / 90 ngày.
+// Giá trị tồn dùng được, thuốc dưới ngưỡng / hết, lô hết hạn và sắp hết hạn theo 30 / 60 / 90 ngày.
 export function stockTotals(rows) {
   const t = { value: 0, low: 0, out: 0, expiredQty: 0, expiredValue: 0, w: { 30: 0, 60: 0, 90: 0 } }
   for (const { d, s } of rows) {

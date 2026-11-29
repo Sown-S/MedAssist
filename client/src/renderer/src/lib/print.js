@@ -21,8 +21,7 @@ export function printHeaderHtml(set = getSettings()) {
     '</div></div>'
   )
 }
-// Giấy in theo bản mẫu: chữ Be Vietnam Pro (lấy từ font đã nạp trong app), tiêu đề giữa trang, bảng viền mảnh,
-// đầu bảng nền xám nhạt, khối ký tên. Chỉ dùng đen / xám để in đơn sắc vẫn rõ.
+// Chỉ dùng đen / xám để in đơn sắc vẫn rõ.
 const PRINT_CSS =
   'body{font-family:"Be Vietnam Pro",Arial,sans-serif;font-size:12px;line-height:1.5;color:#1d2129;margin:0}' +
   'h1{font-size:17px;font-weight:700;text-align:center;text-transform:uppercase;letter-spacing:.04em;margin:6px 0 2px}' +
@@ -48,7 +47,7 @@ const PRINT_CSS =
   '.thermal body,.thermal{font-size:11px}.thermal .ph{flex-direction:column;text-align:center;gap:4px}.thermal h1{font-size:14px}' +
   '.thermal th,.thermal td{border:0;border-bottom:1px dashed #8a929c;padding:4px 2px}.thermal th{background:none}.thermal .sign{display:none}.thermal .sig{width:100%}'
 
-// Lấy @font-face Be Vietnam Pro đang nạp trong app (đường dẫn font đổi thành tuyệt đối) để giấy in cùng phông chữ.
+// Đổi đường dẫn font thành tuyệt đối để giấy in cùng phông với app.
 function fontFaceCss() {
   const out = []
   for (const sheet of document.styleSheets) {
@@ -67,8 +66,7 @@ function fontFaceCss() {
   return out.join('')
 }
 
-// Dựng phiếu in (thuần, không đụng DOM): html = trang không kèm CSS; css = khổ giấy + phông + PRINT_CSS.
-// Khổ giấy theo loại giấy tờ (doc) là cài đặt riêng máy; set: cài đặt dùng để in — trang Cài đặt truyền bản nháp để in thử.
+// Thuần, không đụng DOM để test được; trang Cài đặt truyền bản nháp vào set để in thử.
 export function buildPrintDocument(title, body, doc = 'other', set = getSettings(), papers = getDevice().papers, fonts = '') {
   const paper = PAPERS.find((x) => x.key === (papers[doc] ?? 'A4')) ?? PAPERS[0]
   const thermal = paper.key.endsWith('mm')
@@ -96,7 +94,7 @@ export function printHtml(title, body, doc = 'other', set = getSettings()) {
   doc_.open()
   doc_.write(html)
   doc_.close()
-  // CSP của app (style-src 'self') chặn thẻ <style> trong iframe in; nạp CSS bằng CSSStyleSheet dựng sẵn (không bị CSP chặn).
+  // CSP chặn thẻ <style> trong iframe in nên nạp CSS bằng CSSStyleSheet dựng sẵn.
   const sheet = new frame.contentWindow.CSSStyleSheet()
   sheet.replaceSync(css)
   doc_.adoptedStyleSheets = [sheet]

@@ -3,8 +3,7 @@ import { act, cleanup, renderHook, screen } from '@testing-library/react'
 import { DOC_A, DESK } from './helpers'
 import { installFakeServer, overrideRoute } from './fakeServer'
 
-// Mất kết nối máy chủ (NFR08): /health không trả lời hoặc trả 503 → chế độ chỉ đọc, có lại thì tự mở.
-// connectivity.js giữ trạng thái ở mức module (hỏi /health 3 giây một lần) → nạp lại module cho từng test.
+// connectivity.js giữ trạng thái ở mức module nên nạp lại cho từng test.
 let restore = () => {}
 let conn
 beforeEach(async () => {

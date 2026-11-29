@@ -1,5 +1,4 @@
-// Bản dịch tiếng Việt — Báo cáo vận hành.
-// Khoá chỉ dùng ở một khu vực nằm ở file của khu vực đó; khoá dùng ở nhiều khu vực nằm ở common.js.
+// Báo cáo vận hành.
 export default {
   'Total visits': 'Tổng lượt khám',
   'AI–doctor diagnosis match': 'Gợi ý AI trùng chẩn đoán BS',

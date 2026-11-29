@@ -1,4 +1,4 @@
-// Giữ CSS gọn: không biến CSS gõ nhầm / bỏ quên, không luật có class không còn dùng, không khai báo bị ghi đè hoàn toàn.
+// Không biến CSS gõ nhầm, không class thừa, không khai báo bị ghi đè hoàn toàn.
 import { describe, it, expect } from 'vitest'
 import { scan as vars } from '../scripts/css/vars.mjs'
 import { scan as unused } from '../scripts/css/unused.mjs'
@@ -15,7 +15,7 @@ describe('CSS', () => {
   it('không khai báo nào bị luật sau cùng selector ghi đè hoàn toàn (node scripts/css/shadowed.mjs --remove)', () => {
     expect(shadowed()).toEqual([])
   })
-  // Màu mới thêm thành biến trong styles/tokens.css. Mức trần chỉ được giảm (node scripts/css/colors.mjs để xem danh sách).
+  // Màu mới phải thành biến trong tokens.css; mức trần chỉ được giảm.
   it('không thêm mã màu viết thẳng ngoài tokens.css', () => {
     expect(colors().length).toBeLessThanOrEqual(67)
   })

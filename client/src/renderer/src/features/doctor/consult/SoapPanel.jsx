@@ -10,8 +10,6 @@ import ExamSigns from './ExamSigns'
 import { ymd } from '../../../lib/format'
 import ErrorBoundary from '../../../components/ErrorBoundary'
 
-// Tab "Khám (SOAP)": S lời kể + triệu chứng đã xác nhận + kết quả cận lâm sàng (labs), O khám, gợi ý AI,
-// chẩn đoán ICD-10 chính / phụ, P hướng xử trí + hẹn tái khám.
 export default function SoapPanel({ visit, symptoms, onSymptoms, onRerunAi, d, set, tried, ai, aiDecision, decideAi }) {
   const followIn = (days) => {
     const x = new Date()

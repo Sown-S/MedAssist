@@ -5,8 +5,7 @@ import { unitLabel } from '../../../domain/units'
 import { vnd } from '../../../lib/format'
 import Badge from '../../../components/Badge'
 
-// Ô tìm thuốc (tên, hoạt chất, ATC) kèm tồn dùng được. drugs: danh mục từ server; bỏ trống thì dùng kho đã nạp (inventoryStore).
-// inputId / title: để trang cha gắn phím tắt (VD Alt+T ở màn khám).
+// drugs bỏ trống thì dùng kho đã nạp; inputId để trang cha gắn phím tắt.
 export default function DrugPicker({ onPick, disabled, drugs, inputId, title }) {
   const inv = useInventory()
   const [q, setQ] = useState('')

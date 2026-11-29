@@ -1,5 +1,4 @@
-// Phòng khám cố định của bác sĩ (ERD v1.9). Mỗi phòng khám tối đa một bác sĩ đang hoạt động; bác sĩ được gắn phòng
-// ở Tài khoản nhân viên. Không xoá phòng, chỉ ngừng dùng; không đổi mã và loại phòng.
+// Mỗi phòng tối đa một bác sĩ đang hoạt động; không xoá phòng, chỉ ngừng dùng, không đổi mã và loại phòng.
 import { apiGet, apiPost, apiRequest, ApiError } from './client'
 
 export const ROOM_TYPES = { Exam: 'Consultation room', Lab: 'Lab room' }

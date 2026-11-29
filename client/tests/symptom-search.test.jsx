@@ -62,7 +62,7 @@ describe('searchSymptoms', () => {
   })
 
   it('cùng mức khớp thì mục khớp theo tên đứng trước mục chỉ khớp theo từ đồng nghĩa', () => {
-    // “so m” khớp đầu từ ở cả tên ngắn “Sổ máu mũi” lẫn từ đồng nghĩa “sổ mũi” (cùng mức) → khớp theo tên lên trước.
+    // Cùng mức khớp thì khớp theo tên lên trước khớp theo từ đồng nghĩa.
     expect(keys('so m')).toEqual(['nasal_bleed', 'rhinorrhea_nasal_congestion'])
     // Từ đồng nghĩa khớp đúng thứ tự từ (mức tốt hơn) thì vẫn lên trước tên chỉ chứa đủ các từ.
     expect(keys('so mui')).toEqual(['rhinorrhea_nasal_congestion', 'nasal_bleed'])

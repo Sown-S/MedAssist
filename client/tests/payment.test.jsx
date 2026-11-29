@@ -6,7 +6,6 @@ import { shortageOf } from '../src/renderer/src/api/examApi.js'
 import { DESK } from './helpers'
 import { installFakeServer, resetCalls, calls, overrideRoute } from './fakeServer'
 
-// Cấp phát & thu tiền ở quầy trên server giả: lượt v-pay có một dòng thuốc chờ cấp và hoá đơn chờ thu (fakeServer.js).
 beforeAll(() => installFakeServer())
 beforeEach(() => resetCalls())
 afterEach(() => cleanup())

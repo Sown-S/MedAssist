@@ -27,8 +27,7 @@ import { useConsultVitals } from './useConsultVitals'
 import { useFinalizeVisit } from './useFinalizeVisit'
 import { finalizeCheck } from './finalizeCheck'
 
-// Phiếu khám của bệnh nhân đang trong phòng: SOAP, sinh hiệu, tiền sử, kê đơn, chốt đơn / kết thúc lượt.
-// Bản nháp lưu trên máy (draftStore) theo từng thay đổi.
+// Bản nháp lưu trên máy (draftStore) sau mỗi thay đổi.
 export default function ConsultForm({ visit, user, onDone, onNext, onVisitSaved }) {
   const { showToast } = useToast()
   const inv = useInventory()
@@ -56,7 +55,7 @@ export default function ConsultForm({ visit, user, onDone, onNext, onVisitSaved 
     saveDraft(visit.id, d)
   }, [visit.id, d])
 
-  // Danh sách triệu chứng đã xác nhận, cập nhật khi bác sĩ lưu dấu hiệu khi khám; aiRun tăng khi đã chạy lại AI.
+  // aiRun tăng khi đã chạy lại AI.
   const [symptoms, setSymptoms] = useState(visit.symptoms ?? [])
   const [aiRun, setAiRun] = useState(0)
   const ai = useAssessment(visit, aiRun)

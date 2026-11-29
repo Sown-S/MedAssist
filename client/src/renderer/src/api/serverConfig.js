@@ -1,5 +1,4 @@
-// Cấu hình riêng của máy: địa chỉ server đổi được lúc chạy (lưu ở userData, không phải build lại).
-// Token lưu mã hoá bằng safeStorage của hệ điều hành; chạy trong trình duyệt khi dev thì giữ ở sessionStorage.
+// Địa chỉ server đổi được lúc chạy, không phải build lại; khi dev trong trình duyệt thì token giữ ở sessionStorage.
 
 // Máy dev chạy uvicorn ở localhost:8000; bản đóng gói phải dùng HTTPS qua Caddy.
 const DEFAULT_URL = import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? 'http://localhost:8000' : 'https://localhost')
@@ -38,7 +37,7 @@ export function normalizeUrl(input) {
 export async function setBaseUrl(input) {
   const url = normalizeUrl(input)
   if (!url) return { ok: false, error: 'Enter a valid server address, e.g. https://192.168.1.10' }
-  // Bản đóng gói chỉ cho HTTPS tới máy chủ trong LAN (token không đi qua http); http chỉ cho máy dev.
+  // Bản đóng gói chỉ cho HTTPS để token không đi qua http; http chỉ cho máy dev.
   const u = new URL(url)
   if (!import.meta.env.DEV && u.protocol === 'http:' && !LOCAL.has(u.hostname)) return { ok: false, error: 'Use https:// — the clinic server is only reachable over HTTPS.' }
   if (desktop) await window.api.config.set({ serverUrl: url })

@@ -1,5 +1,4 @@
-// Bản dịch tiếng Việt — Đăng nhập, đổi mật khẩu, chọn máy chủ.
-// Khoá chỉ dùng ở một khu vực nằm ở file của khu vực đó; khoá dùng ở nhiều khu vực nằm ở common.js.
+// Đăng nhập, đổi mật khẩu, chọn máy chủ.
 export default {
   'Choose your role and sign in with the account you were given': 'Chọn vai trò và đăng nhập bằng tài khoản được cấp',
   'The right patient,': 'Khám đúng người,',

@@ -46,7 +46,7 @@ export default function SettingsPage({ params, onNavigate, setLeaveGuard }) {
   const errors = useMemo(() => validate(draft), [draft])
   const dirty = changed.size > 0
   const errCount = Object.keys(errors).length
-  // Mất kết nối: không sửa được phần lưu trên server (thông tin phòng khám, tự đăng xuất...), như chế độ chỉ đọc chung.
+  // Mất kết nối thì không sửa được phần lưu trên server.
   const online = useServerOnline()
   const blockedOffline = !online && [...changed].some(isServerSetting)
   const idleNow = getAt(draft, 'security.idleMinutes')

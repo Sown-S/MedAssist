@@ -1,5 +1,4 @@
-/* Lớp tiện ích thay cho style={{...}} viết thẳng trong JSX. !important để giữ đúng độ ưu tiên của style inline cũ.
-   Chỉ thêm lớp khi thật sự dùng lại; giá trị động (độ rộng %, màu theo dữ liệu) vẫn để style inline. */
+/* Lớp tiện ích thay style={{...}} tĩnh; !important để giữ độ ưu tiên của style inline cũ. Giá trị động vẫn để inline. */
 .d-block{display:block !important}
 .d-flex{display:flex !important}
 .flex-col{flex-direction:column !important}
@@ -81,7 +80,7 @@
 .w-210{width:210px !important}
 .w-300{width:300px !important}
 .w-full{width:100% !important}
-/* Thêm khi bỏ style={{...}} tĩnh còn lại. Đặt sau các lớp m-0 / p-0 để "m-0 mt-8" = margin 8px 0 0. */
+/* Đặt sau m-0 / p-0 để "m-0 mt-8" = margin 8px 0 0. */
 .mx-24{margin-left:24px !important;margin-right:24px !important}
 .maxh-420{max-height:420px !important}
 .maxh-none{max-height:none !important}
@@ -108,6 +107,5 @@
 .stop-logo-b{stop-color:var(--logo-b, var(--brand-teal))}
 .fill-logo-b{fill:var(--logo-b, var(--brand-teal))}
 .stop-primary{stop-color:var(--primary)}
-/* Menu thả lên trên nút thay vì xuống dưới; tab của hộp thanh toán tràn sát mép thân hộp thoại */
 .drop-up{top:auto !important;bottom:calc(100% + 6px) !important;left:0 !important;right:auto !important}
 .bleed-top{margin:-18px -20px 0 !important}

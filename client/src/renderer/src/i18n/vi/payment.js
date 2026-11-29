@@ -1,5 +1,4 @@
-// Bản dịch tiếng Việt — Cấp phát thuốc và thu tiền.
-// Khoá chỉ dùng ở một khu vực nằm ở file của khu vực đó; khoá dùng ở nhiều khu vực nằm ở common.js.
+// Cấp phát thuốc và thu tiền.
 export default {
   'Signature, full name': 'Ký, ghi rõ họ tên',
   'Reprint receipt': 'In lại biên lai',

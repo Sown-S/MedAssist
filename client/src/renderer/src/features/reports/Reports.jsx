@@ -10,7 +10,7 @@ import { translate } from '../../i18n'
 import { vnd, fmtDate } from '../../lib/format'
 import ErrorBoundary from '../../components/ErrorBoundary'
 
-// Báo cáo vận hành: số liệu tổng hợp chỉ đọc. Precision / Recall không tính ở đây — phòng khám không có nhãn đúng.
+// Không tính Precision / Recall vì phòng khám không có nhãn đúng.
 function HBar({ label, value, of, text, tone = '' }) {
   const pct = of > 0 ? Math.round((value / of) * 100) : 0
   return (

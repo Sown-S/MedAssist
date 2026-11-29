@@ -1,8 +1,7 @@
 import { translate } from '../../../i18n'
 import { VITAL_KEYS, vitalDef } from '../../../domain/vitals'
 
-// condition_logic: nhóm { op: 'AND' | 'OR', args }; lá: symptom { symptom_code, state } | vital { vital, cmp, value }
-// | age { unit, cmp, value }.
+// Nhóm { op: 'AND' | 'OR', args }; lá: symptom | vital | age.
 const CMPS = ['<', '<=', '>', '>=', '==']
 const CMP_TEXT = { '<': '<', '<=': '≤', '>': '>', '>=': '≥', '==': '=' }
 const MAX_DEPTH = 5

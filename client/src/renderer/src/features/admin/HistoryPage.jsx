@@ -12,7 +12,7 @@ import DateField from '../../components/DateField'
 import { fmtNum, fmtDateTime } from '../../lib/format'
 import { useServerDrugs } from '../../api/serverDrugs'
 
-// Nhật ký hoạt động trên server (US09). Với bệnh nhân / lượt khám chỉ ghi tên trường thay đổi, không ghi giá trị (Quy định v5 §7).
+// Với bệnh nhân / lượt khám chỉ ghi tên trường đổi, không ghi giá trị.
 const PAGE = 50
 const EMPTY = { username: '', action_type: '', target_entity: '', from: '', to: '' }
 const when = (iso) => fmtDateTime(iso, { seconds: true })
@@ -21,7 +21,7 @@ const changes = (x) => {
   return keys.length ? keys.join(', ') : ''
 }
 
-// Giá trị trong phần chi tiết: drug_id hiện thành tên thuốc (kèm hàm lượng) thay cho chuỗi mã; số/chuỗi giữ nguyên.
+// drug_id hiện thành tên thuốc thay cho chuỗi mã.
 const show = (key, v, drugName) => {
   if (v === null || v === undefined || v === '') return '—'
   if (key === 'drug_id' && drugName(v)) return drugName(v)

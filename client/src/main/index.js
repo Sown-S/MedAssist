@@ -9,8 +9,7 @@ import { fetchLatestRelease, RELEASES_URL, ALL_RELEASES_URL } from './updateChec
 import { createLogger, diagnosticsText } from './logger'
 import { is } from '@electron-toolkit/utils'
 
-// Bản build tải giao diện qua giao thức riêng app://medassist (không dùng file://): Origin gửi lên server là
-// "app://medassist" thay vì "null", nên backend đặt được CORS_ORIGINS chính xác (Quy định v5, điểm chờ #15).
+// Dùng app:// thay file:// để Origin là "app://medassist" chứ không phải "null", backend đặt CORS chính xác.
 const APP_ORIGIN = 'app://medassist'
 protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true } }])
 
@@ -25,10 +24,7 @@ function serveApp() {
   })
 }
 
-// ---------- Lưu trữ cục bộ của từng máy (thư mục userData) ----------
-// secure.json: token đăng nhập, mã hoá bằng safeStorage (DPAPI trên Windows) — không lưu chữ thường (TC03).
-// config.json: cấu hình riêng máy này (địa chỉ server...), không bí mật.
-// Phải đặt trước khi app sẵn sàng: Chromium mở localStorage, cache theo userData ngay lúc khởi động.
+// Lưu trữ riêng từng máy (userData): token mã hoá ở secure.json, cấu hình ở config.json. Phải đặt trước khi app ready.
 const PROFILE = profileFromArgs(process.argv)
 if (PROFILE) app.setPath('userData', join(app.getPath('appData'), `${app.getName()}-${PROFILE}`))
 const fileOf = (name) => join(app.getPath('userData'), name)
@@ -48,14 +44,11 @@ process.on('unhandledRejection', (e) => log.write('error', e?.message ?? String(
 app.on('render-process-gone', (_e, _wc, d) => log.write('error', `Renderer dừng: ${d.reason} (exit ${d.exitCode})`, { source: 'main' }))
 app.on('child-process-gone', (_e, d) => d.reason !== 'clean-exit' && log.write('warn', `Tiến trình ${d.type} dừng: ${d.reason}`, { source: 'main' }))
 
-// Máy không có kho khoá của hệ điều hành (Linux thiếu keyring): giữ token trong bộ nhớ đến khi tắt app,
-// không ghi chữ thường xuống đĩa (TC03).
+// Máy thiếu keyring: giữ token trong bộ nhớ, không ghi chữ thường xuống đĩa.
 const memoryOnly = new Map()
 
 function registerIpc() {
-  // API mã hoá bất đồng bộ (Electron 45+); giải mã được cả dữ liệu đã mã hoá bằng encryptString của bản cũ.
-  // Linux không có keyring: API mới vẫn báo "có" với kiểu basic_text (khoá cố định, coi như chữ thường) → coi như
-  // không mã hoá được, giữ token trong bộ nhớ như trước.
+  // Linux không keyring vẫn báo mã hoá được (basic_text, khoá cố định) → coi như không mã hoá được.
   const canEncrypt = async () => (await safeStorage.isAsyncEncryptionAvailable()) && !(process.platform === 'linux' && safeStorage.getSelectedStorageBackend?.() === 'basic_text')
   const save = async (key, value) => {
     const all = readJson('secure.json')
@@ -98,15 +91,14 @@ function registerIpc() {
     if ('serverUrl' in patch) await session.defaultSession.closeAllConnections()
     return next
   })
-  // Bản mới trên GitHub: mỗi lần mở app chỉ gọi 1 lần (giới hạn 60 lần/giờ mỗi IP), lần hỏi sau dùng lại kết quả.
-  // Không có Internet / lỗi → null, giao diện không báo gì.
+  // GitHub giới hạn 60 lần/giờ mỗi IP nên mỗi lần mở app chỉ hỏi một lần; lỗi → null, không báo.
   let latestRelease = null
   ipcMain.handle('update:check', () => (latestRelease ??= fetchLatestRelease((url, init) => net.fetch(url, init), app.getVersion())))
   // Không nhận đường dẫn từ renderer: chỉ mở đúng trang Releases của dự án.
   ipcMain.handle('update:open', (_e, which) => shell.openExternal(which === 'all' ? ALL_RELEASES_URL : RELEASES_URL))
   // Renderer ghi lỗi: chỉ nhận chuỗi, logger tự cắt độ dài và che token.
   ipcMain.handle('log:write', (_e, level, message, extra) => log.write(String(level), String(message ?? ''), { stack: extra?.stack, context: extra?.context, source: 'renderer' }))
-  // Lưu thông tin lỗi: hộp thoại chọn chỗ lưu, ghi một file .txt (phiên bản + môi trường + nhật ký).
+  // Gộp phiên bản, môi trường và nhật ký thành một file .txt để gửi nhóm.
   ipcMain.handle('log:export', async (e) => {
     const stamp = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '')
     const { canceled, filePath } = await dialog.showSaveDialog(BrowserWindow.fromWebContents(e.sender), {
@@ -139,7 +131,7 @@ function createWindow() {
     autoHideMenuBar: true,
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
-      // Quy định v5 §3: renderer không chạm Node.js; mọi việc của desktop đi qua preload (window.api).
+      // Renderer không chạm Node.js; mọi việc của desktop đi qua preload (window.api).
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true
@@ -156,12 +148,10 @@ function createWindow() {
     return { action: 'deny' }
   })
 
-  // Khi chạy "npm run dev": load từ Vite dev server (hot reload)
-  // Khi build production: load qua app://medassist (xem serveApp)
+  // Dev tải từ Vite dev server, bản build tải qua app://medassist.
   const appUrl = is.dev && process.env['ELECTRON_RENDERER_URL'] ? process.env['ELECTRON_RENDERER_URL'] : APP_ORIGIN
 
-  // Cửa sổ chỉ hiện giao diện của app: chặn điều hướng sang địa chỉ khác (VD kéo thả file hay link lạ vào cửa sổ).
-  // So giao thức + máy + cổng, không so tiền tố (http://localhost:5173 không được khớp http://localhost:51730).
+  // Chỉ cho điều hướng trong app; so cả giao thức + máy + cổng (localhost:5173 không được khớp localhost:51730).
   const appOrigin = originOf(appUrl)
   mainWindow.webContents.on('will-navigate', (e, url) => {
     if (originOf(url) !== appOrigin) e.preventDefault()
@@ -180,18 +170,12 @@ function originOf(url) {
   }
 }
 
-// App không cần camera, micro, vị trí, thông báo…: từ chối mọi yêu cầu quyền, trừ ghi clipboard
-// (nút sao chép mật khẩu tạm ở màn Tài khoản nhân viên).
+// Từ chối mọi quyền, trừ ghi clipboard (nút sao chép mật khẩu tạm).
 function denyPermissions() {
   session.defaultSession.setPermissionRequestHandler((wc, permission, callback) => callback(permission === 'clipboard-sanitized-write'))
 }
 
-// ---------- Chỉ tin chứng chỉ gốc (root CA) của dự án khi nói chuyện với máy chủ phòng khám (TC03, BC09) ----------
-// File CA công khai (*.crt / *.pem) đặt ở thư mục certs/ (bản đóng gói: resources/certs — xem "build.extraResources" trong package.json).
-// Với ĐÚNG máy chủ đã cấu hình, chứng chỉ chỉ được nhận khi: chuỗi chứng chỉ do CA của dự án ký, khớp tên máy / IP, còn hạn.
-// Chứng chỉ do CA khác cấp (kể cả CA hệ điều hành tin) bị từ chối. Không bao giờ tắt kiểm tra chứng chỉ.
-//  - Máy dev chưa có file CA → dùng kiểm tra mặc định của Chromium (-3), không hạ bảo mật;
-//  - Bản đóng gói mà thiếu file CA → từ chối kết nối tới máy chủ (an toàn hơn là tin mọi CA).
+// Chỉ tin chứng chỉ do CA dự án ký với máy chủ đã cấu hình; dev thiếu CA dùng kiểm tra mặc định, bản cài thiếu CA thì chặn.
 const CERT_DIR = app.isPackaged ? join(process.resourcesPath, 'certs') : join(__dirname, '../../certs')
 function loadProjectCAs() {
   try {
@@ -215,8 +199,7 @@ const serverHost = () => {
 }
 function pinServerCertificate() {
   session.defaultSession.setCertificateVerifyProc((req, callback) => {
-    // Chứng chỉ do CA dự án ký thì nhận cho mọi địa chỉ: ô Server kiểm tra được địa chỉ đang gõ trước khi Lưu,
-    // trên máy chưa cài MedAssist Root CA vào Windows.
+    // Nhận chứng chỉ CA dự án ở mọi địa chỉ để ô Server kiểm được địa chỉ đang gõ trước khi Lưu.
     try {
       if (PROJECT_CAS.length && verifyAgainstCAs(req, PROJECT_CAS)) return callback(0)
     } catch {

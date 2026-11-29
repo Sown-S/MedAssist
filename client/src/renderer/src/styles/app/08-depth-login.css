@@ -4,7 +4,6 @@
 :root:not([data-theme="dark"]) .main .card .qa:hover{background:var(--surface)}
 :root:not([data-theme="dark"]) .top{border-bottom:1px solid var(--border);box-shadow:0 1px 3px rgb(var(--shade-rgb) / .04)}
 :root:not([data-theme="dark"]) .card-h h3,:root:not([data-theme="dark"]) .main .tile.rt.htile .tl{color:var(--ink);font-weight:600}
-/* menu dọc (màu sáng): trắng ngả xanh rất nhẹ, viền phải rõ, mục đang chọn có vạch xanh bên trái */
 :root:not([data-theme="dark"]):not([data-sidebar="dark"]) .side{background:linear-gradient(180deg,var(--white) 0%,#FAFBFE 100%);border-right:1px solid var(--border)}
 :root:not([data-theme="dark"]):not([data-sidebar="dark"]) .side .nav:hover:not(.on){background:#F1F5FB}
 :root:not([data-theme="dark"]):not([data-sidebar="dark"]) .side .nav.on{box-shadow:inset 3px 0 0 var(--primary)}
@@ -66,7 +65,7 @@
 .cx-ln{display:block;height:9px;border-radius:5px;background:var(--surface-2);margin-top:10px}
 .cx-ln.s{width:60%}
 .cx-circle{left:340px;bottom:-6px;width:150px;height:150px;border-radius:50%;overflow:hidden;border:5px solid var(--primary);background:var(--white);box-shadow:0 16px 36px -10px rgb(var(--p-rgb) / .5);z-index:3}
-/* Cụm ảnh chiếm phần lớn nửa trái (như Facebook) và to dần theo bề rộng; thay các bậc .6 / .92 cũ (màn Windows 125% bị .6, ảnh nhỏ) */
+/* Cụm ảnh to dần theo bề rộng để màn Windows 125% không bị ảnh nhỏ. */
 .fbx{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}
 .fbx-c{zoom:1}
 @container lleft (max-width:1000px){.fbx-c{zoom:.86}}
@@ -79,7 +78,6 @@
 :root[data-motion="reduce"] .cx-post{animation:none}
 @media (prefers-reduced-motion:reduce){.cx-post{animation:none}}
 .fbx-t h1{font-size:clamp(36px,4.6cqw,58px);line-height:1.08}
-/* Tiêu đề màn đăng nhập: bóng nhiều lớp mềm cho chữ có chiều sâu (phần xanh có bóng ngả xanh) */
 .fbx-t h1{text-shadow:0 1px 0 rgb(var(--white-rgb) / .9),0 2px 2px rgb(var(--shade-rgb) / .10),0 8px 18px rgb(var(--shade-rgb) / .14),0 18px 36px rgb(var(--shade-rgb) / .10)}
 .fbx-t h1 span{text-shadow:0 1px 0 rgb(var(--white-rgb) / .9),0 2px 2px rgb(var(--p-rgb) / .16),0 8px 18px rgb(var(--p-rgb) / .26),0 18px 38px rgb(var(--p-rgb) / .18)}
 :root[data-theme="dark"] .fbx-t h1{text-shadow:0 2px 2px rgb(var(--black-rgb) / .45),0 10px 24px rgb(var(--black-rgb) / .55)}
@@ -90,13 +88,11 @@
 :root[data-theme="dark"],:root[data-sidebar="dark"] .side{--logo-a:var(--load-blue);--logo-b:var(--load-teal)}
 :root[data-theme="dark"] .brand .logo:not(:where(.brand-pulse.warn .logo,.brand-pulse.down .logo)),:root[data-sidebar="dark"] .side .brand .logo:not(:where(.brand-pulse.warn .logo,.brand-pulse.down .logo)){filter:drop-shadow(0 0 4px rgb(var(--p3-rgb) / .7)) drop-shadow(0 0 12px rgb(var(--load-teal-rgb) / .45))}
 
-/* Mục menu đang chọn ở menu tối (giao diện tối, hoặc màu menu Tối / Chàm xám): nền xanh trong mờ chuyển dần,
-   viền mảnh, vạch sáng bên trái theo màu logo, biểu tượng phát sáng nhẹ — thay khối xanh đặc */
+/* Mục menu đang chọn ở menu tối: nền trong mờ thay khối xanh đặc. */
 :is(:root[data-theme="dark"],:root[data-sidebar="dark"]) .side .nav.on{position:relative;background:linear-gradient(90deg,rgb(var(--p2-rgb) / .30),rgb(var(--p2-rgb) / .08) 85%);color:var(--white);box-shadow:inset 0 0 0 1px rgb(var(--p3-rgb) / .22),0 6px 18px -10px rgb(var(--p2-rgb) / .6)}
 :is(:root[data-theme="dark"],:root[data-sidebar="dark"]) .side .nav.on::before{content:'';position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,var(--logo-a),var(--logo-b));box-shadow:0 0 8px rgb(var(--p3-rgb) / .8)}
 :is(:root[data-theme="dark"],:root[data-sidebar="dark"]) .side .nav.on svg{color:#7CC0FF;filter:drop-shadow(0 0 5px rgb(var(--p3-rgb) / .6))}
 :is(:root[data-theme="dark"],:root[data-sidebar="dark"]) .side .nav.on .t{font-weight:600}
-/* Ảnh chính màn đăng nhập: viền xanh + quầng nhạt + lớp phủ xanh mờ ở chân ảnh; tối thì viền sáng, phát sáng nhẹ */
 .fbx-c .cx-photo{border:3px solid var(--primary);box-shadow:0 0 0 6px rgb(var(--p-rgb) / .14),0 24px 50px -18px rgb(var(--p-rgb) / .55)}
 .fbx-c .cx-photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(0deg,rgb(var(--p-rgb) / .35),transparent);pointer-events:none}
 :root[data-theme="dark"] .fbx-c .cx-photo{border-color:rgb(var(--p3-rgb));box-shadow:0 0 0 6px rgb(var(--p3-rgb) / .16),0 0 28px rgb(var(--p3-rgb) / .35),0 24px 50px -18px rgb(var(--black-rgb) / .6)}

@@ -103,7 +103,7 @@
 .set-err{color:var(--warn-ink);font-size:12px;}
 .set-field .ai-switch{margin-top:4px;}
 .set-logo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
-/* Nhóm ô khoá khi mất kết nối (fieldset disabled), không viền / lề mặc định của trình duyệt. */
+/* Nhóm ô khoá khi mất kết nối, bỏ viền / lề mặc định của fieldset. */
 .set-fieldset{border:0;padding:0;margin:0;min-width:0;}
 .set-logo img{max-height:56px;max-width:140px;background:var(--white);border-radius:6px;padding:4px;}
 .set-logo .btn{display:inline-flex;align-items:center;gap:6px;cursor:pointer;}
@@ -161,7 +161,7 @@
 .kb-url{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .kb-release-empty{padding:10px 0 4px;}
 /* Cấp phát & thu tiền (PaymentModalLive): nhãn, tên, giá, nút thẳng cột. */
-/* Cột cuối 36px dành cho nút xoá ở mọi dòng → cột giá luôn thẳng hàng dù dòng có nút hay không. */
+/* Cột cuối 36px luôn giữ chỗ để cột giá thẳng hàng dù dòng có nút xoá hay không. */
 
 /* Lịch sử khám từ server */
 

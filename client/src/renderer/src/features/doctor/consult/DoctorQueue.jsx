@@ -19,7 +19,7 @@ function readOpen() {
   }
 }
 
-// Nhóm nào đang mở (và _rail: thu cả cột thành dải icon) — ConsultView cũng cần _rail cho khung ngoài.
+// _rail: thu cả cột thành dải icon; ConsultView cũng cần để dựng khung ngoài.
 export function useQueueGroups() {
   const [openGroups, setOpenGroups] = useState(readOpen)
   function toggle(key) {
@@ -38,13 +38,13 @@ export function useQueueGroups() {
 export default function DoctorQueue({ visits, user, mine, current, onSelect, take, next, onCloseLab, openGroups, toggle }) {
   const now = useNow()
   const fresh = useNewIds(visits.map((v) => v.id))
-  // Nhóm “Xong hôm nay”: số thuốc lấy từ đơn đã chốt hôm nay của bác sĩ (GET /prescriptions), chỉ tải khi nhóm đang mở.
+  // Chỉ tải đơn đã chốt khi nhóm "Xong hôm nay" đang mở.
   const today = todayVN()
   const { list: myRx } = usePrescriptions({ from: today, to: today, physicianId: user?.id, enabled: !!openGroups.done && !!user?.id, ms: 30000 })
   const rxCount = new Map(myRx.map((r) => [r.visitId, r.rx.length]))
   const groups = [
     { key: 'mine', title: 'In my room', icon: 'stethoscope', list: mine },
-    // Chỉ người mình chỉ định — bệnh nhân vẫn thuộc bác sĩ đó trong lúc đi xét nghiệm, bác sĩ khác không nhận được.
+    // Bệnh nhân vẫn thuộc bác sĩ chỉ định trong lúc đi xét nghiệm.
     { key: 'labs', title: 'Out for lab tests', icon: 'flask', list: visits.filter((v) => atLabs(v) && isMine(v, user)) },
     // Người đã check-in (mời được) đứng trước người chưa check-in.
     { key: 'waiting', title: 'Waiting', icon: 'users', list: [...readyOrder(visits), ...waitingOrder(visits).filter((v) => v.status === ST.WAITING)] },

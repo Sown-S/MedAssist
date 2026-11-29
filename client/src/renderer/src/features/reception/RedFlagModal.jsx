@@ -3,9 +3,7 @@ import Icon from '../../components/Icon'
 import { translate } from '../../i18n'
 import Modal, { ModalHeader } from '../../components/Modal'
 import DocumentModal from '../clinical/DocumentModal'
-// Cảnh báo cờ đỏ (FR09): hộp xác nhận nhỏ kiểu "confirm" của bản mẫu, nút đỏ chuyển viện ngay.
-// Lượt đã có (visitId) thì chuyển tuyến lượt đó; chưa có thì tạo lượt cấp cứu và chuyển ngay
-// (POST /visits/emergency-referral); patient.ensurePatient() tạo hồ sơ nếu là bệnh nhân mới.
+// Đã có lượt thì chuyển tuyến lượt đó; chưa có thì tạo lượt cấp cứu và chuyển ngay.
 export default function RedFlagModal({ open, onClose, patient, onReferred }) {
   const [referring, setReferring] = useState(false)
   if (!open) return null

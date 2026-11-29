@@ -2,8 +2,7 @@ import Icon from '../../components/Icon'
 import { translate } from '../../i18n'
 import { vitalDef, groupProposals, applicable } from '../../domain/vitals'
 
-// Sinh hiệu server đọc được trong lời kể chỉ là đề xuất: y tá xác nhận mới điền. Không bao giờ ghi đè số đã nhập;
-// huyết áp đi theo cặp. Lời kể đã sửa sau lần trích xuất (stale) → khoá xác nhận cho tới khi trích xuất lại.
+// Không bao giờ ghi đè số đã nhập; huyết áp đi theo cặp; lời kể đã sửa → khoá tới khi trích xuất lại.
 const text = (item) =>
   item.bp
     ? `${translate('Blood pressure')} ${item.values.systolic_bp_mmhg ?? '?'}/${item.values.diastolic_bp_mmhg ?? '?'} mmHg`

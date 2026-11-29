@@ -5,8 +5,7 @@ import { useToast } from '../../../context/ToastContext'
 import { translate } from '../../../i18n'
 import { updateClinical } from '../../../api/clinicApi'
 
-// Bác sĩ xác nhận / sửa dị ứng và bệnh nền (lễ tân chỉ ghi lời khai); lưu vào hồ sơ để đơn đang kê và các lần sau dùng thông tin mới.
-// Chỉ gửi allergy_notes, medical_history (bác sĩ không sửa thông tin hành chính); lưu xong đầu phiếu và khung nhắc kê đơn đổi ngay.
+// Lễ tân chỉ ghi lời khai, bác sĩ xác nhận; chỉ gửi allergy_notes và medical_history.
 export function ClinicalInfoEditor({ visit, onVisitSaved }) {
   const { showToast } = useToast()
   const [open, setOpen] = useState(false)

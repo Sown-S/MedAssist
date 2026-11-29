@@ -31,8 +31,7 @@ const initials = (name) =>
     .join('')
     .toUpperCase()
 
-// Trang Bệnh nhân của Lễ tân: mọi hồ sơ (GET /patients), lọc theo từng ô như mẫu (họ tên, SĐT, CCCD, mã BN, năm sinh),
-// xem lịch sử khám (GET /patients/{id}/visits) và tiếp đón lại.
+// Lọc theo từng ô; xem lịch sử khám và tiếp đón lại.
 const NO_PAGE = { total: 0, items: [] }
 
 export default function PatientsView({ readOnly, onCheckIn }) {
@@ -47,7 +46,7 @@ export default function PatientsView({ readOnly, onCheckIn }) {
   const status = list.error ? 'failed' : list.data && key === JSON.stringify(ready(f)) && !list.loading ? 'ready' : 'loading'
 
   const set = (k) => (e) => (setF((x) => ({ ...x, [k]: e.target.value })), setOffset(0))
-  // Cần hồ sơ đầy đủ (có tiền sử): dòng danh sách thiếu medical_history, PATCH tiền sử sau đó có thể làm mất bệnh nền.
+  // Cần hồ sơ đầy đủ: dòng danh sách thiếu medical_history, PATCH sau đó có thể làm mất bệnh nền.
   async function checkIn(p) {
     try {
       onCheckIn(await getPatient(p.id))

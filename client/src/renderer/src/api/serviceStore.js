@@ -1,5 +1,4 @@
-// Dịch vụ, xét nghiệm, gói khám và phiếu chỉ định khi chạy với server (ERD v2.1). Phiếu server được đổi sang dạng
-// phiếu client để printLabOrder, labRows, LabOrderResults dùng chung cho hai chế độ.
+// Đổi phiếu server sang dạng chung để printLabOrder, labRows, LabOrderResults dùng được.
 import { useQuery } from '@tanstack/react-query'
 import { queryClient } from '../lib/queryClient'
 import { ApiError } from './client'
@@ -7,8 +6,7 @@ import { fetchServices, fetchPackages, fetchServiceOrders } from './serviceApi'
 
 const refText = (x) => x.ref_text || (x.ref_low != null || x.ref_high != null ? `${x.ref_low ?? ''}–${x.ref_high ?? ''}${x.unit ? ' ' + x.unit : ''}` : '')
 
-// Giữ item_id làm code để khoá kết quả "<order_id>:<item_id>" khớp labRows.
-// Dịch vụ khám trong gói (group_key "consult") không có kết quả → không đưa vào danh sách xét nghiệm.
+// Giữ item_id làm code để khoá kết quả "<order_id>:<item_id>" khớp labRows; dịch vụ khám trong gói không có kết quả.
 export const toLabOrder = (o) => ({
   id: o.order_id,
   at: o.ordered_at,
@@ -34,8 +32,7 @@ export const toLabOrder = (o) => ({
 
 export const apiMessage = (e) => (e instanceof ApiError ? (e.details?.[0]?.message ?? e.message) : 'Cannot reach the clinic server. Check the server address and the network connection.')
 
-// Phiếu chỉ định của một lượt khám (cache TanStack Query theo lượt). visitId = null → không nạp.
-// setOrders sửa tạm dữ liệu đang hiện (vd vừa lưu kết quả) trước khi tải lại.
+// Phiếu chỉ định theo lượt (null → không nạp); setOrders sửa tạm dữ liệu đang hiện trước khi tải lại.
 const NONE = []
 export function useServiceOrders(visitId) {
   const key = ['service-orders', visitId]

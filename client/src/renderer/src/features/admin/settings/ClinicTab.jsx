@@ -3,7 +3,7 @@ import { DobInput } from '../../clinical/PatientFields'
 import { useToast } from '../../../context/ToastContext'
 import { Field } from './Field'
 
-// Server nhận logo là data URL PNG / JPEG / WebP, cả chuỗi tối đa 300.000 ký tự → thu nhỏ ở máy này trước khi gửi.
+// Server nhận logo data URL tối đa 300.000 ký tự nên thu nhỏ ở máy trước khi gửi.
 const LOGO_MAX_SIDE = 300
 const LOGO_MAX_CHARS = 300000
 
@@ -15,7 +15,7 @@ function readDataUrl(file) {
     r.readAsDataURL(file)
   })
 }
-// Vẽ lại lên canvas cạnh dài tối đa LOGO_MAX_SIDE; PNG giữ nền trong suốt, quá dài thì thử WebP. null = không vừa giới hạn.
+// PNG giữ nền trong suốt, quá dài thì thử WebP; null = không vừa giới hạn.
 async function shrinkLogo(file) {
   const src = await readDataUrl(file)
   const img = new Image()
@@ -35,8 +35,7 @@ async function shrinkLogo(file) {
   return null
 }
 
-// Tab “Phòng khám”: thông tin in trên đơn thuốc, hoá đơn, báo cáo; lưu trên server, dùng chung mọi máy.
-// form = { fp, text, val, set } của SettingsPage; readOnly khi mất kết nối server.
+// Thông tin in trên phiếu, lưu trên server, dùng chung mọi máy.
 export function ClinicTab({ form, readOnly }) {
   const { fp, text, val, set } = form
   const { showToast } = useToast()

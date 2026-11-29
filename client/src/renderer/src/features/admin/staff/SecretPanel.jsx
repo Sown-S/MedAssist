@@ -3,7 +3,7 @@ import { ModalHeader } from '../../../components/Modal'
 import Icon from '../../../components/Icon'
 import { useToast } from '../../../context/ToastContext'
 
-// Mật khẩu tạm sau khi tạo / đặt lại tài khoản — chỉ hiện một lần.
+// Mật khẩu tạm chỉ hiện một lần.
 export default function SecretPanel({ secret, onClose }) {
   const [copied, setCopied] = useState(false)
   const { showToast } = useToast()

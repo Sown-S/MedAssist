@@ -4,8 +4,7 @@ import { render, screen, cleanup, fireEvent, act, within } from '@testing-librar
 import '../src/renderer/src/i18n/index.js'
 import { groupSymptoms, searchSymptoms, loadSymptomCatalog } from '../src/renderer/src/api/symptoms'
 
-// Khung “Đọc lời kể & đề xuất” (Việc 2) và danh sách triệu chứng mới (Việc 3).
-// Trạng thái AI lấy từ /health (ai.reason) — ở đây giả lập để đổi qua lại trong cùng một test.
+// Khung "Đọc lời kể & đề xuất" và danh sách triệu chứng; trạng thái AI giả lập qua /health (ai.reason).
 let ai = { ok: true, reason: null, detail: '' }
 const aiSubs = new Set()
 const setAi = (next) => act(() => ((ai = next), aiSubs.forEach((f) => f())))
@@ -116,7 +115,7 @@ describe('Khung “Đọc lời kể & đề xuất”', () => {
     const c = controlled()
     render(<Harness onExtract={c.fn} />)
     fireEvent.click(mainButton())
-    expect(mainButton().disabled).toBe(true) // đang chạy: nút chính tắt, hiện tiến trình (như bản mẫu)
+    expect(mainButton().disabled).toBe(true) // đang chạy: nút chính tắt, hiện tiến trình
     expect(step('Description saved').className).toBe('active')
     c.progress('Queued', 2)
     expect(step('Description saved').className).toBe('done')

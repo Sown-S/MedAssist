@@ -34,7 +34,7 @@ export function parseDiagnosis(text) {
   const m = t.match(/^([A-Z]\d{2}(?:\.[0-9A-Z]{1,4})?)\s*[—–-]\s*(.+)$/i)
   return m ? { icd: m[1].toUpperCase(), name: m[2].trim() } : { icd: null, name: t }
 }
-// Bệnh trong danh mục ứng với chữ chẩn đoán (theo tên + mã ICD nếu có) — để biết condition_code / giới tính áp dụng.
+// Tìm bệnh theo tên + ICD để biết condition_code và giới tính áp dụng.
 export const conditionOfText = (text) => {
   const { icd, name } = parseDiagnosis(text)
   return name ? conditionOf(name, icd) : null

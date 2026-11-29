@@ -7,8 +7,7 @@ import { translate } from '../../../i18n'
 import { updateVisit, visitPatch } from '../../../api/clinicApi'
 import { askPregnancy } from '../../../domain/patient'
 
-// Bác sĩ sửa tình trạng mang thai của lượt đang khám (nữ / khác 12–55 tuổi). Mang thai ghi theo lượt khám:
-// lưu xong thì đầu phiếu và khung nhắc kê đơn đổi theo bản máy chủ trả về.
+// Mang thai ghi theo lượt; lưu xong thì đầu phiếu và khung nhắc đổi theo bản server trả về.
 export function PregnancyEditor({ visit, onVisitSaved }) {
   const { showToast } = useToast()
   const [value, setValue] = useState(null)

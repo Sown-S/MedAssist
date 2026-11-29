@@ -6,8 +6,7 @@ import { vitalsText } from '../../../domain/vitals'
 import ServerHistory from '../ServerHistory'
 import { isChild } from './rxDraft'
 
-// Tab "Sinh hiệu" của phiếu khám: đo lại trong phòng; trẻ dưới 12 tuổi bắt buộc cân nặng để chốt đơn.
-// Lưu sinh hiệu → máy chủ tính lại mức ưu tiên, cờ đỏ ngay (không chờ chốt đơn).
+// Lưu sinh hiệu → máy chủ tính lại ưu tiên và cờ đỏ ngay; trẻ dưới 12 tuổi bắt buộc cân nặng để chốt.
 export function VitalsTab({ visit, vitals, onChange, tried, needWeight, vitalErr, dirty, onSave }) {
   return (
     <div className="ipanel active">

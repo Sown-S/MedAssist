@@ -39,7 +39,7 @@ export default function DoctorHome({ go }) {
   const recent = serverWeek.list.map((r) => ({ ...r, day: ymd(new Date(r.at)), rxAt: r.at }))
   const lowStock = inv.drugs.filter((d) => d.active && d.kind === 'drug' && stockOf(d, inv.batches).statuses.some((s) => s === 'out' || s === 'low')).length
 
-  // Chưa có dữ liệu → undefined để ô hiện khung xương thay vì số 0; tải lỗi → “—”.
+  // undefined → khung xương thay vì số 0; lỗi → "—".
   const when = (ok, v, failed) => (ok ? v : failed ? '—' : undefined)
   // Ô số liệu; chi tiết (người kế tiếp, đơn hôm nay/tuần…) nằm ở tooltip và ở các thẻ bên dưới.
   const tiles = [

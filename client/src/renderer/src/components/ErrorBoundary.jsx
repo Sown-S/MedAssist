@@ -3,10 +3,7 @@ import Icon from './Icon'
 import EmptyState from './EmptyState'
 import { reportError, canExportDiagnostics, exportDiagnostics } from '../lib/errorReport'
 
-// Một màn lỗi lúc dựng chỉ hiện thông báo ở màn đó, không làm trắng cả cửa sổ; resetKey đổi thì dựng lại.
-// inline: bọc một phần trong trang (gợi ý AI, biểu đồ, cảnh báo cụm ca…) — phần đó lỗi thì chỉ hiện một dòng báo,
-// phần còn lại của trang (khám bệnh, kê đơn) vẫn dùng được.
-// Lỗi trong hàm xử lý sự kiện (onClick, gọi API) không đi qua đây.
+// Lỗi lúc dựng chỉ hỏng phần được bọc, không trắng cả cửa sổ; lỗi trong hàm xử lý sự kiện không đi qua đây.
 export default class ErrorBoundary extends Component {
   state = { error: null }
 

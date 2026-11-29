@@ -13,7 +13,7 @@ import { dmy, hhmm } from '../../lib/format'
 
 const no = (t) => String(t).padStart(3, '0')
 
-// Bị chặn vì còn người đang khám → hỏi lại: quay về người đó, hoặc (chỉ ca ưu tiên) vẫn mời và ghi nhật ký.
+// Bị chặn vì còn người đang khám: quay về người đó, hoặc (chỉ ca ưu tiên) vẫn mời và ghi nhật ký.
 export function useTakePatient(open) {
   const { user } = useAuth()
   const { showToast } = useToast()
@@ -88,8 +88,7 @@ export function useTakePatient(open) {
   return { take: (v) => run(v), next: () => run(null), dialog }
 }
 
-// Lời mời đang chờ của bác sĩ: bắt đầu khám (bệnh nhân phải đã check-in), gọi lại, hoặc báo không có mặt
-// (bỏ lời mời, bệnh nhân giữ chỗ trong hàng chờ).
+// Không có mặt → bỏ lời mời, bệnh nhân giữ chỗ trong hàng chờ.
 export function InviteBar({ onStart, compact = false }) {
   const { user } = useAuth()
   const { showToast } = useToast()
@@ -129,7 +128,7 @@ export function InviteBar({ onStart, compact = false }) {
   )
 }
 
-// Hôm nay đã xong + các ngày trước, mới nhất trước; gộp lưu trữ lượt khám và lịch sử đơn, mỗi lượt lấy một lần.
+// Mỗi lượt lấy một lần.
 export function pastVisitsOf(patientId, { visits = [], archive = [], history = [], exclude } = {}) {
   if (!patientId) return []
   const seen = new Set()

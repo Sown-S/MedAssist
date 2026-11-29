@@ -6,8 +6,7 @@ import LookTab from './LookTab'
 import LanguageTab from './LanguageTab'
 import AccountTab from './AccountTab'
 
-// Cài đặt cá nhân của máy này (nút bánh răng trên thanh trên): Giao diện, Ngôn ngữ, Tài khoản.
-// Mọi lựa chọn áp dụng ngay và chỉ lưu trên máy này — không ảnh hưởng máy khác, không cần nút Lưu.
+// Chỉ lưu trên máy này, áp dụng ngay, không cần nút Lưu.
 
 const TABS = [
   { key: 'look', label: 'Appearance', icon: 'palette' },

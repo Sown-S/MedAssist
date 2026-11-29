@@ -1,6 +1,4 @@
-// Sinh hiệu: đúng các khoá chuẩn của backend (vital_signs.schema.json), đơn vị hệ mét, dạng số; ô không đo thì bỏ.
-// hard = khoảng nhập (ngoài khoảng là gõ nhầm → chặn lưu); soft = cảnh báo UNUSUAL_VALUE (vẫn lưu được).
-// Không phải ngưỡng lâm sàng — ngưỡng lâm sàng nằm trong luật cờ đỏ.
+// Khoá chuẩn của backend, hệ mét; hard = chặn gõ nhầm, soft = cảnh báo vẫn lưu được. Không phải ngưỡng lâm sàng.
 export const VITAL_KEYS = [
   { key: 'temperature_c', label: 'Temperature', short: 'Temp', unit: '°C', decimals: 1, hard: [30, 45], soft: [34, 42], placeholder: '37.0' },
   { key: 'heart_rate_bpm', label: 'Heart rate', short: 'HR', unit: 'bpm', decimals: 0, hard: [20, 250], placeholder: '80' },
@@ -113,7 +111,7 @@ export function applicable(item, form) {
   return Object.fromEntries(item.keys.map((k) => [k, String(item.values[k])]))
 }
 
-// Kết quả kiểm sinh hiệu dạng tiện cho form (tiếp đón, sửa lượt chờ): thông báo lỗi, khoá ô lỗi, cảnh báo mềm.
+// Kết quả kiểm sinh hiệu cho form: lỗi, ô cần khoá, cảnh báo mềm.
 export function vitalCheck(f) {
   const r = checkVitals(f)
   return { errors: r.errors.map((e) => e.msg), errorKeys: new Set(r.errors.map((e) => e.key)), warnings: r.warnings }

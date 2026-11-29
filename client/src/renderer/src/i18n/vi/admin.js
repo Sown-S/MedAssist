@@ -1,5 +1,4 @@
-// Bản dịch tiếng Việt — Quản trị: tài khoản, phòng khám, danh mục, kho, tri thức, nhật ký, cài đặt.
-// Khoá chỉ dùng ở một khu vực nằm ở file của khu vực đó; khoá dùng ở nhiều khu vực nằm ở common.js.
+// Quản trị. Khoá dùng ở nhiều khu vực nằm ở common.js.
 export default {
   'Applies to': 'Áp dụng cho',
   'Both sexes': 'Cả nam và nữ',
@@ -50,7 +49,7 @@ export default {
   '(secondary admin)': '(admin phụ)',
   'Temporary password': 'Mật khẩu tạm thời',
   'New temporary password': 'Mật khẩu tạm thời mới',
-  // Quản lý tài khoản (bản mở rộng)
+  // Quản lý tài khoản
   'Your account still has the default name “System Administrator”.': 'Tài khoản của bạn vẫn mang tên mặc định “Quản trị viên hệ thống”.',
   'Change it to your real name so the activity log shows who did what.': 'Hãy đổi sang họ tên thật để nhật ký hoạt động ghi rõ ai đã thao tác.',
   'Edit my details': 'Sửa thông tin của tôi',
@@ -485,7 +484,7 @@ export default {
   'Knowledge is authored in Obsidian (OKF) and imported with import_okf, or edited here. Every change is versioned and written to the activity log.':
     'Tri thức được soạn trong Obsidian (OKF) rồi nạp bằng import_okf, hoặc sửa tại đây. Mọi thay đổi đều có phiên bản và được ghi vào nhật ký hoạt động.',
   'Symptom code': 'Mã triệu chứng',
-  // Điều kiện của luật phân loại — khác “Condition” (bệnh) nên dùng chữ gốc riêng.
+  // Điều kiện của luật, khác "Condition" (bệnh) nên dùng chữ gốc riêng.
   'Rule condition': 'Điều kiện áp dụng',
   'Condition code': 'Mã bệnh',
   'Symptom–condition links': 'Liên kết bệnh – triệu chứng',
@@ -668,7 +667,7 @@ export default {
     'Tồn theo lô, hạn dùng và mọi lần nhập xuất. Thông tin gốc của thuốc nằm ở Quản lý danh mục › Thuốc & vật tư.',
   'Settings sections': 'Các mục cài đặt',
   'Open →': 'Mở →',
-  // Tên ngắn, từ đồng nghĩa, dấu hiệu khi khám, phạm vi trọng tâm (0.2.5)
+  // Tên ngắn, từ đồng nghĩa, dấu hiệu khi khám, phạm vi trọng tâm
   'Short name (optional)': 'Tên ngắn (không bắt buộc)',
   'Shown in check-in and consultation lists; empty = the full name.': 'Hiện ở danh sách tiếp đón và khám bệnh; để trống thì dùng tên đầy đủ.',
   'How it is found': 'Cách phát hiện',

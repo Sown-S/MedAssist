@@ -6,7 +6,7 @@ import { translate } from '../../i18n'
 import { getAssessment, missingName } from '../../api/clinicApi'
 import Badge from '../../components/Badge'
 
-// Chưa có kết quả (đang tải, hoặc lượt chưa được đánh giá — 404).
+// 404 = lượt chưa được đánh giá.
 const EMPTY = {
   assessment_id: null,
   ai_status: 'Pending',
@@ -20,8 +20,7 @@ const EMPTY = {
   candidates: []
 }
 
-// Kết quả AI của lượt khám (GET /visits/{id}/assessment, 404 = chưa được đánh giá), hỏi lại mỗi 2 giây tới khi có kết quả cuối.
-// rerun đổi (đã gọi POST chạy lại) → về trạng thái chờ và hỏi lại.
+// Hỏi lại mỗi 2 giây tới khi có kết quả cuối; rerun đổi → chờ lại từ đầu.
 const FINAL = ['Ready', 'Degraded', 'Failed', 'Skipped', 'None']
 export function useAssessment(visit, rerun = 0) {
   const q = useQuery(
@@ -52,8 +51,7 @@ const DISMISS = [
   ['broad', 'Rule too broad']
 ]
 
-// Luôn ghi rõ là gợi ý chưa xác nhận. decisions: { [condition_code]: 'accepted' | 'dismissed' } — trang cha giữ để ghi khi chốt đơn.
-// Bố cục theo mẫu: hàng gợi ý (tối đa 3) nằm ngang; bằng chứng, giải thích và phần "còn chưa rõ" mở bằng nút Bằng chứng.
+// Luôn ghi rõ là gợi ý chưa xác nhận; decisions do trang cha giữ để ghi khi chốt đơn.
 const UNKNOWN_SHOWN = 6
 
 export default function AssessmentCard({ a, decisions, onAccept, onDismiss }) {

@@ -3,8 +3,7 @@ import { queryClient } from '../../../lib/queryClient'
 import { translate } from '../../../i18n'
 import { getVisitDetail } from '../../../api/clinicApi'
 
-// Hàng đợi chỉ có thông tin tóm tắt → tải sinh hiệu, triệu chứng, hồ sơ trước khi mở phiếu để phiếu khởi tạo đúng dữ liệu.
-// update(patch): phiếu vừa lưu lên máy chủ (sinh hiệu, mang thai, dị ứng, bệnh nền) → gộp để phiếu hiện đúng dữ liệu đã lưu.
+// Hàng đợi chỉ có tóm tắt nên tải đủ dữ liệu trước khi mở phiếu; update gộp phần vừa lưu.
 export function ServerVisit({ visit, children }) {
   const key = ['visit-detail', visit.id, visit.patientId]
   const q = useQuery({ queryKey: key, queryFn: () => getVisitDetail(visit.id, visit.patientId), staleTime: Infinity, gcTime: 0 }, queryClient)

@@ -1,5 +1,4 @@
-// Cài đặt hệ thống. Vài tham số nghiệp vụ nằm trên server (xem SERVER_SETTINGS); thông tin phòng khám và thời gian tự
-// đăng xuất dùng chung mọi máy (xem loadClientConfig); còn lại là cài đặt của máy này.
+// Tham số nghiệp vụ ở server (SERVER_SETTINGS), thông tin phòng khám dùng chung mọi máy (loadClientConfig), còn lại là của máy này.
 import { useSyncExternalStore } from 'react'
 import { apiGet, apiRequest, ApiError } from './client'
 
@@ -37,10 +36,9 @@ const DEFAULT_SETTINGS = {
     directorLicense: '',
     logo: ''
   },
-  // Dùng chung mọi máy (nằm trong clinic.profile); khổ giấy là cài đặt riêng máy (deviceSettings).
-  // Chân trang rỗng thì phiếu không in chân trang — không tự điền câu mặc định để các máy không lệch nhau.
+  // Chân trang rỗng thì không in, không tự điền mặc định để các máy không lệch nhau.
   print: { showLogo: true, header: '', footer: '' },
-  // Chính sách mật khẩu và khoá đăng nhập do server quy định (GET /auth/password-policy); idleMinutes dùng chung mọi máy.
+  // Chính sách mật khẩu do server quy định; idleMinutes dùng chung mọi máy.
   security: { idleMinutes: 15 },
   ops: {
     nearDays: 90,
@@ -101,8 +99,7 @@ const profileToServer = (v) => ({
   show_logo: !!v.print.showLogo
 })
 
-// Bản client-config lấy được gần nhất: in phiếu và tự đăng xuất vẫn chạy khi mất kết nối. Chưa có bản nào (máy mới,
-// chưa từng kết nối) thì thông tin phòng khám để trống, tự đăng xuất 15 phút.
+// Giữ bản client-config gần nhất để in phiếu và tự đăng xuất vẫn chạy khi mất kết nối.
 const sharedOf = (values) => ({ clinic: values.clinic, print: values.print, idleMinutes: values.security.idleMinutes })
 function withShared(values, cfg) {
   return {
@@ -148,8 +145,7 @@ export function changedPaths(draft, base = state.values) {
   return Object.keys(b).filter((k) => !same(a[k], b[k]))
 }
 
-// Tham số nghiệp vụ trên server (GET / PUT /admin/settings, chỉ Admin): ngưỡng sắp hết hạn, khoảng an toàn hạn dùng,
-// thông tin phòng khám in trên phiếu, phí khám mặc định, cảnh báo cụm ca, thời gian tự đăng xuất.
+// Tham số nghiệp vụ trên server (chỉ Admin): ngưỡng hạn dùng, thông tin in phiếu, phí khám, cảnh báo cụm ca, tự đăng xuất.
 const SERVER_SETTINGS = [
   { key: 'inventory.near_expiry_days', paths: ['ops.nearDays'], get: (v) => Math.round(Number(v.ops.nearDays)), set: (v, x) => ({ ...v, ops: { ...v.ops, nearDays: x } }) },
   {
@@ -181,8 +177,7 @@ const SERVER_SETTINGS = [
 ]
 export const isServerSetting = (path) => SERVER_SETTINGS.some((s) => s.paths.includes(path))
 
-// GET /auth/client-config (không cần đăng nhập): gọi lúc mở app, sau khi đăng nhập và ngay sau khi Admin lưu.
-// Mất kết nối → giữ bản đệm, trả false.
+// Không cần đăng nhập; gọi lúc mở app, sau đăng nhập và sau khi Admin lưu. Mất kết nối → giữ bản đệm.
 export async function loadClientConfig() {
   let r
   try {

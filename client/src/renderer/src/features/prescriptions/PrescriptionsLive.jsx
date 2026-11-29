@@ -22,8 +22,7 @@ const STATUS_FILTERS = [
   { key: 'paid', label: 'Paid' }
 ]
 
-// Đơn đã xác nhận theo kỳ từ GET /prescriptions. Bấm một dòng để xem các thuốc. onRecalled (màn bác sĩ): có nút thu hồi
-// đơn còn chờ thanh toán của chính mình để sửa; thu hồi xong gọi onRecalled(visitId) để mở phòng khám.
+// onRecalled: bác sĩ thu hồi đơn còn chờ thanh toán của mình để sửa, xong mở lại phòng khám.
 export default function PrescriptionsLive({ initialDoctorId = '', initialDoctorName = '', onRecalled }) {
   const { user } = useAuth()
   const { showToast } = useToast()

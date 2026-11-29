@@ -151,7 +151,7 @@ export default function Reception() {
           </div>
         )}
 
-        {/* Lượt tồn từ ngày trước: popup đỏ cạnh chuông. Ca cờ đỏ nằm ở chuông, ô Ca cấp cứu và trang Hàng chờ. */}
+        {/* Lượt tồn từ ngày trước hiện ở popup đỏ cạnh chuông. */}
         {stale.length > 0 && !staleSeen && (
           <BellPortal>
             {stale.length > 0 && !staleSeen && (

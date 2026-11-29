@@ -3,8 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { queryClient } from '../lib/queryClient'
 import { apiGet, apiPost, apiRequest, ApiError } from './client'
 
-// Server giữ hồ sơ nhân viên và khoá tạm (locked_until). Chưa có hết hạn mật khẩu hay đăng xuất cưỡng bức;
-// tắt tài khoản = thu hồi mọi phiên.
+// Tắt tài khoản = thu hồi mọi phiên.
 const ROLE_OF = { Physician: 'doctor', Nurse: 'reception', Admin: 'admin' }
 const SERVER_ROLE = { doctor: 'Physician', reception: 'Nurse', admin: 'Admin' }
 export const fromServer = (u) => ({
@@ -64,7 +63,7 @@ async function listLive() {
 }
 const patchLive = (id, body) => apiRequest(`/api/v1/admin/users/${id}`, 'PATCH', body)
 
-// Chính sách mật khẩu do server quy định (GET /auth/password-policy); Cài đặt › Bảo mật chỉ hiển thị. Lỗi mạng → null.
+// Chính sách mật khẩu do server quy định; lỗi mạng → null.
 async function fetchPasswordPolicy() {
   try {
     const p = await apiGet('/api/v1/auth/password-policy')
@@ -80,7 +79,6 @@ async function fetchPasswordPolicy() {
   }
 }
 
-// Chính sách mật khẩu cho giao diện; null khi chưa đọc được (đang tải hoặc mất kết nối).
 export function usePasswordPolicy() {
   return useQuery({ queryKey: ['password-policy'], queryFn: fetchPasswordPolicy, staleTime: Infinity }, queryClient).data ?? null
 }
@@ -93,7 +91,7 @@ export const ROLES = {
   admin: { label: 'Administrator', home: '/reports' }
 }
 
-// Tên mặc định của tài khoản Admin tạo lúc cài đặt (scripts.create_user) — nhắc đổi sang tên người thật.
+// Tên Admin mặc định lúc cài, dùng để nhắc đổi sang tên người thật.
 export const hasDefaultName = (a) => a.fullName === 'System Administrator'
 
 // Mật khẩu tạm do hệ thống sinh; admin chỉ xem một lần sau khi tạo / đặt lại.

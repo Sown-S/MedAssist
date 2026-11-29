@@ -5,8 +5,7 @@ import { useAuth } from '../../context/AuthContext'
 import { verifyPassword } from '../../api/accountStore'
 import { ErrorNote } from '../../components/DataState'
 
-// Thao tác nhạy cảm (tạo quản trị viên, đặt lại mật khẩu, đổi vai trò) phải nhập lại mật khẩu của chính người đang
-// đăng nhập — phòng khi máy để quên chưa khoá màn hình.
+// Thao tác nhạy cảm phải nhập lại mật khẩu, phòng khi máy để quên chưa khoá màn hình.
 export default function ReauthModal({ open, title, confirmLabel = 'Confirm', danger, onConfirm, onClose, children }) {
   const { user } = useAuth()
   const [pw, setPw] = useState('')

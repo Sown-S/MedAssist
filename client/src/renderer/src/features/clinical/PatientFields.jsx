@@ -6,13 +6,11 @@ import { ageOf } from '../../domain/patient'
 import { translate } from '../../i18n'
 import { ymd } from '../../lib/format'
 
-// Ô thông tin hành chính của bệnh nhân dùng ở màn tiếp đón: nhập mới, sửa, cảnh báo hồ sơ có thể trùng.
 export const PHONE_RE = /^0\d{9}$/
 export const DOB_RE = /^\d{1,2}\/\d{1,2}\/\d{4}$/
 export const ID_RE = /^\d{12}$/
 
-// Hiển thị dd/mm/yyyy cố định: ô date gốc của Chromium theo vùng của Windows (máy en-US thành mm/dd/yyyy).
-// Nút lịch mở bảng chọn ngày gốc, không cho chọn ngày tương lai.
+// Hiện dd/mm/yyyy cố định vì ô date của Chromium theo vùng Windows; không cho chọn ngày tương lai.
 export function DobInput({ value, onChange, className = 'input' }) {
   const picker = useRef(null)
   return (
@@ -87,7 +85,7 @@ export function EditPatient({ p, onSaved }) {
   )
 }
 
-// Bệnh nhân mới: họ tên, ngày sinh, giới, SĐT, CCCD, dị ứng, bệnh nền. err(k) = ô k sai và đã bấm lưu.
+// err(k) = ô k sai và đã bấm lưu.
 export function NewPatientFields({ form, field, err, onDob }) {
   const fcls = (k, extra = '') => 'field' + (extra ? ' ' + extra : '') + (err(k) ? ' invalid' : '')
   const msg = (text) => (

@@ -13,7 +13,7 @@ import Badge from '../../components/Badge'
 
 const EMPTY = { code: '', name: '', type: 'Exam' }
 
-// Mỗi phòng khám một bác sĩ cố định (gán ở Tài khoản nhân viên). Không xoá phòng, không đổi mã / loại — chỉ đổi tên và ngừng dùng.
+// Mỗi phòng một bác sĩ cố định; không xoá, không đổi mã / loại, chỉ đổi tên và ngừng dùng.
 export default function RoomsPage({ onNavigate }) {
   const { showToast } = useToast()
   const list = useServerQuery(['rooms', 'all'], () => listRooms({ includeInactive: true }))

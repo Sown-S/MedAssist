@@ -1,9 +1,4 @@
-/* Điểm vào của toàn bộ CSS. Thứ tự import = thứ tự cascade (file sau ghi đè file trước) — đừng đổi thứ tự;
-   CSS mới thêm vào cuối file của vùng tương ứng.
-   - tokens.css  Mọi token giao diện (biến màu, cỡ chữ, bo góc…) của mọi chế độ sáng / tối / màu phòng khám.
-   - design/  Hệ thống thiết kế (bản mẫu): token màu, cỡ chữ, khoảng cách, bo góc và kiểu chuẩn của từng vùng.
-   - app/     Phần riêng của app không có trong bản mẫu: biến cầu nối, trạng thái, chế độ tối, màn đăng nhập…
-   - utilities.css  Lớp tiện ích thay cho style={{...}} tĩnh. */
+/* Thứ tự import = thứ tự cascade, đừng đổi: tokens → design (hệ thiết kế) → app (phần riêng của app) → utilities. */
 
 @import './styles/tokens.css';
 @import './styles/design/01-base.css';

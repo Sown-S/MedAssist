@@ -45,7 +45,7 @@
 .summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .summary .sum{min-width:0}
 
-/* ===== Nội dung dài: cắt bằng “…”, bấm để xem đầy đủ (components/Clip.jsx) ===== */
+/* ===== Nội dung dài cắt bằng "…" (Clip.jsx) ===== */
 .xclip{display:block;min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .xclip.multi{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--lines);white-space:normal}
 .xclip.cut{cursor:pointer;border-radius:4px;transition:color .12s,background .12s}
@@ -102,13 +102,12 @@
 .kbds{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
 kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;border:1px solid var(--border-strong);border-bottom-width:2px;border-radius:6px;background:var(--surface-2);font:600 12px/1 var(--font, inherit);color:var(--ink);white-space:nowrap}
 
-/* Ô sinh hiệu: nhãn một dòng, đơn vị nằm trong ô bên phải — 8 ô cùng chiều cao, thẳng hàng */
+/* Đơn vị nằm trong ô để 8 ô cùng chiều cao, thẳng hàng. */
 .vitals-g .field{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
 .vitals-g .field label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .unit-in{position:relative}
 .unit-in .input{width:100%;padding-right:52px;font-variant-numeric:tabular-nums}
 .unit-in .unit{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--ink-3);pointer-events:none;white-space:nowrap}
 .vitals-g .field.invalid .unit{color:var(--danger)}
-/* Ô thống kê trang chủ (Hàng chờ, Ca cấp cứu, Đơn thuốc hôm nay, Đã thu hôm nay): nhãn đậm, rõ hơn */
 .rk .tile .tl,.dk .tile .tl,.ak .tile .tl,.tile.rt .tl{font-weight:600;letter-spacing:-.005em}
 

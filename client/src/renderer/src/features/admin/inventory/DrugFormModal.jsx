@@ -6,8 +6,7 @@ import { saveDrugLive } from '../../../api/inventoryStore'
 import { getSettings } from '../../../api/settingsStore'
 import { ErrorNote } from '../../../components/DataState'
 
-// Thêm / sửa thuốc khi chạy với server. Thuốc trùng (hoạt chất + tên + hàm lượng + dạng) server từ chối.
-// Không có giới hạn liều hay tương tác (ngoài phạm vi FR03).
+// Server từ chối thuốc trùng (hoạt chất + tên + hàm lượng + dạng).
 const BLANK = { generic_name: '', trade_name: '', strength: '', dosage_form: '', unit: '', sale_price: '', reorder_level: '', drug_class: '', active_ingredient_code: '' }
 
 export default function DrugFormModal({ drug, onClose }) {

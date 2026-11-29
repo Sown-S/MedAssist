@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 
-// Phiếu server → phiếu client, và màn danh mục Quản trị gửi đúng body cho API (ERD v2.1).
 const ORDER = {
   order_id: 'o1',
   visit_id: 'v1',

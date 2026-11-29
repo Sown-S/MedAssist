@@ -2,7 +2,7 @@ import { PAYMENT_METHODS } from '../../../api/settingsStore'
 import { Field } from './Field'
 import { fmtMoney } from '../../../lib/format'
 
-// Tab “Vận hành”: ngưỡng kho, cảnh báo cụm ca, phí khám và phương thức thanh toán. form = { fp, num, val, set } của SettingsPage.
+// form = { fp, num, val, set } của SettingsPage.
 export function OpsTab({ form }) {
   const { fp, num, val, set } = form
   return (

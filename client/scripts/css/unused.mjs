@@ -1,8 +1,4 @@
-// Tìm luật CSS chết: selector có class không xuất hiện ở đâu trong mã nguồn renderer (JSX/JS/HTML).
-// Chạy: node scripts/css/unused.mjs            (liệt kê)
-//       node scripts/css/unused.mjs --remove   (xoá các selector chết; luật còn selector sống thì giữ phần sống)
-// Class ghép động ('t-' + tone) được tính là sống nếu có chuỗi tiền tố 't-' trong mã. Thận trọng: chỉ xoá khi MỌI
-// class lạ của selector đều không thấy — chạy lại bộ test giao diện (e2e visual) sau khi xoá.
+// Tìm selector có class không còn trong mã nguồn. Chạy: node scripts/css/unused.mjs [--remove], rồi chạy e2e visual.
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs'
 import { join, resolve, dirname, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'

@@ -6,8 +6,7 @@ import { cancelServiceOrderItem } from '../../api/serviceApi'
 import { apiMessage } from '../../api/serviceStore'
 import { ErrorNote } from '../../components/DataState'
 
-// Huỷ một dòng chỉ định bệnh nhân không làm (ERD v2.1). Bác sĩ: lượt đang khám; lễ tân: lượt chờ thu tiền
-// (hoá đơn tự lập lại). Dòng đã có kết quả thì server từ chối.
+// Huỷ dòng chỉ định bệnh nhân không làm; dòng đã có kết quả thì server từ chối.
 export default function CancelOrderItemModal({ item, onClose, onDone }) {
   const [reason, setReason] = useState('')
   const [error, setError] = useState('')

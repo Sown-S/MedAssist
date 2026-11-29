@@ -5,13 +5,11 @@ import { translate } from '../i18n'
 import { getBaseUrl } from '../api/serverConfig'
 import { version as appVersion } from '../../../../package.json'
 
-// Màn khởi động: cùng hình với khung tĩnh trong index.html (hiện ngay khi bật app), chờ GET /health lần đầu.
-// Tới được máy chủ → vào app; không tới được → nút Thử lại / Đổi địa chỉ máy chủ, hoặc vẫn mở app ở chế độ chỉ đọc.
+// Cùng hình với khung tĩnh trong index.html; chờ /health lần đầu, không tới được thì cho thử lại hoặc mở chế độ chỉ đọc.
 const TIMEOUT_MS = 4000
 // Màn khởi động hiện ít nhất ngần này (tính từ lúc mở cửa sổ) để không bị nháy qua quá nhanh.
 const MIN_SHOW_MS = 1400
-// Bấm Thử lại / lưu địa chỉ mới: màn đang kết nối hiện ít nhất ngần này. Máy chủ tắt thì lỗi về gần như tức thì,
-// không có mức tối thiểu thì màn tải chỉ chớp qua và người dùng tưởng nút không làm gì.
+// Giữ màn đang kết nối tối thiểu ngần này, không thì lỗi về tức thì và người dùng tưởng nút không làm gì.
 const MIN_RETRY_MS = 900
 
 async function reach() {

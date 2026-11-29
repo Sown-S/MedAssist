@@ -8,7 +8,7 @@ beforeAll(() => installFakeServer())
 afterEach(() => cleanup())
 afterAll(() => vi.unstubAllGlobals())
 
-// Lời kể “chưa rõ có ho khan không”: server trả UNKNOWN → không thành đề xuất, nhưng phải nhắc hỏi lại thay vì báo “không tìm thấy”.
+// UNKNOWN không thành đề xuất nhưng phải nhắc hỏi lại.
 const unsureOnly = { proposals: [], unsure: [{ symptom_code: 'cough_dry', name: 'Ho khan' }], vitalProposals: [], textChanged: false }
 
 function panel(value = {}) {

@@ -1,5 +1,4 @@
-// Bản dịch tiếng Việt — Tiếp đón: hàng chờ, tiếp nhận, gọi số, hoá đơn, đơn thuốc.
-// Khoá chỉ dùng ở một khu vực nằm ở file của khu vực đó; khoá dùng ở nhiều khu vực nằm ở common.js.
+// Tiếp đón: hàng chờ, gọi số, hoá đơn, đơn thuốc.
 export default {
   'Reception desk': 'Quầy tiếp đón',
   'All patient records — search, view visit history and check a patient in': 'Danh sách hồ sơ bệnh nhân của phòng khám — tìm, xem lịch sử khám và tiếp đón lại',
@@ -144,7 +143,7 @@ export default {
   'Intake in progress…': 'Đang tiếp đón…',
   'Checked in — can be called': 'Đã check-in — mời được',
   'Not checked in — click when the patient is at the desk': 'Chưa check-in — bấm khi bệnh nhân có mặt ở quầy',
-  // Quầy: danh sách chờ cấp phát / thu tiền (backend thật)
+  // Quầy: danh sách chờ cấp phát / thu tiền
   'Waiting at the desk': 'Đang chờ ở quầy',
   'To collect': 'Cần thu',
   'Search patient or invoice code…': 'Tìm bệnh nhân hoặc mã hóa đơn…',

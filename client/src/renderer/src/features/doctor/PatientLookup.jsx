@@ -14,7 +14,7 @@ import { todayVN } from '../../lib/format'
 import EmptyState from '../../components/EmptyState'
 import Badge from '../../components/Badge'
 
-// Một ô tìm cho mọi khoá (mã BN, SĐT, CCCD, năm sinh, họ tên). Server tự ghi nhật ký VIEW mỗi lần xem.
+// Server ghi nhật ký VIEW mỗi lần xem.
 export default function PatientLookup() {
   const [q, setQ] = useState('')
   const [openErr, setErr] = useState('')

@@ -13,7 +13,7 @@ const TEMPLATES = [
   { key: 'rash', title: 'Allergic rash' },
   { key: 'pain', title: 'Pain relief' }
 ]
-// Cách dùng gợi ý cho thuốc dùng khi cần — viết tiếng Việt vì đơn in cho bệnh nhân.
+// Viết tiếng Việt vì đơn in cho bệnh nhân.
 const USAGES = ['Uống khi sốt trên 38,5°C, cách nhau ít nhất 4–6 giờ', 'Uống khi đau, sau ăn, tối đa 3 lần/ngày', 'Uống trước ăn sáng 30 phút', 'Bôi ngày 2 lần lên vùng da tổn thương']
 
 // Lý do bị chặn khi trừ kho lúc chốt đơn (INSUFFICIENT_STOCK).
@@ -25,8 +25,7 @@ const SHORT_REASON = {
 
 export const DRUG_SEARCH_ID = 'consult-drug-search'
 
-// Phần kê đơn: tìm thuốc, đơn mẫu, lặp đơn gần nhất, từng dòng thuốc (liều theo buổi → số lượng + cách dùng),
-// cảnh báo tồn kho và chặn chốt khi thiếu thuốc.
+// Chặn chốt khi thiếu thuốc.
 export default function RxEditor({ rx, tried, srvDrugs, issueOf, issues, short, last, setLine, setDose, onAdd, onTemplate, onRepeat, onRemove }) {
   return (
     <>

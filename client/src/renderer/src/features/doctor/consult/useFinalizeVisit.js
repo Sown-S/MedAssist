@@ -10,14 +10,12 @@ import { deleteDraft } from '../../../stores/draftStore'
 import { serverItem } from './rxDraft'
 import { clinicalNotes } from './finalizeCheck'
 
-// Chốt phiếu khám. Trả [runFinalize(andNext), finalizing, short]: short = danh sách thuốc thiếu sau lỗi 409.
-// Nút và phím tắt dùng chung một khoá — bấm liên tiếp cũng chỉ chốt một đơn.
+// Nút và phím tắt dùng chung một khoá để bấm liên tiếp chỉ chốt một đơn.
 export function useFinalizeVisit({ visit, d, srvDrugs, ai, problem, saveLabResults, ensureVitalsSaved, setTried, setTab, onDone, onNext }) {
   const { showToast } = useToast()
   const [short, setShort] = useState(null)
 
-  // Đồng bộ chẩn đoán → lưu đơn nháp → xác nhận. Thiếu thuốc (409 STOCK_SHORTAGE) → liệt kê từng thuốc,
-  // chẩn đoán đã lưu giữ nguyên, chốt lại được.
+  // Thiếu thuốc (409) → liệt kê từng thuốc, chẩn đoán đã lưu giữ nguyên.
   async function finalizeOnServer(andNext) {
     const mapped = d.rx.map((l) => serverItem(l, srvDrugs))
     const bad = mapped.find((x) => x.error)

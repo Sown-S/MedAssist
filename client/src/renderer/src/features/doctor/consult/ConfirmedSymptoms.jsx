@@ -2,8 +2,7 @@ import Icon from '../../../components/Icon'
 import { translate } from '../../../i18n'
 import { SOURCES, useSymptomCatalog, isExamSign, displayName, fullNameTitle } from '../../../api/symptoms'
 
-// Triệu chứng bệnh nhân kể lúc tiếp đón (dấu hiệu khi khám nằm ở phần O). Tên ngắn theo danh mục, rê chuột xem tên đầy
-// đủ; mã không còn trong danh mục thì dùng symptom_name server trả kèm. Nguồn hiện trong tooltip.
+// Mã không còn trong danh mục thì dùng symptom_name server trả kèm.
 export function ConfirmedSymptoms({ list }) {
   const catalog = useSymptomCatalog()
   const byKey = new Map(catalog.list.map((s) => [s.key, s]))

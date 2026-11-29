@@ -6,7 +6,7 @@ export default function PatientAlerts({ p, compact = false }) {
   const allergies = p.allergies?.trim()
   const history = p.history?.trim()
   if (!allergies && !history && compact) return null
-  // Dạng gọn trong bảng (Hàng chờ…): một dòng đỏ "Dị ứng …" như bản mẫu.
+  // Dạng gọn trong bảng: một dòng đỏ "Dị ứng …".
   if (compact)
     return allergies ? (
       <span className="allergy d-flex">

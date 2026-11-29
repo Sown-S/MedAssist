@@ -25,7 +25,7 @@ function compareVersions(a, b) {
   return 0
 }
 
-// Ẩn trong phiên làm việc này (theo đúng cặp phiên bản): mở lại app hoặc đổi phiên bản thì hiện lại.
+// Ẩn theo đúng cặp phiên bản, chỉ trong phiên này.
 const DISMISS_KEY = 'medassist_version_notice_hidden'
 const readHidden = () => {
   try {
@@ -42,13 +42,7 @@ const writeHidden = (v) => {
   }
 }
 
-// Trạng thái thông báo phiên bản, dùng chung cho thẻ ở màn đăng nhập và chuông trên thanh trên cùng:
-// 1. Phiên bản ứng dụng khác máy chủ (đọc /health, chạy được trong LAN không có Internet). Nói rõ bên nào cũ hơn:
-//    ứng dụng cũ hơn → người dùng tải bản mới; máy chủ cũ hơn → báo quản trị viên cập nhật máy chủ.
-// 2. GitHub có bản mới hơn (main process kiểm 1 lần mỗi lần mở app; mất mạng hay lỗi thì không hiện gì).
-// 3. Máy vừa được cập nhật (phiên bản khác lần mở trước): báo một lần "đã cập nhật lên X", kèm đường tới các bản trước
-//    nếu bản mới có lỗi (cài lại bản cũ — xem client/README.md).
-// keys: khoá của các thông báo đang hiện (để chuông biết đã xem hay chưa); hide(key): ẩn tới lần mở app sau.
+// Ba loại: lệch phiên bản với máy chủ (đọc /health, chạy được không Internet), GitHub có bản mới, máy vừa được cập nhật.
 const LAST_KEY = 'medassist_last_version'
 // Đọc phiên bản lần mở trước một lần cho cả phiên rồi ghi phiên bản hiện tại.
 let previousVersion
@@ -64,7 +58,7 @@ function readPrevious() {
 }
 
 export function useVersionNotices() {
-  // Hỏi tiến trình chính (kiểm bản mới, xem src/main/updateCheck.js) một lần mỗi phiên.
+  // Chỉ hỏi main process một lần mỗi phiên.
   const check = useQuery({ queryKey: ['app-update'], queryFn: () => Promise.resolve(window.api?.updates?.check?.()).then((r) => r ?? null), staleTime: Infinity }, queryClient).data
   const latest = check?.version ?? null
   const notes = latest ? (check.notes ?? '') : ''
@@ -92,7 +86,6 @@ export function useVersionNotices() {
 const openReleases = () => window.api?.updates?.openReleases?.()
 const openAllReleases = () => window.api?.updates?.openAllReleases?.()
 
-// Danh sách thẻ thông báo (biểu tượng, tiêu đề, một câu giải thích, cặp phiên bản, nút hành động, nút ẩn).
 export function VersionNoticeList({ notices, onAction }) {
   const { mismatch, update, updated, hide } = notices
   const act = () => {
@@ -197,8 +190,7 @@ export function VersionNoticeList({ notices, onAction }) {
   )
 }
 
-// Màn đăng nhập: chuông ở góc phải trên. Có bản mới / lệch phiên bản chưa xem → chuông rung nhẹ + chấm đỏ;
-// bấm → popup ngay dưới chuông với các thẻ cập nhật (không có gì thì báo đang dùng bản mới nhất). Xem rồi thì thôi rung trong phiên.
+// Có thông báo chưa xem → chuông rung nhẹ + chấm đỏ; xem rồi thì thôi rung trong phiên.
 const SEEN_KEY = 'medassist_version_notice_seen'
 const readSeen = () => {
   try {

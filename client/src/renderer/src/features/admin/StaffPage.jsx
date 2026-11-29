@@ -22,8 +22,7 @@ const NO_ROOMS = []
 export default function StaffPage() {
   const { showToast } = useToast()
   const { user: me, refreshUser } = useAuth()
-  // Tài khoản và phòng khám qua TanStack Query (dùng chung cache ['accounts'] với trang chủ quản trị).
-  // Mỗi phòng khám chỉ một bác sĩ đang hoạt động.
+  // Dùng chung cache ['accounts'] với trang chủ quản trị.
   const acc = useServerQuery(['accounts'], listAccounts)
   const roomList = useServerQuery(['rooms'], () => listRooms())
   const accounts = acc.data
@@ -227,7 +226,7 @@ export default function StaffPage() {
         {reauth && <p className="muted">{reauth.message}</p>}
       </ReauthModal>
 
-      {/* Không đóng khi bấm ra ngoài — tránh mất mật khẩu trước khi kịp sao chép. */}
+      {/* Không đóng khi bấm ra ngoài để không mất mật khẩu trước khi kịp sao chép. */}
       <Modal open={!!secret} onClose={() => {}}>
         {secret && <SecretPanel secret={secret} onClose={() => setSecret(null)} />}
       </Modal>

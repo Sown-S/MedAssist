@@ -8,8 +8,7 @@ import { ticketNo } from '../../domain/ticket'
 import { dmy } from '../../lib/format'
 import EmptyState from '../../components/EmptyState'
 
-// Lượt chưa đóng từ những ngày trước — Lễ tân xử lý đầu ngày: bệnh nhân quay lại trả tiền → Thu tiền;
-// còn lại → Đóng lượt kèm lý do. Còn lượt chưa đóng thì bệnh nhân chưa tiếp đón lại được.
+// Xử lý đầu ngày: quay lại trả tiền → Thu tiền, còn lại → Đóng lượt; còn lượt chưa đóng thì chưa tiếp đón lại được.
 export default function StaleVisitsModal({ readOnly, onClose, onPay }) {
   const { showToast } = useToast()
   const { stale = [] } = useQueue()

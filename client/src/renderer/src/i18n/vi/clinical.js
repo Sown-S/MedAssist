@@ -1,5 +1,4 @@
-// Bản dịch tiếng Việt — Thành phần lâm sàng dùng chung giữa tiếp đón và bác sĩ: triệu chứng, sinh hiệu, cảnh báo bệnh nhân.
-// Khoá chỉ dùng ở một khu vực nằm ở file của khu vực đó; khoá dùng ở nhiều khu vực nằm ở common.js.
+// Thành phần lâm sàng dùng chung giữa tiếp đón và bác sĩ.
 export default {
   'Select gender': 'Chọn giới tính',
   'Loading the symptom list…': 'Đang tải danh mục triệu chứng…',

@@ -1,6 +1,5 @@
 /* ===== Form tiếp đón: rõ nét hơn ===== */
-/* Có / Không / Chưa rõ: Có = đỏ (dấu hiệu nguy hiểm) hoặc xanh dương đậm (triệu chứng thường), Không = xanh lá (an toàn),
-   Chưa rõ = xám trung tính (mặc định, chưa hỏi) — không dùng cam để khỏi trông như cảnh báo. */
+/* Có = đỏ hoặc xanh đậm, Không = xanh lá, Chưa rõ = xám; không dùng cam để khỏi trông như cảnh báo. */
 .tri{border-color:var(--border-strong);border-radius:8px;background:var(--surface)}
 .tri button{padding:6px 12px;font-size:13px;color:var(--ink-2);transition:background .12s,color .12s}
 .tri button:hover:not(:disabled):not(.on){background:var(--surface-2);color:var(--ink)}
@@ -18,7 +17,6 @@
 .intake .input{border-color:var(--border-strong)}
 .intake .input::placeholder,.intake textarea::placeholder{color:#7C8994}
 .intake > section + section{background:var(--surface-2)}
-
 
 :root[data-theme="dark"]{color-scheme:dark}
 /* Những chỗ là “giấy” hoặc màn đăng nhập giữ bảng màu sáng */

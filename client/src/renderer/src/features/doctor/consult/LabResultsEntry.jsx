@@ -5,7 +5,7 @@ import { printLabOrder } from '../LabOrderModal'
 import { ErrorNote } from '../../../components/DataState'
 import { hhmm } from '../../../lib/format'
 
-// Kết quả cận lâm sàng nhập từ phiếu giấy: từng dòng chỉ định + kết luận của phiếu. Chưa lưu thì giữ trong bản nháp.
+// Chưa lưu thì giữ trong bản nháp.
 export default function LabResultsEntry({ visit, labOrders, labResults, resultOf, conclusionOf, onResult, onConclusion, onCancelRow, onSave, error }) {
   if (!labOrders.length) return null
   return (

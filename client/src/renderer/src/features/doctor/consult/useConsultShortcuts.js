@@ -1,8 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { DRUG_SEARCH_ID } from './RxEditor'
 
-// Phím tắt: Ctrl+Enter chốt đơn, Alt+D nhận gợi ý đứng đầu, Alt+T tới ô tìm thuốc, Alt+L chỉ định xét nghiệm.
-// Hàm truyền vào đổi theo mỗi lần dựng → giữ trong ref, chỉ gắn listener một lần.
+// Giữ hàm trong ref để chỉ gắn listener một lần.
 export function useConsultShortcuts({ finalize, acceptTop, openLab }) {
   const ref = useRef(null)
   ref.current = { finalize, acceptTop, openLab }

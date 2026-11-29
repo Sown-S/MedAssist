@@ -21,9 +21,9 @@ import PregnancyField from '../clinical/PregnancyField'
 import LowerPriorityButton from '../clinical/LowerPriorityButton'
 import { askPregnancy } from '../../domain/patient'
 
-// Quầy xử lý lượt đang chờ: sửa lượt khi bệnh nhân chuyển nặng (luật chạy lại, chỉ nâng mức) hoặc huỷ lượt (lưu lý do).
+// Sửa lượt khi bệnh nhân chuyển nặng (luật chạy lại, chỉ nâng mức) hoặc huỷ lượt kèm lý do.
 
-// Sinh hiệu đề xuất + lời kể của lần trích xuất ra chúng (xem extractionStale).
+// Kèm lời kể của lần trích xuất để biết đề xuất đã cũ chưa.
 const NO_VITALS = { list: [], from: null }
 const symMap = (list) => Object.fromEntries((list ?? []).map((x) => [x.symptom_code, { state: x.state, source: x.source }]))
 
@@ -36,8 +36,7 @@ export function EditWaitingModal({ visit, onClose }) {
   })
   const [syms, setSyms] = useState(symMap(visit.symptoms))
   const [tried, setTried] = useState(false)
-  // Hàng đợi không kèm sinh hiệu / lời kể / triệu chứng → tải lượt khám khi mở.
-  // Sau check-in server chỉ cho sửa sinh hiệu (lời kể khoá); triệu chứng vẫn sửa được.
+  // Hàng đợi không kèm chi tiết nên tải khi mở; sau check-in chỉ sửa sinh hiệu và triệu chứng.
   const [loaded, setLoaded] = useState(false)
   const [busy, setBusy] = useState(false)
   // Chuyển nặng lúc chờ → lễ tân chuyển tuyến lượt này (PATCH /visits/{id}/refer).
@@ -65,8 +64,7 @@ export function EditWaitingModal({ visit, onClose }) {
     await clinic.updateVisit(visit.id, { text })
     return clinic.extractSymptoms(visit.id, opts)
   }
-  // Lưu sinh hiệu (+ lời kể khi còn Waiting), triệu chứng, rồi chạy lại luật ưu tiên.
-  // allowLower: sửa sinh hiệu gõ nhầm làm bật cờ đỏ — đánh giá lại cho phép hạ mức (lưu thường chỉ nâng mức).
+  // allowLower: cho hạ mức khi sửa sinh hiệu gõ nhầm (lưu thường chỉ nâng).
   async function saveOnServer({ allowLower = false } = {}) {
     setBusy(true)
     try {

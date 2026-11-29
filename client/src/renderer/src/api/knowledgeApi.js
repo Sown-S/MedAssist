@@ -1,5 +1,4 @@
-// Quản trị tri thức (/admin/knowledge). Admin soạn nháp trong một bản phát hành đang mở rồi gửi duyệt; bác sĩ khác
-// người soạn duyệt hoặc từ chối cả bản. Tắt khẩn cấp một mục không cần duyệt, các mục phụ thuộc bị tắt theo.
+// Soạn nháp trong bản phát hành đang mở rồi gửi duyệt; tắt khẩn cấp không cần duyệt, mục phụ thuộc tắt theo.
 import { apiGet, apiPost, apiRequest } from './client'
 
 const BASE = '/api/v1/admin/knowledge'

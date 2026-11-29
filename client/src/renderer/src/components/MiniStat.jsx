@@ -2,8 +2,7 @@ import Icon from './Icon'
 import { translate } from '../i18n'
 import CountUp from './CountUp'
 
-// Ô tóm tắt nhỏ theo bản mẫu (.summary > .sum): icon vuông bên trái, số và nhãn bên phải.
-// tone: 'p' xanh dương (mặc định) | 's' xanh lá | 'w' cam | 'd' đỏ | 'n' xám. onClick → ô bấm được để lọc.
+// tone: 'p' | 's' | 'w' | 'd' | 'n'; có onClick thì ô bấm được để lọc.
 export function MiniStat({ icon = 'chart', value, label, tone = 'p', alert, active, onClick, children }) {
   const Tag = onClick ? 'button' : 'div'
   return (
