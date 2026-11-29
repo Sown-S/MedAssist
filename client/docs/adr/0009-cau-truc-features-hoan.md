@@ -1,5 +1,7 @@
 # ADR-0009: Hoãn dời code sang cấu trúc features/
 
+**Trạng thái:** Đã thay thế bởi [ADR-0010](0010-cau-truc-features-va-css-gop.md).
+
 **Bối cảnh.** Code chia theo loại (`api/`, `components/`, `pages/<vai trò>/`). Cấu trúc theo tính năng (`features/billing/…`)
 dễ tìm hơn khi app lớn.
 
@@ -8,5 +10,3 @@ Code mới dùng chung đặt ở `components/ui`, `lib/`; khi gộp nhánh nân
 chỉ đổi đường dẫn, không đổi logic).
 
 **Hệ quả.** Cấu trúc hiện tại vẫn theo quy tắc ở README §3. Việc dời làm sau, có e2e + dấu vân tay CSS để kiểm không đổi hành vi.
-
-**Cập nhật (nhánh exp/giao-dien-rieng).** Đã dời sang `features/` (cùng `layout/`, `stores/`, `theme/`, `domain/`); `tests/architecture.test.js` giữ hướng phụ thuộc.

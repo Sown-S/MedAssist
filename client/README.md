@@ -184,7 +184,7 @@ client/
 - `components/` chỉ chứa thành phần giao diện không gắn nghiệp vụ; thứ chỉ một khu vực dùng để trong `features/<khu vực>/`, thứ tiếp đón và bác sĩ cùng dùng để ở `features/clinical/`. Lớp nền không import từ `features/`; khu vực chỉ import khu vực khác theo danh sách trong `tests/architecture.test.js`.
 - `api/` chỉ chứa mã gọi server; lưu trên máy để ở `stores/`, giao diện ở `theme/`, tiện ích nghiệp vụ ở `domain/`.
 - **Định dạng code**: Prettier (`.prettierrc.json`) bắt buộc cho JS / JSX — `npm run lint` (và CI) chạy `format:check`; sửa bằng `npm run format`. CSS không qua Prettier (viết gọn mỗi luật một dòng, Stylelint kiểm).
-- Chú thích trong code viết **tiếng Việt**; chuỗi giao diện viết **tiếng Anh** (được dịch, §7).
+- Chú thích trong code viết **tiếng Việt**, tối đa một dòng, nói **vì sao** chứ không kể lại code làm gì; không ghi lịch sử phiên bản (đã có git). Chuỗi giao diện viết **tiếng Anh** (được dịch, §7).
 
 ---
 
@@ -419,7 +419,7 @@ Cơ chế:
   Đổi mẫu in thì cập nhật `tests/__print__/*.html` (`npx vitest run tests/print-templates.test.js -u`) và ảnh so sánh (`npm run e2e:update`).
 - **Dropdown tìm kiếm**: dùng `onMouseDown` cho lựa chọn (chạy trước `onBlur` của ô nhập).
 - **CSS mới** viết vào file phù hợp trong `styles/design/` (kiểu chuẩn) hoặc `styles/app/`; màu mới thêm thành biến trong `styles/tokens.css` rồi dùng `var(--…)`, không viết mã màu trong luật. Thứ tự import trong `global.css` là thứ tự cascade, không đổi.
-  `tests/css.test.js` chặn biến CSS gõ nhầm / bỏ quên, luật có class không còn dùng và khai báo bị ghi đè hoàn toàn (sửa bằng `node scripts/css/unused.mjs --remove`, `shadowed.mjs --remove`).
+  `tests/css.test.js` chặn mã màu viết thẳng ngoài `tokens.css`, biến CSS gõ nhầm / bỏ quên, luật có class không còn dùng và khai báo bị ghi đè hoàn toàn (sửa bằng `node scripts/css/unused.mjs --remove`, `shadowed.mjs --remove`).
   Dọn / gộp CSS mà muốn chắc không đổi giao diện: chạy `scripts/css/fingerprint.spec.mjs` trước và sau rồi so bằng `fpdiff.mjs`.
 - **Style inline** (`style={{...}}`) chỉ dùng cho giá trị theo dữ liệu (độ rộng %, toạ độ, màu theo trạng thái); khoảng cách / cỡ cố định dùng lớp trong `styles/utilities.css` (`mt-14`, `w-160`, `text-danger`…).
 - **Định dạng** tiền, số, ngày giờ dùng hàm trong `lib/format.js` (`money`, `fmtNum`, `fmtDateTime`, `hhmm`…), không tự gọi `toLocaleString`.
