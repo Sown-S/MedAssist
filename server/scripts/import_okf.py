@@ -110,9 +110,18 @@ class ConditionFile(_Strict):
     icd10_code: str | None = Field(default=None, max_length=10)
     disease_group: str | None = Field(default=None, max_length=100)
     applicable_sex: Literal["Any", "Female", "Male"] = "Any"
+    applicable_age_min: int | None = Field(default=None, ge=0, le=120, strict=True)
+    applicable_age_max: int | None = Field(default=None, ge=1, le=150, strict=True)
     description: str | None = None
     relations: list[RelationItem] = Field(default_factory=list)
     excerpts: list[ExcerptItem] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _age_range(self):
+        low, high = self.applicable_age_min, self.applicable_age_max
+        if low is not None and high is not None and low >= high:
+            raise ValueError("applicable_age_min phải nhỏ hơn applicable_age_max")
+        return self
 
 
 class RuleFile(_Sourced):
@@ -385,6 +394,8 @@ def desired_items(v: Vault, sids: dict[str, Any]) -> dict[str, dict[str, dict[st
             "disease_group": c.disease_group,
             "description": c.description,
             "applicable_sex": c.applicable_sex,
+            "applicable_age_min": c.applicable_age_min,
+            "applicable_age_max": c.applicable_age_max,
         }
         for r in c.relations:
             items["relation"][f"{c.condition_code}/{r.symptom_code}"] = {

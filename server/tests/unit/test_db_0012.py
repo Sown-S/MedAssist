@@ -8,11 +8,13 @@ from pathlib import Path
 import pytest
 from alembic import command
 from alembic.config import Config
+from alembic.script import ScriptDirectory
 from sqlalchemy import text
 
 from app.core.database import engine
 
 CFG = Config(str(Path(__file__).resolve().parents[2] / "alembic.ini"))
+HEAD = ScriptDirectory.from_config(CFG).get_current_head()
 
 _RULE = (
     "WITH rel AS (INSERT INTO knowledge_release(label, status, created_by, approved_by, approved_at) "
@@ -130,7 +132,7 @@ def test_upgrade_stops_on_0011_only_data_and_changes_nothing(owner_engine, users
             assert _owner(owner_engine, still, tag).scalar() is True
         finally:
             _owner(owner_engine, undo, tag)
-    assert _version() == "0012"
+    assert _version() == HEAD
 
 
 def test_inactive_account_sharing_room_does_not_stop_upgrade(owner_engine, users):
@@ -144,7 +146,7 @@ def test_inactive_account_sharing_room_does_not_stop_upgrade(owner_engine, users
                 "FROM generate_series(1, 2) n",
                 tag,
             )
-        assert _version() == "0012"
+        assert _version() == HEAD
         rooms = _owner(owner_engine, "SELECT count(room_id) FROM users WHERE username LIKE :u || '%'", tag).scalar()
         assert rooms == 2
     finally:
@@ -187,7 +189,12 @@ _KEYS = (
     "tables", "views", "plain_triggers", "constraint_triggers", "named_checks", "all_checks", "named_unique",
     "all_indexes", "named_fks",
 )  # fmt: skip
-SCALE_0010 = dict(zip(_KEYS, (31, 5, 13, 7, 56, 118, 29, 105, 14), strict=True))  # ERD "Quy mô"
+SCALE_0010 = dict(zip(_KEYS, (31, 5, 13, 7, 56, 118, 29, 105, 14), strict=True))
+SCALE_HEAD = {
+    **SCALE_0010,
+    "named_checks": 57,
+    "all_checks": 119,
+}  # ERD "Quy mô"; 0013 thêm chk_condition_applicable_age
 SCALE_0011 = dict(zip(_KEYS, (34, 5, 14, 9, 67, 132, 31, 114, 20), strict=True))
 
 
@@ -197,7 +204,7 @@ def _catalog() -> dict:
 
 
 def test_catalog_matches_erd_scale_and_downgrade_rebuilds_0011(users):
-    assert _catalog() == SCALE_0010
+    assert _catalog() == SCALE_HEAD
     with _at_0011():
         assert _catalog() == SCALE_0011
-    assert _catalog() == SCALE_0010
+    assert _catalog() == SCALE_HEAD

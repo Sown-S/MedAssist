@@ -10,6 +10,7 @@ from sqlalchemy import (
     Index,
     Integer,
     PrimaryKeyConstraint,
+    SmallInteger,
     String,
     Text,
     UniqueConstraint,
@@ -35,6 +36,12 @@ class Condition(Base):
         ),
         CheckConstraint("version >= 1", name="condition_version_check"),
         CheckConstraint("applicable_sex IN ('Any', 'Female', 'Male')", name="chk_condition_applicable_sex"),
+        CheckConstraint(
+            "(applicable_age_min IS NULL OR applicable_age_min BETWEEN 0 AND 120)"
+            " AND (applicable_age_max IS NULL OR applicable_age_max BETWEEN 1 AND 150)"
+            " AND (applicable_age_min IS NULL OR applicable_age_max IS NULL OR applicable_age_min < applicable_age_max)",
+            name="chk_condition_applicable_age",
+        ),
         ForeignKeyConstraint(["condition_code"], ["condition_key.condition_code"], name="fk_condition_key"),
         ForeignKeyConstraint(["created_by"], ["users.user_id"], name="condition_created_by_fkey"),
         ForeignKeyConstraint(["release_id"], ["knowledge_release.release_id"], name="condition_release_id_fkey"),
@@ -56,6 +63,8 @@ class Condition(Base):
     disease_group: Mapped[str | None] = mapped_column(String(100))
     description: Mapped[str | None] = mapped_column(Text)
     applicable_sex: Mapped[str] = mapped_column(String(10), nullable=False, server_default=text("'Any'"))
+    applicable_age_min: Mapped[int | None] = mapped_column(SmallInteger)
+    applicable_age_max: Mapped[int | None] = mapped_column(SmallInteger)
     status: Mapped[str] = mapped_column(String(20), nullable=False, server_default=text("'Draft'::character varying"))
     release_id: Mapped[uuid.UUID] = mapped_column(Uuid, nullable=False)
     created_by: Mapped[uuid.UUID] = mapped_column(Uuid, nullable=False)

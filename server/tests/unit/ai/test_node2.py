@@ -517,3 +517,41 @@ def test_conditions_for_the_other_sex_are_not_suggested(sex, expected):
     codes = sorted(c["condition_code"] for c in retrieve(items, **features)["candidates"])
 
     assert codes == expected
+
+
+@pytest.mark.parametrize(
+    "age,expected",
+    [
+        (0, ["condition_any", "condition_child"]),
+        (15, ["condition_any", "condition_child"]),
+        (16, ["condition_any"]),
+        (17, ["condition_any"]),
+        (18, ["condition_adult", "condition_any"]),
+        (52, ["condition_adult", "condition_any"]),
+        (None, ["condition_adult", "condition_any", "condition_child"]),
+        (True, ["condition_adult", "condition_any", "condition_child"]),
+        ("52", ["condition_adult", "condition_any", "condition_child"]),
+    ],
+)
+def test_conditions_outside_age_range_are_not_suggested(age, expected):
+    items = [
+        condition("condition_any"),
+        condition("condition_child", applicable_age_max=16),
+        condition("condition_adult", applicable_age_min=18),
+    ]
+    features = {} if age is None else {"age_years": age}
+
+    codes = sorted(c["condition_code"] for c in retrieve(items, **features)["candidates"])
+
+    assert codes == expected
+
+
+def test_age_and_sex_filters_combine():
+    items = [
+        condition("condition_girl", applicable_sex="Female", applicable_age_max=16),
+        condition("condition_any"),
+    ]
+    assert [c["condition_code"] for c in retrieve(items, sex="Male", age_years=10)["candidates"]] == ["condition_any"]
+    assert [c["condition_code"] for c in retrieve(items, sex="Female", age_years=30)["candidates"]] == ["condition_any"]
+    got = sorted(c["condition_code"] for c in retrieve(items, sex="Female", age_years=10)["candidates"])
+    assert got == ["condition_any", "condition_girl"]

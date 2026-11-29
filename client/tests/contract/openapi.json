@@ -1259,6 +1259,32 @@
    "ConditionDraft": {
     "additionalProperties": false,
     "properties": {
+     "applicable_age_max": {
+      "anyOf": [
+       {
+        "maximum": 150.0,
+        "minimum": 1.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Applicable Age Max"
+     },
+     "applicable_age_min": {
+      "anyOf": [
+       {
+        "maximum": 120.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Applicable Age Min"
+     },
      "applicable_sex": {
       "default": "Any",
       "enum": [

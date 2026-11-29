@@ -36,7 +36,7 @@ Depends(audit_view("visit", roles=CLINICAL_ROLES, dedupe_seconds=300))
 Hàng đợi là bảng `ai_assessment_log` (ERD §4.1), không dùng Redis hay Celery.
 
 1. `enqueue_assessment()`: `POST /visits/{id}/assessment` gọi trong transaction của request.
-   - Chụp đặc trưng đầu vào **đã xác nhận** (`visit_symptom` + sinh hiệu + tuổi + giới tính) vào `input_features`. Node 2 bỏ bệnh có `applicable_sex` khác giới tính bệnh nhân; giới tính `Other` không lọc.
+   - Chụp đặc trưng đầu vào **đã xác nhận** (`visit_symptom` + sinh hiệu + tuổi + giới tính) vào `input_features`. Node 2 bỏ bệnh có `applicable_sex` khác giới tính bệnh nhân (giới tính `Other` không lọc) và bệnh có khoảng tuổi `[applicable_age_min, applicable_age_max)` không chứa tuổi bệnh nhân (chưa có tuổi thì không lọc).
    - Chạy Node 1 (cổng cờ đỏ) **đồng bộ**: cờ đỏ phải hiện ngay cả khi worker hay LLM đang dừng. Cờ đỏ thì lần chạy kết thúc luôn (`Skipped`/`RuleOnly`), không xếp hàng.
    - Không cờ đỏ: trạng thái `Queued`; các lần `Queued` cũ của cùng lượt khám bị thay thế.
 2. Worker (`python -m app.worker`): `claim_next()` lấy việc bằng `FOR UPDATE SKIP LOCKED` + lease; `sweep_expired()` thu hồi lease quá hạn (worker chết giữa chừng).
