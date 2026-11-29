@@ -157,6 +157,8 @@ def load_snapshot(bind: Engine) -> KnowledgeSnapshot:
                     "icd10_code": r.icd10_code,
                     "disease_group": r.disease_group,
                     "applicable_sex": r.applicable_sex,
+                    "applicable_age_min": r.applicable_age_min,
+                    "applicable_age_max": r.applicable_age_max,
                     "symptoms": relations.get(r.condition_code, []),
                     "guidelines": guidelines.get(r.condition_code, []),
                 }
@@ -167,6 +169,8 @@ def load_snapshot(bind: Engine) -> KnowledgeSnapshot:
                         Condition.icd10_code,
                         Condition.disease_group,
                         Condition.applicable_sex,
+                        Condition.applicable_age_min,
+                        Condition.applicable_age_max,
                     )
                     .where(Condition.status == "Active")
                     .order_by(Condition.condition_code)
