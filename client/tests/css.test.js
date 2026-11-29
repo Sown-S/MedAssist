@@ -15,8 +15,8 @@ describe('CSS', () => {
   it('không khai báo nào bị luật sau cùng selector ghi đè hoàn toàn (node scripts/css/shadowed.mjs --remove)', () => {
     expect(shadowed()).toEqual([])
   })
-  // Màu mới phải thành biến trong tokens.css; mức trần chỉ được giảm.
+  // Mọi màu nằm trong tokens.css để đổi giao diện chỉ sửa một chỗ.
   it('không thêm mã màu viết thẳng ngoài tokens.css', () => {
-    expect(colors().length).toBeLessThanOrEqual(67)
+    expect(colors()).toEqual([])
   })
 })

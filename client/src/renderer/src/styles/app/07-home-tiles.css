@@ -4,7 +4,7 @@
 .main .tile.rt.htile.r{--tone:var(--tile-red);--tone-soft:var(--tile-red-soft)}
 .main .tile.rt.htile.v{--tone:var(--tile-violet);--tone-soft:var(--tile-violet-soft)}
 .main .tile.rt.htile.a{--tone:var(--tile-amber);--tone-soft:var(--tile-amber-soft)}
-.main .tile.rt.htile.t{--tone:var(--tile-teal);--tone-soft:#DDF5F7}
+.main .tile.rt.htile.t{--tone:var(--tile-teal);--tone-soft:var(--tile-teal-soft)}
 /* vòng màu trang trí góc phải trên */
 .main .tile.rt.htile.click{cursor:pointer}
 .main .tile.rt.htile.click:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--tone) 35%,var(--border));box-shadow:0 2px 4px rgb(var(--shade-rgb) / .05),0 18px 36px -20px color-mix(in srgb,var(--tone) 55%,transparent)}
@@ -40,7 +40,7 @@
 .summary .sum.t-s{--tone:var(--tile-green);--tone-soft:var(--tile-green-soft)}
 .summary .sum.t-w{--tone:var(--tile-amber);--tone-soft:var(--tile-amber-soft)}
 .summary .sum.t-d{--tone:var(--tile-red);--tone-soft:var(--tile-red-soft)}
-.summary .sum.t-n{--tone:#6B7A88;--tone-soft:#EEF1F4}
+.summary .sum.t-n{--tone:var(--tile-gray);--tone-soft:var(--tile-gray-soft)}
 .summary .sum>.ico{width:48px;height:48px;flex:none;border-radius:13px;display:grid;place-items:center;color:var(--tone);background:var(--surface);border:1.5px solid color-mix(in srgb,var(--tone) 45%,transparent)}
 .summary .sum>.ico svg{width:22px;height:22px;stroke-width:1.6;color:var(--tone)}
 .summary .sum b{font-weight:700;line-height:1.05;letter-spacing:-.015em}

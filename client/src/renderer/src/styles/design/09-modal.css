@@ -1,5 +1,5 @@
 /* ---------- Modal, thông báo ---------- */
-.ov{position:fixed;inset:0;background:rgba(15,23,32,.45);display:grid;place-items:center;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+.ov{position:fixed;inset:0;background:var(--overlay);display:grid;place-items:center;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
 .ov.show{opacity:1;pointer-events:auto}
 .modal{width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 40px);display:flex;flex-direction:column;background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);transform:translateY(10px) scale(.98);transition:transform .2s var(--ease)}
 .ov.show .modal{transform:none}

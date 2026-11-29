@@ -105,7 +105,7 @@
 .sug .acts{order:6}
 .kb-tag{display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;margin-left:4px}
 .kb-tag.exam{background:var(--primary-soft);color:var(--primary-ink,var(--primary))}
-.kb-tag.rep{background:var(--surface-2,#f1f5f9);color:var(--ink-3)}
+.kb-tag.rep{background:var(--surface-2,var(--slate-100));color:var(--ink-3)}
 
 .vnote{--tone:var(--primary);--tone-soft:var(--primary-soft);position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:14px 10px 14px 14px;border-radius:14px;background:var(--surface);border:1px solid color-mix(in srgb,var(--tone) 22%,var(--border));box-shadow:0 1px 2px rgb(var(--shade-rgb) / .04),0 8px 24px -16px rgb(var(--shade-rgb) / .18);overflow:hidden}
 .vnote.warn{--tone:var(--warning);--tone-soft:var(--warning-soft)}
@@ -125,7 +125,7 @@
 .vchip.old b{color:var(--tone)}
 .vnote-sep{width:14px;height:14px;color:var(--ink-3);opacity:.7}
 .vnote-x{margin:-4px 0 0;width:28px;height:28px;border-radius:8px;border:0;background:transparent;color:var(--ink-3);display:grid;place-items:center;cursor:pointer}
-.vnote-x:hover{background:var(--surface-2,#F1F3F5);color:var(--ink)}
+.vnote-x:hover{background:var(--surface-2,var(--gray-100));color:var(--ink)}
 .vnote-x svg{width:16px;height:16px}
 
 /* Chuông rung nhẹ mỗi ~4 giây khi có bản cập nhật chưa xem. */

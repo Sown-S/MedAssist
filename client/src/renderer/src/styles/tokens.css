@@ -41,6 +41,77 @@
   --load-teal-rgb:46 224 196;
 }
 
+/* Màu riêng của từng vùng (đăng nhập, thanh bên, ô số liệu, phiếu in xem trước…), không đổi theo chế độ. */
+:root{
+  --calling-glow:#5AA2FF;
+  --placeholder-intake:#7C8994;
+  --paper-ink-2:#3E4C57;
+  --paper-ink-3:#5F6E7A;
+  --paper-border:#E1E4E8;
+  --paper-border-strong:#C5CCD3;
+  --paper-bg:#F0F2F5;
+  --paper-primary-soft:#E7F0FD;
+  --paper-primary-ink:#0B4BA3;
+  --night-btn-on-blue:#E6EDF3;
+  --night-skeleton-hi:#243140;
+  --slate-100:#f1f5f9;
+  --gray-100:#F1F3F5;
+  --tile-teal-soft:#DDF5F7;
+  --tile-gray:#6B7A88;
+  --tile-gray-soft:#EEF1F4;
+  --day-line:#E1E6ED;
+  --day-line-2:#E6EBF1;
+  --day-side-top:#FAFBFE;
+  --day-nav-hover:#F1F5FB;
+  --day-vtab-hover:#EBF0F6;
+  --night-login-bg:#111A23;
+  --night-login-line:#1F2A36;
+  --night-nav-icon:#7CC0FF;
+  --night-skeleton-n:#334155;
+  --amber-500:#F59E0B;
+  --night-load-blue:#3A7FD6;
+  --night-load-teal:#1FA996;
+  --night-load-glow:rgba(31,169,150,.45);
+  --night-load-glow-2:rgba(58,127,214,.2);
+  --teal-logo-a:#2ED3BC;
+  --teal-logo-b:#5CC8FF;
+  --teal-nav-hover:#EEF8F6;
+  --sunset-logo-a:#E879F9;
+  --sunset-logo-b:#FDBA74;
+  --sunset-nav-hover:#F7F0FF;
+  --orange-glow:rgba(251,146,60,.4);
+  --primary-aa:#1670E6;
+  --primary-aa-dark:#2A6FD8;
+  --placeholder:#8A97A3;
+  --warning-ink-fallback:#9A5B00;
+  --pink-100:#FCE7F3;
+  --pink-800:#9D174D;
+  --red-700:#B91C1C;
+  --login-glow-a:#F6FAFF;
+  --login-glow-b:#E3EEFD;
+  --photo-bg:#EEF0F2;
+  --badge-ai:#FFC93C;
+  --badge-ai-ink:#7A4B00;
+  --badge-ai-shadow:rgba(122,75,0,.45);
+  --badge-heart:#F02849;
+  --badge-heart-shadow:rgba(240,40,73,.55);
+  --night-dots:rgba(125,179,255,.28);
+  --night-logo:#5EA0FF;
+  --chart-c0:#94A1AC;
+  --chart-c1:#0EA5E9;
+  --chart-c3:#D97706;
+  --chart-c4:#7C3AED;
+  --chart-c5:#16A34A;
+  --green-ring:rgba(34,197,94,.55);
+  --btn-on-blue-hover:#EEF4FE;
+  --green-border:rgba(21,128,61,.5);
+  --chip-neg:rgba(148,163,184,.14);
+  --chip-ok:rgba(34,197,94,.14);
+  --chip-purple:rgba(168,85,247,.18);
+  --amber-border:rgba(251,191,36,.35);
+  --overlay:rgba(15,23,32,.45);
+}
+
 :root{
   --solid:#FFFFFF;
   --accent:#1877F2;

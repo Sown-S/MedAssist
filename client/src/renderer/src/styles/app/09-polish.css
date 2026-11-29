@@ -34,7 +34,7 @@
 .content.view.pg-stage .kpis>:nth-child(n+4),.content.view.pg-stage .grid-3.dk>:nth-child(n+4){animation-delay:190ms}
 /* Ô số liệu chưa có dữ liệu: một vạch khung xương nhấp nháy đúng chỗ con số. */
 .skel-n{display:inline-block;width:56px;height:.8em;vertical-align:middle;border-radius:6px;background:linear-gradient(90deg,var(--surface-2) 0%,var(--border) 50%,var(--surface-2) 100%);background-size:200% 100%;animation:skel 1.3s ease-in-out infinite}
-:root[data-theme="dark"] .skel-n{background:linear-gradient(90deg,var(--night-skeleton) 0%,#334155 50%,var(--night-skeleton) 100%);background-size:200% 100%}
+:root[data-theme="dark"] .skel-n{background:linear-gradient(90deg,var(--night-skeleton) 0%,var(--night-skeleton-n) 50%,var(--night-skeleton) 100%);background-size:200% 100%}
 @media (prefers-reduced-motion:reduce){.content.view.pg-stage>*,.content.view.pg-stage>:only-child>*,.content.view.pg-stage .kpis>*,.content.view.pg-stage .grid-3.dk>*{animation:none}.skel-n{animation:none}}
 
 /* Chỉ chạy khi khung làm việc được dựng sau đăng nhập; đổi mục thì hai thanh đứng yên. */
@@ -54,7 +54,7 @@
 @keyframes beatdraw{0%{stroke-dashoffset:100}40%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
 @keyframes beatdot{0%,32%{transform:scale(.6)}44%{transform:scale(1.45)}56%,100%{transform:scale(1)}}
 .brand-pulse.busy{--beat:1.4s}
-.brand-pulse.warn{--beat:1.2s;--logo-a:#F59E0B;--logo-b:var(--orange-500)}
+.brand-pulse.warn{--beat:1.2s;--logo-a:var(--amber-500);--logo-b:var(--orange-500)}
 .brand-pulse.warn .logo{filter:drop-shadow(0 3px 6px rgb(var(--amber-500-rgb) / .45))}
 .brand-pulse.down{--beat:.9s;--logo-a:var(--orange-500);--logo-b:var(--red-600)}
 .brand-pulse.down .logo{filter:drop-shadow(0 3px 7px rgb(var(--red-600-rgb) / .5))}
@@ -124,11 +124,11 @@ select.input,select.select{field-sizing:fixed}
 /* Thanh tải 2px: sáng = dải xanh dương → xanh ngọc, tối = dải dịu. */
 :root[data-sidebar="dark"]:not([data-theme="dark"]) .net-bar i{background:var(--primary);box-shadow:0 0 5px color-mix(in srgb,var(--primary) 45%,transparent)}
 :root[data-theme="dark"] .net-bar{overflow:visible}
-:root[data-theme="dark"] .net-bar i{background:linear-gradient(90deg,#3A7FD6,#1FA996);box-shadow:0 0 7px rgba(31,169,150,.45),0 0 14px rgba(58,127,214,.2)}
+:root[data-theme="dark"] .net-bar i{background:linear-gradient(90deg,var(--night-load-blue),var(--night-load-teal));box-shadow:0 0 7px var(--night-load-glow),0 0 14px var(--night-load-glow-2)}
 .qtop .qwarn,.qwarn{margin:2px 4px 8px;padding:8px 10px;border-radius:var(--radius);background:var(--surface-2);color:var(--ink-3);font-size:13px;line-height:1.45;font-weight:400}
 
-:root[data-accent="teal"]:is([data-theme="dark"],[data-sidebar="dark"]) .side,:root[data-accent="teal"][data-theme="dark"]{--logo-a:#2ED3BC;--logo-b:#5CC8FF}:root[data-accent="teal"]:not([data-theme="dark"]):not([data-sidebar="dark"]) .side .nav:hover:not(.on){background:#EEF8F6}:root[data-accent="sunset"]:is([data-theme="dark"],[data-sidebar="dark"]) .side,:root[data-accent="sunset"][data-theme="dark"]{--logo-a:#E879F9;--logo-b:#FDBA74}:root[data-accent="sunset"]:not([data-theme="dark"]):not([data-sidebar="dark"]) .side .nav:hover:not(.on){background:#F7F0FF}
-:root[data-accent="sunset"]:is([data-theme="dark"],[data-sidebar="dark"]) .side .brand .logo:not(:where(.brand-pulse.warn .logo,.brand-pulse.down .logo)){filter:drop-shadow(0 0 4px rgb(var(--p3-rgb) / .7)) drop-shadow(0 0 12px rgba(251,146,60,.4))}:root:not([data-accent="default"]) .greet h2 .hi{background:var(--g-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-accent="teal"]:is([data-theme="dark"],[data-sidebar="dark"]) .side,:root[data-accent="teal"][data-theme="dark"]{--logo-a:var(--teal-logo-a);--logo-b:var(--teal-logo-b)}:root[data-accent="teal"]:not([data-theme="dark"]):not([data-sidebar="dark"]) .side .nav:hover:not(.on){background:var(--teal-nav-hover)}:root[data-accent="sunset"]:is([data-theme="dark"],[data-sidebar="dark"]) .side,:root[data-accent="sunset"][data-theme="dark"]{--logo-a:var(--sunset-logo-a);--logo-b:var(--sunset-logo-b)}:root[data-accent="sunset"]:not([data-theme="dark"]):not([data-sidebar="dark"]) .side .nav:hover:not(.on){background:var(--sunset-nav-hover)}
+:root[data-accent="sunset"]:is([data-theme="dark"],[data-sidebar="dark"]) .side .brand .logo:not(:where(.brand-pulse.warn .logo,.brand-pulse.down .logo)){filter:drop-shadow(0 0 4px rgb(var(--p3-rgb) / .7)) drop-shadow(0 0 12px var(--orange-glow))}:root:not([data-accent="default"]) .greet h2 .hi{background:var(--g-text);-webkit-background-clip:text;background-clip:text;color:transparent}
 :root:not([data-accent="default"]) .btn-primary{background:var(--g-btn);border-color:transparent}
 :root:not([data-accent="default"]) .btn-primary:not(:disabled):hover{background:var(--g-btn-hi);box-shadow:0 6px 18px -6px var(--g-glow)}
 :root:not([data-accent="default"]) :is(.calling,.calling.idle){background:var(--g-sky)}:root:not([data-accent="default"]) :is(.app .main::before,.side .nav-scroll::after){background-image:radial-gradient(var(--g-dots) 1.4px,transparent 1.6px)}
@@ -154,8 +154,8 @@ select.input,select.select{field-sizing:fixed}
 /* Viền khi đứng bằng Tab trên bảng cuộn được và dòng bấm được. */
 .tbl-wrap:focus-visible,tbody tr[tabindex]:focus-visible{outline:2px solid color-mix(in srgb,var(--primary) 45%,transparent);outline-offset:-2px}
 /* WCAG AA: #1877F2 trên chữ trắng chỉ đạt 4.23:1 nên dùng #1670E6 (4.67:1). */
-:root[data-accent="default"]:not([data-theme="dark"]) .btn-primary:not(:hover):not(:disabled){background:#1670E6}
-:root[data-accent="default"][data-theme="dark"] .btn-primary:not(:hover):not(:disabled){background:#2A6FD8}
+:root[data-accent="default"]:not([data-theme="dark"]) .btn-primary:not(:hover):not(:disabled){background:var(--primary-aa)}
+:root[data-accent="default"][data-theme="dark"] .btn-primary:not(:hover):not(:disabled){background:var(--primary-aa-dark)}
 /* Thông báo phiên bản: ghi chú phát hành gập/mở */
 .vnote-notes{margin:6px 0 0;font-size:var(--fs-sm);color:var(--ink-2)}
 .vnote-notes summary{cursor:pointer;font-weight:600;color:var(--primary-ink)}

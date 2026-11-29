@@ -9,11 +9,11 @@
 .ai-inline-input{width:100%;}
 .ai-inline-input:focus{outline:none;border-color:var(--accent);}
 .ai-chip{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:20px;background:var(--primary-soft);color:var(--primary-ink);white-space:nowrap;}
-.ai-chip.neg{background:rgba(148,163,184,.14);color:var(--ink-2);}
+.ai-chip.neg{background:var(--chip-neg);color:var(--ink-2);}
 .ai-chip.neg span:first-child{color:var(--warn-ink);}
 .ai-chip.meta{background:rgb(var(--shade-rgb) / 0.044);color:var(--ink);}
 .ai-chip.vital{background:rgb(var(--p-rgb) / .12);color:var(--primary-ink);}
-.ai-chip.ok{background:rgba(34,197,94,.14);color:var(--success-ink);}
+.ai-chip.ok{background:var(--chip-ok);color:var(--success-ink);}
 .ai-status{display:flex;flex-direction:column;gap:4px;align-items:flex-start;}
 .ai-switch{width:36px;height:20px;border-radius:20px;border:none;background:rgb(var(--shade-rgb) / 0.088);position:relative;cursor:pointer;padding:0;transition:background .15s;flex-shrink:0;}
 .ai-switch span{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--white);transition:left .15s;}
@@ -45,7 +45,7 @@
 .inv-exp.bad{color:var(--warn-ink);font-weight:600;}
 .inv-plus{color:var(--success-ink);}
 .inv-minus{color:var(--warn-ink);}
-.essential-chip.inv-ctrl{background:rgba(168,85,247,.18);color:var(--violet);}
+.essential-chip.inv-ctrl{background:var(--chip-purple);color:var(--violet);}
 .inv-open td{background:rgb(var(--p-rgb) / .06);border-bottom-color:transparent;}
 .inv-batches > td{background:rgb(var(--shade-rgb) / 0.017);padding:10px 14px 14px 32px;}
 .inv-batch-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;font-size:13.5px;}
@@ -74,7 +74,7 @@
 /* Lịch sử hoạt động */
 
 /* Tài khoản nhân viên */
-.staff-callout{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding:14px 16px;border-color:rgba(251,191,36,.35);}
+.staff-callout{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding:14px 16px;border-color:var(--amber-border);}
 .staff-callout > svg{width:20px;height:20px;color:var(--priority-ink);flex-shrink:0;}
 .staff-callout > div{flex:1 1 260px;color:var(--ink);}
 .staff-badges{display:flex;flex-direction:column;align-items:flex-start;gap:4px;}

@@ -15,7 +15,7 @@
 /* Dải “Tiếp theo” ở bảng gọi: đã check-in (✓) / chưa check-in (bấm để check-in) */
 button.call-chip{font:inherit;cursor:pointer;border:1px dashed var(--border);}
 button.call-chip:hover{border-color:var(--accent);}
-.call-chip.ready{display:inline-flex;align-items:center;gap:4px;box-shadow:0 0 0 1px rgba(34,197,94,.55) inset;}
+.call-chip.ready{display:inline-flex;align-items:center;gap:4px;box-shadow:0 0 0 1px var(--green-ring) inset;}
 .call-chip.ready svg{width:12px;height:12px;color:var(--success-ink);}
 
 .sym-warn{color:var(--priority-ink);display:inline-flex;align-items:center;gap:5px;}
@@ -74,7 +74,7 @@ button.call-chip:hover{border-color:var(--accent);}
 .calling .rm{opacity:.92}
 .calling .sep{width:1px;align-self:stretch;background:rgb(var(--white-rgb) / .25)}
 .calling .acts{margin-left:auto;gap:8px}
-.btn-on-blue{background:var(--white);color:var(--primary-ink)}.btn-on-blue:hover{background:#EEF4FE}
+.btn-on-blue{background:var(--white);color:var(--primary-ink)}.btn-on-blue:hover{background:var(--btn-on-blue-hover)}
 .btn-ghost-blue{background:transparent;color:var(--white);border-color:rgb(var(--white-rgb) / .45)}.btn-ghost-blue:hover{background:rgb(var(--white-rgb) / .12)}
 .upnext{display:flex;gap:10px;flex-wrap:wrap}
 .upnext .u{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px 8px 12px;background:var(--surface);flex:1;min-width:220px}

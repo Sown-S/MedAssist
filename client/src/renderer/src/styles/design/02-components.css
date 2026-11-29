@@ -30,13 +30,13 @@
 .icd-opt:hover{background:var(--surface-hover);}
 .icd-opt b{font-variant-numeric:tabular-nums;color:var(--accent);margin-right:6px;font-size:12.5px;}
 /* Ô chẩn đoán: bệnh không hợp giới tính bệnh nhân */
-.icd-opt .icd-sex{margin-left:8px;padding:1px 7px;border-radius:999px;background:var(--warning-soft,var(--tile-amber-soft));color:var(--warning-ink,#9A5B00);font-size:11.5px;font-weight:500}
+.icd-opt .icd-sex{margin-left:8px;padding:1px 7px;border-radius:999px;background:var(--warning-soft,var(--tile-amber-soft));color:var(--warning-ink,var(--warning-ink-fallback));font-size:11.5px;font-weight:500}
 .icd-more{display:flex;align-items:center;gap:6px;width:100%;padding:9px 12px;border:0;border-top:1px solid var(--border);background:var(--surface-2);color:var(--primary-ink);font:inherit;font-size:13px;font-weight:500;cursor:pointer;text-align:left}
 .icd-more:hover{background:var(--primary-soft)}
 .icd-more svg.lucide{width:15px;height:15px}
 .icd-warn{display:flex;align-items:center;gap:6px;margin:6px 0 0}
 .icd-warn svg.lucide{width:15px;height:15px;flex:none}
-.kb-tag.sex{background:#FCE7F3;color:#9D174D}
+.kb-tag.sex{background:var(--pink-100);color:var(--pink-800)}
 
 /* Toast, spinner, ô trống */
 .spinner{width:16px;height:16px;border-radius:50%;border:2px solid rgb(var(--shade-rgb) / 0.12);border-top-color:currentColor;animation:spin .7s linear infinite;display:inline-block;}
@@ -92,7 +92,7 @@ select option{background:var(--solid);color:var(--ink);}
 .btn-primary{background:var(--primary);color:var(--white)}.btn-primary:hover{background:var(--primary-hover)}
 .btn-outline{background:var(--surface);border-color:var(--border-strong);color:var(--ink)}.btn-outline:hover{background:var(--surface-2);border-color:var(--ink-3)}
 .btn-ghost{background:transparent;color:var(--ink-2)}.btn-ghost:hover{background:var(--surface-2)}
-.btn-danger{background:var(--danger);color:var(--white)}.btn-danger:hover{background:#B91C1C}
+.btn-danger{background:var(--danger);color:var(--white)}.btn-danger:hover{background:var(--red-700)}
 .btn-danger-outline{background:var(--surface);border-color:color-mix(in srgb,var(--danger) 45%,transparent);color:var(--danger)}.btn-danger-outline:hover{background:var(--danger-soft)}
 .btn-sm{height:34px;padding:0 12px;font-size:var(--fs-sm)}
 .btn-icon{width:36px;height:36px;padding:0}
