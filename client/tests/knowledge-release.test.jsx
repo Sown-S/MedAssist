@@ -1,18 +1,25 @@
 import { describe, it, expect, beforeAll, beforeEach, afterEach, afterAll, vi } from 'vitest'
 import { screen, cleanup, fireEvent, waitFor } from '@testing-library/react'
 import { renderPage } from './render.jsx'
-import ReleaseTab from '../src/renderer/src/pages/admin/knowledge/ReleaseTab.jsx'
-import { ReviewPanel } from '../src/renderer/src/pages/admin/knowledge/ReviewPanel.jsx'
+import ReleaseTab from '../src/renderer/src/features/admin/knowledge/ReleaseTab.jsx'
+import { ReviewPanel } from '../src/renderer/src/features/admin/knowledge/ReviewPanel.jsx'
 import { ADMIN, DOC_A } from './helpers'
 import { installFakeServer, resetCalls, calls, overrideRoute } from './fakeServer'
 
-// Bản phát hành tri thức (FR11): admin soạn → gửi duyệt → bác sĩ khác người soạn duyệt / trả lại cả bản.
+// Admin soạn → gửi duyệt → bác sĩ khác người soạn duyệt / trả lại cả bản.
 const BASE = '/api/v1/admin/knowledge'
 const year = new Date().getFullYear()
 const release = (status, extra = {}) => ({ release_id: 'rel1', label: `KB-${year}.08`, status, description: 'Sửa tên triệu chứng', created_at: '2026-11-01T08:00:00Z', ...extra })
 const OLD = { release_id: 'rel0', label: `KB-${year}.07`, status: 'Active', created_at: '2026-10-01T08:00:00Z' }
 // Một mục đổi tên: đang dùng “Ho”, bản nháp “Ho khan”.
-const CHANGE = { kind: 'symptoms', key: 'cough_dry', version: 2, action: 'changed', values: { symptom_code: 'cough_dry', symptom_name: 'Ho khan', category: 'respiratory' }, active_values: { symptom_code: 'cough_dry', symptom_name: 'Ho', category: 'respiratory' } }
+const CHANGE = {
+  kind: 'symptoms',
+  key: 'cough_dry',
+  version: 2,
+  action: 'changed',
+  values: { symptom_code: 'cough_dry', symptom_name: 'Ho khan', category: 'respiratory' },
+  active_values: { symptom_code: 'cough_dry', symptom_name: 'Ho', category: 'respiratory' }
+}
 const names = { condition: {}, symptom: {} }
 
 let restore = []
@@ -90,7 +97,10 @@ describe('Bác sĩ duyệt bản phát hành', () => {
     renderPage(<ReviewPanel data={pending} names={names} onChanged={() => {}} />, { user: DOC_A })
     await screen.findByText('Ho khan')
     fireEvent.click(screen.getByText('Reject'))
-    const reject = screen.getAllByText('Reject').map((el) => el.closest('button')).find((b) => b.classList.contains('btn-danger'))
+    const reject = screen
+      .getAllByText('Reject')
+      .map((el) => el.closest('button'))
+      .find((b) => b.classList.contains('btn-danger'))
     expect(reject.disabled).toBe(true)
     fireEvent.change(screen.getByPlaceholderText('At least 3 characters'), { target: { value: 'Thiếu nguồn' } })
     fireEvent.click(reject)

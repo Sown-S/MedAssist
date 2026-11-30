@@ -4,16 +4,21 @@ import { render, screen, cleanup, fireEvent, act, within } from '@testing-librar
 import '../src/renderer/src/i18n/index.js'
 import { groupSymptoms, searchSymptoms, loadSymptomCatalog } from '../src/renderer/src/api/symptoms'
 
-// Khung “Đọc lời kể & đề xuất” (Việc 2) và danh sách triệu chứng mới (Việc 3).
-// Trạng thái AI lấy từ /health (ai.reason) — ở đây giả lập để đổi qua lại trong cùng một test.
+// Khung "Đọc lời kể & đề xuất" và danh sách triệu chứng; trạng thái AI giả lập qua /health (ai.reason).
 let ai = { ok: true, reason: null, detail: '' }
 const aiSubs = new Set()
 const setAi = (next) => act(() => ((ai = next), aiSubs.forEach((f) => f())))
 vi.mock('../src/renderer/src/api/connectivity', async () => {
   const { useSyncExternalStore } = await import('react')
-  return { useAiHealth: () => useSyncExternalStore((f) => (aiSubs.add(f), () => aiSubs.delete(f)), () => ai) }
+  return {
+    useAiHealth: () =>
+      useSyncExternalStore(
+        (f) => (aiSubs.add(f), () => aiSubs.delete(f)),
+        () => ai
+      )
+  }
 })
-const { default: SymptomPanel } = await import('../src/renderer/src/components/SymptomPanel.jsx')
+const { default: SymptomPanel } = await import('../src/renderer/src/features/clinical/SymptomPanel.jsx')
 
 // Danh mục giống KB thật: các category mới, out_of_scope_symptom thuộc system_safety.
 const CATALOG = [
@@ -81,7 +86,15 @@ function Harness({ onExtract, initial = {} }) {
 }
 const syms = () => JSON.parse(screen.getByTestId('syms').textContent)
 const mainButton = () => screen.queryByText('Read description & suggest')?.closest('button') ?? null
-const result = { proposals: [{ symptom_code: 'fever_high', state: 'PRESENT' }, { symptom_code: 'cough_dry', state: 'ABSENT' }], unsure: [], vitalProposals: [], textChanged: false }
+const result = {
+  proposals: [
+    { symptom_code: 'fever_high', state: 'PRESENT' },
+    { symptom_code: 'cough_dry', state: 'ABSENT' }
+  ],
+  unsure: [],
+  vitalProposals: [],
+  textChanged: false
+}
 
 // onExtract điều khiển tay: báo tiến trình và trả kết quả khi test muốn.
 function controlled() {
@@ -102,7 +115,7 @@ describe('Khung “Đọc lời kể & đề xuất”', () => {
     const c = controlled()
     render(<Harness onExtract={c.fn} />)
     fireEvent.click(mainButton())
-    expect(mainButton().disabled).toBe(true) // đang chạy: nút chính tắt, hiện tiến trình (như bản mẫu)
+    expect(mainButton().disabled).toBe(true) // đang chạy: nút chính tắt, hiện tiến trình
     expect(step('Description saved').className).toBe('active')
     c.progress('Queued', 2)
     expect(step('Description saved').className).toBe('done')

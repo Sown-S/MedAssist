@@ -1,8 +1,7 @@
 import Icon from './Icon'
 import { translate } from '../i18n'
 
-// Biểu đồ đường theo mẫu: số của điểm cuối, chênh lệch so với điểm trước, nhãn trên từng điểm.
-// points: [{ label, value }] theo thứ tự thời gian; fmt định dạng số (tiền...).
+// points: [{ label, value }] theo thời gian; fmt định dạng số.
 export default function LineChart({ points, fmt = String, height = 200, compareLabel = 'vs previous day', emptyText = 'No data in this period' }) {
   if (!points.length || points.every((p) => !p.value)) return <div className="lc-empty">{translate(emptyText)}</div>
   const vs = points.map((p) => p.value)
@@ -15,7 +14,11 @@ export default function LineChart({ points, fmt = String, height = 200, compareL
   const prev = n > 1 ? vs[n - 2] : null
   const d = prev == null ? 0 : last - prev
   const up = d >= 0
-  const pct = prev ? Math.abs((d / prev) * 100).toFixed(1).replace('.', ',') : null
+  const pct = prev
+    ? Math.abs((d / prev) * 100)
+        .toFixed(1)
+        .replace('.', ',')
+    : null
   return (
     <>
       <div className="lc-h">
@@ -39,8 +42,8 @@ export default function LineChart({ points, fmt = String, height = 200, compareL
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <linearGradient id="lcg" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" style={{ stopColor: 'var(--primary)' }} stopOpacity=".22" />
-              <stop offset="1" style={{ stopColor: 'var(--primary)' }} stopOpacity="0" />
+              <stop className="stop-primary" offset="0" stopOpacity=".22" />
+              <stop className="stop-primary" offset="1" stopOpacity="0" />
             </linearGradient>
           </defs>
           <path d={line + ' L100 100 L0 100 Z'} fill="url(#lcg)" />

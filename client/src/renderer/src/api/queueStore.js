@@ -1,14 +1,26 @@
-// Hàng chờ trong ngày và ca cờ đỏ: lấy từ GET /queue (useQueueSync), mọi thao tác gọi API rồi đồng bộ lại.
-// Máy chỉ giữ vài trường riêng của phiên này (dấu “đã xem” ca cờ đỏ, resumedFromLabs).
-import { useEffect, useSyncExternalStore } from 'react'
-import { fetchQueue, fetchStale, cancelStale as apiCancelStale, labReturn as apiLabReturn, checkIn as apiCheckIn, cancelVisit as apiCancelVisit, startExam as apiStartExam, releaseVisit as apiRelease, callNext as apiCallNext, callVisit as apiCallVisit, cancelCall as apiCancelCall } from './clinicApi'
+// Hàng chờ từ GET /queue qua TanStack Query; máy chỉ giữ vài trường riêng của phiên (dấu đã xem, resumedFromLabs).
+import { useSyncExternalStore } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { queryClient } from '../lib/queryClient'
+import { keepForSession, watch } from '../lib/queryStore'
+import {
+  fetchQueue,
+  fetchStale,
+  cancelStale as apiCancelStale,
+  labReturn as apiLabReturn,
+  checkIn as apiCheckIn,
+  cancelVisit as apiCancelVisit,
+  startExam as apiStartExam,
+  releaseVisit as apiRelease,
+  callNext as apiCallNext,
+  callVisit as apiCallVisit,
+  cancelCall as apiCancelCall
+} from './clinicApi'
 import { reopenPrescription as apiReopen } from './examApi'
 import { VI } from '../i18n/vi'
 import { failure, errorMessage } from './errors'
 
-// Trạng thái lượt khám theo backend: Waiting → CheckedIn → Examining → Prescribed → Finished, hoặc Cancelled.
-// Bác sĩ chỉ nhận được người đã CheckedIn; đi xét nghiệm vẫn là Examining (labOut = true);
-// Prescribed = đã chốt đơn hoặc hoàn tất khám; Finished = đã thu tiền và cấp phát xong.
+// Waiting → CheckedIn → Examining → Prescribed → Finished | Cancelled; đi xét nghiệm vẫn là Examining (labOut).
 export const ST = { WAITING: 'Waiting', CHECKED_IN: 'CheckedIn', EXAMINING: 'Examining', PRESCRIBED: 'Prescribed', FINISHED: 'Finished', CANCELLED: 'Cancelled' }
 export const STATUSES = [
   { key: ST.WAITING, label: 'Waiting' },
@@ -19,12 +31,12 @@ export const STATUSES = [
   { key: ST.CANCELLED, label: 'Cancelled / left' }
 ]
 export const statusLabel = (k) => STATUSES.find((s) => s.key === normStatus(k))?.label ?? k
-// Trạng thái của bản client cũ → tên trạng thái của backend.
+// Tên trạng thái cũ còn trong bản nháp trên máy → tên backend.
 const LEGACY = { waiting: ST.WAITING, in_exam: ST.EXAMINING, labs: ST.EXAMINING, payment: ST.PRESCRIBED, done: ST.FINISHED, left: ST.CANCELLED }
 const normStatus = (k) => LEGACY[k] ?? k
 export const inRoom = (v) => v.status === ST.EXAMINING && !v.labOut
 export const atLabs = (v) => v.status === ST.EXAMINING && !!v.labOut
-// Lượt đang tiếp đón (chưa Lưu & cấp số) chưa thuộc hàng chờ: không gọi, không mời, không tính vào số người chờ.
+// Lượt chưa Lưu & cấp số chưa thuộc hàng chờ: không gọi, không mời, không tính vào số người chờ.
 export const isIntakeOpen = (v) => v.status === ST.WAITING && v.intakeSaved === false
 export const isQueued = (v) => (v.status === ST.WAITING && !isIntakeOpen(v)) || v.status === ST.CHECKED_IN
 export const LEFT_REASONS = [
@@ -44,87 +56,88 @@ export const leftReasonLabel = (k) => ALL_LEFT_REASONS.find((r) => r.key === k)?
 const CLOSED = [ST.FINISHED, ST.CANCELLED]
 export const isClosed = (v) => CLOSED.includes(v.status)
 
-// loaded: đã nhận hàng chờ từ server ít nhất một lần (trước đó các ô số liệu hiện khung xương).
-// loadFailed: lần tải đầu lỗi (chưa từng có dữ liệu) → các ô hiện “—” thay vì khung xương nhấp nháy mãi.
-let state = { visits: [], redFlags: [], stale: [], loaded: false, loadFailed: false }
-
+// Dữ liệu server ở cache ['queue'] / ['queue', 'stale']; máy chỉ phủ thêm trường riêng của phiên và dấu "đã xem" ca cờ đỏ.
+const QUEUE_KEY = ['queue']
+const STALE_KEY = ['queue', 'stale']
+keepForSession('queue')
+const watchQueue = watch('queue')
+let overlay = { visits: {}, flags: {} }
 const listeners = new Set()
-function commit(next) {
-  state = next
+const setOverlay = (next) => {
+  overlay = next
   listeners.forEach((fn) => fn())
 }
 const subscribe = (fn) => {
   listeners.add(fn)
-  return () => listeners.delete(fn)
+  const off = watchQueue(fn)
+  return () => (listeners.delete(fn), off())
 }
-export const getQueue = () => state
+let snap = { key: [], value: null }
+export function getQueue() {
+  const q = queryClient.getQueryState(QUEUE_KEY)
+  const list = q?.data
+  const stale = queryClient.getQueryData(STALE_KEY)
+  const key = [list, stale, overlay, q?.status]
+  if (snap.value && key.every((k, i) => k === snap.key[i])) return snap.value
+  const visits = (list ?? []).map((v) => ({ ...overlay.visits[v.id], ...v }))
+  const value = { visits, redFlags: liveRedFlags(visits, overlay.flags), stale: stale ?? [], loaded: list !== undefined, loadFailed: list === undefined && q?.status === 'error' }
+  snap = { key, value }
+  return value
+}
 export function useQueue() {
   return useSyncExternalStore(subscribe, getQueue)
 }
-const patch = (id, fields) => commit({ ...state, visits: state.visits.map((v) => (v.id === id ? { ...v, ...fields } : v)) })
+const patch = (id, fields) => setOverlay({ ...overlay, visits: { ...overlay.visits, [id]: { ...overlay.visits[id], ...fields } } })
+const setFlag = (id, fields) => setOverlay({ ...overlay, flags: { ...overlay.flags, [id]: { ...overlay.flags[id], ...fields } } })
 
-// Đồng bộ với server. Chỉ Lễ tân / Bác sĩ gọi được GET /queue (Admin không có quyền).
-let syncing = null
-// Mặc định kết quả phải mới hơn lúc gọi (thường gọi ngay sau một thao tác): lượt tải đang chạy dở bắt đầu trước thao
-// tác nên chờ nó xong rồi tải lại. poll = vòng tải định kỳ, dùng chung lượt đang chạy.
-export function syncQueue({ poll = false } = {}) {
-  if (syncing && !poll) return syncing.then(() => syncQueue({ poll: true }))
-  // Server ghi đè mọi trường nó có (phòng, đi xét nghiệm, lời mời); chỉ giữ trường chỉ có ở máy này.
-  syncing ??= fetchQueue()
-    .then((list) => {
-      const prev = new Map(state.visits.map((v) => [v.id, v]))
-      const visits = list.map((v) => ({ ...prev.get(v.id), ...v }))
-      commit({ ...state, visits, redFlags: liveRedFlags(visits, state.redFlags), loaded: true, loadFailed: false })
-      return true
-    })
-    .catch(() => {
-      if (!state.loaded && !state.loadFailed) commit({ ...state, loadFailed: true })
-      return false
-    })
-    .finally(() => (syncing = null))
-  return syncing
+// Mặc định chờ lượt tải đang dở xong rồi tải lại để kết quả mới hơn thao tác vừa làm; poll dùng chung lượt đang chạy.
+const loadQueue = () => queryClient.fetchQuery({ queryKey: QUEUE_KEY, queryFn: fetchQueue, staleTime: 0 })
+export async function syncQueue({ poll = false } = {}) {
+  try {
+    if (!poll && queryClient.isFetching({ queryKey: QUEUE_KEY, exact: true })) await loadQueue().catch(() => {})
+    await loadQueue()
+    return true
+  } catch {
+    return false
+  }
 }
 // Lượt chờ khám còn mở từ ngày trước (GET /visits/stale, chỉ Lễ tân).
 export function syncStale() {
-  return fetchStale().then(
-    (stale) => (commit({ ...state, stale }), true),
+  return queryClient.fetchQuery({ queryKey: STALE_KEY, queryFn: fetchStale, staleTime: 0 }).then(
+    () => true,
     () => false
   )
 }
-export function useQueueSync(ms = 3000) {
-  useEffect(() => {
-    syncQueue({ poll: true })
-    const t = setInterval(() => syncQueue({ poll: true }), ms)
-    return () => clearInterval(t)
-  }, [ms])
+// Lượt chưa đóng từ ngày trước: nạp khi mở màn Tiếp đón.
+export function useStaleSync() {
+  useQuery({ queryKey: STALE_KEY, queryFn: fetchStale, staleTime: 0 }, queryClient)
 }
-// Ca cờ đỏ trong ngày không lưu ở máy mà lấy từ hàng chờ (kèm lượt đã kết thúc): lượt cờ đỏ, hoặc lễ tân chuyển
-// cấp cứu tại quầy. outcome: referred = đã chuyển tuyến, seen = khám tại phòng khám, queued = còn chờ, left = huỷ / bỏ về.
-// Thông báo chỉ hiện ca còn chờ (isPendingFlag). Máy chỉ giữ dấu “đã xem” của phiên này.
+// Tải lại hàng chờ định kỳ (mặc định 3 giây) khi màn hình đang mở.
+export function useQueueSync(ms = 3000) {
+  useQuery({ queryKey: QUEUE_KEY, queryFn: fetchQueue, refetchInterval: ms, staleTime: 0 }, queryClient)
+}
+// Ca cờ đỏ lấy từ hàng chờ, không lưu ở máy; outcome: referred | seen | queued | left.
 const isRedFlag = (v) => v.redFlag || (v.outcome === 'Referred' && v.referredByRole === 'Nurse')
 const flagOutcome = (v) => (v.outcome === 'Referred' ? 'referred' : isQueued(v) ? 'queued' : v.status === ST.CANCELLED ? 'left' : 'seen')
 export const isPendingFlag = (r) => r.outcome === 'queued'
-function liveRedFlags(visits, prev = []) {
-  const old = new Map(prev.map((r) => [r.id, r]))
-  return visits
-    .filter(isRedFlag)
-    .map((v) => {
-      const id = 'rf-' + v.id
-      return {
-        id,
-        visitId: v.id,
-        patientId: v.patientId,
-        name: v.name,
-        gender: v.gender,
-        age: v.age,
-        signs: v.redFlagReason || v.reason || '',
-        at: v.arrivedAt,
-        by: '',
-        outcome: flagOutcome(v),
-        ack: old.get(id)?.ack ?? false,
-        doctorReview: old.get(id)?.doctorReview ?? null
-      }
-    })
+function liveRedFlags(visits, flags = {}) {
+  return visits.filter(isRedFlag).map((v) => {
+    const id = 'rf-' + v.id
+    return {
+      id,
+      visitId: v.id,
+      patientId: v.patientId,
+      name: v.name,
+      gender: v.gender,
+      age: v.age,
+      signs: v.redFlagReason || v.reason || '',
+      at: v.arrivedAt,
+      by: '',
+      outcome: flagOutcome(v),
+      ack: flags[id]?.ack ?? false,
+      doctorReview: flags[id]?.doctorReview ?? null
+    }
+  })
 }
 
 // Lỗi API → { ok: false, error } (câu tiếng Việt của server).
@@ -147,7 +160,7 @@ export const STALE_REASONS = [
 ]
 // Không xoá, chỉ đóng kèm lý do; lượt đã kê đơn mà không thu được tiền vẫn giữ đơn trong lịch sử.
 export function closeStaleVisit(id, { reason, note = '' }) {
-  const v = (state.stale ?? []).find((x) => x.id === id)
+  const v = getQueue().stale.find((x) => x.id === id)
   if (!v) return { ok: false, error: 'Visit not found.' }
   if (!STALE_REASONS.some((r) => r.key === reason)) return { ok: false, error: 'Choose a reason.' }
   if (reason === 'other' && !note.trim()) return { ok: false, error: 'Describe what happened.' }
@@ -158,25 +171,22 @@ export function closeStaleVisit(id, { reason, note = '' }) {
   )
 }
 
-// Thứ tự gọi khám: cấp cứu → ưu tiên → số thứ tự; người vắng mặt xuống cuối.
-// readyOrder chỉ gồm người đã check-in — bác sĩ chỉ nhận được nhóm này.
+// Thứ tự gọi: cấp cứu → ưu tiên → số thứ tự, người vắng xuống cuối; readyOrder chỉ gồm người đã check-in.
 const rank = (v) => (v.triage === 'emergency' ? 2 : v.priority ? 1 : 0)
 const byQueue = (a, b) => a.absent - b.absent || rank(b) - rank(a) || a.ticket - b.ticket
-export const waitingOrder = (visits = state.visits) => visits.filter(isQueued).sort(byQueue)
-export const readyOrder = (visits = state.visits) => visits.filter((v) => v.status === ST.CHECKED_IN).sort(byQueue)
+export const waitingOrder = (visits = getQueue().visits) => visits.filter(isQueued).sort(byQueue)
+export const readyOrder = (visits = getQueue().visits) => visits.filter((v) => v.status === ST.CHECKED_IN).sort(byQueue)
 
 export function checkInVisit(id) {
   return viaApi(apiCheckIn(id))
 }
 
 // Phòng khám
-export const inRoomOf = (user, visits = state.visits) => visits.filter((v) => inRoom(v) && isMine(v, user))
+export const inRoomOf = (user, visits = getQueue().visits) => visits.filter((v) => inRoom(v) && isMine(v, user))
 
-// Nhận bệnh nhân vào phòng hoặc khám tiếp sau xét nghiệm. Mỗi lúc chỉ khám một người — phải chốt đơn hoặc cho đi
-// xét nghiệm người đang khám trước (tránh bỏ quên); ca ưu tiên được vượt khi bác sĩ xác nhận (force) và có ghi nhật ký.
-// Bị chặn → trả { busy, target } để giao diện hỏi lại. Server kiểm tra lại trong cùng giao dịch (409 VISIT_TAKEN).
+// Mỗi lúc chỉ khám một người để tránh bỏ quên; ca ưu tiên vượt được khi bác sĩ xác nhận (force). Bị chặn → { busy, target }.
 export function takePatient(id, user, { force = false } = {}) {
-  const v = state.visits.find((x) => x.id === id)
+  const v = getQueue().visits.find((x) => x.id === id)
   if (!v || ![ST.CHECKED_IN, ST.EXAMINING, ST.WAITING].includes(v.status)) return { ok: false, error: 'This patient is not waiting for consultation.' }
   // Backend chặn start-exam khi chưa check-in (INVALID_TRANSITION).
   if (v.status === ST.WAITING) return { ok: false, error: 'This patient has not been checked in yet — ask reception to check them in when they are at the desk.' }
@@ -186,18 +196,16 @@ export function takePatient(id, user, { force = false } = {}) {
   const resume = atLabs(v)
   const reopen = inRoom(v)
   const busy = inRoomOf(user).filter((x) => x.id !== id)
-  if (busy.length && !(force && v.priority))
-    return { ok: false, busy: busy[0], target: v, error: 'Finish the patient in your room first — finalize the visit or send them for lab tests.' }
+  if (busy.length && !(force && v.priority)) return { ok: false, busy: busy[0], target: v, error: 'Finish the patient in your room first — finalize the visit or send them for lab tests.' }
   // Server quyết định ai nhận được; phòng lấy từ GET /queue.
   if (reopen) return { ok: true, visit: v }
   if (resume)
-    // Lượt vẫn Examining của bác sĩ này → báo lab-return, không gọi start-exam (409 INVALID_TRANSITION).
-    // Chờ server trả lời rồi mới báo thành công; bị từ chối thì bệnh nhân vẫn ở nhóm đi xét nghiệm.
+    // Lượt còn Examining của bác sĩ này → gọi lab-return, không gọi start-exam (409 INVALID_TRANSITION).
     return apiLabReturn(id).then(
       async () => {
         await syncQueue()
         patch(id, { resumedFromLabs: true, entered: true })
-        return { ok: true, visit: state.visits.find((x) => x.id === id) }
+        return { ok: true, visit: getQueue().visits.find((x) => x.id === id) }
       },
       (e) => (syncQueue(), failure(e))
     )
@@ -205,14 +213,13 @@ export function takePatient(id, user, { force = false } = {}) {
     async () => {
       await syncQueue()
       patch(id, { calledAt: new Date().toISOString() })
-      return { ok: true, visit: state.visits.find((x) => x.id === id) ?? v }
+      return { ok: true, visit: getQueue().visits.find((x) => x.id === id) ?? v }
     },
     (e) => (syncQueue(), failure(e))
   )
 }
 
-// Mời vào phòng qua server (ERD v2.0): POST /queue/call-next chọn người kế và đóng dấu called_at; máy quầy thấy lời mời
-// qua GET /queue. Bệnh nhân vào phòng thì bác sĩ bấm Bắt đầu khám. Mỗi bác sĩ chỉ mời một người một lúc (409 ACTIVE_CALL).
+// Mời qua server để máy quầy thấy lời mời; mỗi bác sĩ chỉ mời một người một lúc (409 ACTIVE_CALL).
 const CALL_ERRORS = {
   ACTIVE_CALL: 'You are already calling a patient who has not come in yet — start the exam or mark them not here first.',
   QUEUE_EMPTY: 'No one is waiting.',
@@ -222,13 +229,13 @@ const CALL_ERRORS = {
 const callError = (e) => CALL_ERRORS[e?.code] ?? errorMessage(e, 'Could not call the patient.')
 // Đang được mời: còn trong hàng chờ, chưa bác sĩ nào nhận, có called_at.
 export const isInvited = (v) => isQueued(v) && !!v.calledAt && !v.doctorId
-export const myInvite = (user, visits = state.visits) => visits.find((v) => isInvited(v) && v.calledById === user.id) ?? null
-export const invitesOf = (visits = state.visits) => visits.filter(isInvited).sort((a, b) => new Date(a.calledAt) - new Date(b.calledAt))
+export const myInvite = (user, visits = getQueue().visits) => visits.find((v) => isInvited(v) && v.calledById === user.id) ?? null
+export const invitesOf = (visits = getQueue().visits) => visits.filter(isInvited).sort((a, b) => new Date(a.calledAt) - new Date(b.calledAt))
 const viaCall = (call) =>
   call.then(
     async (r) => {
       await syncQueue()
-      return { ok: true, invited: state.visits.find((x) => x.id === r?.visit_id) ?? null }
+      return { ok: true, invited: getQueue().visits.find((x) => x.id === r?.visit_id) ?? null }
     },
     (e) => (syncQueue(), { ok: false, code: e?.code, error: callError(e) })
   )
@@ -247,9 +254,7 @@ export function takeNext(user) {
   if (busy.length) return { ok: false, busy: busy[0], target: { ...busy[0], priority: false }, error: 'Finish the patient in your room first — finalize the visit or send them for lab tests.' }
   return inviteNext()
 }
-// Thu hồi đơn vừa chốt để sửa. rx là một dòng của GET /prescriptions (fromServerRx) nên kiểm theo dòng đơn.
-// Server kiểm lại, hoàn kho, huỷ đơn và hoá đơn chờ thu, đưa lượt về Examining.
-// Đơn đã thu tiền / đã cấp thuốc là chứng từ: không sửa, kê đơn mới ở lần khám sau.
+// Thu hồi đơn vừa chốt để sửa; đơn đã thu tiền hoặc đã cấp thuốc là chứng từ, không sửa được.
 export const canRecall = (rx, user) => rx.doctorId === user.id && rx.status === 'Confirmed' && rx.pay !== 'paid' && rx.rx.every((x) => x.dispense === 'Pending')
 export function recallVisit(rx, user) {
   if (rx.doctorId !== user.id) return { ok: false, error: 'Only the prescribing doctor can recall this prescription.' }
@@ -268,10 +273,9 @@ export const labRows = (o) => [
   ...(o.other ? [{ key: o.id + ':other', name: o.other, result: o.otherResult ?? '' }] : [])
 ]
 
-// Bệnh nhân bỏ về / không quay lại / từ chối khám: bác sĩ đóng lượt, không lập hoá đơn, bắt buộc lý do; ghi chép đã viết
-// được lưu kèm. Muốn thu phí khám thì hoàn tất khám không kê thuốc.
+// Bệnh nhân bỏ về: đóng lượt, không lập hoá đơn, bắt buộc lý do; muốn thu phí khám thì hoàn tất khám không kê thuốc.
 export function leaveVisit(id, { reason, note = '' }, user) {
-  const v = state.visits.find((x) => x.id === id)
+  const v = getQueue().visits.find((x) => x.id === id)
   if (!v || v.status !== ST.EXAMINING || !isMine(v, user)) return { ok: false, error: 'Only your own patients in consultation or out for lab tests can be closed.' }
   if (!LEFT_REASONS.some((r) => r.key === reason)) return { ok: false, error: 'Choose a reason.' }
   if (reason === 'other' && !note.trim()) return { ok: false, error: 'Describe what happened.' }
@@ -279,7 +283,7 @@ export function leaveVisit(id, { reason, note = '' }, user) {
   return viaApi(apiCancelVisit(id, [VI[label] ?? label, note.trim()].filter(Boolean).join(' — ')))
 }
 
-// Quầy huỷ lượt còn chờ khám (về trước khi được gọi, tiếp đón nhầm / trùng). Không xoá — lượt sang Cancelled kèm lý do.
+// Quầy huỷ lượt còn chờ; không xoá, lượt sang Cancelled kèm lý do.
 export function cancelVisit(id, { reason, note = '' }) {
   if (!CANCEL_REASONS.some((r) => r.key === reason)) return Promise.resolve({ ok: false, error: 'Choose a reason.' })
   if (reason === 'other' && !note.trim()) return Promise.resolve({ ok: false, error: 'Describe what happened.' })
@@ -288,22 +292,21 @@ export function cancelVisit(id, { reason, note = '' }) {
   return viaApi(apiCancelVisit(id, [VI[label] ?? label, note.trim()].filter(Boolean).join(' — ')))
 }
 
-// Trả về hàng chờ (VD bác sĩ phải rời phòng): bác sĩ nào cũng nhận lại được; phiếu dở đi kèm để người sau đọc tiếp.
+// Trả về hàng chờ: bác sĩ nào cũng nhận lại được, phiếu dở đi kèm.
 export function releaseVisit(id, user) {
-  const v = state.visits.find((x) => x.id === id)
+  const v = getQueue().visits.find((x) => x.id === id)
   if (!v || v.status !== ST.EXAMINING || !isMine(v, user)) return { ok: false, error: 'Only your own patients in consultation can be returned to the queue.' }
   return viaApi(apiRelease(id))
 }
 
 // Chỉ ghi “đã xem” ở máy này; chuyển tuyến đi qua giấy chuyển tuyến gửi server.
 export function reviewRedFlag(id, decision, user) {
-  const rf = state.redFlags.find((r) => r.id === id)
+  const rf = getQueue().redFlags.find((r) => r.id === id)
   if (!rf) return { ok: false, error: 'Case not found.' }
-  const doctorReview = { by: user.name, byId: user.id, at: new Date().toISOString(), decision }
-  commit({ ...state, redFlags: state.redFlags.map((r) => (r.id === id ? { ...r, doctorReview } : r)) })
+  setFlag(id, { doctorReview: { by: user.name, byId: user.id, at: new Date().toISOString(), decision } })
   return { ok: true }
 }
 
 export function acknowledgeRedFlag(id) {
-  commit({ ...state, redFlags: state.redFlags.map((r) => (r.id === id ? { ...r, ack: true } : r)) })
+  setFlag(id, { ack: true })
 }

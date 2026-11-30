@@ -328,3 +328,39 @@ def test_applicable_sex_imported_and_versioned(db, vault_copy):
     _check_integrity(db)
     row = db.scalar(select(Condition).where(Condition.condition_code == "benh_lau", Condition.status == "Active"))
     assert row.applicable_sex == "Male"
+
+
+def test_applicable_age_imported_and_versioned(db, vault_copy):
+    first = okf.load_vault(vault_copy)
+    okf.apply_plan(db, first, okf.make_plan(db, first), drafter=_u(db, "admin"), approver=_u(db, "bs"))
+    _edit(vault_copy / "_release.md", f"label: {first.release.label}", "label: KB-TEST-AGE")
+    _edit(
+        vault_copy / "conditions/dermatology/benh_lau.md",
+        "disease_group: dermatology\n",
+        "disease_group: dermatology\napplicable_age_min: 12\napplicable_age_max: 80\n",
+    )
+
+    second = okf.load_vault(vault_copy)
+    plan = okf.make_plan(db, second)
+    assert [(c.kind, c.key, c.action) for c in plan.changes] == [("condition", "benh_lau", "changed")]
+    okf.apply_plan(db, second, plan, drafter=_u(db, "admin"), approver=_u(db, "bs"))
+    _check_integrity(db)
+    row = db.scalar(select(Condition).where(Condition.condition_code == "benh_lau", Condition.status == "Active"))
+    assert (row.applicable_age_min, row.applicable_age_max) == (12, 80)
+
+
+@pytest.mark.parametrize(
+    "lines",
+    [
+        "applicable_age_min: 16\napplicable_age_max: 16\n",
+        "applicable_age_max: 0\n",
+        "applicable_age_min: -1\n",
+        "applicable_age_max: '16'\n",
+        "applicable_age_min: 1.5\n",
+    ],
+)
+def test_invalid_applicable_age_is_rejected(vault_copy, lines):
+    path = vault_copy / "conditions/dermatology/benh_lau.md"
+    _edit(path, "disease_group: dermatology\n", "disease_group: dermatology\n" + lines)
+    errors = "\n".join(okf.load_vault(vault_copy).errors)
+    assert "benh_lau" in errors and "applicable_age" in errors

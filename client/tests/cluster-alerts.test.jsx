@@ -1,15 +1,20 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { render, screen, cleanup } from '@testing-library/react'
 import { setLang } from '../src/renderer/src/i18n/index.js'
-import ClusterAlerts from '../src/renderer/src/components/ClusterAlerts.jsx'
-import { validate } from '../src/renderer/src/pages/admin/settings/settingsForm.js'
+import ClusterAlerts from '../src/renderer/src/features/clinical/ClusterAlerts.jsx'
+import { validate } from '../src/renderer/src/features/admin/settings/settingsForm.js'
 
 // GET /reports/clusters khi mở Dashboard (Admin, bác sĩ); PUT /admin/settings/alerts.cluster ở tab Vận hành.
 let handle
 let calls
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
 const REPORT = {
-  window_days: 7, min_cases: 5, ratio: 2.0, period_from: '2026-11-04', period_to: '2026-11-10', baseline_from: '2026-10-07',
+  window_days: 7,
+  min_cases: 5,
+  ratio: 2.0,
+  period_from: '2026-11-04',
+  period_to: '2026-11-10',
+  baseline_from: '2026-10-07',
   alerts: [
     { kind: 'diagnosis', code: 'J11', name: 'Cúm mùa', cases: 6, baseline_avg: 1.25 },
     { kind: 'symptom', code: 'fever_high', name: 'Sốt cao', cases: 9, baseline_avg: 3 }

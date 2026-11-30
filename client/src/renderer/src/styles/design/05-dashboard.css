@@ -1,0 +1,181 @@
+/* ======== 22-home ======== */
+/* Trang chủ ba vai trò: lời chào, ô số liệu, bảng điều khiển, popup ở chuông */
+
+/* ---- Lời chào ---- */
+
+/* ---- Ô số liệu ---- */
+
+/* ---- Bảng điều khiển (thao tác nhanh) ---- */
+
+/* ---- Hàng dưới ---- */
+
+/* ---- Cảnh báo ca cấp cứu: nền trắng, viền đỏ mảnh ---- */
+
+/* ---- Popup đỏ cạnh chuông thông báo (lượt tồn từ ngày trước) ---- */
+
+/* Màn vừa (cửa sổ 1360): 2 cột */
+
+/* Trang chủ bác sĩ: 6 ô xếp 3 cột, bảng điều khiển dạng hàng ngang */
+
+/* ---- Màn khám: cột hàng chờ (nhóm xổ xuống, mũi tên ›) ---- */
+
+/* ---- Trang chủ quản trị: 5 ô, biểu đồ doanh thu dạng đường ---- */
+.lc-d .icn{width:16px;height:16px;}
+.lc{height:190px;}
+.lc-p:hover,.lc-p.on{transform:scale(1.25);}
+.lc-p em{border-radius:6px;background:var(--surface);box-shadow:var(--shadow);}
+.lc-x{margin-top:10px;}
+
+/* ---- Trang chủ lấp đầy màn hình: hai thẻ dưới kéo dài tới đáy, ô và chữ to hơn ---- */
+
+/* ======== 24-modals ======== */
+/* Hộp thoại: form tiếp đón 2 cột, trợ giúp có bảng phím tắt, popup cạnh chuông */
+
+/* ---- Khung hộp thoại chung ---- */
+
+/* ---- Trợ giúp ---- */
+.help-sec{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);}
+.help-sec:last-of-type{border-bottom:0;}
+.help-sec .ico{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;flex:none;background:var(--primary-soft);color:var(--primary);}
+.help-sec b{display:block;font-size:15.5px;color:var(--ink);}
+.help-sec span{font-size:14px;color:var(--ink-soft);}
+.keys{margin-top:6px;}
+.keys kbd{justify-self:start;font-family:inherit;font-size:13px;font-weight:600;border:1px solid var(--border-strong);border-bottom-width:2px;background:var(--surface);color:var(--ink-2);border-radius:6px;padding:2px 8px;white-space:nowrap;}
+.keys span{font-size:14.5px;color:var(--ink-2);}
+
+/* ---- Popup cạnh chuông: xếp chồng nhiều thông báo ---- */
+
+/* ---- Lưới chấm góc trên phải vùng nội dung ---- */
+/* Tiếp đón: tiêu đề phần có icon, nút chọn liền, thẻ số thứ tự, dòng nhắc ở chân */
+/* Cài đặt: tiêu đề phần chữ hoa đậm, các dòng thông tin tài khoản gọn */
+/* Chuông: nội dung mỗi thông báo tối đa 2 dòng */
+
+.cluster-pop .cluster-alerts{display:flex;flex-direction:column;gap:4px;margin:6px 0 10px;font-size:13.5px;color:var(--ink-2);}
+.cluster-pop .cluster-alerts span{margin:0;}
+.cluster-pop .cl-more{border:0;background:none;padding:0;color:var(--primary-ink);font:inherit;font-size:13px;cursor:pointer;text-align:left;}
+
+/* ======== 25-pages ======== */
+/* Trang danh sách: bảng, ô tóm tắt, tab dạng nút liền, Hàng chờ lễ tân */
+
+/* ---- Tiêu đề trang ---- */
+
+/* ---- Tab dạng nút liền (Hôm nay / Tuần này…) ---- */
+
+/* ---- Ô tóm tắt có icon (Hoá đơn, Đơn thuốc) ---- */
+
+/* ---- Hàng chờ (lễ tân) ---- */
+
+/* Danh sách thông báo ở chuông: icon tròn bên trái */
+
+/* ---- Bệnh nhân (lễ tân) ---- */
+
+/* ======== 26-reports-charts ======== */
+/* Báo cáo: thanh ngang mảnh, biểu đồ doanh thu, lưới hai cột */
+.grid-2e{margin-bottom:20px;align-items:stretch;}
+.grid-2e>.card{display:flex;flex-direction:column;margin:0;}
+.lc-h b{font-variant-numeric:tabular-nums;}
+.lc-empty{display:grid;place-items:center;min-height:180px;color:var(--ink-soft);font-size:14px;}
+.lc-d.down .icn{transform:scaleY(-1);}
+
+/* ======== 28-doctor-pages ======== */
+/* Tủ thuốc, Hồ sơ bệnh nhân, Duyệt tri thức */
+.tag{border:1px solid var(--border);}
+.tag.w{border-color:transparent;}
+.tag.p{border-color:transparent;}
+.tag.d{border-color:transparent;}
+/* Hồ sơ bệnh nhân */
+.lookup2{display:flex;flex-direction:column;gap:16px;}
+.lookup2>.card{margin:0;}
+.avatar.sm{width:32px;height:32px;font-size:12.5px;}
+.avatar.lg{width:56px;height:56px;font-size:18px;font-weight:700;}
+.lookup-grid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;align-items:start;}
+.lookup-grid>.card{margin:0;}
+.pt-card{display:flex;flex-direction:column;gap:12px;position:sticky;top:12px;}
+.pt-id{display:flex;align-items:center;gap:12px;}
+.pt-id b{display:block;font-size:19px;font-weight:600;}
+.pt-rows{display:flex;flex-direction:column;gap:10px;}
+.pt-row{display:flex;align-items:center;gap:10px;}
+.pt-row small{display:block;font-size:12.5px;color:var(--ink-soft);}
+.pt-row b{font-weight:500;}
+.pt-card .btn{justify-content:center;}
+@media (max-width:1100px){.lookup-grid{grid-template-columns:1fr;}.pt-card{position:static;}}
+/* Cấu hình AI: thẻ luật */
+
+.kb-table{width:100%;}
+.kb-table td:first-child{max-width:190px;word-break:break-all;}
+/* Cài đặt: menu dọc bên trái */
+.set-main{min-width:0;display:flex;flex-direction:column;gap:16px;}
+.set-main>.card{margin:0;}
+/* Tài khoản */
+.st-who{display:inline-flex;align-items:center;gap:10px;}
+.st-who b{font-weight:600;}
+.st-code{display:block;}
+.staff-table td{vertical-align:middle;}
+.staff-actions{display:flex;gap:4px;justify-content:flex-end;align-items:center;flex-wrap:nowrap;}
+.staff-actions .icon-btn{width:34px;height:34px;display:grid;place-items:center;padding:0;color:var(--ink-2);}
+.staff-actions .icon-btn .icn{width:17px;height:17px;}
+.staff-actions .icon-btn.danger:hover{color:var(--warn);}
+.staff-table .st-who{min-width:200px;}
+
+/* ---------- Bảng điều khiển ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kpi{padding:16px 18px;transition:box-shadow .2s,border-color .2s;cursor:pointer;text-align:left;border:1px solid var(--border);background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow)}
+.kpi:hover{box-shadow:var(--shadow-lg);border-color:var(--border-strong)}
+.kpi.alert{border-color:color-mix(in srgb,var(--danger) 35%,transparent)}
+.kpi-h{display:flex;align-items:center;gap:10px;color:var(--ink-2);font-weight:500}
+.kpi .val{font-size:28px;font-weight:700;margin:10px 0 0;letter-spacing:-.01em;line-height:1.2}
+.kpi .go{font-size:13px;color:var(--ink-3);margin-top:4px;display:block}
+.kpi:hover .go{color:var(--primary)}
+/* Trang chủ lễ tân: lời chào + 6 ô số liệu + cột phải */
+.greet h2{font-size:var(--fs-xl);font-weight:400;color:var(--ink-2)}.greet h2 b{font-weight:700;color:var(--ink)}
+.dash{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(330px,1fr);gap:20px;align-items:stretch}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tile{display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:112px;padding:16px 18px;text-align:left;cursor:pointer;border:1px solid var(--border);background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow);transition:box-shadow .2s,border-color .2s,transform .2s}
+.tile:hover{box-shadow:var(--shadow-lg);border-color:var(--primary);transform:translateY(-2px)}
+.tile .tl{color:var(--ink-2);font-weight:500}
+.rk .tile .tl,.dk .tile .tl{font-size:20px}
+.dk .tile .tl{color:var(--ink)}.dk .tile:nth-child(1) .tl,.dk .tile:nth-child(1) .ti svg{color:var(--success)}
+.rk .tile:nth-child(1) .tl,.rk .tile:nth-child(1) .ti svg{color:var(--success)}
+.rk .tile:nth-child(2) .tl,.rk .tile:nth-child(2) .ti svg{color:var(--danger)}
+.rk .tile:nth-child(3) .tl,.rk .tile:nth-child(4) .tl{color:var(--ink)}
+.tile .tb{display:flex;align-items:flex-end;justify-content:space-between}
+.tile .tb b{font-size:28px;font-weight:700;line-height:1;letter-spacing:-.01em}
+.tile .ti svg{width:28px;height:28px;stroke-width:1.25;color:var(--primary);fill:none;display:block}
+.tile.alert{border-color:color-mix(in srgb,var(--danger) 35%,transparent)}
+.tile.alert .tb b{color:var(--danger)}.tile.alert .ti svg{color:var(--danger)}
+.dash .rows .r{gap:10px}.dash .rows .stt{width:34px;flex:none}.dash .rows .t span{display:block}.dash .rows .r>b{flex:none}
+.dash .card-h{flex-wrap:nowrap}.dash .card-h h3{min-width:0}.dash .card-h .btn{flex:none;padding:0 8px}
+.dash .quick{grid-template-columns:repeat(2,1fr)}
+@media (prefers-reduced-motion:reduce){.tile:hover{transform:none}}
+.grid-2{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+.grid-2e{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.qa{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);cursor:pointer;transition:border-color .15s,box-shadow .2s;text-align:left}
+.qa:hover{border-color:var(--primary);box-shadow:var(--shadow-lg)}
+.qa b{display:block}.qa span{font-size:var(--fs-sm);color:var(--ink-3)}
+.qa kbd{margin-left:auto}
+.rows{display:flex;flex-direction:column}
+.rows .r{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border)}
+.rows .r:last-child{border-bottom:0}
+.rows .r .t{flex:1;min-width:0}.rows .r .t b{display:block;font-weight:500}.rows .r .t span{font-size:var(--fs-sm);color:var(--ink-3)}
+.bars{display:flex;flex-direction:column;gap:12px}
+.bars .l{display:flex;justify-content:space-between;font-size:var(--fs-sm);margin-bottom:5px}
+.bars .l span{color:var(--ink-2)}
+.lc-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}.lc-h b{font-size:26px;font-weight:700}
+.lc-d{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:var(--fs-sm)}.lc-d svg{width:16px;height:16px}.lc-d.up{color:var(--success)}.lc-d.down{color:var(--danger)}
+.lc{position:relative;margin:22px 8px 0}
+.lc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lc-l{fill:none;stroke:var(--primary);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.lc svg{clip-path:inset(0 100% 0 0);animation:lcdraw 1s var(--ease) forwards}
+.lc-grid{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between}.lc-grid i{border-top:1px dashed var(--border)}
+.lc-p{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--surface);border:2px solid var(--primary);cursor:default;transition:transform .15s}
+.lc-p.last{background:var(--primary);box-shadow:0 0 0 4px var(--primary-soft)}
+.lc-p em{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-style:normal;font-size:13px;color:var(--ink-2);white-space:nowrap;padding:0 3px;font-variant-numeric:tabular-nums}
+.lc-p:hover{transform:scale(1.3)}
+.lc-x{display:flex;justify-content:space-between;margin:10px 0 0;font-size:13px;color:var(--ink-3)}.lc-x span{flex:1;text-align:center}.lc-x span:first-child{text-align:left}.lc-x span:last-child{text-align:right}
+@keyframes lcdraw{to{clip-path:inset(0 -2% 0 0)}}@keyframes lcfade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.lc svg{animation:none;clip-path:none}}
+.next-card{display:flex;align-items:center;gap:16px;padding:18px 20px}
+.next-card .no{font-size:34px;font-weight:700;color:var(--primary-ink);line-height:1}
+

@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 
-// Phiếu server → phiếu client, và màn danh mục Quản trị gửi đúng body cho API (ERD v2.1).
 const ORDER = {
   order_id: 'o1',
   visit_id: 'v1',
@@ -14,7 +13,21 @@ const ORDER = {
   note: 'Nhịn ăn',
   conclusion: 'Bạch cầu tăng',
   items: [
-    { item_id: 'i1', service_id: 's1', item_name: 'Công thức máu', quantity: 1, unit_price: 90000, in_package: true, status: 'Ordered', result: '12 G/L', unit: 'G/L', ref_low: 4, ref_high: 10, ref_text: null, sample: 'blood' },
+    {
+      item_id: 'i1',
+      service_id: 's1',
+      item_name: 'Công thức máu',
+      quantity: 1,
+      unit_price: 90000,
+      in_package: true,
+      status: 'Ordered',
+      result: '12 G/L',
+      unit: 'G/L',
+      ref_low: 4,
+      ref_high: 10,
+      ref_text: null,
+      sample: 'blood'
+    },
     { item_id: 'i2', service_id: 's2', item_name: 'Siêu âm ổ bụng', quantity: 1, unit_price: 150000, in_package: false, status: 'Cancelled', result: null, cancel_reason: 'Không làm' },
     { item_id: 'i3', service_id: null, item_name: 'Nội soi tai mũi họng', quantity: 1, unit_price: null, in_package: false, status: 'Ordered', result: null }
   ]
@@ -68,7 +81,9 @@ describe('Danh mục Dịch vụ / Xét nghiệm / Gói khám trên server', () 
         { service_id: 's1', code: 'DV01', name: 'Khám bệnh', kind: 'Service', group_key: 'consult', unit: 'lần', price: 80000, is_active: true },
         { service_id: 's2', code: 'XN01', name: 'Công thức máu', kind: 'Lab', group_key: 'hematology', unit: 'G/L', price: 90000, ref_low: 4, ref_high: 10, sample: 'blood', is_active: true }
       ]),
-      fetchPackages: vi.fn(async () => [{ package_id: 'p1', code: 'GK01', name: 'Gói 1', price: 150000, is_active: true, items: [{ service_id: 's2', code: 'XN01', name: 'Công thức máu', kind: 'Lab', quantity: 1 }] }]),
+      fetchPackages: vi.fn(async () => [
+        { package_id: 'p1', code: 'GK01', name: 'Gói 1', price: 150000, is_active: true, items: [{ service_id: 's2', code: 'XN01', name: 'Công thức máu', kind: 'Lab', quantity: 1 }] }
+      ]),
       createService: vi.fn(async () => ({})),
       updateService: vi.fn(async () => ({})),
       createPackage: vi.fn(async () => ({})),
@@ -99,8 +114,24 @@ describe('Danh mục Dịch vụ / Xét nghiệm / Gói khám trên server', () 
   })
 
   it('gói khám: dịch vụ trong gói gửi bằng service_id lấy theo mã', async () => {
-    await live.saveLiveRow('packages', { code: 'GK02', name: 'Gói 2', price: 200000, items: [{ ref: 'service:DV01', qty: 1 }, { ref: 'lab:XN01', qty: 2 }] })
-    expect(api.createPackage).toHaveBeenCalledWith({ code: 'GK02', name: 'Gói 2', price: 200000, items: [{ service_id: 's1', quantity: 1 }, { service_id: 's2', quantity: 2 }] })
+    await live.saveLiveRow('packages', {
+      code: 'GK02',
+      name: 'Gói 2',
+      price: 200000,
+      items: [
+        { ref: 'service:DV01', qty: 1 },
+        { ref: 'lab:XN01', qty: 2 }
+      ]
+    })
+    expect(api.createPackage).toHaveBeenCalledWith({
+      code: 'GK02',
+      name: 'Gói 2',
+      price: 200000,
+      items: [
+        { service_id: 's1', quantity: 1 },
+        { service_id: 's2', quantity: 2 }
+      ]
+    })
   })
 
   it('lỗi server (trùng mã…) trả về câu báo lỗi, không ném lỗi ra màn hình', async () => {

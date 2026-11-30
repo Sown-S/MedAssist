@@ -2,8 +2,7 @@ import { createContext, useContext, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import Modal, { ModalHeader } from '../components/Modal'
 
-// Trang đang mở trong khu Quản trị. Đặt ở trên Shell để thanh menu bên trái (dùng chung mọi vai trò) điều hướng được,
-// vẫn giữ cơ chế hỏi trước khi rời trang có thay đổi chưa lưu như trước.
+// Đặt trên Shell để thanh menu dùng chung điều hướng được mà vẫn hỏi trước khi rời trang chưa lưu.
 const AdminNavContext = createContext(null)
 
 export function AdminNavProvider({ children }) {

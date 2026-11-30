@@ -1,9 +1,9 @@
 import { describe, it, expect, afterEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
-import { splitNumber, joinNumber, motionOff } from '../src/renderer/src/api/motion'
+import { splitNumber, joinNumber, motionOff } from '../src/renderer/src/theme/motion'
 import CountUp from '../src/renderer/src/components/CountUp'
 
-describe('api/motion', () => {
+describe('theme/motion', () => {
   afterEach(() => {
     localStorage.clear()
   })
@@ -58,7 +58,7 @@ describe('Ô số liệu trang chủ', () => {
 
 describe('Logo nhịp tim — trạng thái', () => {
   it('mất máy chủ → đỏ; chậm hoặc AI hỏng → cam; AI tắt theo cấu hình không báo; đang tải → đập nhanh', async () => {
-    const { pulseState } = await import('../src/renderer/src/components/BrandPulse')
+    const { pulseState } = await import('../src/renderer/src/layout/BrandPulse')
     const ok = { ok: true }
     expect(pulseState({ online: false, slow: false, ai: ok, busy: false })).toBe('down')
     expect(pulseState({ online: true, slow: true, ai: ok, busy: false })).toBe('warn')

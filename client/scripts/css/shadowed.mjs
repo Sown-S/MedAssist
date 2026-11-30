@@ -1,6 +1,4 @@
-// Tìm khai báo CSS bị ghi đè hoàn toàn: cùng selector (y nguyên), cùng ngữ cảnh @media, cùng thuộc tính và cùng
-// !important, và một luật SAU (theo thứ tự import trong global.css) khai báo lại → khai báo trước không bao giờ có tác dụng.
-// Chạy: node scripts/css/shadowed.mjs [--remove]
+// Tìm khai báo bị một luật sau ghi đè hoàn toàn. Chạy: node scripts/css/shadowed.mjs [--remove]
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -15,7 +13,11 @@ const ctx = (node) => {
   for (let p = node.parent; p && p.type !== 'root'; p = p.parent) if (p.type === 'atrule') out.unshift(`@${p.name} ${p.params}`)
   return out.join(' ')
 }
-const norm = (sel) => sel.replace(/\s+/g, ' ').replace(/\s*([>+~,])\s*/g, '$1').trim()
+const norm = (sel) =>
+  sel
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([>+~,])\s*/g, '$1')
+    .trim()
 
 export function scan({ remove = false } = {}) {
   const roots = order.map((f) => ({ f, root: postcss.parse(readFileSync(f, 'utf8'), { from: f }) }))
@@ -25,7 +27,7 @@ export function scan({ remove = false } = {}) {
     root.walkDecls((d) => {
       const r = d.parent
       if (r.type !== 'rule' || /keyframes/i.test(r.parent?.name ?? '')) return
-      // Mỗi selector trong danh sách là một khoá riêng; chỉ coi là bị ghi đè khi MỌI selector của luật đều bị ghi đè.
+      // Chỉ coi là bị ghi đè khi mọi selector của luật đều bị ghi đè.
       const keys = r.selectors.map((s) => `${ctx(r)}|${norm(s)}|${d.prop}|${d.important}`)
       all.push({ d, keys })
       for (const k of keys) last.set(k, d)

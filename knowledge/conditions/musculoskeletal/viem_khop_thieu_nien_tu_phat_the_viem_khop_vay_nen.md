@@ -5,6 +5,7 @@ name_vi: Viêm khớp thiếu niên tự phát thể viêm khớp vẩy nến
 name_en: Juvenile psoriatic arthritis
 icd10_code: M09.0
 disease_group: musculoskeletal
+applicable_age_max: 16
 description: Viêm khớp vẩy nến là một bệnh được xếp vào nhóm bệnh lý cột sống huyết thanh âm tính. Đó
   là bệnh lý kết hợp thương tổn vẩy nến ở da và/ hoặc móng và tình trạng viêm khớp ngoại biên, có kèm
   theo tổn thương tại cột sống. Ở người lớn, có từ 5 đến 42% bệnh nhân vẩy nến có biểu hiện tổn thương

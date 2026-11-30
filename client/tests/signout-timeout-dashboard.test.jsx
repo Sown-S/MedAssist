@@ -2,23 +2,23 @@ import { describe, it, expect, afterAll, afterEach, beforeAll, beforeEach, vi } 
 import { screen, cleanup, waitFor, fireEvent } from '@testing-library/react'
 import { renderPage } from './render.jsx'
 import { Shell } from '../src/renderer/src/App.jsx'
-import Admin from '../src/renderer/src/pages/Admin.jsx'
-import { countOf } from '../src/renderer/src/pages/admin/DashboardPage.jsx'
+import Admin from '../src/renderer/src/features/admin/Admin.jsx'
+import { countOf } from '../src/renderer/src/features/admin/DashboardPage.jsx'
 import { syncQueue } from '../src/renderer/src/api/queueStore.js'
-import { saveDraft, getDraft } from '../src/renderer/src/api/draftStore.js'
+import { saveDraft, getDraft } from '../src/renderer/src/stores/draftStore.js'
 import { DOC_A, DOC_B, DESK, ADMIN } from './helpers'
 import { installFakeServer, overrideRoute } from './fakeServer'
 
 const KEY = 'medassist_consult_drafts_v1'
 const flush = () => new Promise((ok) => setTimeout(ok, 450)) // draftStore gom lần ghi 400 ms
 
-// ===== Việc 4: bản nháp phiếu khám + chặn đăng xuất khi còn ca =====
+// ===== Bản nháp phiếu khám + chặn đăng xuất khi còn ca =====
 describe('Bản nháp phiếu khám trên máy (draftStore)', () => {
   let store
   beforeEach(async () => {
     localStorage.clear()
     vi.resetModules()
-    store = await import('../src/renderer/src/api/draftStore.js')
+    store = await import('../src/renderer/src/stores/draftStore.js')
   })
   afterEach(() => vi.useRealTimers())
 
@@ -45,7 +45,7 @@ describe('Bản nháp phiếu khám trên máy (draftStore)', () => {
   it('mở app sang ngày mới → bản của hôm trước bị xoá khỏi đĩa ngay', async () => {
     localStorage.setItem(KEY, JSON.stringify({ day: '2000-01-01', owner: 'bs-a', drafts: { v1: { exam: 'cũ' } } }))
     vi.resetModules()
-    store = await import('../src/renderer/src/api/draftStore.js')
+    store = await import('../src/renderer/src/stores/draftStore.js')
     expect(localStorage.getItem(KEY)).toBeNull()
     expect(store.getDraft('v1')).toBeUndefined()
   })
@@ -54,7 +54,7 @@ describe('Bản nháp phiếu khám trên máy (draftStore)', () => {
     vi.useFakeTimers({ toFake: ['Date'] })
     vi.setSystemTime(new Date(2026, 10, 4, 23, 59))
     vi.resetModules()
-    store = await import('../src/renderer/src/api/draftStore.js')
+    store = await import('../src/renderer/src/stores/draftStore.js')
     store.saveDraft('v1', { exam: 'hôm qua' })
     vi.setSystemTime(new Date(2026, 10, 5, 7, 0))
     expect(store.getDraft('v1')).toBeUndefined()
@@ -110,7 +110,7 @@ describe('Đăng xuất của bác sĩ', () => {
   })
 })
 
-// ===== Việc 5: giới hạn chờ 45 giây, báo chậm sau 10 giây =====
+// ===== Giới hạn chờ 45 giây, báo đang chậm =====
 describe('Gọi server có giới hạn thời gian', () => {
   let client
   beforeEach(async () => {
@@ -153,7 +153,7 @@ describe('Gọi server có giới hạn thời gian', () => {
   })
 })
 
-// ===== Việc 6: Dashboard Admin không hiện NaN =====
+// ===== Dashboard Admin không hiện NaN =====
 describe('Dashboard Admin', () => {
   beforeAll(() => installFakeServer())
   afterEach(() => cleanup())

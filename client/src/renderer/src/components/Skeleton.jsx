@@ -1,8 +1,6 @@
 import { translate } from '../i18n'
 
-// Khung chờ tải (skeleton) thay cho chữ “Đang tải…”: vài vạch xám nhấp nháy đúng chỗ nội dung sẽ hiện.
-// rows: số hàng; cols: số cột mỗi hàng (dạng bảng). Có aria-busy + chữ ẩn cho trình đọc màn hình.
-// Ba chấm nhảy lên xuống sau chữ “Đang tải …”.
+// Khung chờ tải đúng chỗ nội dung sẽ hiện; có aria-busy và chữ ẩn cho trình đọc màn hình.
 const LoadingDots = () => (
   <span className="dots" aria-hidden="true">
     <i />
@@ -11,8 +9,7 @@ const LoadingDots = () => (
   </span>
 )
 
-// label (trang tri thức): chỉ hiện dòng “Đang tải …” kèm ba chấm nhảy, không vẽ các vạch mờ; dữ liệu về thì các dòng
-// hiện lần lượt (CSS .kb-live). Không có label: khung vạch mờ như cũ.
+// Có label thì chỉ hiện dòng "Đang tải …", không vẽ vạch.
 export default function Skeleton({ rows = 4, cols = 3, compact, label }) {
   if (label)
     return (

@@ -21,6 +21,7 @@ test('lễ tân: Alt+số mở mục menu, ↑↓ giữa các dòng bảng, F2 t
   // Đang gõ trong ô: Esc lần đầu chỉ rời ô (không mất dữ liệu đang nhập), lần hai mới đóng.
   await page.keyboard.press('Escape')
   await expect(page.locator('.ov.show .modal')).toBeVisible()
+  await expect(page.locator('.ov.show .modal :focus')).toHaveCount(0) // đã rời ô rồi mới bấm Esc lần hai
   await page.keyboard.press('Escape')
   await expect(page.locator('.ov.show .modal')).toHaveCount(0)
 

@@ -1,5 +1,4 @@
-// CSP chặt (không 'unsafe-inline'): không trang nào bị chặn style/script, và phiếu in vẫn có định dạng (CSS nạp bằng
-// CSSStyleSheet dựng sẵn thay cho thẻ <style>).
+// Không 'unsafe-inline': không trang nào bị chặn style / script, phiếu in vẫn có định dạng.
 import { test, expect, login, nav } from './app.mjs'
 
 test('không vi phạm CSP và trang in thử có CSS', async ({ page }) => {
@@ -8,7 +7,7 @@ test('không vi phạm CSP và trang in thử có CSS', async ({ page }) => {
   await login(page, 'admin')
   for (const p of ['Phòng khám', 'Quản lý tài khoản', 'Tồn kho & hạn dùng', 'Lịch sử hoạt động', 'Cài đặt']) await nav(page, p)
   await page.getByRole('button', { name: /In ấn & đánh số/ }).click()
-  // Ghi lại iframe in: thay print() để không mở hộp thoại, đo kiểu chữ tiêu đề sau khi CSS được gắn.
+  // Thay print() để không mở hộp thoại, đo kiểu chữ sau khi CSS được gắn.
   await page.evaluate(() => {
     window.__print = null
     new MutationObserver((ms) => {

@@ -1,7 +1,4 @@
-// Bác sĩ sửa thông tin của bệnh nhân đang khám: tình trạng mang thai (ghi theo lượt khám), dị ứng, bệnh nền (hồ sơ)
-// và đánh giá lại cho phép hạ mức khi gõ nhầm sinh hiệu.
-// Cần server cho bác sĩ sửa is_pregnant của lượt mình (S2) và allergy_notes, medical_history của bệnh nhân mình đang khám (S8).
-// Dữ liệu chuẩn bị qua API: bệnh nhân nữ 30 tuổi, lễ tân ghi "không mang thai", bác sĩ nhận khám; xong thì huỷ lượt.
+// Bác sĩ sửa mang thai, dị ứng, bệnh nền và đánh giá lại cho hạ mức; dữ liệu chuẩn bị qua API, xong thì huỷ lượt.
 import { test, expect, login, nav, apiAs } from './app.mjs'
 
 test('bác sĩ sửa mang thai, dị ứng, bệnh nền và hạ mức ưu tiên ở màn khám', async ({ page }) => {
@@ -42,7 +39,7 @@ test('bác sĩ sửa mang thai, dị ứng, bệnh nền và hạ mức ưu tiê
     await expect(reminder.getByText('Hen phế quản')).toBeVisible()
     expect((await doc.get(`/api/v1/patients/${p.patient_id}`)).allergy_notes).toBe('Penicillin')
 
-    // Gõ nhầm SpO2 88% → Cấp cứu. Sửa lại 98% rồi "Đánh giá lại, cho phép hạ mức": lưu sinh hiệu trước, máy chủ hạ mức.
+    // SpO2 88% → Cấp cứu; sửa 98% rồi đánh giá lại cho hạ mức.
     await page.getByRole('button', { name: 'Sinh hiệu', exact: true }).click()
     await page.locator('#v-spo2_pct').fill('88')
     await page.getByRole('button', { name: 'Lưu sinh hiệu' }).click()

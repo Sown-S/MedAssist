@@ -2,12 +2,14 @@
 import { apiGet, apiPost, apiRequest, ApiError } from './client'
 import { checkShape, listOf } from './validate'
 import { PatientOut, QueueItem } from './schemas.gen'
-import { VITAL_KEYS } from './vitals'
+import { VITAL_KEYS } from '../domain/vitals'
 
 const V1 = '/api/v1'
 
 export const isoDob = (dmy) => {
-  const m = String(dmy ?? '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/)
+  const m = String(dmy ?? '')
+    .trim()
+    .match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/)
   return m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : null
 }
 export const dmyDob = (iso) => {
@@ -18,7 +20,7 @@ export const maskDob = (s) => {
   const d = s.replace(/\D/g, '').slice(0, 8)
   return [d.slice(0, 2), d.slice(2, 4), d.slice(4)].filter(Boolean).join('/')
 }
-// Mang thai ghi theo từng lượt khám (visit.is_pregnant, server 0.2.6): 'yes' | 'no' | '' (chưa hỏi) ↔ true | false | null.
+// Mang thai ghi theo từng lượt: 'yes' | 'no' | '' ↔ true | false | null.
 export const pregnancyOf = (v) => (v?.is_pregnant === true ? 'yes' : v?.is_pregnant === false ? 'no' : '')
 export const isPregnantOf = (pregnancy) => (pregnancy === 'yes' ? true : pregnancy === 'no' ? false : null)
 
@@ -39,8 +41,7 @@ export function toPatient(p) {
   }
 }
 
-// Dòng danh sách / tìm kiếm / ứng viên trùng (PatientSummary): không có dị ứng, tiền sử, CCCD — muốn sửa hay tiếp đón
-// thì tải hồ sơ đầy đủ bằng getPatient. summary: true để nơi dùng phân biệt với hồ sơ đầy đủ.
+// Dòng tóm tắt, không có dị ứng, tiền sử, CCCD; muốn sửa thì tải đầy đủ bằng getPatient.
 export const toPatientSummary = (p) => ({
   id: p.patient_id,
   code: p.patient_code,
@@ -59,7 +60,7 @@ export async function lookupPatients(term, limit = 20) {
 
 export const getPatient = async (id) => toPatient(checkShape(PatientOut, await apiGet(`${V1}/patients/${id}`), 'GET /patients/{id}'))
 
-// Danh sách hồ sơ (trang Bệnh nhân của Lễ tân): GET /patients không kèm điều kiện = tất cả, mới nhất trước.
+// GET /patients không điều kiện = mọi hồ sơ, mới nhất trước.
 export async function listPatients({ q = '', phone = '', idNumber = '', code = '', birthYear = '', limit = 20, offset = 0 } = {}) {
   const qs = new URLSearchParams({ limit, offset })
   if (q) qs.set('q', q)
@@ -96,8 +97,7 @@ export async function createPatient(f, { confirmDuplicate = false } = {}) {
   try {
     return { ok: true, patient: toPatient(await apiPost(`${V1}/patients`, body)) }
   } catch (e) {
-    if (e instanceof ApiError && e.code === 'POSSIBLE_DUPLICATE')
-      return { ok: false, duplicates: e.details.map(toPatientSummary) }
+    if (e instanceof ApiError && e.code === 'POSSIBLE_DUPLICATE') return { ok: false, duplicates: e.details.map(toPatientSummary) }
     if (e instanceof ApiError && e.code === 'DUPLICATE_ID_NUMBER') {
       const owner = await getPatient(e.details[0].patient_id)
       return { ok: false, duplicates: [owner], idTaken: true }
@@ -106,8 +106,7 @@ export async function createPatient(f, { confirmDuplicate = false } = {}) {
   }
 }
 
-// Dị ứng / bệnh nền bác sĩ xác nhận. Bệnh nền hiển thị gộp (chronic_conditions + notes) nên ghi lại cả đoạn vào notes;
-// các khoá khác của medical_history giữ nguyên.
+// Bệnh nền hiển thị gộp nên ghi cả đoạn vào notes; giữ nguyên các khoá khác của medical_history.
 export async function updateClinical(patientId, { allergies, history }) {
   const { chronic_conditions: _old, notes: _notes, ...mh } = (await getPatient(patientId)).medicalHistory ?? {}
   const notes = history.trim()
@@ -128,7 +127,13 @@ export async function updatePatient(id, f) {
 }
 
 // Lý do khám (bắt buộc) = câu đầu của lời kể; lời kể đầy đủ dùng cho AI trích xuất triệu chứng.
-export const chiefComplaintOf = (text) => (String(text ?? '').trim().split(/[.\n]/)[0].trim() || 'Khám bệnh').slice(0, 2000)
+export const chiefComplaintOf = (text) =>
+  (
+    String(text ?? '')
+      .trim()
+      .split(/[.\n]/)[0]
+      .trim() || 'Khám bệnh'
+  ).slice(0, 2000)
 
 // pregnancy: 'yes' | 'no' | '' — ghi vào lượt khám này (mỗi lượt hỏi lại, không lấy từ lần trước).
 export async function createVisit(patientId, { text, vitals, pregnancy = '' }) {
@@ -140,7 +145,7 @@ export async function createVisit(patientId, { text, vitals, pregnancy = '' }) {
     is_pregnant: isPregnantOf(pregnancy)
   })
 }
-// Waiting: sửa mọi trường. Sau check-in (lễ tân) hoặc khi bác sĩ đang khám: chỉ sửa sinh hiệu (gửi trường khác → 409 VISIT_LOCKED).
+// Waiting sửa được mọi trường; sau check-in chỉ sửa sinh hiệu (khác → 409 VISIT_LOCKED).
 export const updateVisit = (visitId, { text, vitals, pregnancy }) =>
   apiRequest(`${V1}/visits/${visitId}`, 'PATCH', {
     ...(text !== undefined ? { chief_complaint: chiefComplaintOf(text), free_text_description: String(text).trim() || null } : {}),
@@ -159,14 +164,10 @@ export const releaseVisit = (visitId) => apiRequest(`${V1}/visits/${visitId}/rel
 
 // Hàng đợi chỉ có thông tin tóm tắt; phiếu khám cần thêm sinh hiệu, lời kể, triệu chứng đã xác nhận và hồ sơ.
 export async function getVisitDetail(visitId, patientId) {
-  const [v, symptoms, p] = await Promise.all([
-    apiGet(`${V1}/visits/${visitId}`),
-    getVisitSymptoms(visitId),
-    getPatient(patientId)
-  ])
+  const [v, symptoms, p] = await Promise.all([apiGet(`${V1}/visits/${visitId}`), getVisitSymptoms(visitId), getPatient(patientId)])
   return toVisitDetail(v, symptoms, p)
 }
-// Gộp lượt khám (GET /visits/{id}), triệu chứng đã chuẩn hoá và hồ sơ đã qua toPatient — tách riêng để test hợp đồng.
+// Gộp lượt khám, triệu chứng và hồ sơ thành phiếu khám; tách riêng để test hợp đồng.
 export function toVisitDetail(v, symptoms, p) {
   return {
     reason: v.free_text_description || v.chief_complaint,
@@ -182,12 +183,11 @@ export function toVisitDetail(v, symptoms, p) {
     dob: p.dob
   }
 }
-// Phần chi tiết phiếu khám lấy từ lượt khám máy chủ vừa trả về (PATCH /visits/{id}) — gộp vào phiếu đang mở.
+// Gộp phần chi tiết từ PATCH /visits/{id} vào phiếu đang mở.
 export const visitPatch = (v) => ({ vitals: v.vital_signs ?? {}, serverVitals: v.vital_signs ?? {}, pregnancy: pregnancyOf(v) })
 export const cancelVisit = (visitId, reason) => apiRequest(`${V1}/visits/${visitId}/cancel`, 'PATCH', { reason })
 
-// POST chạy luật cờ đỏ và ưu tiên ngay; phần AI chạy nền, GET hỏi lại tới khi xong.
-// allowLower: đánh giá lại cho phép hạ mức, gỡ cờ đỏ (sửa sinh hiệu nhập nhầm); mặc định máy chủ chỉ nâng mức.
+// Luật cờ đỏ chạy ngay, AI chạy nền; allowLower cho hạ mức khi sửa sinh hiệu nhập nhầm.
 export const triggerAssessment = (visitId, { allowLower = false } = {}) => apiPost(`${V1}/visits/${visitId}/assessment`, allowLower ? { allow_lower: true } : undefined)
 // Nhãn mức ưu tiên cho thông báo sau khi lưu / đánh giá lại.
 export const LEVEL_LABEL = { emergency: 'Emergency', high: 'High priority', routine: 'Routine' }
@@ -208,10 +208,7 @@ export const missingName = (x) => {
   return VITAL_KEYS.find((d) => d.key === key)?.label ?? key
 }
 
-// Trích xuất triệu chứng từ lời kể: lượt phải còn Waiting và đã lưu lời kể; hỏi lại khoảng 2 giây một lần.
-// Server tự kết thúc lượt sau 30 giây tính từ POST (kể cả lúc xếp hàng); client chờ tối đa timeoutMs rồi báo TIMEOUT.
-// onProgress({ status, queueAhead }) sau mỗi lần server trả lời — giao diện lấy bước đang chạy từ đây.
-// Failed / Skipped → lỗi AI_UNAVAILABLE.
+// Hỏi lại mỗi ~2 giây; server tự dừng sau 30 giây, client chờ tối đa timeoutMs. Failed / Skipped → AI_UNAVAILABLE.
 const aborted = () => Object.assign(new Error('aborted'), { code: 'ABORTED' })
 export async function extractSymptoms(visitId, { signal, timeoutMs = 35000, onProgress } = {}) {
   const until = Date.now() + timeoutMs
@@ -234,7 +231,7 @@ export async function extractSymptoms(visitId, { signal, timeoutMs = 35000, onPr
     proposals: r.suggestions.filter((s) => s.status !== 'UNKNOWN').map((s) => ({ symptom_code: s.symptom_code, state: s.status, phrase: '' })),
     // Lời kể có nhắc nhưng chưa rõ có hay không (“chưa rõ có ho khan không”) → không thành đề xuất, chỉ nhắc hỏi lại.
     unsure: r.suggestions.filter((s) => s.status === 'UNKNOWN').map((s) => ({ symptom_code: s.symptom_code, name: s.symptom_name })),
-    // Sinh hiệu đọc được trong lời kể chỉ là đề xuất, y tá xác nhận mới điền; lời kể sửa sau lần trích xuất → nhắc chạy lại.
+    // Sinh hiệu đọc từ lời kể chỉ là đề xuất, phải xác nhận mới điền.
     vitalProposals: (r.vital_proposals ?? []).map((p) => ({ key: p.key, value: p.value, evidence: p.evidence ?? '', group: p.group ?? null })),
     textChanged: !!r.text_changed
   }
@@ -277,7 +274,7 @@ export function toQueueVisit(q) {
     doctorId: q.physician_id,
     // Lượt khám không lưu phòng riêng: lấy phòng của bác sĩ đang khám (rỗng khi chưa ai nhận).
     room: q.room_name || q.room || '',
-    // Đi xét nghiệm và lời mời vào phòng do server giữ để máy quầy cũng thấy (ERD v2.0)
+    // Xét nghiệm và lời mời do server giữ để máy quầy cũng thấy.
     labOut: !!q.lab_out_at,
     labOutAt: q.lab_out_at ?? null,
     calledAt: q.called_at ?? null,
@@ -303,9 +300,7 @@ export const callNext = () => apiPost(`${V1}/queue/call-next`)
 export const callVisit = (visitId) => apiPost(`${V1}/visits/${visitId}/call`)
 export const cancelCall = (visitId) => apiRequest(`${V1}/visits/${visitId}/call`, 'DELETE')
 
-// ---------- Chuyển tuyến ----------
-// referral: { facility_id?, facility_name, reason, diagnosis?, summary?, treatment?, condition?, transport?, signs? }
-// transport: 'Ambulance' | 'Family' | 'Self' | 'Other'
+// Chuyển tuyến; transport: 'Ambulance' | 'Family' | 'Self' | 'Other'.
 export const searchFacilities = (q, limit = 10) => apiGet(`${V1}/referral-facilities?q=${encodeURIComponent(q)}&limit=${limit}`)
 export const referVisit = (visitId, referral) => apiRequest(`${V1}/visits/${visitId}/refer`, 'PATCH', referral)
 export const emergencyReferral = (patientId, chiefComplaint, referral, vitalSigns) =>

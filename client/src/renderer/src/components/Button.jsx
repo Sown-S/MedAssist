@@ -3,8 +3,7 @@ import Icon from './Icon'
 import { useAsyncAction } from '../hooks/useAsyncAction'
 import { useDelayedFlag } from '../hooks/useDelayedFlag'
 
-// onClick trả về Promise → nút tự khoá (chống bấm đúp tạo hai hoá đơn / hai đơn) và hiện spinner nếu chờ quá 300 ms.
-// Nút submit của form: truyền loading từ trang cha. Xong không lỗi → dấu ✓ hiện khoảng 1 giây ngay trên nút.
+// onClick trả Promise → nút tự khoá để chống bấm đúp tạo hai hoá đơn; chờ quá 300 ms thì hiện spinner.
 export default function Button({ onClick, loading = false, disabled = false, className = 'btn btn-primary', type = 'button', children, ...rest }) {
   const [run, running] = useAsyncAction(onClick)
   const busy = loading || running
