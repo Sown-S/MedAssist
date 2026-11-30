@@ -1,5 +1,4 @@
-// Theo dõi kết nối máy chủ (NFR08): hỏi GET /health khoảng 3 giây một lần. Không trả lời → chế độ chỉ đọc,
-// khoá mọi thao tác ghi; có lại thì tự mở.
+// Hỏi /health mỗi ~3 giây; không trả lời → chế độ chỉ đọc, có lại thì tự mở.
 import { useEffect, useSyncExternalStore } from 'react'
 import { getBaseUrl } from './serverConfig'
 import { subscribeSlow, isServerSlow } from './client'
@@ -13,8 +12,7 @@ const emit = () => subs.forEach((f) => f())
 const subscribe = (f) => (subs.add(f), () => subs.delete(f))
 const snapshot = () => online && reachable
 
-// Trạng thái AI theo /health: reason (khi ok = false) là disabled | unreachable | no_model | worker_stopped.
-// Dựa vào mã, không dò câu chữ trong detail. Server cũ không có reason → coi như tạm hỏng (không phải tắt hẳn).
+// reason của AI: disabled | unreachable | no_model | worker_stopped; thiếu reason → coi là tạm hỏng.
 const AI_OK = { ok: true, reason: null, detail: '' }
 let ai = AI_OK
 function readAi(body) {
@@ -28,7 +26,7 @@ function readAi(body) {
   }
 }
 
-// Version máy chủ theo /health (đọc kèm mỗi lần hỏi, không gọi thêm): khác version client thì giao diện cảnh báo.
+// Version máy chủ đọc kèm /health; khác client thì cảnh báo.
 let serverVersion = null
 function readVersion(body) {
   const v = typeof body?.version === 'string' ? body.version : null
@@ -88,13 +86,13 @@ export const isServerOnline = snapshot
 // true khi có yêu cầu chờ server quá 5 giây (xem timedFetch trong client.js).
 export const useServerSlow = () => useSyncExternalStore(subscribeSlow, isServerSlow)
 
-// { ok, reason, detail } — khung đề xuất từ lời kể ẩn khi disabled, báo vàng và khoá nút khi hỏng, tự mở lại khi ok.
+// { ok, reason, detail } của AI: ẩn khi disabled, khoá nút khi hỏng, tự mở lại khi ok.
 export function useAiHealth() {
   useEffect(start, [])
   return useSyncExternalStore(subscribe, () => ai)
 }
 
-// Version máy chủ đọc từ /health; null khi chưa kết nối được lần nào hoặc server cũ không báo.
+// null khi chưa kết nối lần nào hoặc server không báo.
 export function useServerVersion() {
   useEffect(start, [])
   return useSyncExternalStore(subscribe, () => serverVersion)

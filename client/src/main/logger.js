@@ -1,6 +1,4 @@
-// Nhật ký lỗi của app trên máy (thư mục userData/logs): mỗi dòng một JSON, xoay vòng khi file quá 1 MB, giữ 3 file cũ.
-// Chỉ ghi lỗi kỹ thuật (thông điệp, stack, đường dẫn API, mã yêu cầu) — không ghi token, mật khẩu, nội dung bệnh án.
-// "Lưu thông tin lỗi" (Cài đặt, màn lỗi) gộp các file này kèm phiên bản app / hệ điều hành thành một file .txt để gửi nhóm.
+// Nhật ký lỗi mỗi dòng một JSON, xoay vòng ở 1 MB, giữ 3 file; không ghi token, mật khẩu, nội dung bệnh án.
 import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync } from 'fs'
 import { join } from 'path'
 

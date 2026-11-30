@@ -2,9 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import Modal, { ModalHeader, ModalCloseFooter } from './Modal'
 import { translate } from '../i18n'
 
-// Nội dung dài: chỉ hiện `lines` dòng kèm dấu “…”. Khi bị cắt thật mới bấm được (hoặc Enter) để mở hộp xem đầy đủ;
-// nội dung ngắn thì là chữ thường, không có gì để bấm.
-// title: tiêu đề hộp xem chi tiết; full: nội dung đầy đủ nếu khác children (VD children đã rút gọn).
+// Chỉ hiện `lines` dòng; khi bị cắt thật mới bấm được để xem đầy đủ.
 export default function Clip({ children, lines = 1, title, full, className = '', as: Tag = 'span' }) {
   const ref = useRef(null)
   const [cut, setCut] = useState(false)

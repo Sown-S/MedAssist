@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-// Chống “chớp”: chỉ hiện khi `on` kéo dài quá `delay` ms, đã hiện thì giữ ít nhất `minShow` ms.
+// Chỉ hiện khi `on` kéo dài quá `delay` ms, đã hiện thì giữ ít nhất `minShow` ms để không chớp.
 export function useDelayedFlag(on, delay = 300, minShow = 400) {
   const [shown, setShown] = useState(false)
   const since = useRef(0)

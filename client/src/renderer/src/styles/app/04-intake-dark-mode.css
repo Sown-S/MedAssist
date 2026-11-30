@@ -1,0 +1,34 @@
+/* ===== Form tiếp đón: rõ nét hơn ===== */
+/* Có = đỏ hoặc xanh đậm, Không = xanh lá, Chưa rõ = xám; không dùng cam để khỏi trông như cảnh báo. */
+.tri{border-color:var(--border-strong);border-radius:8px;background:var(--surface)}
+.tri button{padding:6px 12px;font-size:13px;color:var(--ink-2);transition:background .12s,color .12s}
+.tri button:hover:not(:disabled):not(.on){background:var(--surface-2);color:var(--ink)}
+.tri button.on.y{background:var(--primary);color:var(--white)}
+.sym-r.d .tri button.on.y,.sym-sec.danger .tri button.on.y{background:var(--danger);color:var(--white)}
+.tri button.on.n{background:var(--success);color:var(--white)}
+.tri button.on.u{background:var(--routine-soft);color:var(--ink)}
+.sym-r.set:has(.tri button.on.n){border-color:color-mix(in srgb,var(--success) 45%,transparent);background:var(--success-soft)}
+.sym-r .sn{color:var(--ink);font-weight:500}
+.sym-sec.danger .sym-r{border-left:3px solid color-mix(in srgb,var(--danger) 55%,transparent)}
+/* Nhãn, tiêu đề mục, chữ gợi ý đậm hơn một bậc */
+.intake .sec-t{color:var(--ink);font-size:13.5px;letter-spacing:.06em}
+.intake .sec-t svg.lucide{color:var(--primary)}
+.intake .field label,.intake .field .lab{color:var(--ink);font-weight:600}
+.intake .input{border-color:var(--border-strong)}
+.intake .input::placeholder,.intake textarea::placeholder{color:var(--placeholder-intake)}
+.intake > section + section{background:var(--surface-2)}
+
+:root[data-theme="dark"]{color-scheme:dark}
+/* Những chỗ là “giấy” hoặc màn đăng nhập giữ bảng màu sáng */
+:root[data-theme="dark"] :is(.preview,.set-print-preview,.boot){--ink:var(--paper-ink);--ink-2:var(--paper-ink-2);--ink-3:var(--paper-ink-3);--surface:var(--white);--surface-2:var(--paper-2);--border:var(--paper-border);--border-strong:var(--paper-border-strong);--bg:var(--paper-bg);--primary:var(--brand-blue);--primary-soft:var(--paper-primary-soft);--primary-ink:var(--paper-primary-ink);color-scheme:light;color:var(--ink)}
+:root[data-theme="dark"] .app.collapsed .nav:hover::after{background:var(--night-line-strong)}
+:root[data-theme="dark"] .btn-on-blue{background:var(--night-btn-on-blue)}
+:root[data-theme="dark"] .calling{box-shadow:none}
+:root[data-theme="dark"] .ov{background:rgb(var(--black-rgb) / .6)}
+:root[data-theme="dark"] .skel i{background:linear-gradient(90deg,var(--surface-2) 0%,var(--night-skeleton-hi) 50%,var(--surface-2) 100%);background-size:200% 100%}
+:root[data-theme="dark"] img{opacity:.92}
+.net-toast{background:var(--paper-ink)}
+
+/* ===== Giảm chuyển động theo lựa chọn trong app ===== */
+:root[data-motion="reduce"] *,:root[data-motion="reduce"] *::before,:root[data-motion="reduce"] *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important}
+

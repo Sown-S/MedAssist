@@ -1,12 +1,9 @@
-// Mẫu in (phiếu số, biên lai, đơn thuốc, phiếu xét nghiệm) với dữ liệu cố định, tiếng Việt, khổ giấy mặc định.
-// Mỗi mẫu là một file HTML trong tests/__print__/ (so như snapshot): đổi mẫu in thì file đổi theo và hiện trong diff PR.
-// e2e/print.spec.mjs mở đúng các file này trong Electron và chụp ảnh so sánh.
-// Cập nhật khi cố ý đổi mẫu: npx vitest run tests/print-templates.test.js -u
+// So như snapshot trong tests/__print__/; cố ý đổi mẫu thì chạy: npx vitest run tests/print-templates.test.js -u
 import { describe, it, expect, vi, beforeAll, afterAll } from 'vitest'
 
 process.env.TZ = 'Asia/Ho_Chi_Minh'
 const printed = []
-vi.mock('../src/renderer/src/pages/admin/inventory/shared.jsx', async (importOriginal) => {
+vi.mock('../src/renderer/src/lib/print.js', async (importOriginal) => {
   const mod = await importOriginal()
   return {
     ...mod,
@@ -18,9 +15,10 @@ vi.mock('../src/renderer/src/pages/admin/inventory/shared.jsx', async (importOri
 })
 
 const { setLang } = await import('../src/renderer/src/i18n/index.js')
-const { printTicket, printReceipt } = await import('../src/renderer/src/components/queuePrint.js')
-const { printPrescription } = await import('../src/renderer/src/pages/doctor/printRx.js')
-const { printLabOrder } = await import('../src/renderer/src/pages/doctor/LabOrderModal.jsx')
+const { printTicket } = await import('../src/renderer/src/features/reception/queuePrint.js')
+const { printReceipt } = await import('../src/renderer/src/features/payment/printReceipt.js')
+const { printPrescription } = await import('../src/renderer/src/features/doctor/printRx.js')
+const { printLabOrder } = await import('../src/renderer/src/features/doctor/LabOrderModal.jsx')
 
 const AT = '2026-11-20T09:05:00+07:00'
 const last = () => printed.at(-1)

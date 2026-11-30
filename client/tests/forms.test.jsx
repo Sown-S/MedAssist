@@ -1,9 +1,9 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { screen, cleanup, fireEvent, waitFor, render } from '@testing-library/react'
 import { z } from 'zod'
-import Field from '../src/renderer/src/components/ui/Field.jsx'
+import Field from '../src/renderer/src/components/Field.jsx'
 import { useZodForm } from '../src/renderer/src/lib/zodForm.js'
-import { passwordSchema } from '../src/renderer/src/components/ChangePasswordModal.jsx'
+import { passwordSchema } from '../src/renderer/src/features/auth/ChangePasswordModal.jsx'
 
 afterEach(() => cleanup())
 
@@ -54,7 +54,10 @@ describe('useZodForm', () => {
 })
 
 describe('Schema đổi mật khẩu', () => {
-  const issues = (v) => passwordSchema(8).safeParse(v).error?.issues.map((i) => `${i.path[0]}: ${i.message}`) ?? []
+  const issues = (v) =>
+    passwordSchema(8)
+      .safeParse(v)
+      .error?.issues.map((i) => `${i.path[0]}: ${i.message}`) ?? []
   it('bắt mật khẩu ngắn và hai mật khẩu mới không khớp', () => {
     expect(issues({ old: 'a', np: 'short', np2: 'short' })).toEqual(['np: The new password is too short.'])
     expect(issues({ old: 'a', np: 'longenough', np2: 'longenougx' })).toEqual(['np2: The two new passwords do not match.'])

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import * as vitals from '../src/renderer/src/api/vitals.js'
+import * as vitals from '../src/renderer/src/domain/vitals.js'
 
 describe('Sinh hiệu lúc tiếp đón', () => {
   it('đọc số kiểu Việt Nam (dấu phẩy), bỏ đơn vị, ô trống thì không gửi', () => {

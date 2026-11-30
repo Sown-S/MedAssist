@@ -1,4 +1,4 @@
-// Đăng nhập / đăng xuất / đổi mật khẩu: POST /auth/login lấy token, GET /auth/me lấy họ tên và vai trò; khoá khi sai mật khẩu (429) và thu hồi token khi đổi mật khẩu do server làm.
+// Đăng nhập, đăng xuất, đổi mật khẩu; khoá khi sai mật khẩu và thu hồi token đều do server làm.
 import { apiGet, apiPost, ApiError } from './client'
 import { tokenStore } from './serverConfig'
 
@@ -48,7 +48,9 @@ export async function login(username, password, roleKey) {
 export async function logout() {
   try {
     await apiPost('/api/v1/auth/logout')
-  } catch {/* token hết hạn hoặc mất mạng: vẫn xoá token trên máy */}
+  } catch {
+    /* token hết hạn hoặc mất mạng: vẫn xoá token trên máy */
+  }
   await tokenStore.clear()
 }
 

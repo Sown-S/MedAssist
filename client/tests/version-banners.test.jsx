@@ -4,7 +4,7 @@ import { version } from '../package.json'
 
 let serverVersion = null
 vi.mock('../src/renderer/src/api/connectivity', () => ({ useServerVersion: () => serverVersion, useServerOnline: () => true }))
-const { default: UpdateBell } = await import('../src/renderer/src/components/VersionBanners.jsx')
+const { default: UpdateBell } = await import('../src/renderer/src/layout/VersionBanners.jsx')
 
 afterEach(() => {
   cleanup()
@@ -77,7 +77,7 @@ describe('Chuông cập nhật ở màn đăng nhập', () => {
     }))
     vi.doMock('../src/renderer/src/api/accountStore', () => ({ usePasswordMinLength: () => 8 }))
     serverVersion = '0.0.1'
-    const { default: Login } = await import('../src/renderer/src/pages/Login.jsx')
+    const { default: Login } = await import('../src/renderer/src/features/auth/Login.jsx')
     render(<Login />)
     expect(document.querySelector('.login-right > .login-tools .ubell .ubell-btn.ring')).toBeTruthy()
   })
@@ -88,7 +88,7 @@ describe('Chuông cập nhật ở màn đăng nhập', () => {
     }))
     vi.doMock('../src/renderer/src/api/accountStore', () => ({ usePasswordMinLength: () => 8 }))
     serverVersion = version
-    const { default: Login } = await import('../src/renderer/src/pages/Login.jsx')
+    const { default: Login } = await import('../src/renderer/src/features/auth/Login.jsx')
     render(<Login />)
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
     fireEvent.click(screen.getByRole('radio', { name: 'Dark' }))

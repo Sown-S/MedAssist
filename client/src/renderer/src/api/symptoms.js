@@ -1,8 +1,10 @@
-// Triệu chứng có cấu trúc (FR12, FR14): mỗi triệu chứng có một trạng thái PRESENT | ABSENT | UNKNOWN và nguồn
-// (Form, Extracted, Prompt). Chỉ triệu chứng đã xác nhận mới được lưu và đưa vào luật / AI.
-import { useEffect, useSyncExternalStore } from 'react'
+// Triệu chứng có trạng thái PRESENT | ABSENT | UNKNOWN và nguồn; chỉ cái đã xác nhận mới vào luật / AI.
+import { useSyncExternalStore } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { queryClient } from '../lib/queryClient'
+import { keepForSession, watch, memoRead } from '../lib/queryStore'
 import { apiGet } from './client'
-import { fold } from '../utils/format'
+import { fold } from '../lib/format'
 
 export const STATES = [
   { key: 'PRESENT', label: 'Yes', short: 'Yes' },
@@ -11,21 +13,24 @@ export const STATES = [
 ]
 export const SOURCES = { Form: 'Entered', Extracted: 'From description', Prompt: 'Asked (missing info)' }
 
-// Đề xuất (triệu chứng lẫn sinh hiệu) gắn với lời kể đã gửi trích xuất: `from` = { text, textChanged }.
-// Server báo text_changed hoặc lời kể trên form đã khác → kết quả cũ, không được xác nhận cho tới khi trích xuất lại.
+// Đề xuất gắn với lời kể đã gửi; lời kể đổi sau đó thì phải trích xuất lại mới xác nhận được.
 export const extractionStale = (from, text) => !!from && (from.textChanged || from.text !== text)
 
-// Danh mục đang dùng (GET /symptoms) — chỉ mã trong danh mục này mới gửi được lên server (mã lạ → 422 UNKNOWN_SYMPTOM).
-let snapshot = { list: [], status: 'idle' } // idle | loading | ready | failed
-const listeners = new Set()
-function publish(next) {
-  snapshot = { ...snapshot, ...next }
-  listeners.forEach((fn) => fn())
-}
+// Chỉ mã trong danh mục mới gửi được (mã lạ → 422 UNKNOWN_SYMPTOM); nạp một lần mỗi phiên.
+const KEY = ['symptoms']
+keepForSession('symptoms')
+const watchSymptoms = watch('symptoms')
+const fetchCatalog = () => apiGet('/api/v1/symptoms').then((rows) => rows.map(fromRow))
+const NONE = []
+const getSnapshot = memoRead(
+  () => {
+    const q = queryClient.getQueryState(KEY)
+    return [q?.data, q?.status, q?.fetchStatus]
+  },
+  (list, status, fetching) => ({ list: list ?? NONE, status: list ? 'ready' : fetching === 'fetching' ? 'loading' : status === 'error' ? 'failed' : 'idle' })
+)
 
-// short: tên ngắn hiển thị (server cho phép trống); aliases: từ đồng nghĩa bệnh nhân hay dùng (“sổ mũi”, “nóng sốt”),
-// chỉ dùng để tìm; detection: reported (bệnh nhân kể) | exam (dấu hiệu khi khám) | both.
-// Server cũ chưa có các trường này → không có từ đồng nghĩa, coi như both, hiện tên đầy đủ.
+// aliases chỉ dùng để tìm; detection: reported | exam | both. Thiếu trường → coi như both, hiện tên đầy đủ.
 const DETECTIONS = ['reported', 'exam', 'both']
 export const fromRow = (r) => ({
   key: r.symptom_code,
@@ -34,27 +39,23 @@ export const fromRow = (r) => ({
   aliases: Array.isArray(r.aliases) ? r.aliases.map((a) => String(a).trim()).filter(Boolean) : [],
   category: r.category,
   detection: DETECTIONS.includes(r.detection) ? r.detection : 'both',
-  // Giới tính áp dụng (server 0.2.6): Female / Male / Any — server cũ chưa có thì coi như Any.
+  // Giới tính áp dụng: Female | Male | Any; thiếu thì coi như Any.
   sex: ['Female', 'Male'].includes(r.applicable_sex) ? r.applicable_sex : 'Any'
 })
 
-export async function loadSymptomCatalog() {
-  if (snapshot.status === 'loading') return
-  publish({ status: 'loading' })
-  try {
-    const rows = await apiGet('/api/v1/symptoms')
-    publish({ list: rows.map(fromRow), status: 'ready' })
-  } catch {
-    publish({ status: 'failed' })
-  }
+export function loadSymptomCatalog() {
+  return queryClient.fetchQuery({ queryKey: KEY, queryFn: fetchCatalog, staleTime: 0 }).then(
+    () => {},
+    () => {}
+  )
 }
 
 // Theo danh mục đang dùng, không có thì là chính mã.
-export const symptomName = (code) => snapshot.list.find((s) => s.key === code)?.label ?? code
-// Tên hiển thị: tên ngắn nếu có, không thì tên đầy đủ. title chỉ có khi tên ngắn khác tên đầy đủ (rê chuột xem).
+export const symptomName = (code) => getSnapshot().list.find((s) => s.key === code)?.label ?? code
+// Tên ngắn nếu có; title chỉ có khi tên ngắn khác tên đầy đủ.
 export const displayName = (s) => s?.short || s?.label || s?.key || ''
 export const fullNameTitle = (s) => (s?.short && s.short !== s.label ? s.label : undefined)
-export const symptomOf = (code) => snapshot.list.find((s) => s.key === code)
+export const symptomOf = (code) => getSnapshot().list.find((s) => s.key === code)
 // Dấu hiệu khi khám (detection = exam): lễ tân không hỏi được, chỉ bác sĩ ghi ở phần khám.
 export const isExamSign = (s) => s?.detection === 'exam'
 export const isExamCode = (code) => isExamSign(symptomOf(code))
@@ -63,15 +64,12 @@ export const isExamCode = (code) => isExamSign(symptomOf(code))
 export const fitsSex = (item, gender) => !gender || gender === 'Other' || !item?.sex || item.sex === 'Any' || item.sex === gender
 
 export function useSymptomCatalog() {
-  const s = useSyncExternalStore((fn) => (listeners.add(fn), () => listeners.delete(fn)), () => snapshot)
-  useEffect(() => {
-    if (s.status === 'idle') loadSymptomCatalog()
-  }, [s.status])
+  useQuery({ queryKey: KEY, queryFn: fetchCatalog, staleTime: Infinity }, queryClient)
+  const s = useSyncExternalStore(watchSymptoms, getSnapshot)
   return { ...s, reload: loadSymptomCatalog }
 }
 
-// Nhóm hiển thị gom các category của OKF; dấu hiệu nguy hiểm lên đầu. Danh mục không có category → một nhóm.
-// “Dấu hiệu nguy hiểm ngoài danh mục” (out_of_scope_symptom, category system_safety) đứng cuối nhóm nguy hiểm.
+// Gom category của OKF thành nhóm hiển thị, dấu hiệu nguy hiểm lên đầu; out_of_scope_symptom đứng cuối nhóm đó.
 export const DANGER = 'danger'
 export const OUT_OF_SCOPE = 'out_of_scope_symptom'
 const GROUPS = [
@@ -92,25 +90,27 @@ export function groupSymptoms(list) {
   const groups = GROUPS.map(([key, label]) => ({ key, label, items: list.filter((s) => GROUP_OF[s.category] === key) }))
   const danger = groups[0].items
   groups[0].items = [...danger.filter((s) => s.key !== OUT_OF_SCOPE), ...danger.filter((s) => s.key === OUT_OF_SCOPE)]
-  // Không có nhóm “Khác”; chỉ khi danh mục thêm category mới mà client chưa biết thì mới hiện, để y tá không mất mục nào.
+  // Category mới mà client chưa biết thì vào nhóm "Khác" để không mất mục nào.
   const rest = list.filter((s) => !GROUP_OF[s.category])
   return [...groups, { key: 'other', label: 'Other', items: rest }].filter((g) => g.items.length)
 }
 
-// So khớp không dấu theo đầu từ: “dau bung” tìm ra “Đau bụng”. Không khớp giữa từ, và bỏ từ nối “hoặc” khỏi tên
-// (KB-2026.10 có “… hoặc …” trong phần lớn tên, nên gõ “ho” từng khớp gần hết danh mục).
-// Thứ tự: tên mở đầu đúng các từ đã gõ → tên có đủ các từ nguyên vẹn → còn lại (từ cuối có thể đang gõ dở).
+// Khớp không dấu theo đầu từ, bỏ từ nối "hoặc" để gõ "ho" không khớp gần hết danh mục.
 const CONNECTORS = new Set(['hoac'])
-const wordsOf = (label) => fold(label).split(/[^a-z0-9]+/).filter((w) => w && !CONNECTORS.has(w))
-// Xét tên đầy đủ, tên ngắn và từ đồng nghĩa, lấy hạng tốt nhất. Cùng hạng thì khớp theo tên đứng trước khớp theo
-// từ đồng nghĩa (hạng + 0.5).
+const wordsOf = (label) =>
+  fold(label)
+    .split(/[^a-z0-9]+/)
+    .filter((w) => w && !CONNECTORS.has(w))
+// Lấy hạng tốt nhất trong tên đầy đủ, tên ngắn, từ đồng nghĩa; cùng hạng thì khớp tên đứng trước.
 function rankIn(label, q) {
   const words = wordsOf(label)
   if (!q.every((w) => words.some((x) => x.startsWith(w)))) return null
   return q.every((w, j) => words[j] === w) ? 0 : q.every((w) => words.includes(w)) ? 1 : 2
 }
 export function searchSymptoms(list, query) {
-  const q = fold(query).split(/[^a-z0-9]+/).filter(Boolean)
+  const q = fold(query)
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean)
   if (!q.length) return []
   const hits = []
   list.forEach((s, i) => {
