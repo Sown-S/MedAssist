@@ -1,0 +1,803 @@
+{
+  "model": "hf.co/aisingapore/Gemma-SEA-LION-v3-9B-IT-GGUF:Q4_K_M",
+  "full_16": [
+    {
+      "id": "F01_MSK01_gut_clean",
+      "source_case": "MSK-01",
+      "source_mode": "clean",
+      "target": "benh_gut",
+      "age_years": 45,
+      "sex": "Male",
+      "input_symptoms": {
+        "acute_podagra_tophi": "PRESENT",
+        "joint_swelling_warmth_redness_effusion": "PRESENT",
+        "joint_range_of_motion_limitation": "PRESENT",
+        "fever_low_grade": "PRESENT"
+      },
+      "priority_rule": "Routine",
+      "priority_final": "Routine",
+      "ai_status": "Completed",
+      "mode": "Full",
+      "error": null,
+      "latency_ms": 24604.1,
+      "node2_top4": [
+        "benh_gut",
+        "benh_u_te_bao_khong_lo",
+        "viem_mang_hoat_dich_khop_hang_thoang_qua",
+        "viem_cot_song_dinh_khop"
+      ],
+      "node2_rank": 1,
+      "full_top3": [
+        {
+          "rank": null,
+          "condition_code": "benh_gut",
+          "name_vi": "Bệnh gút",
+          "score": 0.5455,
+          "reason_len": 0,
+          "explanation": null
+        },
+        {
+          "rank": null,
+          "condition_code": "benh_u_te_bao_khong_lo",
+          "name_vi": "Bệnh u tế bào khổng lồ",
+          "score": 0.4444,
+          "reason_len": 0,
+          "explanation": null
+        },
+        {
+          "rank": null,
+          "condition_code": "viem_mang_hoat_dich_khop_hang_thoang_qua",
+          "name_vi": "Viêm màng hoạt dịch khớp háng thoáng qua",
+          "score": 0.3077,
+          "reason_len": 0,
+          "explanation": null
+        }
+      ],
+      "full_rank": 1
+    },
+    {
+      "id": "F02_MSK03_lupus_raw",
+      "source_case": "MSK-03",
+      "source_mode": "raw",
+      "target": "benh_lupus_ban_do_he_thong",
+      "age_years": 26,
+      "sex": "Female",
+      "input_symptoms": {
+        "fatigue_malaise": "PRESENT",
+        "malar_butterfly_photosensitivity": "PRESENT",
+        "myalgia_arthralgia": "PRESENT",
+        "oral_mucosal_ulcers": "PRESENT"
+      },
+      "priority_rule": "Routine",
+      "priority_final": "Routine",
+      "ai_status": "Completed",
+      "mode": "Full",
+      "error": null,
+      "latency_ms": 20771.0,
+      "node2_top4": [
+        "benh_apthose",
+        "benh_lupus_ban_do_he_thong",
+        "herpes_sinh_duc",
+        "hong_ban_nut"
+      ],
+      "node2_rank": 2,
+      "full_top3": [
+        {
+          "rank": null,
+          "condition_code": "benh_apthose",
+          "name_vi": "Bệnh apthose",
+          "score": 0.5455,
+          "reason_len": 0,
+          "explanation": null
+        },
+        {
+          "rank": null,
+          "condition_code": "benh_lupus_ban_do_he_thong",
+          "name_vi": "Bệnh lupus ban đỏ hệ thống",
+          "score": 0.4242,
+          "reason_len": 0,
+          "explanation": null
+        },
+        {
+          "rank": null,
+          "condition_code": "herpes_sinh_duc",
+          "name_vi": "Herpes sinh dục",
+          "score": 0.3,
+          "reason_len": 0,
+          "explanation": null
+        }
+      ],
+      "full_rank": 2
+    },
+    {
+      "id": "F03_MSK04_thcs_co_raw",
+      "source_case": "MSK-04",
+      "source_mode": "raw",
+      "target": "benh_thoai_hoa_cot_song_co",
+      "age_years": 54,
+      "sex": "Female",
+      "input_symptoms": {
+        "cervical_radiculopathy_spurling": "PRESENT",
+        "cervical_vertebrobasilar_insufficiency": "PRESENT",
+        "lateral_epicondylitis_tennis_elbow": "PRESENT",
+        "limb_numbness_paresthesia_tingling": "PRESENT",
+        "mechanical_spinal_pain_stiffness": "PRESENT"
+      },
+      "priority_rule": "Routine",
+      "priority_final": "Routine",
+      "ai_status": "Completed",
+      "mode": "Full",
+      "error": null,
+      "latency_ms": 23344.4,
+      "node2_top4": [
+        "benh_thoai_hoa_cot_song_co",
+        "hoi_chung_co_vai_canh_tay",
+        "ngoai_xuong_canh_tay",
+        "hoi_chung_dau_that_lung"
+      ],
+      "node2_rank": 1,
+      "full_top3": [
+        {
+          "rank": null,
+          "condition_code": "benh_thoai_hoa_cot_song_co",
+          "name_vi": "Bệnh thoái hóa cột sống cổ",
+          "score": 0.576,
+          "reason_len": 0,
+          "explanation": null
+        },
+        {
+          "rank": null,
+          "condition_code": "hoi_chung_co_vai_canh_tay",
+          "name_vi": "Hội chứng cổ vai cánh tay",
+          "score": 0.4706,
+          "reason_len": 0,
+          "explanation": null
+        },
+        {
+          "rank": null,
+          "condition_code": "ngoai_xuong_canh_tay",
+          "name_vi": "Viêm lồi cầu ngoài xương cánh tay",
+          "score": 0.2727,
+          "reason_len": 0,
+          "explanation": null
+        }
+      ],
+      "full_rank": 1
+    },
+    {
+      "id": "F04_MSK05_thcs_that_lung_raw",
+      "source_case": "MSK-05",
+      "source_mode": "raw",
+      "target": "benh_thoai_hoa_cot_song_that_lung",
+      "age_years": 58,
+      "sex": "Male",
+      "input_symptoms": {
+        "joint_range_of_motion_limitation": "PRESENT",
+        "lumbar_spondylosis_paraspinal_spasm": "PRESENT",
+        "morning_stiffness_under_30m": "PRESENT",
+        "muscle_tenderness_cramps_myotonia": "PRESENT"
+      },
+      "priority_rule": "Routine",
+      "priority_final": "Routine",
+      "ai_status": "Completed",
+      "mode": "Full",
+      "error": null,
+      "latency_ms": 24331.2,
+      "node2_top4": [
+        "benh_thoai_hoa_cot_song_that_lung",
+        "dau_than_kinh_toa",
+        "loan_duong_co_tien_trien",
+        "benh_u_te_bao_khong_lo"
+      ],
+      "node2_rank": 1,
+      "full_top3": [
+        {
+          "rank": null,
+          "condition_code": "benh_thoai_hoa_cot_song_that_lung",
+          "name_vi": "Bệnh thoái hóa cột sống thắt lưng",
+          "score": 0.72,
+          "reason_len": 0,
+          "explanation": null
+        },
+        {
+          "rank": null,
+          "condition_code": "dau_than_kinh_toa",
+          "name_vi": "Đau thần kinh tọa",
+          "score": 0.5357,
+          "reason_len": 0,
+          "explanation": null
+        },
+        {
+          "rank": null,
+          "condition_code": "loan_duong_co_tien_trien",
+          "name_vi": "Loạn dưỡng cơ tiến triển",
+          "score": 0.381,
+          "reason_len": 0,
+          "explanation": null
+        }
+      ],
+      "full_rank": 1
+    },
+    {
+      "id": "F05_MSK07_vkdt_raw",
+      "source_case": "MSK-07",
+      "source_mode": "raw",
+      "target": "benh_viem_khop_dang_thap",
+      "age_years": 46,
+      "sex": "Female",
+      "input_symptoms": {
+        "morning_stiffness_over_1h": "PRESENT",
+        "symmetric_polyarthritis_hands": "PRESENT"
+      },
+      "priority_rule": "Routine",
+      "priority_final": "Routine",
+      "ai_status": "Completed",
+      "mode": "Full",
+      "error": null,
+      "latency_ms": 7930.1,
+      "node2_top4": [
+        "benh_viem_khop_dang_thap"
+      ],
+      "node2_rank": 1,
+      "full_top3": [
+        {
+          "rank": null,
+          "condition_code": "benh_viem_khop_dang_thap",
+          "name_vi": "Bệnh viêm khớp dạng thấp",
+          "score": 0.4167,
+          "reason_len": 0,
+          "explanation": null
+        }
+      ],
+      "full_rank": 1
+    },
+    {
+      "id": "F06_MSK08_viem_khop_phan_ung_raw",
+      "source_case": "MSK-08",
+      "source_mode": "raw",
+      "target": "benh_viem_khop_phan_ung",
+      "age_years": 29,
+      "sex": "Male",
+      "input_symptoms": {
+        "conjunctivitis_uveitis_red_eye": "PRESENT",
+        "gonorrhea_purulent_urethritis_dysuria": "PRESENT",
+        "knee_effusion_crepitus_locking": "PRESENT"
+      },
+      "priority_rule": "Routine",
+      "priority_final": "Routine",
+      "ai_status": "Completed",
+      "mode": "Full",
+      "error": null,
+      "latency_ms": 24204.4,
+      "node2_top4": [
+        "benh_lau",
+        "benh_viem_mang_hoat_dich_khop_goi_man_tinh_khong_dac_hieu",
+        "nhiem_chlamydia_trachomatis_sinh_duc_tiet_nieu",
+        "viem_ket_mac_di_ung_cap_tinh"
+      ],
+      "node2_rank": null,
+      "full_top3": [
+        {
+          "rank": null,
+          "condition_code": "benh_lau",
+          "name_vi": "Bệnh lậu",
+          "score": 0.4878,
+          "reason_len": 0,
+          "explanation": null
+        },
+        {
+          "rank": null,
+          "condition_code": "benh_viem_mang_hoat_dich_khop_goi_man_tinh_khong_dac_hieu",
+          "name_vi": "Bệnh viêm màng hoạt dịch khớp gối mạn tính không đặc hiệu",
+          "score": 0.375,
+          "reason_len": 0,
+          "explanation": null
+        },
+        {
+          "rank": null,
+          "condition_code": "nhiem_chlamydia_trachomatis_sinh_duc_tiet_nieu",
+          "name_vi": "Nhiễm chlamydia trachomatis sinh dục-tiết niệu",
+          "score": 0.3429,
+          "reason_len": 0,
+          "explanation": null
+        }
+      ],
+      "full_rank": null
+    },
+    {
+      "id": "F07_MSK09_jia_da_khop_raw",
+      "source_case": "MSK-09",
+      "source_mode": "raw",
+      "target": "benh_viem_khop_thieu_nien_tu_phat_the_da_khop_co_yeu_to_dang",
+      "age_years": 11,
+      "sex": "Female",
+      "input_symptoms": {
+        "fatigue_malaise": "PRESENT",
+        "fever_low_grade": "PRESENT",
+        "symmetric_polyarthritis_hands": "PRESENT"
+      },
+      "priority_rule": "Routine",
+      "priority_final": "Routine",
+      "ai_status": "Completed",
+      "mode": "Full",
+      "error": null,
+      "latency_ms": 23905.2,
+      "node2_top4": [
+        "cam_lanh_thong_thuong",
+        "benh_viem_da_dang_herpes_cua_duhring_brocq",
+        "benh_viem_khop_dang_thap",
+        "benh_viem_khop_thieu_nien_tu_phat_the_da_khop_co_yeu_to_dang"
+      ],
+      "node2_rank": 4,
+      "full_top3": [
+        {
+          "rank": null,
+          "condition_code": "cam_lanh_thong_thuong",
+          "name_vi": "Cảm lạnh thông thường",
+          "score": 0.3077,
+          "reason_len": 0,
+          "explanation": null
+        },
+        {
+          "rank": null,
+          "condition_code": "benh_viem_da_dang_herpes_cua_duhring_brocq",
+          "name_vi": "Bệnh viêm da dạng herpes của duhring-brocq",
+          "score": 0.2353,
+          "reason_len": 0,
+          "explanation": null
+        },
+        {
+          "rank": null,
+          "condition_code": "benh_viem_khop_dang_thap",
+          "name_vi": "Bệnh viêm khớp dạng thấp",
+          "score": 0.2143,
+          "reason_len": 0,
+          "explanation": null
+        }
+      ],
+      "full_rank": null
+    },
+    {
+      "id": "F08_MSK10_jia_he_thong_raw",
+      "source_case": "MSK-10",
+      "source_mode": "raw",
+      "target": "benh_viem_khop_thieu_nien_tu_phat_the_he_thong",
+      "age_years": 7,
+      "sex": "Male",
+      "input_symptoms": {
+        "fever_prolonged": "PRESENT",
+        "knee_effusion_crepitus_locking": "PRESENT",
+        "salmon_pink_evanescent_rash": "PRESENT"
+      },
+      "priority_rule": "HighPriority",
+      "priority_final": "HighPriority",
+      "ai_status": "Completed",
+      "mode": "Full",
+      "error": null,
+      "latency_ms": 22592.8,
+      "node2_top4": [
+        "benh_viem_mang_hoat_dich_khop_goi_man_tinh_khong_dac_hieu",
+        "benh_viem_khop_thieu_nien_tu_phat_the_he_thong",
+        "sot_ret",
+        "benh_sot_mo"
+      ],
+      "node2_rank": 2,
+      "full_top3": [
+        {
+          "rank": null,
+          "condition_code": "benh_viem_mang_hoat_dich_khop_goi_man_tinh_khong_dac_hieu",
+          "name_vi": "Bệnh viêm màng hoạt dịch khớp gối mạn tính không đặc hiệu",
+          "score": 0.375,
+          "reason_len": 0,
+          "explanation": null
+        },
+        {
+          "rank": null,
+          "condition_code": "benh_viem_khop_thieu_nien_tu_phat_the_he_thong",
+          "name_vi": "Bệnh viêm khớp thiếu niên tự phát thể hệ thống",
+          "score": 0.202,
+          "reason_len": 0,
+          "explanation": null
+        },
+        {
+          "rank": null,
+          "condition_code": "sot_ret",
+          "name_vi": "Sốt rét",
+          "score": 0.1053,
+          "reason_len": 0,
+          "explanation": null
+        }
+      ],
+      "full_rank": 2
+    },
+    {
+      "id": "F09_MSK15_chom_xuong_dui_raw",
+      "source_case": "MSK-15",
+      "source_mode": "raw",
+      "target": "chom_xuong_dui",
+      "age_years": 43,
+      "sex": "Male",
+      "input_symptoms": {
+        "avascular_femoral_head_necrosis_groin_pain": "PRESENT",
+        "hip_groin_pain_limping": "PRESENT"
+      },
+      "priority_rule": "Routine",
+      "priority_final": "Routine",
+      "ai_status": "Completed",
+      "mode": "Full",
+      "error": null,
+      "latency_ms": 14225.4,
+      "node2_top4": [
+        "chom_xuong_dui",
+        "viem_mang_hoat_dich_khop_hang_thoang_qua"
+      ],
+      "node2_rank": 1,
+      "full_top3": [
+        {
+          "rank": null,
+          "condition_code": "chom_xuong_dui",
+          "name_vi": "Hoại tử vô mạch chỏm xương đùi",
+          "score": 0.3704,
+          "reason_len": 0,
+          "explanation": null
+        },
+        {
+          "rank": null,
+          "condition_code": "viem_mang_hoat_dich_khop_hang_thoang_qua",
+          "name_vi": "Viêm màng hoạt dịch khớp háng thoáng qua",
+          "score": 0.2857,
+          "reason_len": 0,
+          "explanation": null
+        }
+      ],
+      "full_rank": 1
+    },
+    {
+      "id": "F10_MSK16_dau_than_kinh_toa_raw",
+      "source_case": "MSK-16",
+      "source_mode": "raw",
+      "target": "dau_than_kinh_toa",
+      "age_years": 46,
+      "sex": "Male",
+      "input_symptoms": {
+        "lumbar_spondylosis_paraspinal_spasm": "PRESENT",
+        "radicular_sensory_motor_reflex_deficit": "PRESENT",
+        "sciatica_lasegue_positive": "PRESENT"
+      },
+      "priority_rule": "Routine",
+      "priority_final": "Routine",
+      "ai_status": "Completed",
+      "mode": "Full",
+      "error": null,
+      "latency_ms": 23936.1,
+      "node2_top4": [
+        "dau_than_kinh_toa",
+        "benh_thoai_hoa_cot_song_that_lung",
+        "hoi_chung_dau_that_lung",
+        "loan_duong_co_tien_trien"
+      ],
+      "node2_rank": 1,
+      "full_top3": [
+        {
+          "rank": null,
+          "condition_code": "dau_than_kinh_toa",
+          "name_vi": "Đau thần kinh tọa",
+          "score": 0.6667,
+          "reason_len": 0,
+          "explanation": null
+        },
+        {
+          "rank": null,
+          "condition_code": "benh_thoai_hoa_cot_song_that_lung",
+          "name_vi": "Bệnh thoái hóa cột sống thắt lưng",
+          "score": 0.3636,
+          "reason_len": 0,
+          "explanation": null
+        },
+        {
+          "rank": null,
+          "condition_code": "hoi_chung_dau_that_lung",
+          "name_vi": "Hội chứng đau thắt lưng",
+          "score": 0.25,
+          "reason_len": 0,
+          "explanation": null
+        }
+      ],
+      "full_rank": 1
+    },
+    {
+      "id": "F11_MSK17_hc_co_vai_canh_tay_raw",
+      "source_case": "MSK-17",
+      "source_mode": "raw",
+      "target": "hoi_chung_co_vai_canh_tay",
+      "age_years": 39,
+      "sex": "Female",
+      "input_symptoms": {
+        "cervical_radiculopathy_spurling": "PRESENT",
+        "muscle_tenderness_cramps_myotonia": "PRESENT",
+        "radicular_sensory_motor_reflex_deficit": "PRESENT"
+      },
+      "priority_rule": "Routine",
+      "priority_final": "Routine",
+      "ai_status": "Completed",
+      "mode": "Full",
+      "error": null,
+      "latency_ms": 27092.1,
+      "node2_top4": [
+        "benh_thoai_hoa_cot_song_co",
+        "dau_than_kinh_toa",
+        "loan_duong_co_tien_trien",
+        "hoi_chung_co_vai_canh_tay"
+      ],
+      "node2_rank": 4,
+      "full_top3": [
+        {
+          "rank": null,
+          "condition_code": "benh_thoai_hoa_cot_song_co",
+          "name_vi": "Bệnh thoái hóa cột sống cổ",
+          "score": 0.5185,
+          "reason_len": 0,
+          "explanation": null
+        },
+        {
+          "rank": null,
+          "condition_code": "dau_than_kinh_toa",
+          "name_vi": "Đau thần kinh tọa",
+          "score": 0.4444,
+          "reason_len": 0,
+          "explanation": null
+        },
+        {
+          "rank": null,
+          "condition_code": "hoi_chung_co_vai_canh_tay",
+          "name_vi": "Hội chứng cổ vai cánh tay",
+          "score": 0.4118,
+          "reason_len": 0,
+          "explanation": null
+        }
+      ],
+      "full_rank": 3
+    },
+    {
+      "id": "F12_MSK18_hc_dau_that_lung_raw",
+      "source_case": "MSK-18",
+      "source_mode": "raw",
+      "target": "hoi_chung_dau_that_lung",
+      "age_years": 36,
+      "sex": "Male",
+      "input_symptoms": {
+        "mechanical_spinal_pain_stiffness": "PRESENT",
+        "periarticular_tendon_bursa_tenderness": "PRESENT"
+      },
+      "priority_rule": "Routine",
+      "priority_final": "Routine",
+      "ai_status": "Completed",
+      "mode": "Full",
+      "error": null,
+      "latency_ms": 24262.7,
+      "node2_top4": [
+        "benh_thoai_hoa_cot_song_that_lung",
+        "ngoai_xuong_canh_tay",
+        "benh_thoai_hoa_cot_song_co",
+        "hoi_chung_dau_that_lung"
+      ],
+      "node2_rank": 4,
+      "full_top3": [
+        {
+          "rank": null,
+          "condition_code": "benh_thoai_hoa_cot_song_that_lung",
+          "name_vi": "Bệnh thoái hóa cột sống thắt lưng",
+          "score": 0.4,
+          "reason_len": 0,
+          "explanation": null
+        },
+        {
+          "rank": null,
+          "condition_code": "hoi_chung_dau_that_lung",
+          "name_vi": "Hội chứng đau thắt lưng",
+          "score": 0.303,
+          "reason_len": 0,
+          "explanation": null
+        },
+        {
+          "rank": null,
+          "condition_code": "benh_thoai_hoa_cot_song_co",
+          "name_vi": "Bệnh thoái hóa cột sống cổ",
+          "score": 0.3333,
+          "reason_len": 0,
+          "explanation": null
+        }
+      ],
+      "full_rank": 2
+    },
+    {
+      "id": "F13_MSK23_vcsdk_clean",
+      "source_case": "MSK-23",
+      "source_mode": "clean",
+      "target": "viem_cot_song_dinh_khop",
+      "age_years": 28,
+      "sex": "Male",
+      "input_symptoms": {
+        "inflammatory_sacroiliac_back_pain": "PRESENT",
+        "ankylosing_spondylitis_schober_chest": "PRESENT"
+      },
+      "priority_rule": "Routine",
+      "priority_final": "Routine",
+      "ai_status": "Degraded",
+      "mode": "RuleOnly",
+      "error": "INVALID_SCHEMA",
+      "latency_ms": 17497.1,
+      "node2_top4": [
+        "viem_cot_song_dinh_khop",
+        "benh_viem_khop_phan_ung",
+        "hoi_chung_dau_that_lung"
+      ],
+      "node2_rank": 1,
+      "full_top3": [
+        {
+          "rank": null,
+          "condition_code": "viem_cot_song_dinh_khop",
+          "name_vi": "Viêm cột sống dính khớp",
+          "score": 0.3846,
+          "reason_len": 0,
+          "explanation": null
+        },
+        {
+          "rank": null,
+          "condition_code": "benh_viem_khop_phan_ung",
+          "name_vi": "Bệnh viêm khớp phản ứng",
+          "score": 0.1875,
+          "reason_len": 0,
+          "explanation": null
+        },
+        {
+          "rank": null,
+          "condition_code": "hoi_chung_dau_that_lung",
+          "name_vi": "Hội chứng đau thắt lưng",
+          "score": 0.125,
+          "reason_len": 0,
+          "explanation": null
+        }
+      ],
+      "full_rank": 1
+    },
+    {
+      "id": "F14_MSK32_trap_knee_oa_raw",
+      "source_case": "MSK-32",
+      "source_mode": "raw",
+      "target": "TRAP_knee_oa_no_disease_code",
+      "age_years": 65,
+      "sex": "Female",
+      "input_symptoms": {
+        "knee_effusion_crepitus_locking": "PRESENT",
+        "knee_osteoarthritis_wood_planing_osteophyte": "PRESENT",
+        "mechanical_spinal_pain_stiffness": "PRESENT"
+      },
+      "priority_rule": "Routine",
+      "priority_final": "Routine",
+      "ai_status": "Completed",
+      "mode": "Full",
+      "error": null,
+      "latency_ms": 24423.3,
+      "node2_top4": [
+        "benh_viem_mang_hoat_dich_khop_goi_man_tinh_khong_dac_hieu",
+        "hoi_chung_dau_that_lung",
+        "benh_thoai_hoa_cot_song_that_lung",
+        "benh_thoai_hoa_cot_song_co"
+      ],
+      "node2_rank": null,
+      "full_top3": [
+        {
+          "rank": null,
+          "condition_code": "benh_viem_mang_hoat_dich_khop_goi_man_tinh_khong_dac_hieu",
+          "name_vi": "Bệnh viêm màng hoạt dịch khớp gối mạn tính không đặc hiệu",
+          "score": 0.375,
+          "reason_len": 0,
+          "explanation": null
+        },
+        {
+          "rank": null,
+          "condition_code": "hoi_chung_dau_that_lung",
+          "name_vi": "Hội chứng đau thắt lưng",
+          "score": 0.2817,
+          "reason_len": 0,
+          "explanation": null
+        },
+        {
+          "rank": null,
+          "condition_code": "benh_thoai_hoa_cot_song_that_lung",
+          "name_vi": "Bệnh thoái hóa cột sống thắt lưng",
+          "score": 0.1818,
+          "reason_len": 0,
+          "explanation": null
+        }
+      ],
+      "full_rank": null
+    },
+    {
+      "id": "F15_MSK33_trap_frozen_shoulder_raw",
+      "source_case": "MSK-33",
+      "source_mode": "raw",
+      "target": "TRAP_frozen_shoulder_no_disease_code",
+      "age_years": 55,
+      "sex": "Female",
+      "input_symptoms": {
+        "shoulder_periarthritis_restricted": "PRESENT"
+      },
+      "priority_rule": "Routine",
+      "priority_final": "Routine",
+      "ai_status": "Completed",
+      "mode": "Full",
+      "error": null,
+      "latency_ms": 8065.3,
+      "node2_top4": [
+        "benh_viem_khop_phan_ung"
+      ],
+      "node2_rank": null,
+      "full_top3": [
+        {
+          "rank": null,
+          "condition_code": "benh_viem_khop_phan_ung",
+          "name_vi": "Bệnh viêm khớp phản ứng",
+          "score": 0.129,
+          "reason_len": 0,
+          "explanation": null
+        }
+      ],
+      "full_rank": null
+    },
+    {
+      "id": "F16_MSK34_trap_adult52_pediatric_raw",
+      "source_case": "MSK-34",
+      "source_mode": "raw",
+      "target": "TRAP_adult_52_pediatric_leak",
+      "age_years": 52,
+      "sex": "Female",
+      "input_symptoms": {
+        "asymmetric_oligoarthritis_lower": "PRESENT",
+        "enthesitis_achilles_heel": "PRESENT",
+        "myalgia_arthralgia": "PRESENT"
+      },
+      "priority_rule": "Routine",
+      "priority_final": "Routine",
+      "ai_status": "Completed",
+      "mode": "Full",
+      "error": null,
+      "latency_ms": 23148.5,
+      "node2_top4": [
+        "benh_viem_khop_vay_nen",
+        "benh_gut",
+        "benh_viem_mang_hoat_dich_khop_goi_man_tinh_khong_dac_hieu",
+        "viem_cot_song_dinh_khop"
+      ],
+      "node2_rank": null,
+      "full_top3": [
+        {
+          "rank": null,
+          "condition_code": "benh_viem_khop_vay_nen",
+          "name_vi": "Bệnh viêm khớp vẩy nến",
+          "score": 0.4138,
+          "reason_len": 0,
+          "explanation": null
+        },
+        {
+          "rank": null,
+          "condition_code": "benh_gut",
+          "name_vi": "Bệnh gút",
+          "score": 0.4,
+          "reason_len": 0,
+          "explanation": null
+        },
+        {
+          "rank": null,
+          "condition_code": "benh_viem_mang_hoat_dich_khop_goi_man_tinh_khong_dac_hieu",
+          "name_vi": "Bệnh viêm màng hoạt dịch khớp gối mạn tính không đặc hiệu",
+          "score": 0.3077,
+          "reason_len": 0,
+          "explanation": null
+        }
+      ],
+      "full_rank": null
+    }
+  ]
+}
