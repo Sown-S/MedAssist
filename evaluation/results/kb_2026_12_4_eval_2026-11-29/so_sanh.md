@@ -1,8 +1,8 @@
 # Đối chiếu kết quả đánh giá trước thay đổi giới hạn tuổi
 
-Mốc bàn giao 02/12 dùng hai lượt đã chạy trên máy admin. Lượt trích xuất bắt đầu lúc 18:55 ngày 28/11, lượt lâm sàng lúc 11:17 ngày 29/11. Cột cuối ghi ngày đo thực tế. Các chỉ số lâm sàng trong bảng dùng chế độ Full.
+Số chính thức trước lọc tuổi gồm hai lượt đã chạy trên máy admin. Lượt trích xuất bắt đầu lúc 18:55 ngày 28/11, lượt lâm sàng lúc 11:17 ngày 29/11. Cột cuối ghi ngày đo thực tế. Các chỉ số lâm sàng trong bảng dùng chế độ Full.
 
-| Chỉ số | 15/11 | 26/11 | 28–29/11 (mốc 02/12) |
+| Chỉ số | 15/11 | 26/11 | 28–29/11 (trước lọc tuổi) |
 |---|---:|---:|---:|
 | Red-flag recall | 48/48 | 48/48 | 48/48 |
 | Cờ đỏ bỏ sót / báo nhầm | 0 / 0 | 0 / 0 | 0 / 0 |
@@ -30,9 +30,20 @@ Máy admin dùng server 0.2.6, Alembic 0012, KB-2026.12.4 Active (epoch 22039), 
 | JSON đầu ra Node 3 hợp lệ | 27/27 lượt có gọi Node 3 hoàn tất qua bước kiểm schema của Node 4. Telemetry ghi 27 lượt stop. | Đạt theo trạng thái pipeline |
 | Cờ đỏ cả hai chế độ | Mỗi chế độ bắt 48/48, bỏ sót 0, báo nhầm 0 | Đạt |
 | Tốc độ Node 3 > 8,7 tok/s | Trung bình 8,96 tok/s trên 27 lượt, p50 9,03 | Đạt |
-| ollama ps báo 100% GPU | 41% CPU / 59% GPU trên cấu hình RC nhóm đã chốt | Không đạt điều kiện 100% GPU ban đầu |
+| Cấu hình máy admin | 41% CPU / 59% GPU, 23/43 lớp trên GPU | Sơn xác nhận cấu hình chính thức trong PR #230. Nhóm bỏ yêu cầu 100% GPU từ 27/11 vì trọng số model vượt VRAM 6 GB. |
 
 RuleOnly và Full đều xếp đúng ưu tiên 85/85 và đạt DDx top-1 17/20, top-3 19/20. Lượt Full gồm 27 Completed, 48 Skipped do cờ đỏ và 10 Degraded do thiếu ứng viên. p95 của riêng 27 ca gọi LLM là 29,49 s. So với 26/11, Full giảm một ca đúng top-1, còn top-3 giữ 19/20. Các lượt khác cấu hình và prompt, nên chưa thể quy chênh lệch độ trễ cho riêng một thay đổi.
+
+## Đối chiếu cấu hình GPU
+
+| Cấu hình hoặc lượt đo | Node 3 (tok/s) | Trích xuất (tok/s) | Căn cứ |
+|---|---:|---:|---|
+| Mốc 26/11 trước khi #219 bật flash attention mặc định | Chưa có số đo trong tệp mốc | Chưa có số đo trong tệp mốc | Dùng reasoning-v3. Tệp mốc không ghi giá trị cờ GPU thực tế. |
+| Thử KV q8_0 ngày 27/11 | 8,34 | 10,03 | Benchmark S4 trong PR #223 |
+| Thử KV f16 ngày 27/11 | 8,97 | 10,32 | Benchmark S4 trong PR #223 |
+| RC trước lọc tuổi, flash attention bật, KV f16, context 4096, làm nóng 3 lượt | 8,96 | 10,82 | Telemetry Node 3 ngày 29/11 và báo cáo trích xuất của Huy ngày 28/11 |
+
+Ba cấu hình đối chiếu là mốc trước S4, KV q8_0 và KV f16. Dòng RC ghi lần đo chính thức trên cấu hình f16. Tốc độ trong bảng thuộc các lượt đo khác nhau.
 
 ## Tệp đối chiếu
 

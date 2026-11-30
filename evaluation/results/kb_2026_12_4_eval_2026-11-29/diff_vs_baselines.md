@@ -1,14 +1,14 @@
 # Đối chiếu H4 Phần B: `v0.2.6` + `KB-2026.12.4` (`29/11/2026`, `41%/59% CPU/GPU`, `KV f16`, `flash_attn=1`)
 
 ## 1. Tệp bằng chứng & `SHA-256` (đọc trực tiếp từ đĩa)
-- `docs/workflow/eval_2026-11-29_h4_v026_kb124/run_eval_v15/summary.md` — `1927` bytes, `43` dòng, `SHA-256 = 9d5b44d53fc35c6abfb1deaa0628a941b056bc179aa48856e2809e0c8f87a071`
-- `docs/workflow/eval_2026-11-29_h4_v026_kb124/run_eval_v15/results.json` — `87693` bytes, `3151` dòng, `SHA-256 = 4fde6a65d1e955163b89b65e3dcd3740bfba732314c29ccfbc1d5f7a3aec7e75`
-- `docs/workflow/eval_2026-11-29_h4_v026_kb124/run_eval_v15/cases.csv` — `11427` bytes, `171` dòng, `SHA-256 = ae14a6f5a430790bb64e1d34ee79bea9028813e7797cfa88d7573fd2d30b0c22`
-- `docs/workflow/eval_2026-11-29_h4_v026_kb124/telemetry.json` — `10396` bytes, `433` dòng, `SHA-256 = ff3174debe17a866c990d8be7532ea4fe18c1f3afc21fa46d1bb425a5099977d`
-- `docs/workflow/eval_2026-11-29_h4_v026_kb124/gpu_snapshot.txt` — `11964` bytes, `133` dòng, `SHA-256 = 65433bb66b4f9071b94c858ada725cd04da936ee4f63b7f4c0035868c95eb227`
-- `docs/workflow/eval_2026-11-29_h4_v026_kb124/v026_guard_check.txt` — `898` bytes, `14` dòng, `SHA-256 = f16f9941bef0498268c1297beb65fef1d7efe8e54a1d74c3f6aea5fc837cca1d`
-- `evaluation/results/kb_2026_12_3_eval_2026-11-26/results.json` — `106893` bytes, `3767` dòng, `SHA-256 = 9451af280d69d2104300175a7f65837d95e9a7930471e1295be5f03ade5973a8`
-- `docs/workflow/eval_2026-11-27_after_s4_f16/run_eval_v15/results.json` — `106909` bytes, `3767` dòng, `SHA-256 = 08f369b32a8266ec4cb1c40ad8268d233917578d388f41155b0d23c8a411a526`
+- [summary.md](summary.md) — `1927` bytes, `43` dòng, `SHA-256 = 9d5b44d53fc35c6abfb1deaa0628a941b056bc179aa48856e2809e0c8f87a071`
+- [results.json](results.json) — `87693` bytes, `3151` dòng, `SHA-256 = 4fde6a65d1e955163b89b65e3dcd3740bfba732314c29ccfbc1d5f7a3aec7e75`
+- [cases.csv](cases.csv) — `11427` bytes, `171` dòng, `SHA-256 = ae14a6f5a430790bb64e1d34ee79bea9028813e7797cfa88d7573fd2d30b0c22`
+- [telemetry.json](telemetry.json) — `10396` bytes, `433` dòng, `SHA-256 = ff3174debe17a866c990d8be7532ea4fe18c1f3afc21fa46d1bb425a5099977d`
+- [gpu_snapshot.txt](gpu_snapshot.txt) — `11964` bytes, `133` dòng, `SHA-256 = 65433bb66b4f9071b94c858ada725cd04da936ee4f63b7f4c0035868c95eb227`
+- [v026_guard_check.txt](v026_guard_check.txt) — `898` bytes, `14` dòng, `SHA-256 = f16f9941bef0498268c1297beb65fef1d7efe8e54a1d74c3f6aea5fc837cca1d`
+- [results.json ngày 26/11](../kb_2026_12_3_eval_2026-11-26/results.json) — `106893` bytes, `3767` dòng, `SHA-256 = 9451af280d69d2104300175a7f65837d95e9a7930471e1295be5f03ade5973a8`
+- Lượt f16 ngày 27/11 (bản gốc ngoài repo, hash do Huy cung cấp, xem bảng đối chiếu bên dưới) — `106909` bytes, `3767` dòng, `SHA-256 = 08f369b32a8266ec4cb1c40ad8268d233917578d388f41155b0d23c8a411a526`
 
 ## 2. Bảng tổng hợp `85` ca lâm sàng (`RuleOnly` & `Full`)
 | Chỉ số | `26/11` (`KB-2026.12.3`, `reasoning-v3`) | `27/11 f16` (`KB-2026.12.3`, `reasoning-v4`) | **`29/11 H4` (`v0.2.6`, `KB-2026.12.4`, `reasoning-v4`)** |
