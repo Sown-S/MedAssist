@@ -1,8 +1,12 @@
 ---
 schema: okf_release_v1
-label: KB-2026.12.4
+label: KB-2026.12.5
 description: Bản phát hành tri thức 154 bệnh, 299 triệu chứng, 12 luật, 1527 quan hệ, 11 nguồn và 157 trích dẫn.
 ---
+
+## Changelog KB-2026.12.5
+
+- Đặt `applicable_age_max: 16` cho bốn hồ sơ viêm khớp thiếu niên tự phát (đa khớp, hệ thống, viêm cột sống dính khớp và viêm khớp vẩy nến) theo quy ước lọc gợi ý ở Node 2. Ngưỡng áp dụng theo tuổi tại lượt khám. Giữ nguyên quan hệ, trọng số và luật.
 
 ## Changelog KB-2026.12.4
 
