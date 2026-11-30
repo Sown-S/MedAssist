@@ -44,7 +44,7 @@ Máy client (Windows)              Máy admin (Docker Compose)
 | Thư mục | Nội dung | Phụ trách | Hướng dẫn |
 |---|---|---|---|
 | `server/` | Backend FastAPI + PostgreSQL, module AI, worker | Sơn (AI: Huy) | [server/README.md](server/README.md) |
-| `client/` | Ứng dụng desktop Electron + React | Nhật Anh | [client/README.md](client/README.md) |
+| `client/` | Ứng dụng desktop Electron + React | Anh | [client/README.md](client/README.md) |
 | `deploy/` | Docker Compose, Caddy, script bật / tắt / sao lưu cho máy admin; môi trường kiểm thử 1 máy | Sơn | [deploy/README.md](deploy/README.md) |
 | `knowledge/` | Kho tri thức lâm sàng OKF (Markdown) | Tuấn | [knowledge/_spec/okf_format.md](knowledge/_spec/okf_format.md) |
 | `evaluation/` | Bộ test đóng băng cho đánh giá NCKH | Tuấn | [evaluation/testset/README.md](evaluation/testset/README.md) |
@@ -92,8 +92,8 @@ uvicorn app.main:app --reload      # http://127.0.0.1:8000/docs
 |---|---|
 | Võ Nguyễn Trung Sơn | Trưởng nhóm, Scrum Master; CSDL, backend, triển khai |
 | Lê Nhật Anh | Ứng dụng desktop, giao diện human-in-the-loop |
-| Huy | Module AI: pipeline, tích hợp LLM, bộ luật |
-| Tuấn | Kho tri thức OKF, đánh giá thực nghiệm (NCKH) |
+| Vũ Đăng Huy | Module AI: pipeline, tích hợp LLM, bộ luật |
+| Nguyễn Đặng Minh Tuấn | Kho tri thức OKF, đánh giá thực nghiệm (NCKH) |
 
 ## Lưu ý
 

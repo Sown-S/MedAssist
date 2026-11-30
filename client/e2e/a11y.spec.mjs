@@ -1,5 +1,4 @@
-// Khả năng tiếp cận (WCAG 2.1 AA) bằng axe-core: không vi phạm trên các trang chính, giao diện sáng và tối.
-// Chạy axe bằng page.evaluate (đi qua CDP nên CSP của app không chặn); bỏ qua iframe in (không hiển thị).
+// WCAG 2.1 AA bằng axe trên các trang chính, sáng và tối; chạy qua page.evaluate (CDP) nên CSP không chặn.
 import { test, expect, login, nav } from './app.mjs'
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'

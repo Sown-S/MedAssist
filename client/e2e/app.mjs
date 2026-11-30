@@ -13,7 +13,7 @@ export const ROLES = {
   admin: { label: 'Quản trị viên', user: 'admin' }
 }
 
-// Mỗi file test một cửa sổ ứng dụng (mở Electron tốn vài giây); trước mỗi test đăng xuất bằng cách xoá phiên.
+// Mỗi file một cửa sổ app vì mở Electron tốn vài giây; trước mỗi test xoá phiên để đăng xuất.
 export const test = base.extend({
   app: [
     // eslint-disable-next-line no-empty-pattern
@@ -30,7 +30,7 @@ export const test = base.extend({
   ],
   page: async ({ app }, use) => {
     const page = await app.firstWindow()
-    // Không mở hộp thoại in thật (phiếu số, hoá đơn, đơn thuốc in qua iframe ẩn); tắt hiệu ứng cho ổn định.
+    // Không mở hộp thoại in thật; tắt hiệu ứng cho ổn định.
     await page.addInitScript(() => {
       window.print = () => {}
       try {
@@ -39,7 +39,7 @@ export const test = base.extend({
         /* chưa có localStorage */
       }
     })
-    // Bản eval kiểm hình dạng response bằng zod (api/validate.js): lệch hợp đồng là lỗi của lần chạy.
+    // Bản eval kiểm response bằng zod: lệch hợp đồng là lỗi của lần chạy.
     const drift = []
     const onConsole = (m) => m.type() === 'warning' && m.text().startsWith('[api]') && drift.push(m.text())
     page.on('console', onConsole)
@@ -50,7 +50,7 @@ export const test = base.extend({
 })
 export { expect }
 
-// Gọi thẳng API server (chuẩn bị dữ liệu mà giao diện vai trò khác mới làm được, vd lễ tân check-in người bác sĩ vừa mời).
+// Gọi thẳng API để chuẩn bị dữ liệu mà giao diện vai trò khác mới làm được.
 export const API_BASE = process.env.E2E_API_BASE ?? 'http://127.0.0.1:8000'
 export async function apiAs(role) {
   const ctx = await playwrightRequest.newContext({ baseURL: API_BASE })

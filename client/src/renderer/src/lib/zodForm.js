@@ -1,7 +1,6 @@
 import { useForm } from 'react-hook-form'
 
-// Nối zod vào react-hook-form (thay @hookform/resolvers, gói đó xung đột phụ thuộc ajv-formats của test hợp đồng).
-// Thông báo lỗi trong schema viết bằng tiếng Anh như mọi chữ giao diện; <Field> hiện chúng trong thẻ <span> nên tự dịch.
+// Tự nối zod vào react-hook-form vì @hookform/resolvers xung đột ajv-formats của test hợp đồng.
 export const zodResolver = (schema) => async (values) => {
   const r = await schema.safeParseAsync(values)
   if (r.success) return { values: r.data, errors: {} }
@@ -13,5 +12,5 @@ export const zodResolver = (schema) => async (values) => {
   return { values: {}, errors }
 }
 
-// useForm với schema zod; mode 'onTouched': báo lỗi khi rời ô hoặc bấm lưu, không báo ngay khi đang gõ ký tự đầu.
+// onTouched: báo lỗi khi rời ô hoặc bấm lưu, không báo khi đang gõ.
 export const useZodForm = (schema, options = {}) => useForm({ mode: 'onTouched', resolver: zodResolver(schema), ...options })

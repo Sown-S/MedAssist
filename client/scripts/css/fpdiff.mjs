@@ -12,8 +12,16 @@ for (const view of Object.keys(a)) {
     if (!(el in b[view]) || same(s, b[view][el])) continue
     diffs++
     if (diffs <= 40) {
-      const x = s.split('|'), y = b[view][el].split('|')
-      console.log(view, el.slice(-120), x.map((v, i) => (v !== y[i] && !skip.has(i) ? `${i}: ${v} → ${y[i]}` : null)).filter(Boolean).join('; '))
+      const x = s.split('|'),
+        y = b[view][el].split('|')
+      console.log(
+        view,
+        el.slice(-120),
+        x
+          .map((v, i) => (v !== y[i] && !skip.has(i) ? `${i}: ${v} → ${y[i]}` : null))
+          .filter(Boolean)
+          .join('; ')
+      )
     }
   }
 }

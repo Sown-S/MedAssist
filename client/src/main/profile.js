@@ -1,5 +1,4 @@
-// Hồ sơ dữ liệu riêng để mở nhiều vai trò trên một máy khi test: MedAssist.exe --profile=bacsi.
-// Không có tham số thì dùng thư mục userData mặc định, máy phòng khám không bị ảnh hưởng.
+// --profile=<tên> tách userData để test nhiều vai trò trên một máy; không có thì dùng thư mục mặc định.
 const PREFIX = '--profile='
 const NAME_RE = /^[A-Za-z0-9-]{1,32}$/
 

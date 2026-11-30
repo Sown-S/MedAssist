@@ -1,0 +1,9 @@
+# Định dạng JS / JSX bắt buộc bằng Prettier (npm run lint). CSS viết gọn mỗi luật một dòng, do Stylelint kiểm.
+node_modules/
+out/
+dist/
+**/*.css
+# Sinh tự động từ OpenAPI, test hợp đồng so từng ký tự.
+src/renderer/src/api/schemas.gen.js
+tests/__print__/
+e2e/__screenshots__/

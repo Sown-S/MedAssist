@@ -3,8 +3,7 @@ import { apiGet, ApiError, isServerSlow, setSessionExpiredHandler, setPasswordCh
 import { tokenStore } from '../src/renderer/src/api/serverConfig.js'
 import { login } from '../src/renderer/src/api/authApi.js'
 
-// Phiên đăng nhập: đổi token khi hết hạn, về màn đăng nhập khi refresh cũng hỏng, khoá khi sai nhiều lần,
-// bắt đổi mật khẩu, và giới hạn 45 giây chờ server. Mỗi test tự khai server bằng một hàm (path, init) → [status, body].
+// Mỗi test tự khai server bằng một hàm (path, init) → [status, body].
 let handle
 let calls
 const json = (status, body) => new Response(body === undefined ? null : JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
@@ -113,7 +112,10 @@ describe('Server chậm / treo', () => {
   it('quá 5 giây bật cờ “đang chậm”, quá 45 giây báo TIMEOUT và tắt cờ', async () => {
     vi.useFakeTimers()
     // Server không bao giờ trả lời: chỉ dừng khi bị huỷ.
-    vi.stubGlobal('fetch', vi.fn((url, init) => new Promise((_, fail) => init.signal.addEventListener('abort', () => fail(new DOMException('aborted', 'AbortError'))))))
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((url, init) => new Promise((_, fail) => init.signal.addEventListener('abort', () => fail(new DOMException('aborted', 'AbortError')))))
+    )
     const req = apiGet('/api/v1/queue')
     const done = expect(req).rejects.toMatchObject({ code: 'TIMEOUT' })
     await vi.advanceTimersByTimeAsync(10_001)

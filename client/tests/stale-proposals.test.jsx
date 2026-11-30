@@ -2,8 +2,8 @@ import { describe, it, expect, afterAll, afterEach, beforeAll, vi } from 'vitest
 import { useState } from 'react'
 import { render, screen, cleanup, fireEvent, act } from '@testing-library/react'
 import '../src/renderer/src/i18n/index.js'
-import SymptomPanel from '../src/renderer/src/components/SymptomPanel.jsx'
-import VitalProposals from '../src/renderer/src/components/VitalProposals.jsx'
+import SymptomPanel from '../src/renderer/src/features/clinical/SymptomPanel.jsx'
+import VitalProposals from '../src/renderer/src/features/clinical/VitalProposals.jsx'
 import { extractionStale } from '../src/renderer/src/api/symptoms'
 import { installFakeServer } from './fakeServer'
 

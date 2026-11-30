@@ -5,6 +5,7 @@ name_vi: Bệnh viêm khớp thiếu niên tự phát thể hệ thống
 name_en: Juvenile Idiopathic Arthritis with systemic onset
 icd10_code: M08.2
 disease_group: musculoskeletal
+applicable_age_max: 16
 description: Viêm khớp thiếu niên tự phát thể hệ thống chiếm 5 - 15 % nhóm bệnh viêm khớp thiếu niên tự
   phát. Đây là biểu hiện tổn thương nội tạng của bệnh với sốt cao đặc trưng, kèm các tổn thương lan tỏa
   ngoài khớp (da, mạch máu, tim, phổi, gan, lách, hạch ...). Viêm khớp thường thoáng qua, nhưng các tổn

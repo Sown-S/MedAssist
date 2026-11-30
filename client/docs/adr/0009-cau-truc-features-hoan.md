@@ -1,5 +1,7 @@
 # ADR-0009: Hoãn dời code sang cấu trúc features/
 
+**Trạng thái:** Đã thay thế bởi [ADR-0010](0010-cau-truc-features-va-css-gop.md).
+
 **Bối cảnh.** Code chia theo loại (`api/`, `components/`, `pages/<vai trò>/`). Cấu trúc theo tính năng (`features/billing/…`)
 dễ tìm hơn khi app lớn.
 

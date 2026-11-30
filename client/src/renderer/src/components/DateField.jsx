@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { translate } from '../i18n'
 
-// Ô ngày dùng chung: luôn hiện dd/mm/yyyy (ô ngày gốc của Windows hiện mm/dd/yyyy theo máy, lệch với giao diện tiếng Việt).
-// value / onChange dùng chuỗi ISO yyyy-mm-dd như ô ngày gốc. Gõ tay được; nút lịch mở lịch chọn của hệ điều hành.
+// Luôn hiện dd/mm/yyyy vì ô ngày của Windows theo máy có thể là mm/dd/yyyy; value vẫn là ISO yyyy-mm-dd.
 const toDmy = (iso) => (iso && /^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso.slice(8, 10) + '/' + iso.slice(5, 7) + '/' + iso.slice(0, 4) : '')
 function toIso(dmy) {
   const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(dmy.trim())
@@ -13,7 +12,7 @@ function toIso(dmy) {
   return dt.toISOString().slice(0, 10)
 }
 
-export default function DateField({ value = '', onChange, min, max, className = '', style, title, placeholder, id, disabled, ...rest }) {
+export default function DateField({ value = '', onChange, min, max, className = '', title, placeholder, id, disabled, ...rest }) {
   const [text, setText] = useState(toDmy(value))
   const picker = useRef(null)
   useEffect(() => setText(toDmy(value)), [value])
@@ -24,7 +23,7 @@ export default function DateField({ value = '', onChange, min, max, className = 
     if (iso !== value) onChange(iso)
   }
   return (
-    <span className={'datef' + (className ? ' ' + className : '')} style={style} title={title}>
+    <span className={'datef' + (className ? ' ' + className : '')} title={title}>
       <input
         id={id}
         className="input"

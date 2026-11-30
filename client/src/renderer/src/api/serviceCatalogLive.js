@@ -1,6 +1,7 @@
-// Danh mục Dịch vụ, Xét nghiệm, Gói khám (ERD v2.1), đổi về hình dạng dòng mà CatalogDetailPage / RowForm dùng.
-// Mã và loại dịch vụ không đổi được sau khi tạo.
-import { useEffect, useSyncExternalStore } from 'react'
+// Đổi danh mục server về dạng dòng mà CatalogDetailPage / RowForm dùng.
+import { useQuery } from '@tanstack/react-query'
+import { queryClient } from '../lib/queryClient'
+import { keepForSession } from '../lib/queryStore'
 import { fetchServices, fetchPackages, createService, updateService, createPackage, updatePackage, fetchPriceHistory } from './serviceApi'
 import { apiMessage } from './serviceStore'
 
@@ -31,39 +32,32 @@ export const fromPackage = (p) => ({
   updatedBy: ''
 })
 
-let state = { services: [], labs: [], packages: [], loaded: false, error: '' }
-const listeners = new Set()
-const commit = (next) => {
-  state = next
-  listeners.forEach((fn) => fn())
-}
-const subscribe = (fn) => {
-  listeners.add(fn)
-  return () => listeners.delete(fn)
-}
-let loading = null
+// Cache TanStack Query (['services', 'catalog']), tải lại sau mỗi lần sửa.
+const KEY = ['services', 'catalog']
+keepForSession('services')
+const fetchCatalog = () =>
+  Promise.all([fetchServices({ includeInactive: true }), fetchPackages(true)]).then(([svc, pk]) => ({
+    services: svc.filter((s) => s.kind === 'Service').map(fromService),
+    labs: svc.filter((s) => s.kind === 'Lab').map(fromService),
+    packages: pk.map(fromPackage)
+  }))
+const EMPTY = { services: [], labs: [], packages: [] }
+const current = () => queryClient.getQueryData(KEY) ?? EMPTY
 export function reloadLiveCatalog() {
-  loading ??= Promise.all([fetchServices({ includeInactive: true }), fetchPackages(true)])
-    .then(
-      ([svc, pk]) =>
-        commit({
-          services: svc.filter((s) => s.kind === 'Service').map(fromService),
-          labs: svc.filter((s) => s.kind === 'Lab').map(fromService),
-          packages: pk.map(fromPackage),
-          loaded: true,
-          error: ''
-        }),
-      (e) => commit({ ...state, loaded: true, error: apiMessage(e) })
-    )
-    .finally(() => (loading = null))
-  return loading
+  return queryClient.fetchQuery({ queryKey: KEY, queryFn: fetchCatalog, staleTime: 0 }).catch(() => {})
 }
 export function useLiveCatalog(enabled) {
-  useEffect(() => {
-    if (enabled) reloadLiveCatalog()
-  }, [enabled])
-  return useSyncExternalStore(subscribe, () => state)
+  const q = useQuery({ queryKey: KEY, queryFn: fetchCatalog, enabled: !!enabled, staleTime: 0 }, queryClient)
+  return toView(q.data, q.error)
 }
+const toView = (() => {
+  let last = null
+  return (data, error) => {
+    if (last && last.data === data && last.error === error) return last.value
+    last = { data, error, value: { ...(data ?? EMPTY), loaded: data !== undefined || !!error, error: error ? apiMessage(error) : '' } }
+    return last.value
+  }
+})()
 
 // Không gửi code, kind khi sửa — server không cho đổi.
 const bodyOf = (key, d) => ({
@@ -75,7 +69,7 @@ const bodyOf = (key, d) => ({
 })
 const idOfRef = (ref) => {
   const [kind, code] = String(ref).split(':')
-  return (kind === 'lab' ? state.labs : state.services).find((r) => r.code === code)?.id
+  return (kind === 'lab' ? current().labs : current().services).find((r) => r.code === code)?.id
 }
 
 export async function saveLiveRow(key, d) {

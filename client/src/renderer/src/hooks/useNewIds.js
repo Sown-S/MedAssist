@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-// Mã của các dòng vừa xuất hiện (không tính lần hiện đầu tiên) — để dòng mới “sáng lên” một nhịp rồi trở lại bình thường.
+// Bỏ qua lần hiện đầu tiên để chỉ dòng mới thật sự mới sáng lên.
 export default function useNewIds(ids, ms = 2400) {
   const seen = useRef(null)
   const [fresh, setFresh] = useState(() => new Set())

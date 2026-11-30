@@ -1,11 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { motionOff, splitNumber, joinNumber } from '../api/motion'
+import { motionOff, splitNumber, joinNumber } from '../theme/motion'
 
 const ease = (t) => 1 - Math.pow(1 - t, 3)
 
-// Số đếm lên khi ô số liệu vừa hiện (0 → giá trị, 750 ms). Về sau giá trị đổi (hàng chờ tự cập nhật) thì chỉ trượt
-// nhanh từ số cũ sang số mới (300 ms) — không chạy lại từ 0 để màn hình không nhấp nháy.
-// Giá trị không phải số nguyên (94,4%, "—") hoặc đang giảm hiệu ứng → hiện thẳng.
+// Lần đầu đếm từ 0, về sau chỉ trượt từ số cũ sang số mới để màn hình không nhấp nháy; số không nguyên thì hiện thẳng.
 export default function CountUp({ value }) {
   const parts = splitNumber(value)
   const target = parts ? parts.n : null

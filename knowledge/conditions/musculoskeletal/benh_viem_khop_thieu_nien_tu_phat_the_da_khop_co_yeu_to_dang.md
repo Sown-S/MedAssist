@@ -6,6 +6,7 @@ name_vi: Bệnh viêm khớp thiếu niên tự phát thể đa khớp có yếu
 name_en: Juvenile Idiopathic Arthritis
 icd10_code: M08.0
 disease_group: musculoskeletal
+applicable_age_max: 16
 description: 'Viêm khớp thiếu niên tự phát theo ILAR là nhóm bệnh viêm khớp mạn tính khởi phát bệnh trên
   6 tuần ở trẻ em dưới 16 tuổi. Biểu hiện lâm sàng không đồng nhất gồm: thể ít khớp; thể đa khớp RF (+);
   thể đa khớp RF (-); thể hệ thống; thể viêm khớp vẩy nến; thể viêm điểm bám gân; thể viêm khớp không

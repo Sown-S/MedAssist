@@ -2,7 +2,7 @@ import { describe, it, expect, afterAll, afterEach, beforeAll, vi } from 'vitest
 import { render, screen, cleanup, fireEvent, within } from '@testing-library/react'
 import '../src/renderer/src/i18n/index.js'
 import { searchSymptoms, loadSymptomCatalog, symptomOf } from '../src/renderer/src/api/symptoms'
-import SymptomChecklist from '../src/renderer/src/components/SymptomChecklist.jsx'
+import SymptomChecklist from '../src/renderer/src/features/clinical/SymptomChecklist.jsx'
 
 // Tên dài kiểu KB-2026.10: nhiều tên có “hoặc”, nhiều mục cùng mở đầu “Đau”.
 const CATALOG = [
@@ -62,7 +62,7 @@ describe('searchSymptoms', () => {
   })
 
   it('cùng mức khớp thì mục khớp theo tên đứng trước mục chỉ khớp theo từ đồng nghĩa', () => {
-    // “so m” khớp đầu từ ở cả tên ngắn “Sổ máu mũi” lẫn từ đồng nghĩa “sổ mũi” (cùng mức) → khớp theo tên lên trước.
+    // Cùng mức khớp thì khớp theo tên lên trước khớp theo từ đồng nghĩa.
     expect(keys('so m')).toEqual(['nasal_bleed', 'rhinorrhea_nasal_congestion'])
     // Từ đồng nghĩa khớp đúng thứ tự từ (mức tốt hơn) thì vẫn lên trước tên chỉ chứa đủ các từ.
     expect(keys('so mui')).toEqual(['rhinorrhea_nasal_congestion', 'nasal_bleed'])

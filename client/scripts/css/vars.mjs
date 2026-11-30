@@ -1,4 +1,4 @@
-// Biến CSS: dùng var(--x) mà không nơi nào khai báo (gõ nhầm tên token) và khai báo mà không nơi nào dùng (token chết).
+// Báo var(--x) chưa khai báo và token khai báo mà không dùng.
 import { readFileSync, readdirSync } from 'node:fs'
 import { join, resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'

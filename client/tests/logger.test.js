@@ -21,7 +21,11 @@ describe('Nhật ký lỗi trên máy', () => {
     const log = createLogger(dir, { maxBytes: 200, keep: 2 })
     for (let i = 0; i < 20; i++) log.write('info', `dòng ${i} ` + 'y'.repeat(60))
     expect(readdirSync(dir).sort()).toEqual(['medassist.1.log', 'medassist.2.log', 'medassist.log'])
-    const lines = log.read().trim().split('\n').map((l) => JSON.parse(l).message)
+    const lines = log
+      .read()
+      .trim()
+      .split('\n')
+      .map((l) => JSON.parse(l).message)
     expect(lines.at(-1)).toMatch(/^dòng 19/)
     expect(lines.map((m) => Number(m.split(' ')[1]))).toEqual([...lines.map((m) => Number(m.split(' ')[1]))].sort((a, b) => a - b))
   })
@@ -31,7 +35,14 @@ describe('Nhật ký lỗi trên máy', () => {
     expect(redact('refresh_token=abc123&x=1')).toBe('refresh_token=***&x=1')
   })
   it('file thông tin lỗi có phiên bản, môi trường và nhật ký', () => {
-    const t = diagnosticsText({ app: '0.2.6', versions: { electron: '45', chrome: '142', node: '22' }, platform: 'win32 10.0', serverUrl: 'https://pk.local', logs: '{"m":1}\n', now: new Date('2026-11-25T08:00:00Z') })
+    const t = diagnosticsText({
+      app: '0.2.6',
+      versions: { electron: '45', chrome: '142', node: '22' },
+      platform: 'win32 10.0',
+      serverUrl: 'https://pk.local',
+      logs: '{"m":1}\n',
+      now: new Date('2026-11-25T08:00:00Z')
+    })
     expect(t).toContain('Phiên bản app: 0.2.6')
     expect(t).toContain('Máy chủ: https://pk.local')
     expect(t.endsWith('{"m":1}\n')).toBe(true)

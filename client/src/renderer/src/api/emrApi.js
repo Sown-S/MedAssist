@@ -1,4 +1,4 @@
-// Hồ sơ bệnh án (FR04): lịch sử khám và chi tiết từng lượt. Chỉ Bác sĩ, Y tá xem; mỗi lần xem server ghi nhật ký VIEW.
+// Hồ sơ bệnh án (Bác sĩ, Y tá); mỗi lần xem server ghi nhật ký VIEW.
 import { apiGet } from './client'
 
 const V1 = '/api/v1'

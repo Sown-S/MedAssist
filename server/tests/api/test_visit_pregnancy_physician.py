@@ -9,7 +9,10 @@ from tests.api.intake import save_intake
 
 def _dob(age: int, *, birthday_passed: bool = True) -> str:
     today = datetime.date.today()
-    anniversary = today.replace(year=today.year - age, day=min(today.day, 28))
+    try:
+        anniversary = today.replace(year=today.year - age)
+    except ValueError:  # 29/02 rơi vào năm không nhuận
+        anniversary = today.replace(year=today.year - age, day=28)
     shift = datetime.timedelta(days=-2 if birthday_passed else 2)
     return (anniversary + shift).isoformat()
 

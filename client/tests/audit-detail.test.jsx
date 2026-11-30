@@ -8,13 +8,25 @@ vi.mock('../src/renderer/src/api/auditApi', async (orig) => ({
   listAuditLogs: () =>
     Promise.resolve({
       total: 1,
-      items: [{ log_id: 'l1', created_at: '2026-11-14T00:20:30+07:00', action_type: 'CREATE', username: 'system', target_entity: 'inventory_batch', entity_id: 'b1', old_values: null, new_values: { drug_id: DRUG, quantity: 30, batch_number: 'EVAL-NEAR-6B6073' }, ip_address: null }]
+      items: [
+        {
+          log_id: 'l1',
+          created_at: '2026-11-14T00:20:30+07:00',
+          action_type: 'CREATE',
+          username: 'system',
+          target_entity: 'inventory_batch',
+          entity_id: 'b1',
+          old_values: null,
+          new_values: { drug_id: DRUG, quantity: 30, batch_number: 'EVAL-NEAR-6B6073' },
+          ip_address: null
+        }
+      ]
     })
 }))
 vi.mock('../src/renderer/src/api/serverDrugs', () => ({ useServerDrugs: () => ({ drugs: [{ id: DRUG, name: 'Sắt + Acid folic 60 mg + 0,25 mg' }] }) }))
 vi.mock('../src/renderer/src/context/ToastContext', () => ({ useToast: () => ({ showToast: () => {} }) }))
 
-import HistoryPage from '../src/renderer/src/pages/admin/HistoryPage'
+import HistoryPage from '../src/renderer/src/features/admin/HistoryPage'
 import { ACTION_LABEL } from '../src/renderer/src/api/auditApi'
 import { VI } from '../src/renderer/src/i18n/vi'
 

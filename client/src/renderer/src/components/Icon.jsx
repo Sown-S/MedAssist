@@ -133,10 +133,9 @@ import {
   Zap
 } from 'lucide-react'
 
-// Bộ icon Lucide 0.460.0 — cùng phiên bản bản mẫu index.html dùng, nên nét và hình khớp từng điểm ảnh.
-// Cỡ và độ dày nét do CSS quyết định (svg.lucide), giống bản mẫu. Tên cũ của app được giữ làm bí danh.
+// Lucide 0.460.0, cùng bản với thiết kế mẫu; cỡ và nét do CSS (svg.lucide) quyết định.
 const ICONS = {
-  // tên kiểu bản mẫu (kebab-case của Lucide)
+  // tên Lucide (kebab-case)
   activity: Activity,
   'arrow-left': ArrowLeft,
   'arrow-up': ArrowUp,
@@ -270,7 +269,7 @@ const ICONS = {
   'wifi-off': WifiOff,
   x: X,
   zap: Zap,
-  // bí danh tên cũ của app → icon tương ứng trong bản mẫu
+  // bí danh tên cũ của app
   clipboard: ClipboardList,
   flask: FlaskConical,
   chart: BarChart3,
@@ -303,19 +302,19 @@ const ICONS = {
   chartLine: ChartLine
 }
 
-// Logo nhịp tim: nét chuyển xanh dương → xanh ngọc (màu lấy từ --logo-a / --logo-b, đổi theo nền sáng / tối).
+// Màu logo lấy từ --logo-a / --logo-b để đổi theo nền sáng / tối.
 export function Logo({ className = '' }) {
   const id = 'lg' + useId().replace(/:/g, '')
   return (
     <svg className={'logo ' + className} viewBox="5 11 31 19" aria-hidden="true">
       <defs>
         <linearGradient id={id} x1="7" y1="0" x2="35" y2="0" gradientUnits="userSpaceOnUse">
-          <stop offset="0" style={{ stopColor: 'var(--logo-a, #1877F2)' }} />
-          <stop offset="1" style={{ stopColor: 'var(--logo-b, #12B5A6)' }} />
+          <stop className="stop-logo-a" offset="0" />
+          <stop className="stop-logo-b" offset="1" />
         </linearGradient>
       </defs>
       <path pathLength="100" d="M7 22h5l3-9 5 15 4-11 2.5 5H33" fill="none" stroke={`url(#${id})`} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="33" cy="22" r="1.9" style={{ fill: 'var(--logo-b, #12B5A6)' }} />
+      <circle className="fill-logo-b" cx="33" cy="22" r="1.9" />
     </svg>
   )
 }

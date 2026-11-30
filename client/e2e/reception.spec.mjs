@@ -1,4 +1,3 @@
-// Lễ tân: đăng ký bệnh nhân mới kèm lượt khám (giới tính bắt buộc chọn, hỏi mang thai theo lượt) rồi thấy trong hàng chờ.
 import { test, expect, login, nav, uniqueName, apiAs } from './app.mjs'
 
 test('đăng ký bệnh nhân mới và cấp số', async ({ page }) => {
@@ -32,7 +31,7 @@ test('đăng ký bệnh nhân mới và cấp số', async ({ page }) => {
   await expect(page.getByText(name).first()).toBeVisible()
 })
 
-// Gõ nhầm sinh hiệu ở quầy làm bật Cấp cứu (lưu thường chỉ nâng mức) → sửa lại rồi "Đánh giá lại, cho phép hạ mức".
+// Lưu thường chỉ nâng mức; sửa lại rồi đánh giá lại cho hạ mức.
 test('lễ tân sửa sinh hiệu gõ nhầm và đánh giá lại cho phép hạ mức', async ({ page }) => {
   const desk = await apiAs('nurse')
   const name = 'Thử Hạ Mức ' + String(Date.now()).slice(-5)

@@ -1,5 +1,7 @@
 # ADR-0006: Chưa gộp 10-legacy / 90-mock; dọn CSS bằng công cụ đo; component mới dùng CSS Modules
 
+**Trạng thái:** Đã thay thế bởi [ADR-0010](0010-cau-truc-features-va-css-gop.md).
+
 **Bối cảnh.** CSS toàn cục ~190 KB chia 4 file theo thứ tự cascade; tên `10-legacy` / `90-mock` gợi ý code cũ. Gộp / đổi tên
 hàng loạt dễ đổi giao diện mà không ai thấy, và xung đột với mọi PR CSS đang mở.
 

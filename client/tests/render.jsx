@@ -6,8 +6,7 @@ import { AuthProvider, useAuth } from '../src/renderer/src/context/AuthContext.j
 import { ToastProvider } from '../src/renderer/src/context/ToastContext.jsx'
 import ErrorBoundary from '../src/renderer/src/components/ErrorBoundary.jsx'
 
-// Dựng một trang như trong app: đã đăng nhập bằng `user`, đứng ở `path`, bọc ErrorBoundary như App.jsx
-// để trang lỗi lúc dựng hiện thông báo cho test bắt được.
+// Bọc ErrorBoundary như App.jsx để test bắt được trang lỗi lúc dựng.
 function SignedIn({ user, children }) {
   const { user: current, startSession } = useAuth()
   useEffect(() => {

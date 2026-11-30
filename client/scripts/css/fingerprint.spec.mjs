@@ -1,7 +1,4 @@
-// Dấu vân tay kiểu hiển thị: đi qua các trang của 3 vai trò ở 4 kiểu giao diện, ghi computed style của mọi phần tử.
-// Dùng để kiểm một thay đổi CSS "không đổi giao diện": chạy trước và sau, rồi so hai file.
-//   FP_OUT=/tmp/a.json npx playwright test --config scripts/css/fingerprint.config.mjs
-//   (đổi CSS, build lại)  FP_OUT=/tmp/b.json …  rồi  node scripts/css/fpdiff.mjs /tmp/a.json /tmp/b.json
+// Ghi computed style mọi phần tử ở 3 vai trò × 4 kiểu giao diện để so trước / sau một thay đổi CSS (fpdiff.mjs).
 import { writeFileSync } from 'node:fs'
 import { test, login, nav } from '../../e2e/app.mjs'
 
@@ -16,7 +13,33 @@ const LOOKS = [
   { accent: 'teal', theme: 'dark', sidebar: 'dark' },
   { accent: 'sunset', theme: 'light', sidebar: 'light' }
 ]
-const PROPS = ['display', 'position', 'width', 'height', 'margin', 'padding', 'color', 'background-color', 'background-image', 'border', 'border-radius', 'box-shadow', 'font-size', 'font-weight', 'line-height', 'gap', 'grid-template-columns', 'flex', 'opacity', 'transform', 'filter', 'z-index', 'overflow', 'text-transform', 'letter-spacing']
+const PROPS = [
+  'display',
+  'position',
+  'width',
+  'height',
+  'margin',
+  'padding',
+  'color',
+  'background-color',
+  'background-image',
+  'border',
+  'border-radius',
+  'box-shadow',
+  'font-size',
+  'font-weight',
+  'line-height',
+  'gap',
+  'grid-template-columns',
+  'flex',
+  'opacity',
+  'transform',
+  'filter',
+  'z-index',
+  'overflow',
+  'text-transform',
+  'letter-spacing'
+]
 
 test.setTimeout(600_000)
 test('fingerprint', async ({ page }) => {

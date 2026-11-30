@@ -1,6 +1,4 @@
-// Ảnh so sánh các mẫu in: mở file HTML do tests/print-templates.test.js sinh ra (dữ liệu cố định) trong một cửa sổ
-// Electron riêng đúng bề ngang khổ giấy, nạp phông Be Vietnam Pro như app, chụp toàn trang.
-// Đổi mẫu in có chủ ý: npx vitest run tests/print-templates.test.js -u rồi npm run e2e:update.
+// Mở HTML do print-templates.test.js sinh ra trong cửa sổ đúng khổ giấy. Cố ý đổi mẫu: vitest -u rồi npm run e2e:update.
 import { test, expect } from './app.mjs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -20,10 +18,13 @@ for (const [name, width] of SAMPLES)
     const file = join(ROOT, 'tests/__print__', `${name}.html`)
     const [win] = await Promise.all([
       app.waitForEvent('window'),
-      app.evaluate(({ BrowserWindow }, { file, width }) => {
-        const w = new BrowserWindow({ width, height: 900, useContentSize: true, show: true, webPreferences: { sandbox: true } })
-        w.loadFile(file)
-      }, { file, width })
+      app.evaluate(
+        ({ BrowserWindow }, { file, width }) => {
+          const w = new BrowserWindow({ width, height: 900, useContentSize: true, show: true, webPreferences: { sandbox: true } })
+          w.loadFile(file)
+        },
+        { file, width }
+      )
     ])
     await win.waitForLoadState('load')
     for (const w of [400, 600, 700]) await win.addStyleTag({ url: FONT(w) })

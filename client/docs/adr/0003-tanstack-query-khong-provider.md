@@ -1,5 +1,7 @@
 # ADR-0003: Dữ liệu đọc qua TanStack Query, một QueryClient, không Provider
 
+**Trạng thái:** Chấp nhận. Phần "hàng đợi, kho vẫn là store" đã thay bởi [ADR-0011](0011-moi-du-lieu-server-qua-tanstack.md).
+
 **Bối cảnh.** Các hook đọc (chờ thu tiền, đơn thuốc, hoá đơn, báo cáo) tự viết `useEffect + setInterval`, mỗi màn tự gọi
 server, không dùng chung kết quả, xử lý lỗi mỗi nơi một kiểu.
 

@@ -26,11 +26,18 @@ describe('updateCheck', () => {
   it('bằng hoặc cũ hơn, hết lượt gọi (403), mất mạng → null, không ném lỗi', async () => {
     expect(await fetchLatestRelease(reply(200, { tag_name: 'v0.2.4' }), '0.2.4')).toBeNull()
     expect(await fetchLatestRelease(reply(403, { message: 'rate limit' }), '0.2.4')).toBeNull()
-    expect(await fetchLatestRelease(vi.fn(async () => Promise.reject(new TypeError('offline'))), '0.2.4')).toBeNull()
+    expect(
+      await fetchLatestRelease(
+        vi.fn(async () => Promise.reject(new TypeError('offline'))),
+        '0.2.4'
+      )
+    ).toBeNull()
   })
 
   it('ghi chú phát hành thành chữ thường ngắn, không giữ HTML / Markdown', () => {
-    expect(releaseNotes('## Sửa lỗi\r\n- **In đơn thuốc** đúng tiêu đề\n- Xem [chi tiết](https://x.y)<script>x</script>\n\n\n\nCảm ơn')).toBe('Sửa lỗi\n• In đơn thuốc đúng tiêu đề\n• Xem chi tiếtx\n\nCảm ơn')
+    expect(releaseNotes('## Sửa lỗi\r\n- **In đơn thuốc** đúng tiêu đề\n- Xem [chi tiết](https://x.y)<script>x</script>\n\n\n\nCảm ơn')).toBe(
+      'Sửa lỗi\n• In đơn thuốc đúng tiêu đề\n• Xem chi tiếtx\n\nCảm ơn'
+    )
     expect(releaseNotes('a '.repeat(600)).length).toBeLessThanOrEqual(801)
     expect(releaseNotes(null)).toBe('')
   })

@@ -1,7 +1,6 @@
 // JSX runtime của app (jsxImportSource: '@i18n'): như react/jsx-runtime, thêm bước dịch chuỗi.
 import { jsx as baseJsx, jsxs as baseJsxs, Fragment } from 'react/jsx-runtime'
-// Không import './index': Vite đóng gói sẵn file này, kéo theo vi.js thì bản dịch mới sẽ không hiện khi chạy dev.
-// index.js tự đăng ký hàm dịch lên globalThis.
+// Không import './index': kéo theo vi.js thì bản dịch mới không hiện khi dev.
 const localizeProps = (type, props) => globalThis.__medassistI18n?.localizeProps?.(type, props) ?? props
 
 export { Fragment }

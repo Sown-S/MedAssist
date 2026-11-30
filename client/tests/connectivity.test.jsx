@@ -3,8 +3,7 @@ import { act, cleanup, renderHook, screen } from '@testing-library/react'
 import { DOC_A, DESK } from './helpers'
 import { installFakeServer, overrideRoute } from './fakeServer'
 
-// Mất kết nối máy chủ (NFR08): /health không trả lời hoặc trả 503 → chế độ chỉ đọc, có lại thì tự mở.
-// connectivity.js giữ trạng thái ở mức module (hỏi /health 3 giây một lần) → nạp lại module cho từng test.
+// connectivity.js giữ trạng thái ở mức module nên nạp lại cho từng test.
 let restore = () => {}
 let conn
 beforeEach(async () => {
@@ -92,7 +91,7 @@ describe('Banner chỉ đọc trên giao diện', () => {
 
   it('lễ tân: banner riêng và khoá nút tiếp đón bệnh nhân mới', async () => {
     const { renderPage } = await import('./render.jsx')
-    const { default: Reception } = await import('../src/renderer/src/pages/Reception.jsx')
+    const { default: Reception } = await import('../src/renderer/src/features/reception/Reception.jsx')
     health(down)
     renderPage(<Reception />, { user: DESK, path: '/reception' })
     await settle()

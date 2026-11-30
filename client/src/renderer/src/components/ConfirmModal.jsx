@@ -1,7 +1,7 @@
 import { createPortal } from 'react-dom'
 import Icon from './Icon'
 
-// Hộp xác nhận xoá (kiểu "confirm" của bản mẫu). Bấm ra vùng mờ không huỷ; chỉ nút Hủy mới huỷ.
+// Bấm ra vùng mờ không huỷ, chỉ nút Hủy mới huỷ.
 export default function ConfirmModal({ open, message, onConfirm, onCancel, confirmLabel = 'Delete' }) {
   if (!open) return null
   return createPortal(

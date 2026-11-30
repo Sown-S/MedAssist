@@ -2,14 +2,14 @@ import { describe, it, expect, afterAll, afterEach, beforeAll, vi } from 'vitest
 import { render, screen, cleanup, fireEvent, waitFor, within } from '@testing-library/react'
 import '../src/renderer/src/i18n/index.js'
 import { searchSymptoms, loadSymptomCatalog, displayName, fullNameTitle, isExamCode } from '../src/renderer/src/api/symptoms'
-import SymptomChecklist from '../src/renderer/src/components/SymptomChecklist.jsx'
-import { ConfirmedSymptoms } from '../src/renderer/src/pages/doctor/consult/ConfirmedSymptoms.jsx'
-import ExamSigns from '../src/renderer/src/pages/doctor/consult/ExamSigns.jsx'
-import AssessmentCard from '../src/renderer/src/pages/doctor/AssessmentCard.jsx'
+import SymptomChecklist from '../src/renderer/src/features/clinical/SymptomChecklist.jsx'
+import { ConfirmedSymptoms } from '../src/renderer/src/features/doctor/consult/ConfirmedSymptoms.jsx'
+import ExamSigns from '../src/renderer/src/features/doctor/consult/ExamSigns.jsx'
+import AssessmentCard from '../src/renderer/src/features/doctor/AssessmentCard.jsx'
 import { ToastProvider } from '../src/renderer/src/context/ToastContext.jsx'
-import { initial, bodyOf, problem } from '../src/renderer/src/pages/admin/knowledge/itemForm.js'
+import { initial, bodyOf, problem } from '../src/renderer/src/features/admin/knowledge/itemForm.js'
 
-// 0.2.5: tên ngắn, từ đồng nghĩa, nguồn phát hiện (reported / exam / both), phạm vi trọng tâm.
+// Tên ngắn, từ đồng nghĩa, nguồn phát hiện (reported / exam / both), phạm vi trọng tâm.
 const CATALOG = [
   { symptom_code: 'fever_high', symptom_name: 'Sốt cao (>= 38.5°C hoặc sốt cao đột ngột)', short_name: 'Sốt cao', category: 'constitutional', detection: 'reported' },
   { symptom_code: 'cough_dry', symptom_name: 'Ho khan', short_name: null, category: 'respiratory', detection: 'both' },

@@ -5,6 +5,7 @@ name_vi: Bệnh viêm khớp thiếu niên tự phát thể viêm cột sống d
 name_en: Enthesitis Related Arthritis
 icd10_code: M08.1
 disease_group: musculoskeletal
+applicable_age_max: 16
 description: 'Viêm khớp thiếu niên tự phát thể viêm cột sống dính khớp còn được gọi là thể viêm điểm bám
   gân (ERA). Đây là một trong số các thể lâm sàng của nhóm bệnh viêm khớp thiếu niên tự phát, chiếm 4
   – 15% nhóm bệnh lý viêm khớp mạn tính thiếu niên, đặc trưng bởi viêm khớp và viêm điểm bám gân, gặp

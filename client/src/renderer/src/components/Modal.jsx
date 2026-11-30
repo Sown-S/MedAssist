@@ -3,19 +3,14 @@ import { createPortal } from 'react-dom'
 import Icon from './Icon'
 import { translate } from '../i18n'
 
-// Hộp thoại theo bản mẫu: .ov > .modal (sm | lg | xl) > .modal-h + .modal-b + .modal-f.
-// Đóng bằng nút X (ModalHeader), nút Hủy của từng modal hoặc phím Esc (= bấm nút X của hộp trên cùng). Bấm nhầm ra vùng
-// mờ không đóng để không mất dữ liệu đang nhập; đang gõ trong ô nhập thì Esc lần đầu chỉ rời ô, Esc lần nữa mới đóng.
-// onClose giữ lại trong props để các nơi gọi không phải đổi; Modal tự nó không gọi.
-// wide: true → lg, 'xl' → xl; size: 'sm' cho hộp xác nhận ngắn.
+// Bấm ra vùng mờ không đóng để không mất dữ liệu đang nhập; Esc lần đầu chỉ rời ô nhập, lần hai mới đóng.
 const FOCUSABLE = 'a[href],button:not(:disabled),input:not(:disabled):not([type=hidden]),select:not(:disabled),textarea:not(:disabled),[tabindex]:not([tabindex="-1"])'
 const focusables = (root) => [...root.querySelectorAll(FOCUSABLE)].filter((el) => el.offsetParent !== null || el === document.activeElement)
 const typing = (el) => el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))
 
 export default function Modal({ open, wide, size, children }) {
   const ref = useRef(null)
-  // Quản lý focus: mở hộp → focus vào trong hộp (nếu ô autoFocus chưa nhận); Tab / Shift+Tab chỉ đi vòng trong hộp trên
-  // cùng; đóng hộp → trả focus về nút đã mở nó (trình đọc màn hình và người dùng bàn phím không bị lạc về đầu trang).
+  // Giữ focus trong hộp trên cùng và trả focus về nút đã mở khi đóng, để người dùng bàn phím không bị lạc.
   useEffect(() => {
     if (!open) return
     const opener = document.activeElement

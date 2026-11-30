@@ -4,7 +4,7 @@ import Icon from '../components/Icon'
 const ToastContext = createContext(null)
 const ICON = { success: 'circle-check', error: 'circle-x', warning: 'triangle-alert' }
 
-// Thông báo nhanh góc trên phải, xếp chồng như bản mẫu (.toasts > .toast): hiện 2,8 giây rồi trượt ra.
+// Toast hiện 2,8 giây rồi trượt ra.
 export function ToastProvider({ children }) {
   const [items, setItems] = useState([])
   const seq = useRef(0)

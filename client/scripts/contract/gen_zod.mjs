@@ -1,6 +1,4 @@
-// Sinh schema zod từ ảnh chụp OpenAPI (tests/contract/openapi.json) cho các response app đọc nhiều nhất.
-// Chạy: node scripts/contract/gen_zod.mjs        (ghi src/renderer/src/api/schemas.gen.js)
-//       node scripts/contract/gen_zod.mjs --check (báo lỗi nếu file sinh ra khác file đã commit — chạy trong test)
+// Sinh schema zod từ tests/contract/openapi.json. Chạy: node scripts/contract/gen_zod.mjs [--check]
 import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'

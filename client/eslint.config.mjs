@@ -1,5 +1,4 @@
-// Kiểm tra code giao diện: `npm run lint` (CI chạy ở job "Client (lint + test)").
-// Luật recommended ở mức 'error'; cảnh báo cũng làm lint thất bại (--max-warnings 0) để code không bẩn dần.
+// Cảnh báo cũng làm lint thất bại (--max-warnings 0) để code không bẩn dần.
 import js from '@eslint/js'
 import globals from 'globals'
 import react from 'eslint-plugin-react'
@@ -23,7 +22,7 @@ export default [
       ...react.configs['jsx-runtime'].rules,
       ...reactHooks.configs.recommended.rules,
       'react/prop-types': 'off',
-      // Chữ tiếng Việt / dấu nháy cong viết thẳng trong JSX là chủ ý (runtime dịch đọc nguyên chuỗi).
+      // Chữ tiếng Việt / nháy cong trong JSX là chủ ý vì runtime dịch đọc nguyên chuỗi.
       'react/no-unescaped-entities': 'off',
       'no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_', caughtErrors: 'none', ignoreRestSiblings: true }]
     }
@@ -33,7 +32,7 @@ export default [
     languageOptions: { sourceType: 'module', globals: { ...globals.node } }
   },
   {
-    // Script Node (vd scripts/smoke.mjs); hàm truyền vào cửa sổ Electron chạy trong trình duyệt nên cần cả globals.browser.
+    // Hàm truyền vào cửa sổ Electron chạy trong trình duyệt nên cần cả globals.browser.
     files: ['scripts/**/*.mjs', 'e2e/**/*.mjs', 'playwright.config.mjs'],
     languageOptions: { sourceType: 'module', globals: { ...globals.node, ...globals.browser } }
   },

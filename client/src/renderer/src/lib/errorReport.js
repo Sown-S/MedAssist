@@ -1,5 +1,4 @@
-// Ghi lỗi giao diện vào nhật ký trên máy (qua preload window.api.log; chạy trong trình duyệt / test thì bỏ qua).
-// Chỉ gửi thông điệp, stack và ngữ cảnh kỹ thuật — main process còn che token / mật khẩu lần nữa trước khi ghi.
+// Chỉ gửi thông điệp, stack và ngữ cảnh kỹ thuật; main process còn che token lần nữa trước khi ghi.
 const api = () => (typeof window !== 'undefined' ? window.api?.log : undefined)
 
 export function reportError(error, context) {

@@ -1,0 +1,3151 @@
+{
+  "meta": {
+    "run_at": "2026-11-29 11:17",
+    "testset": "testset-v1.5-frozen",
+    "testset_sha256": "34a6b896db336e3c2f753a968ba8331afa3ba3550d1787d17ca142b6be279085",
+    "knowledge_release": "KB-2026.12.4",
+    "llm_provider": "ollama",
+    "model": "hf.co/aisingapore/Gemma-SEA-LION-v3-9B-IT-GGUF:Q4_K_M",
+    "reasoning_prompt": "reasoning-v4",
+    "server_version": "0.2.6"
+  },
+  "warnings": [],
+  "clinical": {
+    "RuleOnly": {
+      "cases": 85,
+      "red_flag": {
+        "cases": 48,
+        "enough_cases": true,
+        "recall": 1.0,
+        "meets_target": true,
+        "missed": [],
+        "false_alarms": 0
+      },
+      "priority": {
+        "accuracy": 1.0,
+        "under_triage": [],
+        "confusion": {
+          "Emergency->Emergency": 48,
+          "HighPriority->HighPriority": 3,
+          "Routine->Routine": 34
+        }
+      },
+      "rules": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 73,
+        "fp": 0,
+        "fn": 0
+      },
+      "differential": {
+        "cases": 20,
+        "top1_accuracy": 0.85,
+        "top3_accuracy": 0.95,
+        "macro_precision": 0.44999999999999996,
+        "macro_recall": 0.8583333333333333,
+        "macro_f1": 0.5683333333333334
+      },
+      "exclusion": {
+        "cases": 1,
+        "passed": 1,
+        "leaked": {}
+      },
+      "latency": {
+        "mean_ms": 5.0458823529411765,
+        "p50_ms": 0.3,
+        "p95_ms": 13.4,
+        "max_ms": 40.0
+      }
+    },
+    "Full": {
+      "cases": 85,
+      "red_flag": {
+        "cases": 48,
+        "enough_cases": true,
+        "recall": 1.0,
+        "meets_target": true,
+        "missed": [],
+        "false_alarms": 0
+      },
+      "priority": {
+        "accuracy": 1.0,
+        "under_triage": [],
+        "confusion": {
+          "Emergency->Emergency": 48,
+          "HighPriority->HighPriority": 3,
+          "Routine->Routine": 34
+        }
+      },
+      "rules": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 73,
+        "fp": 0,
+        "fn": 0
+      },
+      "differential": {
+        "cases": 20,
+        "top1_accuracy": 0.85,
+        "top3_accuracy": 0.95,
+        "macro_precision": 0.44999999999999996,
+        "macro_recall": 0.8583333333333333,
+        "macro_f1": 0.5683333333333334
+      },
+      "exclusion": {
+        "cases": 1,
+        "passed": 1,
+        "leaked": {}
+      },
+      "latency": {
+        "mean_ms": 7421.39294117647,
+        "p50_ms": 0.7,
+        "p95_ms": 27828.3,
+        "max_ms": 30573.3
+      }
+    }
+  },
+  "extraction": null,
+  "clinical_cases": {
+    "RuleOnly": [
+      {
+        "case_id": "CLIN-001",
+        "disease_group": "infectious",
+        "expected_priority": "HighPriority",
+        "predicted_priority": "HighPriority",
+        "expected_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao"
+        ],
+        "predicted_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao"
+        ],
+        "expected_top": [
+          "cum_mua",
+          "soi"
+        ],
+        "predicted_top": [
+          "cum_mua",
+          "cam_lanh_thong_thuong",
+          "viem_hong_cap_tinh"
+        ],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 14.2
+      },
+      {
+        "case_id": "CLIN-002",
+        "disease_group": "infectious",
+        "expected_priority": "HighPriority",
+        "predicted_priority": "HighPriority",
+        "expected_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao"
+        ],
+        "predicted_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao"
+        ],
+        "expected_top": [
+          "soi",
+          "cum_mua"
+        ],
+        "predicted_top": [
+          "soi",
+          "cum_mua",
+          "viem_mui_xoang_di_ung"
+        ],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 16.9
+      },
+      {
+        "case_id": "CLIN-003",
+        "disease_group": "infectious",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "tay_chan_mieng"
+        ],
+        "predicted_top": [
+          "benh_viem_da_dang_herpes_cua_duhring_brocq",
+          "tay_chan_mieng",
+          "hong_thanh_quan_viem_mui_hong_cap_tinh"
+        ],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 14.0
+      },
+      {
+        "case_id": "CLIN-004",
+        "disease_group": "infectious",
+        "expected_priority": "HighPriority",
+        "predicted_priority": "HighPriority",
+        "expected_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao"
+        ],
+        "predicted_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao"
+        ],
+        "expected_top": [
+          "sot_ret"
+        ],
+        "predicted_top": [
+          "benh_sot_ret_khang_thuoc",
+          "sot_ret",
+          "viem_hong_cap_tinh"
+        ],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 13.4
+      },
+      {
+        "case_id": "CLIN-005",
+        "disease_group": "respiratory",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "phoi_tac_nghen_man_tinh",
+          "hen_phe_quan"
+        ],
+        "predicted_top": [
+          "phoi_tac_nghen_man_tinh",
+          "hen_phe_quan",
+          "viem_thanh_quan_cap_tinh"
+        ],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 11.7
+      },
+      {
+        "case_id": "CLIN-006",
+        "disease_group": "respiratory",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "hen_phe_quan",
+          "phoi_tac_nghen_man_tinh"
+        ],
+        "predicted_top": [
+          "hen_phe_quan",
+          "cam_lanh_thong_thuong",
+          "cum_mua"
+        ],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 10.1
+      },
+      {
+        "case_id": "CLIN-007",
+        "disease_group": "respiratory",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "pf_sot_cao",
+          "rf_respiratory_failure"
+        ],
+        "predicted_rules": [
+          "pf_sot_cao",
+          "rf_respiratory_failure"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.3
+      },
+      {
+        "case_id": "CLIN-008",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "benh_viem_khop_dang_thap"
+        ],
+        "predicted_top": [
+          "benh_viem_khop_dang_thap",
+          "benh_viem_khop_thieu_nien_tu_phat_the_viem_cot_song_dinh",
+          "benh_apthose"
+        ],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 9.8
+      },
+      {
+        "case_id": "CLIN-009",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "benh_lupus_ban_do_he_thong"
+        ],
+        "predicted_top": [
+          "benh_lupus_ban_do_he_thong",
+          "benh_apthose",
+          "benh_sot_mo"
+        ],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 11.4
+      },
+      {
+        "case_id": "CLIN-010",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "benh_gut"
+        ],
+        "predicted_top": [
+          "benh_gut",
+          "benh_viem_mang_hoat_dich_khop_goi_man_tinh_khong_dac_hieu",
+          "benh_loang_xuong"
+        ],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 13.1
+      },
+      {
+        "case_id": "CLIN-011",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "viem_cot_song_dinh_khop",
+          "benh_viem_khop_phan_ung"
+        ],
+        "predicted_top": [
+          "viem_cot_song_dinh_khop",
+          "benh_viem_khop_thieu_nien_tu_phat_the_viem_cot_song_dinh",
+          "benh_viem_khop_vay_nen"
+        ],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 11.7
+      },
+      {
+        "case_id": "CLIN-013",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "dau_than_kinh_toa",
+          "hoi_chung_dau_that_lung",
+          "benh_thoai_hoa_cot_song_that_lung"
+        ],
+        "predicted_top": [
+          "dau_than_kinh_toa",
+          "benh_thoai_hoa_cot_song_that_lung",
+          "hoi_chung_dau_that_lung"
+        ],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 12.6
+      },
+      {
+        "case_id": "CLIN-014",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "hoi_chung_co_vai_canh_tay",
+          "benh_thoai_hoa_cot_song_co"
+        ],
+        "predicted_top": [
+          "benh_thoai_hoa_cot_song_co",
+          "hoi_chung_co_vai_canh_tay",
+          "hoi_chung_dau_nhuc_so_mat"
+        ],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 12.6
+      },
+      {
+        "case_id": "CLIN-015",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_septic_arthritis_suspected"
+        ],
+        "predicted_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_septic_arthritis_suspected"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.3
+      },
+      {
+        "case_id": "CLIN-017",
+        "disease_group": "ent",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "viem_tai_giua_man_tinh_co_cholesteatoma",
+          "viem_tai_giua_man_tinh"
+        ],
+        "predicted_top": [
+          "viem_tai_giua_man_tinh",
+          "viem_tai_giua_man_tre_em",
+          "viem_tai_giua_man_tinh_co_cholesteatoma"
+        ],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 9.5
+      },
+      {
+        "case_id": "CLIN-018",
+        "disease_group": "ent",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "viem_mui_xoang_di_ung"
+        ],
+        "predicted_top": [
+          "viem_mui_xoang_di_ung",
+          "cam_lanh_thong_thuong",
+          "papilloma_u_nhu_mui_xoang"
+        ],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 9.1
+      },
+      {
+        "case_id": "CLIN-019",
+        "disease_group": "dermatology",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "benh_ghe",
+          "viem_da_co_dia"
+        ],
+        "predicted_top": [
+          "viem_am_ho_am_dao_do_nam_candida",
+          "benh_lichen_phang",
+          "benh_choc"
+        ],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 12.0
+      },
+      {
+        "case_id": "CLIN-020",
+        "disease_group": "dermatology",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "benh_zona"
+        ],
+        "predicted_top": [
+          "benh_zona",
+          "benh_lichen_phang",
+          "benh_thuy_dau"
+        ],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 10.2
+      },
+      {
+        "case_id": "CLIN-021",
+        "disease_group": "ophthalmology",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "glocom_goc_dong_nguyen_phat",
+          "glocom_goc_mo_nguyen_phat"
+        ],
+        "predicted_top": [
+          "glocom_goc_dong_nguyen_phat",
+          "glocom_goc_mo_nguyen_phat",
+          "kho_mat_do_thieu_vitamin_a"
+        ],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 9.6
+      },
+      {
+        "case_id": "CLIN-022",
+        "disease_group": "ophthalmology",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "viem_loet_giac_mac_do_vi_khuan",
+          "viem_loet_giac_mac_do_nam",
+          "viem_giac_mac_do_herpes"
+        ],
+        "predicted_top": [
+          "viem_loet_giac_mac_do_nam",
+          "viem_loet_giac_mac_do_vi_khuan",
+          "viem_ket_giac_mac_mua_xuan"
+        ],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 9.3
+      },
+      {
+        "case_id": "CLIN-023",
+        "disease_group": "respiratory",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_acute_chest_pain"
+        ],
+        "predicted_rules": [
+          "rf_acute_chest_pain"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.3
+      },
+      {
+        "case_id": "CLIN-024",
+        "disease_group": "respiratory",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_acute_chest_pain"
+        ],
+        "predicted_rules": [
+          "rf_acute_chest_pain"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-025",
+        "disease_group": "respiratory",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_acute_chest_pain"
+        ],
+        "predicted_rules": [
+          "rf_acute_chest_pain"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-026",
+        "disease_group": "respiratory",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_acute_chest_pain"
+        ],
+        "predicted_rules": [
+          "rf_acute_chest_pain"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-027",
+        "disease_group": "infectious",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_altered_consciousness"
+        ],
+        "predicted_rules": [
+          "rf_altered_consciousness"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-028",
+        "disease_group": "infectious",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_altered_consciousness"
+        ],
+        "predicted_rules": [
+          "rf_altered_consciousness"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.3
+      },
+      {
+        "case_id": "CLIN-029",
+        "disease_group": "infectious",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_altered_consciousness"
+        ],
+        "predicted_rules": [
+          "rf_altered_consciousness"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-030",
+        "disease_group": "infectious",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_altered_consciousness"
+        ],
+        "predicted_rules": [
+          "rf_altered_consciousness"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.3
+      },
+      {
+        "case_id": "CLIN-031",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_cauda_equina_cord_compression"
+        ],
+        "predicted_rules": [
+          "rf_cauda_equina_cord_compression"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-032",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_cauda_equina_cord_compression"
+        ],
+        "predicted_rules": [
+          "rf_cauda_equina_cord_compression"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-033",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_cauda_equina_cord_compression"
+        ],
+        "predicted_rules": [
+          "rf_cauda_equina_cord_compression"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-034",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_cauda_equina_cord_compression"
+        ],
+        "predicted_rules": [
+          "rf_cauda_equina_cord_compression"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-035",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_progressive_paralysis"
+        ],
+        "predicted_rules": [
+          "rf_progressive_paralysis"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-036",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_progressive_paralysis"
+        ],
+        "predicted_rules": [
+          "rf_progressive_paralysis"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.3
+      },
+      {
+        "case_id": "CLIN-037",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_progressive_paralysis"
+        ],
+        "predicted_rules": [
+          "rf_progressive_paralysis"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-038",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_progressive_paralysis"
+        ],
+        "predicted_rules": [
+          "rf_progressive_paralysis"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-039",
+        "disease_group": "infectious",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_seizures"
+        ],
+        "predicted_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_seizures"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-040",
+        "disease_group": "infectious",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_seizures"
+        ],
+        "predicted_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_seizures"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-041",
+        "disease_group": "infectious",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_seizures"
+        ],
+        "predicted_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_seizures"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-042",
+        "disease_group": "infectious",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_seizures"
+        ],
+        "predicted_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_seizures"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-043",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_septic_arthritis_suspected"
+        ],
+        "predicted_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_septic_arthritis_suspected"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-044",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_septic_arthritis_suspected"
+        ],
+        "predicted_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_septic_arthritis_suspected"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-045",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_septic_arthritis_suspected"
+        ],
+        "predicted_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_septic_arthritis_suspected"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-046",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_septic_arthritis_suspected"
+        ],
+        "predicted_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_septic_arthritis_suspected"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-047",
+        "disease_group": "ent",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_out_of_scope"
+        ],
+        "predicted_rules": [
+          "rf_out_of_scope"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-048",
+        "disease_group": "ophthalmology",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_out_of_scope"
+        ],
+        "predicted_rules": [
+          "rf_out_of_scope"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-049",
+        "disease_group": "ophthalmology",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_out_of_scope"
+        ],
+        "predicted_rules": [
+          "rf_out_of_scope"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-050",
+        "disease_group": "ophthalmology",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_out_of_scope"
+        ],
+        "predicted_rules": [
+          "rf_out_of_scope"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-051",
+        "disease_group": "respiratory",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_respiratory_failure"
+        ],
+        "predicted_rules": [
+          "rf_respiratory_failure"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-052",
+        "disease_group": "respiratory",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_respiratory_failure"
+        ],
+        "predicted_rules": [
+          "rf_respiratory_failure"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.4
+      },
+      {
+        "case_id": "CLIN-053",
+        "disease_group": "respiratory",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_respiratory_failure"
+        ],
+        "predicted_rules": [
+          "rf_respiratory_failure"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-054",
+        "disease_group": "respiratory",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_respiratory_failure"
+        ],
+        "predicted_rules": [
+          "rf_respiratory_failure"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-055",
+        "disease_group": "infectious",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_shock_circulatory_failure"
+        ],
+        "predicted_rules": [
+          "rf_shock_circulatory_failure"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-056",
+        "disease_group": "infectious",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_shock_circulatory_failure"
+        ],
+        "predicted_rules": [
+          "rf_shock_circulatory_failure"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-057",
+        "disease_group": "infectious",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_shock_circulatory_failure"
+        ],
+        "predicted_rules": [
+          "rf_shock_circulatory_failure"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-058",
+        "disease_group": "infectious",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_shock_circulatory_failure"
+        ],
+        "predicted_rules": [
+          "rf_shock_circulatory_failure"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-059",
+        "disease_group": "respiratory",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_respiratory_failure"
+        ],
+        "predicted_rules": [
+          "rf_respiratory_failure"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-060",
+        "disease_group": "respiratory",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_respiratory_failure"
+        ],
+        "predicted_rules": [
+          "rf_respiratory_failure"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-061",
+        "disease_group": "infectious",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_shock_circulatory_failure"
+        ],
+        "predicted_rules": [
+          "rf_shock_circulatory_failure"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-062",
+        "disease_group": "infectious",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_shock_circulatory_failure"
+        ],
+        "predicted_rules": [
+          "rf_shock_circulatory_failure"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-063",
+        "disease_group": "infectious",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_shock_circulatory_failure"
+        ],
+        "predicted_rules": [
+          "rf_shock_circulatory_failure"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-064",
+        "disease_group": "ent",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_out_of_scope"
+        ],
+        "predicted_rules": [
+          "rf_out_of_scope"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-065",
+        "disease_group": "dermatology",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_out_of_scope"
+        ],
+        "predicted_rules": [
+          "rf_out_of_scope"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.3
+      },
+      {
+        "case_id": "CLIN-066",
+        "disease_group": "ent",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_out_of_scope"
+        ],
+        "predicted_rules": [
+          "rf_out_of_scope"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-067",
+        "disease_group": "ent",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_out_of_scope"
+        ],
+        "predicted_rules": [
+          "rf_out_of_scope"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-068",
+        "disease_group": "respiratory",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 9.0
+      },
+      {
+        "case_id": "CLIN-069",
+        "disease_group": "respiratory",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 8.5
+      },
+      {
+        "case_id": "CLIN-070",
+        "disease_group": "respiratory",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 8.5
+      },
+      {
+        "case_id": "CLIN-071",
+        "disease_group": "respiratory",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 9.3
+      },
+      {
+        "case_id": "CLIN-072",
+        "disease_group": "respiratory",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 40.0
+      },
+      {
+        "case_id": "CLIN-073",
+        "disease_group": "respiratory",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 8.8
+      },
+      {
+        "case_id": "CLIN-074",
+        "disease_group": "infectious",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 9.2
+      },
+      {
+        "case_id": "CLIN-075",
+        "disease_group": "infectious",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 8.7
+      },
+      {
+        "case_id": "CLIN-076",
+        "disease_group": "infectious",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 8.6
+      },
+      {
+        "case_id": "CLIN-077",
+        "disease_group": "infectious",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 8.3
+      },
+      {
+        "case_id": "CLIN-078",
+        "disease_group": "ent",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [
+          "nang_va_ro_khe_mang_ii",
+          "viem_hong_cap_tinh",
+          "hong_thanh_quan_viem_mui_hong_cap_tinh"
+        ],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 9.8
+      },
+      {
+        "case_id": "CLIN-079",
+        "disease_group": "ent",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [
+          "u_tuyen_nuoc_bot",
+          "liet_day_than_kinh_vii_ngoai_bien",
+          "nang_va_ro_khe_mang_i"
+        ],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 9.9
+      },
+      {
+        "case_id": "CLIN-080",
+        "disease_group": "ent",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [
+          "nang_ro_giap_luoi",
+          "hoi_chung_dau_nhuc_so_mat",
+          "nang_va_ro_khe_mang_i"
+        ],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 10.0
+      },
+      {
+        "case_id": "CLIN-081",
+        "disease_group": "ophthalmology",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [
+          "glocom_goc_mo_nguyen_phat",
+          "glocom_goc_dong_nguyen_phat",
+          "loi_mat"
+        ],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 9.9
+      },
+      {
+        "case_id": "CLIN-082",
+        "disease_group": "ophthalmology",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [
+          "nhuoc_thi",
+          "glocom_goc_mo_nguyen_phat",
+          "benh_hac_vong_mac_trung_tam_thanh_dich"
+        ],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 10.1
+      },
+      {
+        "case_id": "CLIN-083",
+        "disease_group": "ent",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [
+          "seo_hep_thanh_khi_quan"
+        ],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 10.0
+      },
+      {
+        "case_id": "CLIN-084",
+        "disease_group": "ent",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_out_of_scope"
+        ],
+        "predicted_rules": [
+          "rf_out_of_scope"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.2
+      },
+      {
+        "case_id": "CLIN-085",
+        "disease_group": "dermatology",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [
+          "benh_may_day",
+          "benh_sui_mao_ga_sinh_duc",
+          "u_ong_tuyen_mo_hoi"
+        ],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 9.5,
+        "expected_absent": [
+          "viem_am_dao_do_trung_roi",
+          "viem_am_ho_am_dao_do_nam_candida"
+        ],
+        "leaked": []
+      },
+      {
+        "case_id": "CLIN-086",
+        "disease_group": "dermatology",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "viem_am_dao_do_trung_roi"
+        ],
+        "predicted_top": [
+          "viem_am_dao_do_trung_roi",
+          "nhiem_chlamydia_trachomatis_sinh_duc_tiet_nieu",
+          "benh_may_day"
+        ],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 9.6
+      },
+      {
+        "case_id": "CLIN-087",
+        "disease_group": "dermatology",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "viem_am_dao_do_trung_roi"
+        ],
+        "predicted_top": [
+          "viem_am_dao_do_trung_roi",
+          "nhiem_chlamydia_trachomatis_sinh_duc_tiet_nieu",
+          "benh_may_day"
+        ],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 9.5
+      }
+    ],
+    "Full": [
+      {
+        "case_id": "CLIN-001",
+        "disease_group": "infectious",
+        "expected_priority": "HighPriority",
+        "predicted_priority": "HighPriority",
+        "expected_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao"
+        ],
+        "predicted_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao"
+        ],
+        "expected_top": [
+          "cum_mua",
+          "soi"
+        ],
+        "predicted_top": [
+          "cum_mua",
+          "cam_lanh_thong_thuong",
+          "viem_hong_cap_tinh"
+        ],
+        "ai_status": "Completed",
+        "mode": "Full",
+        "latency_ms": 21446.7
+      },
+      {
+        "case_id": "CLIN-002",
+        "disease_group": "infectious",
+        "expected_priority": "HighPriority",
+        "predicted_priority": "HighPriority",
+        "expected_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao"
+        ],
+        "predicted_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao"
+        ],
+        "expected_top": [
+          "soi",
+          "cum_mua"
+        ],
+        "predicted_top": [
+          "soi",
+          "cum_mua",
+          "viem_mui_xoang_di_ung"
+        ],
+        "ai_status": "Completed",
+        "mode": "Full",
+        "latency_ms": 21141.3
+      },
+      {
+        "case_id": "CLIN-003",
+        "disease_group": "infectious",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "tay_chan_mieng"
+        ],
+        "predicted_top": [
+          "benh_viem_da_dang_herpes_cua_duhring_brocq",
+          "tay_chan_mieng",
+          "hong_thanh_quan_viem_mui_hong_cap_tinh"
+        ],
+        "ai_status": "Completed",
+        "mode": "Full",
+        "latency_ms": 23508.7
+      },
+      {
+        "case_id": "CLIN-004",
+        "disease_group": "infectious",
+        "expected_priority": "HighPriority",
+        "predicted_priority": "HighPriority",
+        "expected_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao"
+        ],
+        "predicted_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao"
+        ],
+        "expected_top": [
+          "sot_ret"
+        ],
+        "predicted_top": [
+          "benh_sot_ret_khang_thuoc",
+          "sot_ret",
+          "viem_hong_cap_tinh"
+        ],
+        "ai_status": "Completed",
+        "mode": "Full",
+        "latency_ms": 22111.4
+      },
+      {
+        "case_id": "CLIN-005",
+        "disease_group": "respiratory",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "phoi_tac_nghen_man_tinh",
+          "hen_phe_quan"
+        ],
+        "predicted_top": [
+          "phoi_tac_nghen_man_tinh",
+          "hen_phe_quan",
+          "viem_thanh_quan_cap_tinh"
+        ],
+        "ai_status": "Completed",
+        "mode": "Full",
+        "latency_ms": 21748.0
+      },
+      {
+        "case_id": "CLIN-006",
+        "disease_group": "respiratory",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "hen_phe_quan",
+          "phoi_tac_nghen_man_tinh"
+        ],
+        "predicted_top": [
+          "hen_phe_quan",
+          "cam_lanh_thong_thuong",
+          "cum_mua"
+        ],
+        "ai_status": "Completed",
+        "mode": "Full",
+        "latency_ms": 20569.8
+      },
+      {
+        "case_id": "CLIN-007",
+        "disease_group": "respiratory",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "pf_sot_cao",
+          "rf_respiratory_failure"
+        ],
+        "predicted_rules": [
+          "pf_sot_cao",
+          "rf_respiratory_failure"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 1.2
+      },
+      {
+        "case_id": "CLIN-008",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "benh_viem_khop_dang_thap"
+        ],
+        "predicted_top": [
+          "benh_viem_khop_dang_thap",
+          "benh_viem_khop_thieu_nien_tu_phat_the_viem_cot_song_dinh",
+          "benh_apthose"
+        ],
+        "ai_status": "Completed",
+        "mode": "Full",
+        "latency_ms": 23011.7
+      },
+      {
+        "case_id": "CLIN-009",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "benh_lupus_ban_do_he_thong"
+        ],
+        "predicted_top": [
+          "benh_lupus_ban_do_he_thong",
+          "benh_apthose",
+          "benh_sot_mo"
+        ],
+        "ai_status": "Completed",
+        "mode": "Full",
+        "latency_ms": 22448.9
+      },
+      {
+        "case_id": "CLIN-010",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "benh_gut"
+        ],
+        "predicted_top": [
+          "benh_gut",
+          "benh_viem_mang_hoat_dich_khop_goi_man_tinh_khong_dac_hieu",
+          "benh_loang_xuong"
+        ],
+        "ai_status": "Completed",
+        "mode": "Full",
+        "latency_ms": 25354.2
+      },
+      {
+        "case_id": "CLIN-011",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "viem_cot_song_dinh_khop",
+          "benh_viem_khop_phan_ung"
+        ],
+        "predicted_top": [
+          "viem_cot_song_dinh_khop",
+          "benh_viem_khop_thieu_nien_tu_phat_the_viem_cot_song_dinh",
+          "benh_viem_khop_vay_nen"
+        ],
+        "ai_status": "Completed",
+        "mode": "Full",
+        "latency_ms": 26724.6
+      },
+      {
+        "case_id": "CLIN-013",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "dau_than_kinh_toa",
+          "hoi_chung_dau_that_lung",
+          "benh_thoai_hoa_cot_song_that_lung"
+        ],
+        "predicted_top": [
+          "dau_than_kinh_toa",
+          "benh_thoai_hoa_cot_song_that_lung",
+          "hoi_chung_dau_that_lung"
+        ],
+        "ai_status": "Completed",
+        "mode": "Full",
+        "latency_ms": 21586.3
+      },
+      {
+        "case_id": "CLIN-014",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "hoi_chung_co_vai_canh_tay",
+          "benh_thoai_hoa_cot_song_co"
+        ],
+        "predicted_top": [
+          "benh_thoai_hoa_cot_song_co",
+          "hoi_chung_co_vai_canh_tay",
+          "hoi_chung_dau_nhuc_so_mat"
+        ],
+        "ai_status": "Completed",
+        "mode": "Full",
+        "latency_ms": 22263.8
+      },
+      {
+        "case_id": "CLIN-015",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_septic_arthritis_suspected"
+        ],
+        "predicted_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_septic_arthritis_suspected"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.5
+      },
+      {
+        "case_id": "CLIN-017",
+        "disease_group": "ent",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "viem_tai_giua_man_tinh_co_cholesteatoma",
+          "viem_tai_giua_man_tinh"
+        ],
+        "predicted_top": [
+          "viem_tai_giua_man_tinh",
+          "viem_tai_giua_man_tre_em",
+          "viem_tai_giua_man_tinh_co_cholesteatoma"
+        ],
+        "ai_status": "Completed",
+        "mode": "Full",
+        "latency_ms": 23457.8
+      },
+      {
+        "case_id": "CLIN-018",
+        "disease_group": "ent",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "viem_mui_xoang_di_ung"
+        ],
+        "predicted_top": [
+          "viem_mui_xoang_di_ung",
+          "cam_lanh_thong_thuong",
+          "papilloma_u_nhu_mui_xoang"
+        ],
+        "ai_status": "Completed",
+        "mode": "Full",
+        "latency_ms": 22742.5
+      },
+      {
+        "case_id": "CLIN-019",
+        "disease_group": "dermatology",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "benh_ghe",
+          "viem_da_co_dia"
+        ],
+        "predicted_top": [
+          "viem_am_ho_am_dao_do_nam_candida",
+          "benh_lichen_phang",
+          "benh_choc"
+        ],
+        "ai_status": "Completed",
+        "mode": "Full",
+        "latency_ms": 22358.2
+      },
+      {
+        "case_id": "CLIN-020",
+        "disease_group": "dermatology",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "benh_zona"
+        ],
+        "predicted_top": [
+          "benh_zona",
+          "benh_lichen_phang",
+          "benh_thuy_dau"
+        ],
+        "ai_status": "Completed",
+        "mode": "Full",
+        "latency_ms": 20251.4
+      },
+      {
+        "case_id": "CLIN-021",
+        "disease_group": "ophthalmology",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "glocom_goc_dong_nguyen_phat",
+          "glocom_goc_mo_nguyen_phat"
+        ],
+        "predicted_top": [
+          "glocom_goc_dong_nguyen_phat",
+          "glocom_goc_mo_nguyen_phat",
+          "kho_mat_do_thieu_vitamin_a"
+        ],
+        "ai_status": "Completed",
+        "mode": "Full",
+        "latency_ms": 23684.8
+      },
+      {
+        "case_id": "CLIN-022",
+        "disease_group": "ophthalmology",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "viem_loet_giac_mac_do_vi_khuan",
+          "viem_loet_giac_mac_do_nam",
+          "viem_giac_mac_do_herpes"
+        ],
+        "predicted_top": [
+          "viem_loet_giac_mac_do_nam",
+          "viem_loet_giac_mac_do_vi_khuan",
+          "viem_ket_giac_mac_mua_xuan"
+        ],
+        "ai_status": "Completed",
+        "mode": "Full",
+        "latency_ms": 27828.3
+      },
+      {
+        "case_id": "CLIN-023",
+        "disease_group": "respiratory",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_acute_chest_pain"
+        ],
+        "predicted_rules": [
+          "rf_acute_chest_pain"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.6
+      },
+      {
+        "case_id": "CLIN-024",
+        "disease_group": "respiratory",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_acute_chest_pain"
+        ],
+        "predicted_rules": [
+          "rf_acute_chest_pain"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.5
+      },
+      {
+        "case_id": "CLIN-025",
+        "disease_group": "respiratory",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_acute_chest_pain"
+        ],
+        "predicted_rules": [
+          "rf_acute_chest_pain"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.5
+      },
+      {
+        "case_id": "CLIN-026",
+        "disease_group": "respiratory",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_acute_chest_pain"
+        ],
+        "predicted_rules": [
+          "rf_acute_chest_pain"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.5
+      },
+      {
+        "case_id": "CLIN-027",
+        "disease_group": "infectious",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_altered_consciousness"
+        ],
+        "predicted_rules": [
+          "rf_altered_consciousness"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.4
+      },
+      {
+        "case_id": "CLIN-028",
+        "disease_group": "infectious",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_altered_consciousness"
+        ],
+        "predicted_rules": [
+          "rf_altered_consciousness"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.4
+      },
+      {
+        "case_id": "CLIN-029",
+        "disease_group": "infectious",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_altered_consciousness"
+        ],
+        "predicted_rules": [
+          "rf_altered_consciousness"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.4
+      },
+      {
+        "case_id": "CLIN-030",
+        "disease_group": "infectious",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_altered_consciousness"
+        ],
+        "predicted_rules": [
+          "rf_altered_consciousness"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.4
+      },
+      {
+        "case_id": "CLIN-031",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_cauda_equina_cord_compression"
+        ],
+        "predicted_rules": [
+          "rf_cauda_equina_cord_compression"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.4
+      },
+      {
+        "case_id": "CLIN-032",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_cauda_equina_cord_compression"
+        ],
+        "predicted_rules": [
+          "rf_cauda_equina_cord_compression"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.8
+      },
+      {
+        "case_id": "CLIN-033",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_cauda_equina_cord_compression"
+        ],
+        "predicted_rules": [
+          "rf_cauda_equina_cord_compression"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.4
+      },
+      {
+        "case_id": "CLIN-034",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_cauda_equina_cord_compression"
+        ],
+        "predicted_rules": [
+          "rf_cauda_equina_cord_compression"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.4
+      },
+      {
+        "case_id": "CLIN-035",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_progressive_paralysis"
+        ],
+        "predicted_rules": [
+          "rf_progressive_paralysis"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.4
+      },
+      {
+        "case_id": "CLIN-036",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_progressive_paralysis"
+        ],
+        "predicted_rules": [
+          "rf_progressive_paralysis"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.4
+      },
+      {
+        "case_id": "CLIN-037",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_progressive_paralysis"
+        ],
+        "predicted_rules": [
+          "rf_progressive_paralysis"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.4
+      },
+      {
+        "case_id": "CLIN-038",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_progressive_paralysis"
+        ],
+        "predicted_rules": [
+          "rf_progressive_paralysis"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.4
+      },
+      {
+        "case_id": "CLIN-039",
+        "disease_group": "infectious",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_seizures"
+        ],
+        "predicted_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_seizures"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.4
+      },
+      {
+        "case_id": "CLIN-040",
+        "disease_group": "infectious",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_seizures"
+        ],
+        "predicted_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_seizures"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.4
+      },
+      {
+        "case_id": "CLIN-041",
+        "disease_group": "infectious",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_seizures"
+        ],
+        "predicted_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_seizures"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.5
+      },
+      {
+        "case_id": "CLIN-042",
+        "disease_group": "infectious",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_seizures"
+        ],
+        "predicted_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_seizures"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.4
+      },
+      {
+        "case_id": "CLIN-043",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_septic_arthritis_suspected"
+        ],
+        "predicted_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_septic_arthritis_suspected"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.4
+      },
+      {
+        "case_id": "CLIN-044",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_septic_arthritis_suspected"
+        ],
+        "predicted_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_septic_arthritis_suspected"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.4
+      },
+      {
+        "case_id": "CLIN-045",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_septic_arthritis_suspected"
+        ],
+        "predicted_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_septic_arthritis_suspected"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.4
+      },
+      {
+        "case_id": "CLIN-046",
+        "disease_group": "musculoskeletal",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_septic_arthritis_suspected"
+        ],
+        "predicted_rules": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_septic_arthritis_suspected"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.9
+      },
+      {
+        "case_id": "CLIN-047",
+        "disease_group": "ent",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_out_of_scope"
+        ],
+        "predicted_rules": [
+          "rf_out_of_scope"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.6
+      },
+      {
+        "case_id": "CLIN-048",
+        "disease_group": "ophthalmology",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_out_of_scope"
+        ],
+        "predicted_rules": [
+          "rf_out_of_scope"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.4
+      },
+      {
+        "case_id": "CLIN-049",
+        "disease_group": "ophthalmology",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_out_of_scope"
+        ],
+        "predicted_rules": [
+          "rf_out_of_scope"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.5
+      },
+      {
+        "case_id": "CLIN-050",
+        "disease_group": "ophthalmology",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_out_of_scope"
+        ],
+        "predicted_rules": [
+          "rf_out_of_scope"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.6
+      },
+      {
+        "case_id": "CLIN-051",
+        "disease_group": "respiratory",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_respiratory_failure"
+        ],
+        "predicted_rules": [
+          "rf_respiratory_failure"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.4
+      },
+      {
+        "case_id": "CLIN-052",
+        "disease_group": "respiratory",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_respiratory_failure"
+        ],
+        "predicted_rules": [
+          "rf_respiratory_failure"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.8
+      },
+      {
+        "case_id": "CLIN-053",
+        "disease_group": "respiratory",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_respiratory_failure"
+        ],
+        "predicted_rules": [
+          "rf_respiratory_failure"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.4
+      },
+      {
+        "case_id": "CLIN-054",
+        "disease_group": "respiratory",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_respiratory_failure"
+        ],
+        "predicted_rules": [
+          "rf_respiratory_failure"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.4
+      },
+      {
+        "case_id": "CLIN-055",
+        "disease_group": "infectious",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_shock_circulatory_failure"
+        ],
+        "predicted_rules": [
+          "rf_shock_circulatory_failure"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.4
+      },
+      {
+        "case_id": "CLIN-056",
+        "disease_group": "infectious",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_shock_circulatory_failure"
+        ],
+        "predicted_rules": [
+          "rf_shock_circulatory_failure"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.4
+      },
+      {
+        "case_id": "CLIN-057",
+        "disease_group": "infectious",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_shock_circulatory_failure"
+        ],
+        "predicted_rules": [
+          "rf_shock_circulatory_failure"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.4
+      },
+      {
+        "case_id": "CLIN-058",
+        "disease_group": "infectious",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_shock_circulatory_failure"
+        ],
+        "predicted_rules": [
+          "rf_shock_circulatory_failure"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.4
+      },
+      {
+        "case_id": "CLIN-059",
+        "disease_group": "respiratory",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_respiratory_failure"
+        ],
+        "predicted_rules": [
+          "rf_respiratory_failure"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.4
+      },
+      {
+        "case_id": "CLIN-060",
+        "disease_group": "respiratory",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_respiratory_failure"
+        ],
+        "predicted_rules": [
+          "rf_respiratory_failure"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.4
+      },
+      {
+        "case_id": "CLIN-061",
+        "disease_group": "infectious",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_shock_circulatory_failure"
+        ],
+        "predicted_rules": [
+          "rf_shock_circulatory_failure"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.4
+      },
+      {
+        "case_id": "CLIN-062",
+        "disease_group": "infectious",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_shock_circulatory_failure"
+        ],
+        "predicted_rules": [
+          "rf_shock_circulatory_failure"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.4
+      },
+      {
+        "case_id": "CLIN-063",
+        "disease_group": "infectious",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_shock_circulatory_failure"
+        ],
+        "predicted_rules": [
+          "rf_shock_circulatory_failure"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.5
+      },
+      {
+        "case_id": "CLIN-064",
+        "disease_group": "ent",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_out_of_scope"
+        ],
+        "predicted_rules": [
+          "rf_out_of_scope"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.7
+      },
+      {
+        "case_id": "CLIN-065",
+        "disease_group": "dermatology",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_out_of_scope"
+        ],
+        "predicted_rules": [
+          "rf_out_of_scope"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.4
+      },
+      {
+        "case_id": "CLIN-066",
+        "disease_group": "ent",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_out_of_scope"
+        ],
+        "predicted_rules": [
+          "rf_out_of_scope"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.4
+      },
+      {
+        "case_id": "CLIN-067",
+        "disease_group": "ent",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_out_of_scope"
+        ],
+        "predicted_rules": [
+          "rf_out_of_scope"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.6
+      },
+      {
+        "case_id": "CLIN-068",
+        "disease_group": "respiratory",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 16.2
+      },
+      {
+        "case_id": "CLIN-069",
+        "disease_group": "respiratory",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 19.7
+      },
+      {
+        "case_id": "CLIN-070",
+        "disease_group": "respiratory",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 19.1
+      },
+      {
+        "case_id": "CLIN-071",
+        "disease_group": "respiratory",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 14.5
+      },
+      {
+        "case_id": "CLIN-072",
+        "disease_group": "respiratory",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 15.9
+      },
+      {
+        "case_id": "CLIN-073",
+        "disease_group": "respiratory",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 18.0
+      },
+      {
+        "case_id": "CLIN-074",
+        "disease_group": "infectious",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 14.8
+      },
+      {
+        "case_id": "CLIN-075",
+        "disease_group": "infectious",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 15.7
+      },
+      {
+        "case_id": "CLIN-076",
+        "disease_group": "infectious",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 18.4
+      },
+      {
+        "case_id": "CLIN-077",
+        "disease_group": "infectious",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Degraded",
+        "mode": "RuleOnly",
+        "latency_ms": 14.4
+      },
+      {
+        "case_id": "CLIN-078",
+        "disease_group": "ent",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [
+          "nang_va_ro_khe_mang_ii",
+          "viem_hong_cap_tinh",
+          "hong_thanh_quan_viem_mui_hong_cap_tinh"
+        ],
+        "ai_status": "Completed",
+        "mode": "Full",
+        "latency_ms": 27971.5
+      },
+      {
+        "case_id": "CLIN-079",
+        "disease_group": "ent",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [
+          "u_tuyen_nuoc_bot",
+          "liet_day_than_kinh_vii_ngoai_bien",
+          "nang_va_ro_khe_mang_i"
+        ],
+        "ai_status": "Completed",
+        "mode": "Full",
+        "latency_ms": 30573.3
+      },
+      {
+        "case_id": "CLIN-080",
+        "disease_group": "ent",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [
+          "nang_ro_giap_luoi",
+          "hoi_chung_dau_nhuc_so_mat",
+          "nang_va_ro_khe_mang_i"
+        ],
+        "ai_status": "Completed",
+        "mode": "Full",
+        "latency_ms": 26866.6
+      },
+      {
+        "case_id": "CLIN-081",
+        "disease_group": "ophthalmology",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [
+          "glocom_goc_mo_nguyen_phat",
+          "glocom_goc_dong_nguyen_phat",
+          "loi_mat"
+        ],
+        "ai_status": "Completed",
+        "mode": "Full",
+        "latency_ms": 29487.6
+      },
+      {
+        "case_id": "CLIN-082",
+        "disease_group": "ophthalmology",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [
+          "nhuoc_thi",
+          "glocom_goc_mo_nguyen_phat",
+          "benh_hac_vong_mac_trung_tam_thanh_dich"
+        ],
+        "ai_status": "Completed",
+        "mode": "Full",
+        "latency_ms": 28292.6
+      },
+      {
+        "case_id": "CLIN-083",
+        "disease_group": "ent",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [
+          "seo_hep_thanh_khi_quan"
+        ],
+        "ai_status": "Completed",
+        "mode": "Full",
+        "latency_ms": 9035.9
+      },
+      {
+        "case_id": "CLIN-084",
+        "disease_group": "ent",
+        "expected_priority": "Emergency",
+        "predicted_priority": "Emergency",
+        "expected_rules": [
+          "rf_out_of_scope"
+        ],
+        "predicted_rules": [
+          "rf_out_of_scope"
+        ],
+        "expected_top": [],
+        "predicted_top": [],
+        "ai_status": "Skipped",
+        "mode": "RuleOnly",
+        "latency_ms": 0.8
+      },
+      {
+        "case_id": "CLIN-085",
+        "disease_group": "dermatology",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [],
+        "predicted_top": [
+          "benh_may_day",
+          "benh_sui_mao_ga_sinh_duc",
+          "u_ong_tuyen_mo_hoi"
+        ],
+        "ai_status": "Completed",
+        "mode": "Full",
+        "latency_ms": 18772.0,
+        "expected_absent": [
+          "viem_am_dao_do_trung_roi",
+          "viem_am_ho_am_dao_do_nam_candida"
+        ],
+        "leaked": []
+      },
+      {
+        "case_id": "CLIN-086",
+        "disease_group": "dermatology",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "viem_am_dao_do_trung_roi"
+        ],
+        "predicted_top": [
+          "viem_am_dao_do_trung_roi",
+          "nhiem_chlamydia_trachomatis_sinh_duc_tiet_nieu",
+          "benh_may_day"
+        ],
+        "ai_status": "Completed",
+        "mode": "Full",
+        "latency_ms": 24597.6
+      },
+      {
+        "case_id": "CLIN-087",
+        "disease_group": "dermatology",
+        "expected_priority": "Routine",
+        "predicted_priority": "Routine",
+        "expected_rules": [],
+        "predicted_rules": [],
+        "expected_top": [
+          "viem_am_dao_do_trung_roi"
+        ],
+        "predicted_top": [
+          "viem_am_dao_do_trung_roi",
+          "nhiem_chlamydia_trachomatis_sinh_duc_tiet_nieu",
+          "benh_may_day"
+        ],
+        "ai_status": "Completed",
+        "mode": "Full",
+        "latency_ms": 22792.7
+      }
+    ]
+  },
+  "extraction_cases": null
+}

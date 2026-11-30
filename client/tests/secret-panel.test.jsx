@@ -2,7 +2,7 @@ import { describe, it, expect, afterEach, vi } from 'vitest'
 import { screen, fireEvent, cleanup } from '@testing-library/react'
 import { renderPage } from './render.jsx'
 import { ADMIN } from './helpers'
-import SecretPanel from '../src/renderer/src/pages/admin/staff/SecretPanel.jsx'
+import SecretPanel from '../src/renderer/src/features/admin/staff/SecretPanel.jsx'
 
 // Mật khẩu tạm chỉ hiện một lần: nút Sao chép phải báo rõ khi máy chặn clipboard, không im lặng.
 const secret = { account: { username: 'bs.an', fullName: 'Nguyễn Văn An' }, password: 'Tmp#2026abc' }

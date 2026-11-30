@@ -1,0 +1,14 @@
+﻿# H4 v0.2.6 + KB-2026.12.4 Guard Check
+Captured At: 2026-11-29T11:06:17+07:00
+Local Git HEAD (not built into running containers): 6f36e67
+API /health: {"status":"healthy","database":{"ok":true,"detail":""},"ai":{"ok":true,"detail":"Ollama sẵn sàng","reason":null},"version":"0.2.6"}
+DB alembic_version: 0012
+Worker KB & Version: {"worker_version": "0.2.6", "reasoning_prompt": null, "label": "KB-2026.12.4", "epoch": 22039, "symptoms": 299, "aliases": 401, "conditions": 154, "relations_active": 1527, "guidelines_active": 157, "rules": 12}
+Guard Assertion: GUARD_ASSERTIONS_PASSED
+
+docker ps:
+medassist-api-1 | Up 15 seconds (healthy) | medassist-server:local
+medassist-worker-1 | Up 15 seconds | medassist-server:local
+medassist-db-1 | Up 15 seconds (healthy) | postgres:16
+medassist-ollama-1 | Up 15 seconds | ollama/ollama:0.34.4
+medassist-caddy-1 | Up 15 seconds | caddy:2

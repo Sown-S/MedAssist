@@ -1,10 +1,11 @@
-// Kho thuốc đọc từ server: danh mục thuốc, tồn theo lô, thẻ kho (nạp theo từng thuốc). Xuất kho FEFO, chặn lô hết hạn,
-// trừ / hoàn kho đều do server làm khi xác nhận đơn và cấp phát.
-import { useEffect, useSyncExternalStore } from 'react'
+// Kho thuốc từ server; FEFO, chặn lô hết hạn, trừ / hoàn kho đều do server làm.
+import { useSyncExternalStore } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { queryClient } from '../lib/queryClient'
+import { keepForSession, watch, memoRead } from '../lib/queryStore'
 import { getSettings } from './settingsStore'
 import { apiGet, apiPost, apiRequest, ApiError } from './client'
-import { ymd } from '../utils/format'
-
+import { ymd } from '../lib/format'
 
 // Tồn sau mỗi phiếu (cột “Tồn cuối” của thẻ kho).
 function recomputeBalances(moves) {
@@ -17,30 +18,22 @@ function recomputeBalances(moves) {
   return sorted.reverse()
 }
 
-// loaded: đã nạp danh mục thuốc và lô từ server (trước đó ô Tủ thuốc hiện khung xương).
-let state = { drugs: [], batches: [], moves: [], loaded: false }
-const listeners = new Set()
-function commit(next) {
-  state = next
-  listeners.forEach((fn) => fn())
-}
-const subscribe = (fn) => {
-  listeners.add(fn)
-  return () => listeners.delete(fn)
-}
-const getInventory = () => state
+// Danh mục + lô ở ['inventory'], thẻ kho từng thuốc ở ['inventory', 'moves'].
+const KEY = ['inventory']
+const MOVES_KEY = ['inventory', 'moves']
+keepForSession('inventory')
+const watchInventory = watch('inventory')
+const getInventory = memoRead(
+  () => [queryClient.getQueryData(KEY), queryClient.getQueryData(MOVES_KEY)],
+  (d, moves) => ({ drugs: d?.drugs ?? [], batches: d?.batches ?? [], moves: moves ?? [], loaded: d !== undefined })
+)
 export function useInventory() {
   // Chỉ nạp khi có màn cần kho (đã đăng nhập), không nạp lúc khởi động vì chưa có token.
-  useEffect(() => {
-    if (!liveLoaded) reloadInventory()
-  }, [])
-  return useSyncExternalStore(subscribe, getInventory)
+  useQuery({ queryKey: KEY, queryFn: fetchLive, staleTime: Infinity }, queryClient)
+  return useSyncExternalStore(watchInventory, getInventory)
 }
 
-// Server không có API “mọi phiếu kho”: thẻ kho nạp theo từng thuốc khi mở (loadMovesFor).
-// Trừ / hoàn kho do server làm khi bác sĩ xác nhận đơn và lễ tân cấp phát.
-let liveLoaded = false
-let liveLoading = null
+// Server không có API mọi phiếu kho nên thẻ kho nạp theo từng thuốc khi mở.
 const liveName = (d) => [d.trade_name && d.trade_name !== d.generic_name ? d.trade_name : d.generic_name, d.strength].filter(Boolean).join(' ')
 export const fromServerDrug = (d, cost = 0) => ({
   id: d.drug_id,
@@ -86,20 +79,13 @@ async function fetchLive() {
   return { drugs: drugs.map((d) => fromServerDrug(d, lastCost[d.drug_id] ?? 0)), batches }
 }
 function reloadInventory() {
-  liveLoading ??= fetchLive()
-    .then((x) => {
-      liveLoaded = true
-      commit({ ...state, ...x, loaded: true })
-    })
-    .catch(() => {})
-    .finally(() => (liveLoading = null))
-  return liveLoading
+  return queryClient.fetchQuery({ queryKey: KEY, queryFn: fetchLive, staleTime: 0 }).catch(() => {})
 }
 const liveError = (e) => (e instanceof ApiError ? (e.details?.[0]?.message ?? e.message) : 'Cannot reach the clinic server. Check the server address and the network connection.')
 
 const MOVE_OF = { Deduct: 'out', Restore: 'return' }
 export async function loadMovesFor(drugId) {
-  const lots = state.batches.filter((b) => b.drugId === drugId)
+  const lots = getInventory().batches.filter((b) => b.drugId === drugId)
   const rows = (await Promise.all(lots.map((b) => apiGet(`/api/v1/inventory/batches/${b.id}/movements`).then((ms) => ms.map((m) => [b, m]))))).flat()
   const moves = [
     ...lots.map((b) => ({ id: 'in-' + b.id, at: b.createdAt, drugId, batchId: b.id, lot: b.lot, type: 'in', qty: b.initialQty, ref: b.lot, by: '', note: '' })),
@@ -116,7 +102,11 @@ export async function loadMovesFor(drugId) {
       note: m.note ?? ''
     }))
   ]
-  commit({ ...state, moves: recomputeBalances([...state.moves.filter((m) => m.drugId !== drugId), ...moves]) })
+  queryClient.setQueryData(MOVES_KEY, (cur = []) => recomputeBalances([...cur.filter((m) => m.drugId !== drugId), ...moves]))
+}
+// Thẻ kho của một thuốc: nạp khi mở (và mỗi lần mở lại).
+export function useStockCard(drugId) {
+  useQuery({ queryKey: ['inventory', 'card', drugId], queryFn: () => loadMovesFor(drugId).then(() => true), enabled: !!drugId, staleTime: 0, gcTime: 0 }, queryClient)
 }
 export const nearDays = () => getSettings().ops.nearDays
 export function daysLeft(iso) {
@@ -124,7 +114,7 @@ export function daysLeft(iso) {
   return Math.round((new Date(iso + 'T00:00:00') - t) / 86400000)
 }
 
-export function stockOf(drug, batches = state.batches, near = nearDays()) {
+export function stockOf(drug, batches = getInventory().batches, near = nearDays()) {
   const list = batches
     .filter((b) => b.drugId === drug.id && b.qty > 0)
     .map((b) => ({ ...b, days: daysLeft(b.expiry) }))
@@ -152,12 +142,12 @@ export function stockOf(drug, batches = state.batches, near = nearDays()) {
 }
 
 const norm = (s) => s.toLowerCase().replace(/\s+/g, ' ').trim()
-export function findDrugByName(name, drugs = state.drugs) {
+export function findDrugByName(name, drugs = getInventory().drugs) {
   const n = norm(name)
   return drugs.find((d) => norm(d.name) === n) ?? drugs.find((d) => n.startsWith(norm(d.name)) || norm(d.name).startsWith(n))
 }
 
-// data dùng tên trường của server (generic_name, trade_name, strength, …). Trả { ok, id } hoặc { ok: false, error }.
+// data theo tên trường server; trả { ok, id } hoặc { ok: false, error }.
 export async function saveDrugLive(id, body) {
   try {
     const r = id ? await apiRequest(`/api/v1/drugs/${id}`, 'PATCH', body) : await apiPost('/api/v1/drugs', body)
@@ -179,5 +169,12 @@ export function receiveStock({ drugId, lot, expiry, qty, cost }) {
 }
 
 // Lý do điều chỉnh tồn trong dữ liệu cũ (chỉ để hiển thị).
-const REASONS = { lost: 'Lost', damaged: 'Broken / damaged', expired: 'Expired, not yet disposed', entry: 'Data entry error at receipt', dispense: 'Dispensing error', other: 'Other (explain in note)' }
+const REASONS = {
+  lost: 'Lost',
+  damaged: 'Broken / damaged',
+  expired: 'Expired, not yet disposed',
+  entry: 'Data entry error at receipt',
+  dispense: 'Dispensing error',
+  other: 'Other (explain in note)'
+}
 export const reasonLabel = (k) => REASONS[k] ?? ''
