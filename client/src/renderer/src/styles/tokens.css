@@ -383,3 +383,10 @@
 :root[data-accent="sunset"][data-theme="dark"]{--brand-end:#F472B6}
 /* Thanh bên tối (màu mặc định / xanh): chữ phụ sáng hơn để đạt tương phản 4.5:1 */
 :root[data-sidebar="dark"]:not([data-theme="dark"]):not([data-accent="teal"]):not([data-accent="sunset"]){--sidebar-muted:#93A3B4}
+/* Nét icon trong ô: chuyển từ đậm sang nhạt cùng tông thanh bên của từng màu phòng khám */
+:root{--ico-a:#1D4ED8;--ico-b:#38BDF8;--ico-d-b:#F87171}
+:root[data-accent="teal"]{--ico-a:#0B6B60;--ico-b:#2DD4BF}
+:root[data-accent="sunset"]{--ico-a:#7E22CE;--ico-b:#E879F9}
+:root[data-theme="dark"]{--ico-a:#60A5FA;--ico-b:#7DD3FC;--ico-d-b:#FCA5A5}
+:root[data-accent="teal"][data-theme="dark"]{--ico-a:#2BB8A6;--ico-b:#7EF0DF}
+:root[data-accent="sunset"][data-theme="dark"]{--ico-a:#B07CF7;--ico-b:#F0ABFC}

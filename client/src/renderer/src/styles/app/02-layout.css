@@ -10,7 +10,7 @@
 .bell-panel .bell-scroll{max-height:calc(100vh - 110px);overflow:auto;padding:8px;display:flex;flex-direction:column;gap:8px}
 .bell-stack{display:flex;flex-direction:column;gap:8px}
 .bell-stack:empty{display:none}
-.bell-stack .bell-pop{position:relative;right:auto;top:auto;width:auto;box-shadow:none;animation:none}
+.bell-stack .bell-pop{position:relative;right:auto;top:auto;width:auto;animation:none}
 .bell-stack .bell-pop[hidden]{display:none}
 .bell-stack .bell-pop::before{display:none}
 .bell-pager{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px}
