@@ -1,0 +1,76 @@
+/* Một hệ màu theo dải màu logo (--logo-a → --logo-b, đổi theo màu phòng khám và theme tối):
+   biểu tượng, ô số liệu, ô chọn, lịch. Màu đỏ vẫn chỉ dành cho cảnh báo thật. */
+:root{
+  --brand-1:var(--logo-a);
+  --brand-2:color-mix(in srgb,var(--logo-a) 50%,var(--logo-b));
+  --brand-3:var(--logo-b);
+  --brand-grad:linear-gradient(135deg,var(--logo-a),var(--logo-b));
+  --brand-soft:color-mix(in srgb,var(--logo-a) 10%,var(--surface));
+  --brand-soft-2:color-mix(in srgb,var(--logo-b) 10%,var(--surface));
+  /* Ô trang chủ / báo cáo: các tông xanh lá, cam, tím, xanh ngọc chuyển sang các bước của dải logo */
+  --tile-green:var(--brand-3);
+  --tile-green-soft:var(--brand-soft-2);
+  --tile-amber:var(--brand-2);
+  --tile-amber-soft:color-mix(in srgb,var(--brand-2) 10%,var(--surface));
+  --tile-violet:var(--brand-2);
+  --tile-violet-soft:color-mix(in srgb,var(--brand-2) 10%,var(--surface));
+  --tile-teal:var(--brand-3);
+  --tile-teal-soft:var(--brand-soft-2);
+  --tile-gray:var(--brand-1);
+  --tile-gray-soft:var(--brand-soft);
+  accent-color:var(--logo-a);
+}
+/* Theme tối: ô nhập và danh sách xổ xuống lấy nền tối (trước đây còn trắng) */
+:root[data-theme="dark"]{
+  --field-bg:color-mix(in srgb,var(--bg) 55%,var(--surface));
+  --solid:var(--surface-2);
+}
+:root[data-theme="dark"] .input,:root[data-theme="dark"] select.input,:root[data-theme="dark"] .select{background-color:var(--field-bg)}
+
+/* Biểu tượng nhấn: nền nhạt hai màu logo, nét màu đầu dải */
+.ico.p{background:linear-gradient(135deg,var(--brand-soft),var(--brand-soft-2));color:var(--brand-1)}
+.ico.p svg.lucide{color:var(--brand-1)}
+:root[data-theme="dark"] .ico.p{background:linear-gradient(135deg,color-mix(in srgb,var(--logo-a) 22%,transparent),color-mix(in srgb,var(--logo-b) 18%,transparent))}
+
+/* Ô nhập đang chọn: viền và vầng sáng theo logo */
+.input:focus,.field input:focus,.field textarea:focus,.field select:focus,select.input:focus{border-color:var(--logo-a);box-shadow:0 0 0 3px color-mix(in srgb,var(--logo-a) 18%,transparent)}
+
+/* Ô chọn: danh sách xổ xuống tự vẽ (customizable select của Chromium), vẫn là <select> gốc nên bàn phím và test giữ nguyên */
+select,select.input,.select{appearance:base-select}
+select::picker-icon{display:none}
+select{white-space:nowrap}
+select selectedcontent{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+select::picker(select){appearance:base-select;margin-top:4px;padding:4px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow-lg);max-height:min(360px,60vh)}
+select option{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+select option:hover,select option:focus-visible{background:var(--brand-soft);color:var(--ink);outline:none}
+select option:checked{background:linear-gradient(135deg,var(--brand-soft),var(--brand-soft-2));color:var(--brand-1);font-weight:600}
+select option::checkmark{color:var(--brand-1);order:1;margin-left:auto}
+select option:disabled{color:var(--ink-3);cursor:default}
+:root[data-theme="dark"] select option:hover{background:color-mix(in srgb,var(--logo-a) 18%,transparent)}
+:root[data-theme="dark"] select option:checked{background:color-mix(in srgb,var(--logo-a) 24%,transparent);color:var(--ink)}
+
+/* Lịch chọn ngày (components/DateField.jsx) */
+.datef .datef-cal svg{width:16px;height:16px}
+.datef.open .input{border-color:var(--logo-a)}
+.cal-pop{position:absolute;top:calc(100% + 6px);left:0;z-index:80;width:288px;padding:10px;border:1px solid var(--border);border-radius:14px;background:var(--surface);box-shadow:var(--shadow-lg);animation:bellpop .14s ease-out}
+.datef.w-160 .cal-pop,.toolbar .cal-pop{left:auto;right:0}
+.cal-h{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.cal-nav{width:30px;height:30px;flex:none;display:grid;place-items:center;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--ink-2);cursor:pointer}
+.cal-nav:hover{background:var(--brand-grad);border-color:transparent;color:var(--white)}
+.cal-nav svg{width:16px;height:16px}
+.cal-sel{flex:1 1 auto;min-width:0;height:30px;padding:0 24px 0 8px !important;border:1px solid var(--border);border-radius:8px;background-color:var(--surface);color:var(--ink);font-size:13.5px;font-weight:600;background-position:right 6px center !important}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cal-w{padding:4px 0;text-align:center;font-size:11.5px;font-weight:600;color:var(--ink-3)}
+.cal-d{height:34px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:inherit;font-size:13.5px;font-variant-numeric:tabular-nums;cursor:pointer}
+.cal-d:hover:not(:disabled){background:var(--brand-soft)}
+.cal-d.today{box-shadow:inset 0 0 0 1.5px var(--logo-a);font-weight:600}
+.cal-d.on{background:var(--brand-grad);color:var(--white);font-weight:700}
+.cal-d:disabled{color:var(--ink-3);opacity:.45;cursor:default}
+.cal-f{display:flex;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid var(--border)}
+.cal-link{border:0;background:none;color:var(--brand-1);font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:4px 6px;border-radius:6px}
+.cal-link:hover:not(:disabled){background:var(--brand-soft)}
+.cal-link.muted{color:var(--ink-3)}
+.cal-link:disabled{opacity:.4;cursor:default}
+:root[data-theme="dark"] .cal-d:hover:not(:disabled){background:color-mix(in srgb,var(--logo-a) 18%,transparent)}
+:root[data-motion="reduce"] .cal-pop{animation:none}
+@media (prefers-reduced-motion:reduce){.cal-pop{animation:none}}

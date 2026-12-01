@@ -35,7 +35,7 @@ html{background:var(--bg-solid);color-scheme:light;}
 .field.full{grid-column:1/-1;}
 .field input,.field textarea,.field select{padding:9px 11px;border:1px solid var(--border);border-radius:9px;font-family:var(--font);font-size:14.5px;background:var(--field-bg);color:var(--ink);}
 .field input::placeholder,.field textarea::placeholder{color:var(--placeholder);}
-.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--accent);}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;}
 
 .symptom-box{background:var(--surface-alt);border-radius:10px;padding:11px 13px;font-size:14px;line-height:1.5;color:var(--ink);}
 

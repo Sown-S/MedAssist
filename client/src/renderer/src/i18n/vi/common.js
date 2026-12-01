@@ -738,5 +738,9 @@ export default {
   'Previous page': 'Trang trước',
   'Next page': 'Trang sau',
   Alerts: 'Cảnh báo',
-  Alert: 'Cảnh báo'
+  Alert: 'Cảnh báo',
+  'Previous month': 'Tháng trước',
+  'Next month': 'Tháng sau',
+  Month: 'Tháng',
+  Year: 'Năm'
 }

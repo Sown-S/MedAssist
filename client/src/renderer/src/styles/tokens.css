@@ -14,15 +14,8 @@
 :root{
   --brand-blue:#1877F2;
   --brand-teal:#12B5A6;
-  --tile-green:#1E9E57;
-  --tile-green-soft:#E3F6EC;
   --tile-red:#E5383B;
   --tile-red-soft:#FDE7E8;
-  --tile-amber:#E08A00;
-  --tile-amber-soft:#FFF2DC;
-  --tile-violet:#7353E8;
-  --tile-violet-soft:#EFEAFE;
-  --tile-teal:#0E9AA7;
   --paper-2:#F6F7F9;
   --paper-ink:#16222B;
   --night-bg:#0D141B;
@@ -56,9 +49,6 @@
   --night-skeleton-hi:#243140;
   --slate-100:#f1f5f9;
   --gray-100:#F1F3F5;
-  --tile-teal-soft:#DDF5F7;
-  --tile-gray:#6B7A88;
-  --tile-gray-soft:#EEF1F4;
   --day-line:#E1E6ED;
   --day-line-2:#E6EBF1;
   --day-side-top:#FAFBFE;

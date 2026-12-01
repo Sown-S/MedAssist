@@ -1,6 +1,7 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { useToast } from '../../context/ToastContext'
 import Icon from '../../components/Icon'
+import { Calendar } from '../../components/DateField'
 import * as clinic from '../../api/clinicApi'
 import { ageOf } from '../../domain/patient'
 import { translate } from '../../i18n'
@@ -12,24 +13,33 @@ export const ID_RE = /^\d{12}$/
 
 // Hiện dd/mm/yyyy cố định vì ô date của Chromium theo vùng Windows; không cho chọn ngày tương lai.
 export function DobInput({ value, onChange, className = 'input' }) {
-  const picker = useRef(null)
+  const [open, setOpen] = useState(false)
   return (
-    <div className="dob-input">
+    <div className={'dob-input' + (open ? ' open' : '')}>
       <input type="text" inputMode="numeric" placeholder="dd/mm/yyyy" className={className} value={value} onChange={(e) => onChange(clinic.maskDob(e.target.value))} />
-      <button type="button" className="dob-cal" tabIndex={-1} title={translate('Choose from calendar')} onClick={() => picker.current?.showPicker()}>
+      <button
+        type="button"
+        className="dob-cal"
+        tabIndex={-1}
+        title={translate('Choose from calendar')}
+        aria-label={translate('Choose from calendar')}
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+      >
         <Icon name="calendar" />
       </button>
-      <input
-        ref={picker}
-        type="date"
-        className="dob-native"
-        tabIndex={-1}
-        aria-hidden="true"
-        min="1900-01-01"
-        max={ymd()}
-        value={clinic.isoDob(value) ?? ''}
-        onChange={(e) => onChange(clinic.dmyDob(e.target.value))}
-      />
+      {open && (
+        <Calendar
+          value={clinic.isoDob(value) ?? ''}
+          min="1900-01-01"
+          max={ymd()}
+          onClose={() => setOpen(false)}
+          onPick={(iso) => {
+            setOpen(false)
+            onChange(iso ? clinic.dmyDob(iso) : '')
+          }}
+        />
+      )}
     </div>
   )
 }
