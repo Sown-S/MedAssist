@@ -24,7 +24,7 @@ const STATUS_CHIP = { waiting: 'WAITING', in_exam: 'IN CONSULTATION', labs: 'WAI
 export default function ConsultHeader({ visit, vit, prev, alerts, onVisitSaved, onReassessLower }) {
   const strip = [
     ['Pulse', vit.heart_rate_bpm || '—', num(vit.heart_rate_bpm) > 100],
-    ['BP', vit.systolic_bp_mmhg ? vit.systolic_bp_mmhg + '/' + (vit.diastolic_bp_mmhg || '—') : '—'],
+    ['Blood pressure', vit.systolic_bp_mmhg ? vit.systolic_bp_mmhg + '/' + (vit.diastolic_bp_mmhg || '—') : '—'],
     ['Temp', vit.temperature_c ? vit.temperature_c + '°' : '—', num(vit.temperature_c) >= 38.5],
     ['SpO2', vit.spo2_pct ? vit.spo2_pct + '%' : '—', vit.spo2_pct && num(vit.spo2_pct) < 94],
     ['Body weight', vit.weight_kg ? vit.weight_kg + ' kg' : isChild(visit) ? translate('required') : '—', isChild(visit) && !(num(vit.weight_kg) > 0)]

@@ -532,7 +532,6 @@ export default {
   'Some drugs have already been dispensed — the prescription can no longer be reopened.': 'Đã cấp một số thuốc — không thu hồi được đơn nữa.',
   'Only prescriptions still awaiting payment can be recalled.': 'Chỉ thu hồi được đơn đang chờ thanh toán.',
   'Only the prescribing doctor can recall this prescription.': 'Chỉ bác sĩ kê đơn mới thu hồi được đơn này.',
-  BP: 'HA',
   Temp: 'Nhiệt độ',
   SpO2: 'SpO2',
   day: 'ngày',

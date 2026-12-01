@@ -5,9 +5,7 @@
 .tri button:hover:not(:disabled):not(.on){background:var(--surface-2);color:var(--ink)}
 .tri button.on.y{background:var(--primary);color:var(--white)}
 .sym-r.d .tri button.on.y,.sym-sec.danger .tri button.on.y{background:var(--danger);color:var(--white)}
-.tri button.on.n{background:var(--success);color:var(--white)}
 .tri button.on.u{background:var(--routine-soft);color:var(--ink)}
-.sym-r.set:has(.tri button.on.n){border-color:color-mix(in srgb,var(--success) 45%,transparent);background:var(--success-soft)}
 .sym-r .sn{color:var(--ink);font-weight:500}
 .sym-sec.danger .sym-r{border-left:3px solid color-mix(in srgb,var(--danger) 55%,transparent)}
 /* Nhãn, tiêu đề mục, chữ gợi ý đậm hơn một bậc */

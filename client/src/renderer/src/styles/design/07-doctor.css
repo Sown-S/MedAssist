@@ -114,8 +114,8 @@
 .ch-top h2{font-size:var(--fs-lg);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .ch-top .meta{color:var(--ink-3);display:flex;gap:12px;flex-wrap:wrap;font-size:var(--fs-sm);margin-top:2px}
 .ch-top .last{margin-left:auto;font-size:var(--fs-sm);color:var(--ink-3);text-align:right}
-.vstrip{display:flex;gap:8px;flex-wrap:wrap}
-.vstrip .v{border:1px solid var(--border);border-radius:var(--radius);padding:6px 12px;min-width:92px}
+.vstrip{flex-wrap:wrap}
+.vstrip .v{border:1px solid var(--border);border-radius:var(--radius);padding:6px 12px}
 .vstrip .v span{font-size:13px;color:var(--ink-3);display:block}
 .vstrip .v b{font-size:var(--fs-md);font-variant-numeric:proportional-nums;letter-spacing:-.01em}
 .vstrip .v.bad b{color:var(--danger)}

@@ -110,11 +110,10 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
 .unit-in .unit{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--ink-3);pointer-events:none;white-space:nowrap}
 .vitals-g .field.invalid .unit{color:var(--danger)}
 .vitals-g .bp-field{grid-column:span 2}
-.bp-in{position:relative;display:flex;align-items:center;gap:8px}
-.bp-in .input{flex:1;min-width:0;text-align:center;padding:0 6px;font-variant-numeric:tabular-nums}
-.bp-in .input:last-of-type{margin-right:46px}
+.bp-in{display:flex;align-items:center;gap:8px}
+.bp-in .input{flex:0 1 96px;min-width:64px;text-align:center;padding:0 6px;font-variant-numeric:tabular-nums}
 .bp-in .bp-sep{color:var(--ink-3);font-size:18px;font-weight:600}
-.bp-in .unit{position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:12px;color:var(--ink-3);pointer-events:none}
+.bp-in .unit{font-size:12px;color:var(--ink-3);white-space:nowrap}
 .bp-field.invalid .input.bad{border-color:var(--danger)}
 .rk .tile .tl,.dk .tile .tl,.ak .tile .tl,.tile.rt .tl{font-weight:600;letter-spacing:-.005em}
 

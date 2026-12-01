@@ -149,8 +149,8 @@
 .kb-check{align-items:center;gap:8px;}
 .field.kb-check{flex-direction:row;}
 .kb-changes{display:flex;flex-direction:column;gap:8px;}
-.kb-change{border:1px solid var(--border);border-radius:10px;padding:9px 12px;background:var(--surface);}
-.kb-change-head{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;}
+.kb-change{border:1px solid var(--border);border-radius:10px;background:var(--surface);}
+.kb-change-head{flex-wrap:wrap;}
 .kb-diff{width:100%;border-collapse:collapse;font-size:13px;}
 .kb-diff th{text-align:left;font-weight:600;color:var(--ink-soft);padding:4px 8px 4px 0;width:170px;vertical-align:top;}
 .kb-diff td{padding:4px 6px;vertical-align:top;}
