@@ -39,11 +39,11 @@ select,select.input,.select{appearance:base-select}
 select::picker-icon{display:none}
 select{white-space:nowrap}
 select selectedcontent{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-select::picker(select){appearance:base-select;margin-top:4px;padding:4px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow-lg);max-height:min(360px,60vh)}
-select option{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+select::picker(select){appearance:base-select;position-area:block-end span-inline-end;position-try-fallbacks:flip-block;min-inline-size:anchor-size(inline);margin:4px 0 0;padding:4px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow-lg);max-height:min(360px,60vh)}
+select option{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:8px;background:transparent;color:var(--ink);font-size:15px;cursor:pointer}
 select option:hover,select option:focus-visible{background:var(--brand-soft);color:var(--ink);outline:none}
 select option:checked{background:linear-gradient(135deg,var(--brand-soft),var(--brand-soft-2));color:var(--brand-1);font-weight:600}
-select option::checkmark{color:var(--brand-1);order:1;margin-left:auto}
+select option::checkmark{display:none}
 select option:disabled{color:var(--ink-3);cursor:default}
 :root[data-theme="dark"] select option:hover{background:color-mix(in srgb,var(--brand-1) 18%,transparent)}
 :root[data-theme="dark"] select option:checked{background:color-mix(in srgb,var(--brand-1) 24%,transparent);color:var(--ink)}
@@ -107,6 +107,13 @@ select option:disabled{color:var(--ink-3);cursor:default}
 .bell-stack .bell-pop .cluster-alerts>span+span::before{content:" · "}
 .bell-stack .bell-pop .bp-meta{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bell-stack .bell-pop .bp-acts.mb-8{display:none}
+/* Ca cờ đỏ trong chuông: nền phẳng, viền mảnh, chỉ nút chính màu đỏ */
+.bell-stack .bell-pop.redflag-alert{background:var(--surface);border:1px solid color-mix(in srgb,var(--danger) 30%,var(--border));border-left:4px solid var(--danger);margin:0;color:var(--ink);align-items:flex-start}
+.bell-stack .bell-pop.redflag-alert .btn{background:var(--surface);color:var(--ink-2);border:1px solid var(--border)}
+.bell-stack .bell-pop.redflag-alert .btn.btn-danger{background:var(--danger);color:var(--white);border-color:var(--danger)}
+.bell-stack .bell-pop.redflag-alert>.btn-icon{border:0;background:transparent;color:var(--ink-3)}
+.bell-stack .bell-pop.redflag-alert>.btn-icon:hover{background:var(--surface-2);color:var(--ink)}
+.bell-stack .bell-pop .bp-acts{display:flex;flex-wrap:wrap;gap:6px}
 
 /* ===== Cân đối hàng ô tóm tắt ===== */
 .summary:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -117,3 +124,14 @@ select option:disabled{color:var(--ink-3);cursor:default}
 /* Bảng tồn kho: tên thuốc không bị bẻ dòng vụn, tiêu đề cột số căn phải như ô */
 .inv-table th:first-child{min-width:240px}
 .inv-table .inv-drug b{white-space:nowrap}
+
+/* Bảng kho tri thức: cột cố định để Nội dung tự xuống dòng, không tràn ngang; mọi ô canh cùng đường trên */
+.kb-table{table-layout:fixed}
+.kb-table th:nth-child(1){width:180px}
+.kb-table th:nth-child(3){width:130px}
+.kb-table th:nth-child(4){width:150px}
+.kb-table th:nth-child(5){width:124px}
+.kb-table td.kb-code{max-width:none;word-break:normal;overflow-wrap:anywhere;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.kb-table td{vertical-align:top;padding-top:14px;padding-bottom:14px;overflow-wrap:anywhere}
+.kb-table td.kb-actions{padding-top:8px;white-space:normal;text-align:left}
+.kb-table td.kb-actions .btn{display:flex;width:100%;justify-content:flex-start;margin-bottom:4px}

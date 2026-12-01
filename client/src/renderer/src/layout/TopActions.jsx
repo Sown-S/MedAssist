@@ -13,10 +13,9 @@ import { useNavigate } from 'react-router-dom'
 const PER_PAGE = 5
 
 // Popup do các màn gửi vào chuông (BellPortal): mỗi lần hiện một popup, có phân trang.
-// Có popup thì chuông rung + chấm đỏ; chỉ ca cờ đỏ tự mở vì cần bác sĩ xem ngay.
+// Có popup thì chuông rung + chấm đỏ; không popup nào tự bung ra khi mở app.
 function useBellPops(stackRef) {
   const [count, setCount] = useState(0)
-  const [urgent, setUrgent] = useState(0)
   const [page, setPage] = useState(0)
   useLayoutEffect(() => {
     const el = stackRef.current
@@ -24,7 +23,6 @@ function useBellPops(stackRef) {
     const sync = () => {
       const pops = [...el.querySelectorAll('.bell-pop')]
       setCount(pops.length)
-      setUrgent(el.querySelectorAll('.bell-pop.redflag-alert').length)
       setPage((p) => Math.min(p, Math.max(0, pops.length - 1)))
     }
     sync()
@@ -36,7 +34,7 @@ function useBellPops(stackRef) {
   useLayoutEffect(() => {
     stackRef.current?.querySelectorAll('.bell-pop').forEach((n, i) => (n.hidden = i !== page))
   })
-  return { count, urgent, page, setPage }
+  return { count, page, setPage }
 }
 
 // Cụm nút góc phải thanh trên: chuông thông báo, ngôn ngữ, trợ giúp, cài đặt, tài khoản.
@@ -56,10 +54,6 @@ export default function TopActions({ user, onSignOut }) {
   const bellOpen = open === 'bell'
   const ringing = !bellOpen && (pops.count > 0 || (unread && live.length > 0))
 
-  // Ca cờ đỏ mới thì mở chuông ngay.
-  useEffect(() => {
-    if (pops.urgent > 0) setOpen((o) => o ?? 'bell')
-  }, [pops.urgent])
   useEffect(() => {
     if (listPage >= listPages) setListPage(listPages - 1)
   }, [listPage, listPages])

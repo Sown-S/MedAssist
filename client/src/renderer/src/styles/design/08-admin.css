@@ -131,7 +131,6 @@
 /* Thẻ gợi ý AI */
 
 /* Kho tri thức (features/admin/knowledge) */
-.kb-table td{vertical-align:top;}
 .kb-actions{white-space:nowrap;text-align:right;}
 .kb-actions .btn:hover,.kb-actions .btn:focus-visible{background:var(--primary);border-color:var(--primary);color:var(--white);}
 
