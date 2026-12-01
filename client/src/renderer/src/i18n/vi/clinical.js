@@ -12,8 +12,8 @@ export default {
     'Trùng số điện thoại, hoặc trùng họ tên và ngày sinh. Nếu là cùng một người, hãy dùng hồ sơ đã có.',
   'Use this record': 'Dùng hồ sơ này',
   'Not the same person — create a new record': 'Không phải cùng người — tạo hồ sơ mới',
-  'BP systolic': 'HA tâm thu',
-  'BP diastolic': 'HA tâm trương',
+  'BP systolic': 'HA tối đa',
+  'BP diastolic': 'HA tối thiểu',
   'Re-assess, allow lowering': 'Đánh giá lại, cho phép hạ mức',
   'Re-assess with the current data — the priority may be lowered and the red flag removed; this action is logged.':
     'Đánh giá lại theo dữ liệu hiện tại, có thể hạ mức và gỡ cờ đỏ; thao tác được ghi nhật ký.',

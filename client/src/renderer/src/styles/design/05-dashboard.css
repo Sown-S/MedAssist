@@ -102,7 +102,7 @@
 /* Cấu hình AI: thẻ luật */
 
 .kb-table{width:100%;}
-.kb-table td:first-child{max-width:190px;word-break:break-all;}
+.kb-table td.kb-code{max-width:190px;white-space:normal;word-break:break-all;font-variant-numeric:tabular-nums;}
 /* Cài đặt: menu dọc bên trái */
 .set-main{min-width:0;display:flex;flex-direction:column;gap:16px;}
 .set-main>.card{margin:0;}

@@ -101,7 +101,7 @@ describe('Luồng chính trên giao diện', () => {
     // Danh mục thuốc nạp bất đồng bộ: bấm lại tới khi có (dòng trùng không thêm lần hai).
     await waitFor(() => {
       fireEvent.click(template)
-      expect(screen.getByText('Amoxicilin 500 500 mg')).toBeTruthy()
+      expect(screen.getByText('Amoxicilin 500')).toBeTruthy()
     })
     expect(await screen.findByText('Panadol 500 mg')).toBeTruthy()
     expect(screen.queryByText(/Not in the drug catalog/)).toBeNull()

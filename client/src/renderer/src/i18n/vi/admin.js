@@ -22,7 +22,11 @@ export default {
   'Revenue — last 7 days': 'Doanh thu — 7 ngày gần nhất',
   'View reports': 'Xem báo cáo',
   'AI decision support': 'Hỗ trợ quyết định AI',
-  "of AI suggestions matched the doctor's confirmed diagnosis": 'gợi ý AI trùng với chẩn đoán bác sĩ xác nhận',
+  "AI suggestions matching the doctor's confirmed diagnosis": 'Gợi ý AI trùng với chẩn đoán bác sĩ xác nhận',
+  'Receptionist, doctor or administrator': 'Lễ tân, bác sĩ hoặc quản trị viên',
+  'Add a new drug batch': 'Nhập lô thuốc mới',
+  'Drugs, services, lab tests': 'Thuốc, dịch vụ, xét nghiệm',
+  'Rules and thresholds': 'Quy tắc và ngưỡng',
   'Open AI configuration': 'Mở cấu hình AI',
   'Create account': 'Tạo tài khoản',
   'Stock in': 'Nhập kho',
@@ -436,7 +440,10 @@ export default {
   Optional: 'Không bắt buộc',
   'Export CSV': 'Xuất CSV',
   'Red-flag rules in use': 'Luật cấp cứu đang áp dụng',
-  'Turn off now': 'Tắt ngay',
+  'Deactivate item': 'Vô hiệu hoá',
+  'Item deactivated': 'Đã vô hiệu hoá',
+  // Nút ở bảng kho tri thức; khóa History dùng chung đã dịch là 'Tiền sử' cho màn khám.
+  'Item history': 'Lịch sử',
   'Read-only: the clinic server numbers documents when they are saved (e.g. invoices HD-20261017-0001) and issues queue numbers, so two computers never get the same number.':
     'Chỉ xem: server phòng khám tự đánh số chứng từ khi lưu (VD hoá đơn HD-20261017-0001) và cấp số thứ tự, nên hai máy không bao giờ trùng số.',
   'Saved on this computer only — e.g. the front-desk PC prints receipts on an 80 mm thermal printer, the doctor’s PC prints prescriptions on A5.':
@@ -557,8 +564,8 @@ export default {
   '+ New': '+ Thêm mới',
   'Nothing matches': 'Không có mục phù hợp',
   'Try another type, filter or search keyword.': 'Thử loại, bộ lọc hoặc từ khóa khác.',
-  'Every change becomes a draft in the open release and only applies after a doctor approves the release. “Turn off now” is the safety switch: it applies immediately.':
-    'Mọi thay đổi thành bản nháp trong bản phát hành đang mở và chỉ có hiệu lực sau khi bác sĩ duyệt. “Tắt ngay” là công tắc an toàn: có hiệu lực tức thì.',
+  'Every change becomes a draft in the open release and only applies after a doctor approves the release. “Deactivate item” is the safety switch: it applies immediately.':
+    'Mọi thay đổi thành bản nháp trong bản phát hành đang mở và chỉ có hiệu lực sau khi bác sĩ duyệt. “Vô hiệu hoá” là công tắc an toàn: có hiệu lực tức thì.',
   'These items will be turned off too:': 'Các mục sau cũng sẽ bị tắt theo:',
   'Recorded in the activity log (at least 3 characters)': 'Ghi vào nhật ký hoạt động (ít nhất 3 ký tự)',
   'Takes effect immediately — no approval needed (safety switch). Turning it back on needs a new version in an approved release.':
@@ -616,7 +623,20 @@ export default {
   'Who did what and when — sign-ins, record views, changes, approvals and AI assessments. Entries can never be edited or deleted.':
     'Ai làm gì, lúc nào — đăng nhập, xem hồ sơ, thay đổi dữ liệu, duyệt tri thức và đánh giá AI. Nhật ký không thể sửa hay xóa.',
   'Export Excel': 'Xuất Excel',
-  'Object (table)': 'Đối tượng (bảng)',
+  'All objects': 'Mọi đối tượng',
+  'Visit record': 'Lượt khám',
+  'Prescription record': 'Đơn thuốc',
+  'Prescription line': 'Dòng đơn thuốc',
+  'Service order': 'Phiếu chỉ định',
+  'Service order line': 'Dòng chỉ định',
+  'Drug catalog item': 'Thuốc',
+  'Drug batch': 'Lô thuốc',
+  'Service package': 'Gói dịch vụ',
+  'System setting': 'Cài đặt hệ thống',
+  'Knowledge source': 'Nguồn tri thức',
+  'AI assessment record': 'Lượt đánh giá AI',
+  'Activity log': 'Nhật ký hoạt động',
+  Report: 'Báo cáo',
   'Fields changed': 'Trường thay đổi',
   'No entries match.': 'Không có dòng nào phù hợp.',
   'Exported — cut at 50,000 rows; narrow the filters to get the rest': 'Đã xuất — giới hạn 50.000 dòng; thu hẹp bộ lọc để lấy phần còn lại',
