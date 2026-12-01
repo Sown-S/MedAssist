@@ -182,3 +182,12 @@
 .visit.open .visit-b{display:grid;grid-template-columns:150px 1fr;gap:8px 16px;font-size:var(--fs-sm)}
 .visit-b .k{color:var(--ink-3)}
 
+/* Dấu hiệu nguy hiểm chưa loại trừ: một dòng thu gọn, bấm mới xổ danh sách; màu trung tính */
+.rf-pending{margin-top:10px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+.rf-pending-h{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 12px;border:0;background:transparent;color:var(--ink-2);font:inherit;font-size:var(--fs-sm);text-align:left;cursor:pointer;border-radius:var(--radius)}
+.rf-pending-h:hover{background:var(--surface-2)}
+.rf-pending-h svg.lucide{width:15px;height:15px;flex:none;color:var(--ink-3)}
+.rf-pending-h b{color:var(--ink);font-weight:600}
+.rf-pending-v{flex-basis:100%;padding-left:23px;color:var(--ink-3)}
+.rf-pending-list{list-style:disc;margin:0;padding:4px 14px 10px 36px;columns:3 200px;column-gap:28px;font-size:var(--fs-sm);color:var(--ink-2)}
+.rf-pending-list li{break-inside:avoid;padding:2px 0}

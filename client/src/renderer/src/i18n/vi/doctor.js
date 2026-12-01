@@ -204,7 +204,8 @@ export default {
   'Contradicting finding': 'Dấu hiệu phản bác',
   'Not yet known': 'Chưa rõ',
   'No condition in the approved knowledge base matches the symptoms recorded at check-in.': 'Không có bệnh nào trong kho tri thức đã duyệt khớp với triệu chứng ghi lúc tiếp đón.',
-  'Still unknown — ask or measure': 'Còn chưa rõ — hỏi hoặc đo thêm',
+  'Danger signs not yet ruled out': 'Chưa loại trừ dấu hiệu nguy hiểm',
+  'Not measured': 'Chưa đo',
   'Enter the child’s weight (kg) before finalizing — it is printed on the prescription.': 'Nhập cân nặng (kg) của trẻ trước khi chốt đơn — cân nặng được in trên đơn.',
   'Reminder (read-only)': 'Nhắc nhở (chỉ đọc)',
   'The system does not check drug interactions, doses or duplicate prescriptions — the doctor is responsible for reviewing the prescription.':
