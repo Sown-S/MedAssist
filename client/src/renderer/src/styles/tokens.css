@@ -217,8 +217,8 @@
   --border:#DFE4EB;
   --border-strong:#C3CCD7;
   --ink:#101828;
-  --ink-2:#344150;
-  --ink-3:#566474;
+  --ink-2:#2B3645;
+  --ink-3:#4A5868;
   --sidebar-muted:#6A7888;
   --shadow:0 1px 2px rgba(16,24,40,.06),0 6px 18px -8px rgba(16,24,40,.14);
 }
@@ -371,3 +371,15 @@
 :root:not([data-accent="default"]):not([data-theme="dark"]){
   --bg:var(--g-bg);
 }
+
+/* Màu cuối dải thương hiệu (đầu dải là --primary): ô số liệu, biểu tượng, lịch dùng cặp này để khớp thanh bên */
+:root{--brand-end:#0FA89A}
+:root[data-accent="blue"]{--brand-end:#0EA5E9}
+:root[data-accent="teal"]{--brand-end:#0891B2}
+:root[data-accent="sunset"]{--brand-end:#EC4899}
+:root[data-theme="dark"]{--brand-end:#2EC4B0}
+:root[data-accent="blue"][data-theme="dark"]{--brand-end:#38BDF8}
+:root[data-accent="teal"][data-theme="dark"]{--brand-end:#38C6F4}
+:root[data-accent="sunset"][data-theme="dark"]{--brand-end:#F472B6}
+/* Thanh bên tối (màu mặc định / xanh): chữ phụ sáng hơn để đạt tương phản 4.5:1 */
+:root[data-sidebar="dark"]:not([data-theme="dark"]):not([data-accent="teal"]):not([data-accent="sunset"]){--sidebar-muted:#93A3B4}

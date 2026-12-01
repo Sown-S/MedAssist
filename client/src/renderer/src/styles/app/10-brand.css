@@ -1,12 +1,12 @@
-/* Một hệ màu theo dải màu logo (--logo-a → --logo-b, đổi theo màu phòng khám và theme tối):
+/* Một hệ màu theo màu phòng khám (--primary → --brand-end, khớp thanh bên và logo, đổi theo theme tối):
    biểu tượng, ô số liệu, ô chọn, lịch. Màu đỏ vẫn chỉ dành cho cảnh báo thật. */
 :root{
-  --brand-1:var(--logo-a);
-  --brand-2:color-mix(in srgb,var(--logo-a) 50%,var(--logo-b));
-  --brand-3:var(--logo-b);
-  --brand-grad:linear-gradient(135deg,var(--logo-a),var(--logo-b));
-  --brand-soft:color-mix(in srgb,var(--logo-a) 10%,var(--surface));
-  --brand-soft-2:color-mix(in srgb,var(--logo-b) 10%,var(--surface));
+  --brand-1:var(--primary);
+  --brand-2:color-mix(in srgb,var(--primary) 50%,var(--brand-end));
+  --brand-3:var(--brand-end);
+  --brand-grad:linear-gradient(135deg,var(--brand-1),var(--brand-3));
+  --brand-soft:color-mix(in srgb,var(--brand-1) 12%,var(--surface));
+  --brand-soft-2:color-mix(in srgb,var(--brand-3) 12%,var(--surface));
   /* Ô trang chủ / báo cáo: các tông xanh lá, cam, tím, xanh ngọc chuyển sang các bước của dải logo */
   --tile-green:var(--brand-3);
   --tile-green-soft:var(--brand-soft-2);
@@ -18,7 +18,7 @@
   --tile-teal-soft:var(--brand-soft-2);
   --tile-gray:var(--brand-1);
   --tile-gray-soft:var(--brand-soft);
-  accent-color:var(--logo-a);
+  accent-color:var(--brand-1);
 }
 /* Theme tối: ô nhập và danh sách xổ xuống lấy nền tối (trước đây còn trắng) */
 :root[data-theme="dark"]{
@@ -30,10 +30,10 @@
 /* Biểu tượng nhấn: nền nhạt hai màu logo, nét màu đầu dải */
 .ico.p{background:linear-gradient(135deg,var(--brand-soft),var(--brand-soft-2));color:var(--brand-1)}
 .ico.p svg.lucide{color:var(--brand-1)}
-:root[data-theme="dark"] .ico.p{background:linear-gradient(135deg,color-mix(in srgb,var(--logo-a) 22%,transparent),color-mix(in srgb,var(--logo-b) 18%,transparent))}
+:root[data-theme="dark"] .ico.p{background:linear-gradient(135deg,color-mix(in srgb,var(--brand-1) 22%,transparent),color-mix(in srgb,var(--brand-3) 18%,transparent))}
 
 /* Ô nhập đang chọn: viền và vầng sáng theo logo */
-.input:focus,.field input:focus,.field textarea:focus,.field select:focus,select.input:focus{border-color:var(--logo-a);box-shadow:0 0 0 3px color-mix(in srgb,var(--logo-a) 18%,transparent)}
+.input:focus,.field input:focus,.field textarea:focus,.field select:focus,select.input:focus{border-color:var(--brand-1);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand-1) 18%,transparent)}
 
 /* Ô chọn: danh sách xổ xuống tự vẽ (customizable select của Chromium), vẫn là <select> gốc nên bàn phím và test giữ nguyên */
 select,select.input,.select{appearance:base-select}
@@ -46,12 +46,12 @@ select option:hover,select option:focus-visible{background:var(--brand-soft);col
 select option:checked{background:linear-gradient(135deg,var(--brand-soft),var(--brand-soft-2));color:var(--brand-1);font-weight:600}
 select option::checkmark{color:var(--brand-1);order:1;margin-left:auto}
 select option:disabled{color:var(--ink-3);cursor:default}
-:root[data-theme="dark"] select option:hover{background:color-mix(in srgb,var(--logo-a) 18%,transparent)}
-:root[data-theme="dark"] select option:checked{background:color-mix(in srgb,var(--logo-a) 24%,transparent);color:var(--ink)}
+:root[data-theme="dark"] select option:hover{background:color-mix(in srgb,var(--brand-1) 18%,transparent)}
+:root[data-theme="dark"] select option:checked{background:color-mix(in srgb,var(--brand-1) 24%,transparent);color:var(--ink)}
 
 /* Lịch chọn ngày (components/DateField.jsx) */
 .datef .datef-cal svg{width:16px;height:16px}
-.datef.open .input{border-color:var(--logo-a)}
+.datef.open .input{border-color:var(--brand-1)}
 .cal-pop{position:absolute;top:calc(100% + 6px);left:0;z-index:80;width:288px;padding:10px;border:1px solid var(--border);border-radius:14px;background:var(--surface);box-shadow:var(--shadow-lg);animation:bellpop .14s ease-out}
 .datef.w-160 .cal-pop,.toolbar .cal-pop{left:auto;right:0}
 .cal-h{display:flex;align-items:center;gap:6px;margin-bottom:8px}
@@ -63,7 +63,7 @@ select option:disabled{color:var(--ink-3);cursor:default}
 .cal-w{padding:4px 0;text-align:center;font-size:11.5px;font-weight:600;color:var(--ink-3)}
 .cal-d{height:34px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:inherit;font-size:13.5px;font-variant-numeric:tabular-nums;cursor:pointer}
 .cal-d:hover:not(:disabled){background:var(--brand-soft)}
-.cal-d.today{box-shadow:inset 0 0 0 1.5px var(--logo-a);font-weight:600}
+.cal-d.today{box-shadow:inset 0 0 0 1.5px var(--brand-1);font-weight:600}
 .cal-d.on{background:var(--brand-grad);color:var(--white);font-weight:700}
 .cal-d:disabled{color:var(--ink-3);opacity:.45;cursor:default}
 .cal-f{display:flex;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid var(--border)}
@@ -71,6 +71,37 @@ select option:disabled{color:var(--ink-3);cursor:default}
 .cal-link:hover:not(:disabled){background:var(--brand-soft)}
 .cal-link.muted{color:var(--ink-3)}
 .cal-link:disabled{opacity:.4;cursor:default}
-:root[data-theme="dark"] .cal-d:hover:not(:disabled){background:color-mix(in srgb,var(--logo-a) 18%,transparent)}
+:root[data-theme="dark"] .cal-d:hover:not(:disabled){background:color-mix(in srgb,var(--brand-1) 18%,transparent)}
 :root[data-motion="reduce"] .cal-pop{animation:none}
 @media (prefers-reduced-motion:reduce){.cal-pop{animation:none}}
+
+/* ===== Ô số liệu và biểu tượng: đậm màu hơn, cùng dải với thanh bên ===== */
+/* Biểu tượng trong ô: nền đặc chuyển màu, nét trắng */
+.main .tile.rt.htile .htile-ic,.summary .sum>.ico,.main .kpis .kpi .kpi-h .ico,.quick .qa .ico{background:linear-gradient(135deg,var(--tone),color-mix(in srgb,var(--tone) 50%,var(--brand-3)));border:0;color:var(--white);box-shadow:0 8px 18px -8px color-mix(in srgb,var(--tone) 75%,transparent)}
+.main .tile.rt.htile .htile-ic svg,.summary .sum>.ico svg,.main .kpis .kpi .kpi-h .ico svg,.quick .qa .ico svg.lucide{color:var(--white);stroke-width:1.9}
+/* Ô cảnh báo: biểu tượng đỏ đặc */
+.main .tile.rt.htile.alert .htile-ic,.main .tile.rt.htile.r .htile-ic,.summary .sum.alert>.ico,.summary .sum.t-d>.ico,.main .kpis .kpi:has(.ico.d) .kpi-h .ico{background:linear-gradient(135deg,var(--danger),color-mix(in srgb,var(--danger) 70%,var(--warning)));box-shadow:0 8px 18px -8px color-mix(in srgb,var(--danger) 70%,transparent)}
+/* Nền ô: phủ nhẹ màu của ô từ góc trái trên, viền ăn theo màu */
+:root:not([data-theme="dark"]) .main .tile.rt.htile:not(.alert),:root:not([data-theme="dark"]) .summary .sum:not(.alert),:root:not([data-theme="dark"]) .main .kpis .kpi:not(.alert){background:linear-gradient(150deg,color-mix(in srgb,var(--tone) 11%,var(--surface)) 0%,var(--surface) 58%);border-color:color-mix(in srgb,var(--tone) 24%,var(--border))}
+.main .tile.rt.htile .tl,.main .kpis .kpi .kpi-h{color:var(--ink)}
+.main .tile.rt.htile .htile-s,.summary .sum span{color:var(--ink-2)}
+/* Bảng điều khiển: mỗi ô một bước của dải, nền phủ nhẹ */
+.quick .qa{--tone:var(--brand-1)}
+.quick .qa:nth-child(4n+2){--tone:var(--brand-2)}
+.quick .qa:nth-child(4n+3){--tone:var(--brand-3)}
+.quick .qa:nth-child(4n+4){--tone:color-mix(in srgb,var(--brand-1) 70%,var(--brand-3))}
+:root:not([data-theme="dark"]) .quick .qa{background:linear-gradient(150deg,color-mix(in srgb,var(--tone) 7%,var(--surface)),var(--surface) 60%);border-color:color-mix(in srgb,var(--tone) 20%,var(--border))}
+:root[data-theme="dark"] .quick .qa{background:linear-gradient(150deg,color-mix(in srgb,var(--tone) 14%,var(--surface)),var(--surface) 60%)}
+.quick .qa:hover{border-color:var(--tone)}
+.quick .qa b{color:var(--ink)}
+.quick .qa span{color:var(--ink-2)}
+
+/* ===== Cân đối hàng ô tóm tắt ===== */
+.summary:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.summary:has(>:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+.summary:has(>:nth-child(2):last-child) .sum{padding:20px 24px}
+.summary:has(>:nth-child(2):last-child) .sum>.ico{width:54px;height:54px;border-radius:15px}
+.summary:has(>:nth-child(2):last-child) .sum b{font-size:30px}
+/* Bảng tồn kho: tên thuốc không bị bẻ dòng vụn, tiêu đề cột số căn phải như ô */
+.inv-table th:first-child{min-width:240px}
+.inv-table .inv-drug b{white-space:nowrap}
