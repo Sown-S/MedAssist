@@ -5,7 +5,7 @@ import { ToastProvider } from './context/ToastContext'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import { AdminNavProvider, useAdminNav } from './context/AdminNavContext'
 import RequireRole from './features/auth/RequireRole'
-import Icon from './components/Icon'
+import Icon, { IconGradients } from './components/Icon'
 import TopActions from './layout/TopActions'
 import SideNav, { useCurrentLabel, useSideCollapsed } from './layout/SideNav'
 import Login from './features/auth/Login'
@@ -202,6 +202,7 @@ export default function App() {
   return (
     <AuthProvider>
       <ToastProvider>
+        <IconGradients />
         <ErrorBoundary>
           <Shell key={lang} />
         </ErrorBoundary>

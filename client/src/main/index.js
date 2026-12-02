@@ -8,6 +8,8 @@ import { profileFromArgs } from './profile'
 import { fetchLatestRelease, RELEASES_URL, ALL_RELEASES_URL } from './updateCheck'
 import { createLogger, diagnosticsText } from './logger'
 import { is } from '@electron-toolkit/utils'
+// Icon cửa sổ; bản cài cũng lấy resources/icon.png (buildResources) để sinh .ico/.icns.
+import icon from '../../resources/icon.png?asset'
 
 // Dùng app:// thay file:// để Origin là "app://medassist" chứ không phải "null", backend đặt CORS chính xác.
 const APP_ORIGIN = 'app://medassist'
@@ -129,6 +131,7 @@ function createWindow() {
     minHeight: 640,
     show: false,
     autoHideMenuBar: true,
+    icon,
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
       // Renderer không chạm Node.js; mọi việc của desktop đi qua preload (window.api).

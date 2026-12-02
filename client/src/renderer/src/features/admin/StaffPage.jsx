@@ -154,10 +154,6 @@ export default function StaffPage() {
   return (
     <div className="vflow">
       <div className="pg-h">
-        <div>
-          <h2>Staff accounts</h2>
-          <p>Create and manage Doctor, Receptionist and Administrator accounts. Only administrators can create accounts.</p>
-        </div>
         <div className="act">
           <button data-shortcut="new" className="btn btn-primary" onClick={() => openCreate()} title="Ctrl+N">
             <Icon name="user-plus" />

@@ -151,10 +151,7 @@ export default {
   'items waiting': 'thuốc chờ cấp',
   'No visits match the search.': 'Không có lượt khám nào khớp với tìm kiếm.',
   'Nothing waiting at the desk.': 'Không có bệnh nhân nào chờ ở quầy.',
-  'Only visits with work left at the desk are listed. Paid invoices and earlier prescriptions are in each patient’s history.':
-    'Chỉ liệt kê các lượt khám còn việc ở quầy. Hóa đơn đã thu và đơn thuốc cũ xem trong lịch sử của từng bệnh nhân.',
   // Lịch sử hóa đơn theo ngày (quầy)
-  'Visits with work left at the desk. Invoices already issued are listed by day below.': 'Các lượt khám còn việc ở quầy. Hóa đơn đã lập xem theo ngày ở bên dưới.',
   'Invoices by day': 'Hóa đơn theo ngày',
   'Show cancelled invoices': 'Hiện hóa đơn đã hủy',
   'No invoices on this day.': 'Không có hóa đơn nào trong ngày này.',

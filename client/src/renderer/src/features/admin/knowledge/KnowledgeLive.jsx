@@ -46,14 +46,6 @@ export default function KnowledgeLive({ reviewOnly = false }) {
   return (
     <div className="vflow kb-live">
       <div className="pg-h">
-        <div>
-          <h2>{reviewOnly ? 'Knowledge review' : 'AI knowledge base'}</h2>
-          <p>
-            {reviewOnly
-              ? 'Approve or reject the release drafted by the administrator — you cannot approve a release you drafted'
-              : 'Symptoms, conditions, their links, guideline excerpts and triage rules used by the AI — changes apply only after a doctor approves the release'}
-          </p>
-        </div>
         {reviewOnly && active && (
           <span className="badge b-success">
             <span>In use:</span> <span className="num">{active.label}</span>

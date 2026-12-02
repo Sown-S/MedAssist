@@ -52,10 +52,6 @@ export default function CatalogDetailPage({ catalogKey, params, onNavigate }) {
         / <b>{s.title}</b>
       </div>
       <div className="pg-h">
-        <div>
-          <h2>{s.title}</h2>
-          <p>{s.desc}</p>
-        </div>
         <div className="muted small">
           <span>Last updated</span> <span className="num">{fmtDateTime(lastUpdate)}</span>
         </div>

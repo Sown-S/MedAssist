@@ -22,7 +22,11 @@ export default {
   'Revenue — last 7 days': 'Doanh thu — 7 ngày gần nhất',
   'View reports': 'Xem báo cáo',
   'AI decision support': 'Hỗ trợ quyết định AI',
-  "of AI suggestions matched the doctor's confirmed diagnosis": 'gợi ý AI trùng với chẩn đoán bác sĩ xác nhận',
+  "AI suggestions matching the doctor's confirmed diagnosis": 'Gợi ý AI trùng với chẩn đoán bác sĩ xác nhận',
+  'Receptionist, doctor or administrator': 'Lễ tân, bác sĩ hoặc quản trị viên',
+  'Add a new drug batch': 'Nhập lô thuốc mới',
+  'Drugs, services, lab tests': 'Thuốc, dịch vụ, xét nghiệm',
+  'Rules and thresholds': 'Quy tắc và ngưỡng',
   'Open AI configuration': 'Mở cấu hình AI',
   'Create account': 'Tạo tài khoản',
   'Stock in': 'Nhập kho',
@@ -38,8 +42,6 @@ export default {
   Payments: 'Thu tiền',
   'Account disabled': 'Đã vô hiệu hóa tài khoản',
   'Account re-enabled': 'Đã kích hoạt lại tài khoản',
-  'Create and manage Doctor, Receptionist and Administrator accounts. Only administrators can create accounts.':
-    'Tạo và quản lý tài khoản Bác sĩ, Lễ tân, Quản trị viên. Chỉ Quản trị viên mới tạo được tài khoản.',
   Disabled: 'Vô hiệu',
   'Password change pending': 'Chờ đổi mật khẩu',
   'Reset password': 'Đặt lại mật khẩu',
@@ -105,9 +107,6 @@ export default {
   'unsaved changes': 'thay đổi chưa lưu',
   'Discard changes': 'Bỏ thay đổi',
   Reset: 'Đặt lại',
-  'System settings': 'Cài đặt hệ thống',
-  'Future roadmap': 'Định hướng phát triển tương lai',
-  'Items outside the current project scope — noted for future expansion after graduation': 'Các hạng mục nằm ngoài phạm vi đồ án hiện tại — ghi nhận để mở rộng sau khi ra trường',
   'Drug interaction and dose checking': 'Kiểm tra tương tác và liều thuốc',
   'Checking each prescription for drug–drug interactions, cross-allergies, contraindications with chronic conditions and dose limits, against a pharmacist-reviewed interaction catalog — the current version only shows a read-only allergy / chronic-condition reminder; the doctor reviews the prescription.':
     'Kiểm tra từng đơn về tương tác thuốc – thuốc, dị ứng chéo, chống chỉ định với bệnh nền và giới hạn liều theo danh mục tương tác do dược sĩ duyệt — phiên bản hiện tại chỉ có khung nhắc dị ứng / bệnh nền chỉ đọc; bác sĩ tự rà soát đơn.',
@@ -317,8 +316,6 @@ export default {
   '— Add a service or lab test —': '— Thêm dịch vụ hoặc xét nghiệm —',
   'All roles': 'Tất cả vai trò',
   'No entries match': 'Không có dòng nhật ký phù hợp',
-  'Settings for the whole clinic. Each change is recorded in the activity log with the old and new value.':
-    'Cài đặt chung cho cả phòng khám. Mỗi lần sửa được ghi vào nhật ký hoạt động kèm giá trị cũ và mới.',
   'Printing & numbering': 'In ấn & đánh số',
   Security: 'Bảo mật',
   'Connection & AI': 'Kết nối & AI',
@@ -389,8 +386,6 @@ export default {
   'Nearest expiry': 'Hạn dùng gần nhất',
   'Awaiting approval': 'Chờ duyệt',
   'Name is the same as the username — enter the real full name': 'Họ tên trùng tên đăng nhập — cần nhập họ tên thật',
-  'Consultation rooms and the lab room. Each consultation room has one doctor, assigned in Staff accounts.':
-    'Các phòng khám và phòng xét nghiệm. Mỗi phòng khám có một bác sĩ, gán ở Tài khoản nhân viên.',
   'Add room': 'Thêm phòng',
   // Chuỗi còn thiếu (phát hiện bởi tests/i18n.test.js)
   '+ Age': '+ Tuổi',
@@ -436,7 +431,10 @@ export default {
   Optional: 'Không bắt buộc',
   'Export CSV': 'Xuất CSV',
   'Red-flag rules in use': 'Luật cấp cứu đang áp dụng',
-  'Turn off now': 'Tắt ngay',
+  'Deactivate item': 'Vô hiệu hoá',
+  'Item deactivated': 'Đã vô hiệu hoá',
+  // Nút ở bảng kho tri thức; khóa History dùng chung đã dịch là 'Tiền sử' cho màn khám.
+  'Item history': 'Lịch sử',
   'Read-only: the clinic server numbers documents when they are saved (e.g. invoices HD-20261017-0001) and issues queue numbers, so two computers never get the same number.':
     'Chỉ xem: server phòng khám tự đánh số chứng từ khi lưu (VD hoá đơn HD-20261017-0001) và cấp số thứ tự, nên hai máy không bao giờ trùng số.',
   'Saved on this computer only — e.g. the front-desk PC prints receipts on an 80 mm thermal printer, the doctor’s PC prints prescriptions on A5.':
@@ -472,11 +470,6 @@ export default {
   'Enter a whole number from 2 to 1000.': 'Nhập số nguyên từ 2 đến 1000.',
   'Enter a number from 1 to 10.': 'Nhập số từ 1 đến 10.',
   'Not available': 'Không sẵn sàng',
-  'AI knowledge base': 'Kho tri thức AI',
-  'Symptoms, conditions, their links, guideline excerpts and triage rules used by the AI — changes apply only after a doctor approves the release':
-    'Triệu chứng, bệnh, liên kết giữa chúng, trích dẫn hướng dẫn và luật phân loại mà AI sử dụng — thay đổi chỉ có hiệu lực sau khi bác sĩ duyệt bản phát hành',
-  'Approve or reject the release drafted by the administrator — you cannot approve a release you drafted':
-    'Duyệt hoặc từ chối bản phát hành do quản trị viên soạn — bạn không thể duyệt bản do chính mình soạn',
   'In use:': 'Đang dùng:',
   'Red-flag and priority-floor rules are decided by these rules alone, never by the AI model.': 'Ca cấp cứu và mức sàn ưu tiên chỉ do các luật này quyết định, không bao giờ do mô hình AI.',
   'Priority-floor rules in use': 'Luật mức sàn ưu tiên đang dùng',
@@ -557,8 +550,8 @@ export default {
   '+ New': '+ Thêm mới',
   'Nothing matches': 'Không có mục phù hợp',
   'Try another type, filter or search keyword.': 'Thử loại, bộ lọc hoặc từ khóa khác.',
-  'Every change becomes a draft in the open release and only applies after a doctor approves the release. “Turn off now” is the safety switch: it applies immediately.':
-    'Mọi thay đổi thành bản nháp trong bản phát hành đang mở và chỉ có hiệu lực sau khi bác sĩ duyệt. “Tắt ngay” là công tắc an toàn: có hiệu lực tức thì.',
+  'Every change becomes a draft in the open release and only applies after a doctor approves the release. “Deactivate item” is the safety switch: it applies immediately.':
+    'Mọi thay đổi thành bản nháp trong bản phát hành đang mở và chỉ có hiệu lực sau khi bác sĩ duyệt. “Vô hiệu hoá” là công tắc an toàn: có hiệu lực tức thì.',
   'These items will be turned off too:': 'Các mục sau cũng sẽ bị tắt theo:',
   'Recorded in the activity log (at least 3 characters)': 'Ghi vào nhật ký hoạt động (ít nhất 3 ký tự)',
   'Takes effect immediately — no approval needed (safety switch). Turning it back on needs a new version in an approved release.':
@@ -613,10 +606,21 @@ export default {
   'Add source': 'Thêm nguồn',
   'Fill in every field marked *': 'Điền đủ các ô có dấu *',
   // Nhật ký hoạt động trên server (features/admin/HistoryPage.jsx)
-  'Who did what and when — sign-ins, record views, changes, approvals and AI assessments. Entries can never be edited or deleted.':
-    'Ai làm gì, lúc nào — đăng nhập, xem hồ sơ, thay đổi dữ liệu, duyệt tri thức và đánh giá AI. Nhật ký không thể sửa hay xóa.',
   'Export Excel': 'Xuất Excel',
-  'Object (table)': 'Đối tượng (bảng)',
+  'All objects': 'Mọi đối tượng',
+  'Visit record': 'Lượt khám',
+  'Prescription record': 'Đơn thuốc',
+  'Prescription line': 'Dòng đơn thuốc',
+  'Service order': 'Phiếu chỉ định',
+  'Service order line': 'Dòng chỉ định',
+  'Drug catalog item': 'Thuốc',
+  'Drug batch': 'Lô thuốc',
+  'Service package': 'Gói dịch vụ',
+  'System setting': 'Cài đặt hệ thống',
+  'Knowledge source': 'Nguồn tri thức',
+  'AI assessment record': 'Lượt đánh giá AI',
+  'Activity log': 'Nhật ký hoạt động',
+  Report: 'Báo cáo',
   'Fields changed': 'Trường thay đổi',
   'No entries match.': 'Không có dòng nào phù hợp.',
   'Exported — cut at 50,000 rows; narrow the filters to get the rest': 'Đã xuất — giới hạn 50.000 dòng; thu hẹp bộ lọc để lấy phần còn lại',
@@ -658,13 +662,9 @@ export default {
   'The code cannot be changed after it is created.': 'Không đổi được mã sau khi đã tạo.',
   // Quản trị — màn chưa có dữ liệu server
   'No activity recorded yet.': 'Chưa có hoạt động nào.',
-  'Administrative & medical catalogs shared across the system — click a row to open it': 'Danh mục hành chính & y tế dùng chung toàn hệ thống — bấm vào dòng để mở',
   '/ Drugs & supplies': '/ Danh mục thuốc & vật tư',
-  'Master data shared by prescribing and invoices. Stock levels are in Inventory › Stock & expiry.': 'Dữ liệu gốc dùng chung cho kê đơn và hoá đơn. Số lượng tồn xem ở Kho › Tồn kho & hạn dùng.',
   'Stock is issued on a FEFO basis (first expired, first out). Expired batches are excluded from “On hand” and can no longer be prescribed or sold. Suggested reorder = threshold + 30 days of consumption − usable stock.':
     'Xuất kho theo FEFO (hết hạn trước, xuất trước). Lô đã hết hạn không tính vào “Tồn kho” và không được kê hay bán nữa. Gợi ý đặt thêm = ngưỡng + lượng dùng 30 ngày − tồn dùng được.',
-  'Stock by batch, expiry dates and every stock movement. Drug master data lives in Catalog management › Drugs & supplies.':
-    'Tồn theo lô, hạn dùng và mọi lần nhập xuất. Thông tin gốc của thuốc nằm ở Quản lý danh mục › Thuốc & vật tư.',
   'Settings sections': 'Các mục cài đặt',
   'Open →': 'Mở →',
   // Tên ngắn, từ đồng nghĩa, dấu hiệu khi khám, phạm vi trọng tâm
