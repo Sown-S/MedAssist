@@ -149,7 +149,9 @@ select option:disabled{color:var(--ink-3);cursor:default}
 .kb-change{padding:12px 14px}
 .kb-change-head{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;align-items:center;gap:10px;margin-bottom:8px}
 .kb-change-head>.sp{display:none}
-.kb-change-head>.num{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-2)}
+.kb-change-head>.num{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-2);font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12.5px}
+.kb-change>span:not(.kb-change-head){font-size:var(--fs-sm)}
+.kb-change>span b{font-size:15px;letter-spacing:-.005em}
 .kb-change-head>.btn{justify-self:end;white-space:nowrap}
 .kb-change-head>.btn:hover{background:var(--brand-soft);color:var(--brand-1)}
 .kb-change>:not(.kb-change-head){margin-left:0}
