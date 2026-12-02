@@ -85,7 +85,6 @@
   --badge-ai-shadow:rgba(122,75,0,.45);
   --badge-heart:#F02849;
   --badge-heart-shadow:rgba(240,40,73,.55);
-  --night-dots:rgba(125,179,255,.28);
   --night-logo:#5EA0FF;
   --chart-c0:#94A1AC;
   --chart-c1:#0EA5E9;
@@ -297,7 +296,6 @@
   --g-neon:linear-gradient(180deg,#5AA8FF,#2EE0C4);
   --g-neon-glow:rgba(90,168,255,.85);
   --g-nav:linear-gradient(90deg,rgba(59,130,246,.30),rgba(59,130,246,.08) 85%);
-  --g-dots:rgb(var(--p-rgb) / .28);
   --g-bg:#EAF0F8;
   --g-bar:linear-gradient(90deg,#1877F2,#0EA5E9 60%,#2DD4BF);
 }
@@ -329,7 +327,6 @@
   --g-neon:linear-gradient(180deg,#2EE6C8,#38C6F4);
   --g-neon-glow:rgba(46,230,200,.85);
   --g-nav:linear-gradient(90deg,rgba(14,169,151,.32),rgba(14,169,151,.08) 85%);
-  --g-dots:rgba(10,143,128,.36);
   --g-bg:#E5F2F0;
   --g-bar:linear-gradient(90deg,#0A8F80,#0EA997 55%,#0891B2);
 }
@@ -356,7 +353,6 @@
   --g-neon:linear-gradient(180deg,#F472B6,#FB923C);
   --g-neon-glow:rgba(244,114,182,.9);
   --g-nav:linear-gradient(90deg,rgba(236,72,153,.26),rgba(147,51,234,.08) 85%);
-  --g-dots:rgba(236,72,153,.32);
   --g-bg:#F6F1FA;
   --g-bar:linear-gradient(90deg,#9333EA,#EC4899 55%,#FB923C);
 }

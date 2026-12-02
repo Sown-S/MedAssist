@@ -40,19 +40,18 @@ select::picker-icon{display:none}
 select{white-space:nowrap}
 select selectedcontent{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 select::picker(select){appearance:base-select;font:inherit;position-area:block-end span-inline-end;position-try-fallbacks:flip-block;min-inline-size:anchor-size(inline);margin:4px 0 0;padding:4px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow-lg);max-height:min(360px,60vh)}
-select option{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:8px;background:transparent;color:var(--ink);font-size:1em;cursor:pointer}
-select option:hover,select option:focus-visible{background:var(--brand-soft);color:var(--ink);outline:none}
-select option:checked{background:linear-gradient(135deg,var(--brand-soft),var(--brand-soft-2));color:var(--brand-1);font-weight:600}
+select option{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;background:transparent;color:var(--ink-2);font-size:1em;font-weight:400;cursor:pointer}
+select option:hover,select option:focus-visible{background:var(--surface-2);color:var(--ink-2);outline:none}
+select option:checked{background:var(--surface-2);color:var(--ink-2);font-weight:400}
 select option::checkmark{display:none}
 select option:disabled{color:var(--ink-3);cursor:default}
-:root[data-theme="dark"] select option:hover{background:color-mix(in srgb,var(--brand-1) 18%,transparent)}
-:root[data-theme="dark"] select option:checked{background:color-mix(in srgb,var(--brand-1) 24%,transparent);color:var(--ink)}
+:root[data-theme="dark"] select option:hover{background:var(--surface-2)}
+:root[data-theme="dark"] select option:checked{background:var(--surface-2);color:var(--ink-2)}
 
 /* Lịch chọn ngày (components/DateField.jsx) */
 .datef .datef-cal svg{width:16px;height:16px}
 .datef.open .input{border-color:var(--brand-1)}
-.cal-pop{position:absolute;top:calc(100% + 6px);left:0;z-index:80;width:288px;padding:10px;border:1px solid var(--border);border-radius:14px;background:var(--surface);box-shadow:var(--shadow-lg);animation:bellpop .14s ease-out}
-.datef.w-160 .cal-pop,.toolbar .cal-pop{left:auto;right:0}
+.cal-pop{position:fixed;z-index:400;width:288px;padding:10px;border:1px solid var(--border);border-radius:14px;background:var(--surface);box-shadow:var(--shadow-lg);animation:bellpop .14s ease-out}
 .cal-h{display:flex;align-items:center;gap:6px;margin-bottom:8px}
 .cal-nav{width:30px;height:30px;flex:none;display:grid;place-items:center;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--ink-2);cursor:pointer}
 .cal-nav:hover{background:var(--brand-grad);border-color:transparent;color:var(--white)}
@@ -94,26 +93,6 @@ select option:disabled{color:var(--ink-3);cursor:default}
 .quick .qa b{color:var(--ink)}
 .quick .qa span{color:var(--ink-2)}
 
-/* ===== Popup trong chuông: chỉ tiêu đề + tối đa 2 dòng, màu theo theme ===== */
-.bell-stack .bell-pop{--tone:var(--ico-a);--tone-soft:color-mix(in srgb,var(--ico-a) 8%,var(--surface));background:var(--surface);box-shadow:none;border-left-width:4px;padding:12px 8px 12px 12px}
-.bell-stack .bell-pop:not(.info):not(.warn){--tone:var(--danger);--tone-soft:var(--danger-soft)}
-.bell-stack .bell-pop.warn{--tone:var(--warning)}
-.bell-stack .bell-pop>.ico{background:var(--surface);border:1.5px solid color-mix(in srgb,var(--tone) 35%,var(--border))}
-.bell-stack .bell-pop>.ico svg.lucide{color:var(--tone);stroke:currentColor}
-.bell-stack .bell-pop.info>.ico svg.lucide{stroke:url(#ico-grad)}
-.bell-stack .bell-pop .bp-t b{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-.bell-stack .bell-pop .bp-t>span:not(.bp-acts),.bell-stack .bell-pop .cluster-alerts{display:-webkit-box !important;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;margin:2px 0 8px}
-.bell-stack .bell-pop .cluster-alerts>span{display:inline}
-.bell-stack .bell-pop .cluster-alerts>span+span::before{content:" · "}
-.bell-stack .bell-pop .bp-meta{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bell-stack .bell-pop .bp-acts.mb-8{display:none}
-/* Ca cờ đỏ trong chuông: nền phẳng, viền mảnh, chỉ nút chính màu đỏ */
-.bell-stack .bell-pop.redflag-alert{background:var(--surface);border:1px solid color-mix(in srgb,var(--danger) 30%,var(--border));border-left:4px solid var(--danger);margin:0;color:var(--ink);align-items:flex-start}
-.bell-stack .bell-pop.redflag-alert .btn{background:var(--surface);color:var(--ink-2);border:1px solid var(--border)}
-.bell-stack .bell-pop.redflag-alert .btn.btn-danger{background:var(--danger);color:var(--white);border-color:var(--danger)}
-.bell-stack .bell-pop.redflag-alert>.btn-icon{border:0;background:transparent;color:var(--ink-3)}
-.bell-stack .bell-pop.redflag-alert>.btn-icon:hover{background:var(--surface-2);color:var(--ink)}
-.bell-stack .bell-pop .bp-acts{display:flex;flex-wrap:wrap;gap:6px}
 
 /* ===== Cân đối hàng ô tóm tắt ===== */
 .summary:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -140,10 +119,17 @@ select option:disabled{color:var(--ink-3);cursor:default}
 .menu .mh{position:relative;margin-bottom:6px;padding-bottom:10px}
 .menu .mh::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:2px;border-radius:2px;background:var(--brand-grad)}
 .modal-h{position:relative}
-.modal-h::after{content:"";position:absolute;left:20px;right:20px;bottom:-1px;height:2px;border-radius:2px;background:var(--brand-grad)}
-/* Danh sách thông báo: tiêu đề một dòng, mô tả một dòng */
-.bell-menu .ni .clip,.bell-menu .ni b{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-.bell-menu .ni .muted{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.modal-h::after{content:"";position:absolute;left:20px;right:20px;bottom:-1px;height:2px;border-radius:2px;background:color-mix(in srgb,var(--ink-3) 45%,transparent)}
+/* Danh sách thông báo: mỗi mục là nút, tiêu đề một dòng + mô tả một dòng; bấm mở hộp thoại */
+.bell-menu .ni{width:100%;border:0;background:transparent;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
+.bell-menu .ni:hover,.bell-menu .ni:focus-visible{background:var(--surface-2);outline:none}
+.bell-menu .ni .ni-t,.bell-menu .ni .ni-n{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bell-menu .ni .ni-n{font-size:13px}
+.bell-menu .ni .ico.p svg.lucide{stroke:url(#ico-grad)}
+/* Hộp thoại một thông báo */
+.notice-b{display:flex;gap:14px;align-items:flex-start}
+.notice-b>.ico{flex:none;width:40px;height:40px}
+.notice-b p{margin:0 0 6px;color:var(--ink);line-height:1.55}
 
 /* ===== Thông báo nhỏ (toast): vạch và biểu tượng theo theme; cảnh báo / lỗi giữ màu trạng thái ===== */
 .toast:not(.warning):not(.error){border-left-color:var(--brand-1)}
@@ -175,3 +161,31 @@ select option:disabled{color:var(--ink-3);cursor:default}
 .vstrip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .vstrip .v{min-width:0}
 .vstrip .v b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Thanh bên tối, màu Mặc định: mục đang chọn là một hộp màu đơn giản, không viền phát sáng */
+:root[data-accent="default"]:is([data-theme="dark"],[data-sidebar="dark"]) .side .nav.on{background:rgb(var(--p2-rgb) / .22);box-shadow:none}
+:root[data-accent="default"]:is([data-theme="dark"],[data-sidebar="dark"]) .side .nav.on::before{background:var(--logo-a);box-shadow:none}
+:root[data-accent="default"]:is([data-theme="dark"],[data-sidebar="dark"]) .side .nav.on svg{filter:none}
+
+/* Đổi địa chỉ máy chủ ngay trong hộp cài đặt màn đăng nhập */
+.lset-srv-edit{margin-top:10px}
+.srv-card.compact{padding:0;border:0;background:transparent;box-shadow:none;gap:10px}
+
+/* Phím tắt trên nút chính: nền sẫm hơn nút để chữ trắng đủ tương phản */
+.btn-primary kbd,.dash-acts .btn-primary kbd{opacity:1;color:var(--white);background:color-mix(in srgb,var(--primary) 55%,var(--ink));border-color:transparent}
+
+/* Badge trạng thái: chữ đậm hơn một chút để đạt 4.5:1 trên nền nhạt */
+.badge.b-success{color:color-mix(in srgb,var(--success) 85%,var(--ink))}
+.badge.b-danger{color:color-mix(in srgb,var(--danger) 80%,var(--ink))}
+:root[data-theme="dark"] .badge.b-success{color:color-mix(in srgb,var(--success) 80%,var(--white))}
+:root[data-theme="dark"] .badge.b-danger{color:color-mix(in srgb,var(--danger) 75%,var(--white))}
+.badge.b-info{color:var(--primary-ink)}
+.badge.b-warning{color:color-mix(in srgb,var(--warning) 70%,var(--ink))}
+:root[data-theme="dark"] .badge.b-info{color:color-mix(in srgb,var(--primary) 60%,var(--white))}
+:root[data-theme="dark"] .badge.b-warning{color:color-mix(in srgb,var(--warning) 75%,var(--white))}
+:root[data-theme="dark"] :is(.btn-primary,.dash-acts .btn-primary) kbd{background:color-mix(in srgb,var(--primary) 40%,var(--bg))}
+
+/* Đầu trang không còn tiêu đề: nút thao tác dồn sang phải */
+.pg-h{justify-content:flex-end;align-items:center}
+/* Nút thao tác trong ô bảng nằm một hàng */
+td>.acts{display:flex;justify-content:flex-end;gap:4px;flex-wrap:nowrap;white-space:nowrap;max-width:none}

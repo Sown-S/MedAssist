@@ -43,8 +43,6 @@ html{background:var(--bg-solid);color-scheme:light;}
 .rx-search input{flex:1;padding:9px 11px;border:1px solid var(--border);border-radius:9px;font-size:14px;background:var(--field-bg);color:var(--ink);}
 
 /* Cảnh báo cụm ca: mỗi chẩn đoán / triệu chứng một dòng */
-.cluster-alerts{margin:0 0 14px;}
-.cluster-alerts .txt span{display:block;line-height:1.5;}
 
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
@@ -59,5 +57,4 @@ svg.lucide{width:18px;height:18px;stroke-width:2;flex:none}
 /* Phải đứng trước design/02 để kiểu chuẩn của nút / thẻ ghi đè. */
 .kb-danger{color:var(--warn-ink);}
 .btn kbd{font-variant-numeric:tabular-nums;font-size:10.5px;padding:1px 5px;border-radius:5px;border:1px solid currentColor;opacity:.6;margin-left:4px;}
-.redflag-alert{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:12px;border-radius:12px;background:rgb(var(--red-rgb) / .18);border:1px solid rgb(var(--red-rgb) / .55);color:var(--warn-ink);font-size:13.5px;}
 .icon-btn.danger{color:var(--warn-ink);}

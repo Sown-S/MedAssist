@@ -50,9 +50,6 @@
 /* Cài đặt: tiêu đề phần chữ hoa đậm, các dòng thông tin tài khoản gọn */
 /* Chuông: nội dung mỗi thông báo tối đa 2 dòng */
 
-.cluster-pop .cluster-alerts{display:flex;flex-direction:column;gap:4px;margin:6px 0 10px;font-size:13.5px;color:var(--ink-2);}
-.cluster-pop .cluster-alerts span{margin:0;}
-.cluster-pop .cl-more{border:0;background:none;padding:0;color:var(--primary-ink);font:inherit;font-size:13px;cursor:pointer;text-align:left;}
 
 /* ======== 25-pages ======== */
 /* Trang danh sách: bảng, ô tóm tắt, tab dạng nút liền, Hàng chờ lễ tân */

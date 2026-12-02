@@ -1,7 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import StatCard from '../../components/StatCard'
 import Icon from '../../components/Icon'
-import BellPortal from '../../layout/BellPortal'
 import { LoadingBlock, ErrorBlock } from '../../components/DataState'
 import { useApiData, useServerQuery } from '../../hooks/useApiData'
 import { listAccounts } from '../../api/accountStore'
@@ -11,7 +10,6 @@ import { listAuditLogs, ACTION_LABEL, ACTION_TONE, entityLabel } from '../../api
 import { getSettings } from '../../api/settingsStore'
 import { rangeOf, reportPath, fillDays, percent } from '../../api/reportsApi'
 import { translate } from '../../i18n'
-import ClusterAlerts from '../clinical/ClusterAlerts'
 import LineChart from '../../components/LineChart'
 import HomeGreeting from '../../layout/HomeGreeting'
 import { useAuth } from '../../context/AuthContext'
@@ -156,11 +154,6 @@ export default function DashboardPage({ onNavigate }) {
         </HomeGreeting>
       </div>
 
-      <BellPortal>
-        <ErrorBoundary inline>
-          <ClusterAlerts onOpenReport={() => navigate('/reports')} />
-        </ErrorBoundary>
-      </BellPortal>
       {e1 && <ErrorBlock message={translate('Could not load today’s figures') + ': ' + e1} onRetry={reloadSummary} />}
       {accountsError && <ErrorBlock message={translate('Could not load staff accounts') + ': ' + translate(accountsError)} />}
 

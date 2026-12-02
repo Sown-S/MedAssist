@@ -8,16 +8,10 @@
 .bell-panel[hidden]{display:none}
 .bell-panel::before{content:"";position:absolute;top:-7px;right:20px;width:12px;height:12px;background:var(--surface);border-left:1px solid var(--border);border-top:1px solid var(--border);transform:rotate(45deg)}
 .bell-panel .bell-scroll{max-height:calc(100vh - 110px);overflow:auto;padding:8px;display:flex;flex-direction:column;gap:8px}
-.bell-stack{display:flex;flex-direction:column;gap:8px}
-.bell-stack:empty{display:none}
-.bell-stack .bell-pop{position:relative;right:auto;top:auto;width:auto;animation:none}
-.bell-stack .bell-pop[hidden]{display:none}
-.bell-stack .bell-pop::before{display:none}
 .bell-pager{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px}
 .bell-pager:has(.mini-pager:only-child){justify-content:center}
 .bell-pager:not(:has(.mini-pager)){display:none}
 .bell-panel .bell-menu{position:static;display:block;min-width:0;padding:0;border:0;box-shadow:none;background:transparent;animation:none}
-.bell-stack:not(:empty)+.bell-pager+.bell-menu,.bell-stack:not(:empty)+.bell-menu{border-top:1px solid var(--border);padding-top:6px}
 .mini-pager{display:inline-flex;align-items:center;gap:6px}
 .mp-btn{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink-2);cursor:pointer}
 .mp-btn:hover:not(:disabled){background:var(--primary);border-color:var(--primary);color:var(--white)}
@@ -29,10 +23,6 @@
 .bell-btn.ring svg{transform-origin:50% 10%;animation:bellring 4s ease-in-out infinite}
 :root[data-motion="reduce"] .bell-btn.ring svg,:root[data-motion="reduce"] .bell-panel{animation:none}
 @media (prefers-reduced-motion:reduce){.bell-btn.ring svg,.bell-panel{animation:none}}
-.bell-pop .bp-t .bp-sign{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:2px 0 4px}
-.bell-pop .bp-t .bp-meta{display:block;margin:0 0 10px;font-size:13px;color:var(--ink-3)}
-.bell-pop .bp-t .bp-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0}
-.bell-pop .bp-t .cluster-alerts span{margin:0}
 /* Thẻ đã có .card-h + .card-b thì khung ngoài không padding */
 .card:has(>.card-h),.card:has(>.card-b){padding:0}
 /* Chưa có ai cần gọi: dải gọi nhẹ hơn (số mờ, bóng nhỏ) */

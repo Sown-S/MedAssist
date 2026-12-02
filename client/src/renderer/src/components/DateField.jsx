@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import Icon from './Icon'
 import { getLang, translate } from '../i18n'
 
@@ -22,12 +23,36 @@ const WEEK = { vi: ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'], en: ['Mo', 'Tu', 
 const monthName = (m) => (getLang() === 'vi' ? `Tháng ${m + 1}` : new Date(2000, m, 1).toLocaleString('en-GB', { month: 'long' }))
 
 // Lịch tự vẽ thay lịch của hệ điều hành để cùng màu giao diện; tuần bắt đầu từ thứ Hai.
-export function Calendar({ value, min, max, onPick, onClose }) {
+// Vẽ ra <body> ở vị trí cố định cạnh ô (anchor) để không bị khung cha che hay cắt; thiếu chỗ bên dưới thì mở lên trên.
+export function Calendar({ anchor, value, min, max, onPick, onClose }) {
   const start = value || (max && max < todayIso() ? max : todayIso())
   const [view, setView] = useState({ y: Number(start.slice(0, 4)), m: Number(start.slice(5, 7)) - 1 })
   const ref = useRef(null)
+  const [pos, setPos] = useState(null)
+  useLayoutEffect(() => {
+    const place = () => {
+      const a = anchor?.current?.getBoundingClientRect()
+      const el = ref.current
+      if (!a || !el) return
+      const w = el.offsetWidth
+      const h = el.offsetHeight
+      const gap = 6
+      let top = a.bottom + gap
+      if (top + h > window.innerHeight - 8 && a.top - h - gap > 8) top = a.top - h - gap
+      let left = a.left
+      if (left + w > window.innerWidth - 8) left = a.right - w
+      setPos({ top: Math.max(8, top), left: Math.max(8, left) })
+    }
+    place()
+    window.addEventListener('resize', place)
+    window.addEventListener('scroll', place, true)
+    return () => {
+      window.removeEventListener('resize', place)
+      window.removeEventListener('scroll', place, true)
+    }
+  }, [anchor, view])
   useEffect(() => {
-    const out = (e) => !ref.current?.parentElement?.contains(e.target) && onClose()
+    const out = (e) => !ref.current?.contains(e.target) && !anchor?.current?.contains(e.target) && onClose()
     const esc = (e) => e.key === 'Escape' && (e.stopPropagation(), onClose())
     document.addEventListener('mousedown', out)
     document.addEventListener('keydown', esc, true)
@@ -35,7 +60,7 @@ export function Calendar({ value, min, max, onPick, onClose }) {
       document.removeEventListener('mousedown', out)
       document.removeEventListener('keydown', esc, true)
     }
-  }, [onClose])
+  }, [onClose, anchor])
 
   const first = (new Date(view.y, view.m, 1).getDay() + 6) % 7
   const days = new Date(view.y, view.m + 1, 0).getDate()
@@ -47,8 +72,8 @@ export function Calendar({ value, min, max, onPick, onClose }) {
   const off = (iso) => (min && iso < min) || (max && iso > max)
   const today = todayIso()
 
-  return (
-    <div className="cal-pop" ref={ref} role="dialog" aria-label={translate('Choose from calendar')}>
+  return createPortal(
+    <div className="cal-pop" ref={ref} role="dialog" aria-label={translate('Choose from calendar')} style={pos ?? { visibility: 'hidden', top: 0, left: 0 }}>
       <div className="cal-h">
         <button type="button" className="cal-nav" onClick={() => move(-1)} aria-label={translate('Previous month')}>
           <Icon name="chevron-left" />
@@ -105,13 +130,15 @@ export function Calendar({ value, min, max, onPick, onClose }) {
           </button>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
 
 export default function DateField({ value = '', onChange, min, max, className = '', title, placeholder, id, disabled, ...rest }) {
   const [text, setText] = useState(toDmy(value))
   const [open, setOpen] = useState(false)
+  const box = useRef(null)
   useEffect(() => setText(toDmy(value)), [value])
   function commit() {
     if (!text.trim()) return value && onChange('')
@@ -120,7 +147,7 @@ export default function DateField({ value = '', onChange, min, max, className = 
     if (iso !== value) onChange(iso)
   }
   return (
-    <span className={'datef' + (className ? ' ' + className : '') + (open ? ' open' : '')} title={title}>
+    <span ref={box} className={'datef' + (className ? ' ' + className : '') + (open ? ' open' : '')} title={title}>
       <input
         id={id}
         className="input"
@@ -148,6 +175,7 @@ export default function DateField({ value = '', onChange, min, max, className = 
       </button>
       {open && (
         <Calendar
+          anchor={box}
           value={value}
           min={min}
           max={max}

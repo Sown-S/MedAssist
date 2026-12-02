@@ -97,10 +97,6 @@ export default function HistoryPage() {
   return (
     <div className="vflow">
       <div className="pg-h">
-        <div>
-          <h2>Activity history</h2>
-          <p>Who did what and when — sign-ins, record views, changes, approvals and AI assessments. Entries can never be edited or deleted.</p>
-        </div>
         <div className="act">
           <Button className="btn btn-outline" onClick={() => download('xlsx')}>
             <Icon name="download" />

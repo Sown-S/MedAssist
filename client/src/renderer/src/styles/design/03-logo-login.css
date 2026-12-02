@@ -60,9 +60,6 @@
 .spin.dark{border-color:color-mix(in srgb,currentColor 30%,transparent);border-top-color:currentColor;width:16px;height:16px}
 @keyframes rot{to{transform:rotate(360deg)}}
 .secure{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink-3);font-size:var(--fs-sm)}
-.srv-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s var(--ease);margin-top:-10px}
-.srv-panel.open{grid-template-rows:1fr;margin-top:0}
-.srv-panel>div{overflow:hidden}
 .srv-box{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface-2);padding:14px;display:flex;flex-direction:column;gap:8px}
 .srv{display:flex;gap:8px}.srv .input{height:46px;font-size:var(--fs-base)}.srv .btn{height:46px}
 .lang{display:flex;justify-content:center;align-items:center;gap:6px}

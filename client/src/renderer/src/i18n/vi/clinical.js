@@ -76,7 +76,6 @@ export default {
   'The description changed after the last suggestion — run it again.': 'Lời kể đã sửa sau lần gợi ý trước — hãy chạy lại.',
   'The description changed — run the suggestion again before using these.': 'Lời kể đã sửa — hãy chạy lại gợi ý trước khi dùng các số này.',
   'Open reports': 'Mở Báo cáo',
-  'Show less': 'Thu gọn',
   'Suggested from the description — confirm each symptom before use': 'Đề xuất từ lời kể — xác nhận từng triệu chứng trước khi dùng',
   'This patient already has a visit that is not finished': 'Bệnh nhân đang có một lượt khám chưa kết thúc',
   'from a previous day': 'từ ngày trước',

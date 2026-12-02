@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useToast } from '../../context/ToastContext'
 import Icon from '../../components/Icon'
 import { Calendar } from '../../components/DateField'
@@ -14,8 +14,9 @@ export const ID_RE = /^\d{12}$/
 // Hiện dd/mm/yyyy cố định vì ô date của Chromium theo vùng Windows; không cho chọn ngày tương lai.
 export function DobInput({ value, onChange, className = 'input' }) {
   const [open, setOpen] = useState(false)
+  const box = useRef(null)
   return (
-    <div className={'dob-input' + (open ? ' open' : '')}>
+    <div ref={box} className={'dob-input' + (open ? ' open' : '')}>
       <input type="text" inputMode="numeric" placeholder="dd/mm/yyyy" className={className} value={value} onChange={(e) => onChange(clinic.maskDob(e.target.value))} />
       <button
         type="button"
@@ -30,6 +31,7 @@ export function DobInput({ value, onChange, className = 'input' }) {
       </button>
       {open && (
         <Calendar
+          anchor={box}
           value={clinic.isoDob(value) ?? ''}
           min="1900-01-01"
           max={ymd()}

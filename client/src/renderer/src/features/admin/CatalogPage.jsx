@@ -77,13 +77,6 @@ export default function CatalogPage({ onNavigate }) {
   const CAT_ICON = { '@drugs': 'pill', services: 'clipboard-list', packages: 'package', labs: 'flask-conical', icd10: 'book-open', general: 'list' }
   return (
     <div className="vflow">
-      <div className="pg-h">
-        <div>
-          <h2>Catalog management</h2>
-          <p>Administrative &amp; medical catalogs shared across the system — click a row to open it</p>
-        </div>
-      </div>
-
       <div className="card">
         <div className="card-b">
           <div className="search w-full mb-14">

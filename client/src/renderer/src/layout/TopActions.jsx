@@ -1,9 +1,9 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Icon from '../components/Icon'
 import ChangePasswordModal from '../features/auth/ChangePasswordModal'
 import HelpModal from './HelpModal'
 import SettingsModal from './settings/SettingsModal'
-import Clip from '../components/Clip'
+import Modal, { ModalHeader } from '../components/Modal'
 import Pager from '../components/Pager'
 import useNotifications from '../hooks/useNotifications'
 import { OPEN_EVENT } from '../hooks/useGlobalKeys'
@@ -12,29 +12,37 @@ import { useNavigate } from 'react-router-dom'
 
 const PER_PAGE = 5
 
-// Popup do các màn gửi vào chuông (BellPortal): mỗi lần hiện một popup, có phân trang.
-// Có popup thì chuông rung + chấm đỏ; không popup nào tự bung ra khi mở app.
-function useBellPops(stackRef) {
-  const [count, setCount] = useState(0)
-  const [page, setPage] = useState(0)
-  useLayoutEffect(() => {
-    const el = stackRef.current
-    if (!el) return
-    const sync = () => {
-      const pops = [...el.querySelectorAll('.bell-pop')]
-      setCount(pops.length)
-      setPage((p) => Math.min(p, Math.max(0, pops.length - 1)))
-    }
-    sync()
-    const mo = new MutationObserver(sync)
-    mo.observe(el, { childList: true, subtree: true })
-    return () => mo.disconnect()
-  }, [stackRef])
-  // Ẩn popup không thuộc trang hiện tại; React không quản thuộc tính hidden của các popup này.
-  useLayoutEffect(() => {
-    stackRef.current?.querySelectorAll('.bell-pop').forEach((n, i) => (n.hidden = i !== page))
-  })
-  return { count, page, setPage }
+// Hộp thoại của một thông báo: tiêu đề, nội dung đầy đủ, nút mở trang liên quan; bấm X để tắt.
+function NoticeDialog({ n, onClose, onGo }) {
+  return (
+    <Modal open size="sm">
+      <ModalHeader title={n.title} onClose={onClose} />
+      <div className="modal-b notice-b">
+        <div className={'ico ' + (n.urgent ? 'd' : (n.tone ?? (n.icon ? 'n' : 'w')))}>
+          <Icon name={n.icon ?? 'package-x'} />
+        </div>
+        <div className="minw-0">
+          {(n.lines ?? [n.note]).map((l, i) => (
+            <p key={i}>{l}</p>
+          ))}
+          {n.time && <small className="muted">{n.time}</small>}
+        </div>
+      </div>
+      <div className="modal-f">
+        {n.onSeen && (
+          <button className="btn btn-outline" onClick={() => (n.onSeen(), onClose())}>
+            {translate('Mark as seen')}
+          </button>
+        )}
+        <span className="sp" />
+        {n.to && (
+          <button className="btn btn-primary" onClick={() => onGo(n.to)}>
+            {translate(n.toLabel ?? 'Open')}
+          </button>
+        )}
+      </div>
+    </Modal>
+  )
 }
 
 // Cụm nút góc phải thanh trên: chuông thông báo, ngôn ngữ, trợ giúp, cài đặt, tài khoản.
@@ -44,15 +52,14 @@ export default function TopActions({ user, onSignOut }) {
   const bellRef = useRef(null)
   const langRef = useRef(null)
   const acctRef = useRef(null)
-  const stackRef = useRef(null)
   const { live, all: notifications } = useNotifications(user)
-  const pops = useBellPops(stackRef)
+  const [notice, setNotice] = useState(null)
   const [listPage, setListPage] = useState(0)
   const listPages = Math.max(1, Math.ceil(notifications.length / PER_PAGE))
   const shown = notifications.slice(listPage * PER_PAGE, (listPage + 1) * PER_PAGE)
   const navigate = useNavigate()
   const bellOpen = open === 'bell'
-  const ringing = !bellOpen && (pops.count > 0 || (unread && live.length > 0))
+  const ringing = !bellOpen && unread && live.length > 0
 
   useEffect(() => {
     if (listPage >= listPages) setListPage(listPages - 1)
@@ -100,42 +107,33 @@ export default function TopActions({ user, onSignOut }) {
         >
           <Icon name="bell" />
         </button>
-        {(pops.count > 0 || ((unread || live.length > 0) && notifications.length > 0)) && <span className="badge-dot" />}
+        {(unread || live.length > 0) && notifications.length > 0 && <span className="badge-dot" />}
         <div className="bell-panel" hidden={!bellOpen} role="dialog" aria-label={translate('Notifications')}>
           <div className="bell-scroll">
-            <div className="bell-stack" ref={stackRef} />
-            {pops.count > 1 && (
-              <div className="bell-pager">
-                <span className="muted small">{translate('Alerts')}</span>
-                <Pager page={pops.page} total={pops.count} onChange={pops.setPage} label="Alert" />
-              </div>
-            )}
             {bellOpen && (
               <div className="menu open bell-menu">
                 <div className="mh">Notifications</div>
                 {shown.map((n) => (
-                  <div
-                    className={'ni' + (n.to ? ' pointer' : '')}
+                  <button
+                    type="button"
+                    className="ni"
                     key={n.id}
                     onClick={() => {
-                      if (!n.to) return
                       setOpen(null)
-                      navigate(n.to)
+                      setNotice(n)
                     }}
                   >
-                    <div className={'ico w-30 h-30 ' + (n.urgent ? 'd' : n.icon ? 'n' : 'w')}>
+                    <div className={'ico w-30 h-30 ' + (n.urgent ? 'd' : (n.tone ?? (n.icon ? 'n' : 'w')))}>
                       <Icon name={n.icon ?? 'package-x'} />
                     </div>
                     <div className="minw-0 grow">
-                      <Clip as="b" title={n.title}>
-                        {n.title}
-                      </Clip>
-                      <Clip lines={2} className="muted" title={n.title} full={n.note + (n.time ? ' · ' + n.time : '')}>
+                      <b className="ni-t">{n.title}</b>
+                      <span className="ni-n muted">
                         {n.note}
                         {n.time ? ' · ' + n.time : ''}
-                      </Clip>
+                      </span>
                     </div>
-                  </div>
+                  </button>
                 ))}
                 {!notifications.length && <div className="ni muted">No notifications.</div>}
                 <div className="bell-pager">
@@ -146,6 +144,16 @@ export default function TopActions({ user, onSignOut }) {
           </div>
         </div>
       </div>
+      {notice && (
+        <NoticeDialog
+          n={notifications.find((x) => x.id === notice.id) ?? notice}
+          onClose={() => setNotice(null)}
+          onGo={(to) => {
+            setNotice(null)
+            navigate(to)
+          }}
+        />
+      )}
       <div className="tb" ref={langRef}>
         {ib('languages', 'Language', () => setOpen(open === 'lang' ? null : 'lang'))}
         {open === 'lang' && (

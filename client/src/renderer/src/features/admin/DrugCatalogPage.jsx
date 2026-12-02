@@ -54,10 +54,6 @@ export default function DrugCatalogPage({ params, onNavigate }) {
         Catalog management / <b>Medical catalogs</b> / Drugs &amp; supplies
       </div>
       <div className="pg-h">
-        <div>
-          <h2>Drugs &amp; supplies</h2>
-          <p>Master data shared by prescribing and invoices. Stock levels are in Inventory › Stock &amp; expiry.</p>
-        </div>
         <button className="btn btn-ghost btn-sm" onClick={() => onNavigate('inventory')}>
           <Icon name="box" /> <span>Stock &amp; expiry</span>
         </button>

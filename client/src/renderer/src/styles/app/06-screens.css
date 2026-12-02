@@ -1,13 +1,4 @@
 /* ===== Popup cạnh chuông: đỏ = cấp cứu, vàng = cần xử lý, xanh = thông tin ===== */
-.bell-pop{--tone:var(--danger);--tone-soft:var(--danger-soft);background:linear-gradient(180deg,var(--tone-soft),var(--surface) 70%);border-color:color-mix(in srgb,var(--tone) 40%,transparent);border-left:5px solid var(--tone);box-shadow:0 14px 34px -12px color-mix(in srgb,var(--tone) 40%,transparent),var(--shadow-lg)}
-.bell-pop.warn{--tone:var(--warning);--tone-soft:var(--warning-soft)}
-.bell-pop.info{--tone:var(--primary);--tone-soft:var(--primary-soft)}
-.bell-pop::before,.bell-pop.warn::before{background:var(--tone-soft);border-color:color-mix(in srgb,var(--tone) 40%,transparent)}
-.bell-pop .bp-t b,.bell-pop.warn .bp-t b{color:color-mix(in srgb,var(--tone) 85%,var(--ink));font-weight:700;font-size:var(--fs-base)}
-.bell-pop .bp-t span{color:var(--ink)}
-.bell-pop>.ico{background:var(--tone);color:var(--white);border-radius:10px}
-.bell-pop>.ico svg.lucide{color:var(--white)}
-.bell-pop .cl-more{color:var(--tone);font-weight:600}
 
 /* Cột hàng chờ màn Khám cùng kiểu chữ với mục menu. */
 .qa-h{text-transform:none;letter-spacing:0;font-size:var(--fs-base);font-weight:500;color:var(--ink-2);padding:11px 10px;gap:12px}

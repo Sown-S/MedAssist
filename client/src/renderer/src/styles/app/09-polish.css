@@ -131,7 +131,7 @@ select.input,select.select{field-sizing:fixed}
 :root[data-accent="sunset"]:is([data-theme="dark"],[data-sidebar="dark"]) .side .brand .logo:not(:where(.brand-pulse.warn .logo,.brand-pulse.down .logo)){filter:drop-shadow(0 0 4px rgb(var(--p3-rgb) / .7)) drop-shadow(0 0 12px var(--orange-glow))}:root:not([data-accent="default"]) .greet h2 .hi{background:var(--g-text);-webkit-background-clip:text;background-clip:text;color:transparent}
 :root:not([data-accent="default"]) .btn-primary{background:var(--g-btn);border-color:transparent}
 :root:not([data-accent="default"]) .btn-primary:not(:disabled):hover{background:var(--g-btn-hi);box-shadow:0 6px 18px -6px var(--g-glow)}
-:root:not([data-accent="default"]) :is(.calling,.calling.idle){background:var(--g-sky)}:root:not([data-accent="default"]) :is(.app .main::before,.side .nav-scroll::after){background-image:radial-gradient(var(--g-dots) 1.4px,transparent 1.6px)}
+:root:not([data-accent="default"]) :is(.calling,.calling.idle){background:var(--g-sky)}
 :root:not([data-accent="default"])[data-sidebar="dark"]:not([data-theme="dark"]) .side{background:var(--g-side)}
 :root:not([data-accent="default"]):is([data-theme="dark"],[data-sidebar="dark"]) .side .nav.on{background:var(--g-nav)}
 :root:not([data-accent="default"]):is([data-theme="dark"],[data-sidebar="dark"]) .side .nav.on::before{background:var(--g-neon);box-shadow:0 0 10px var(--g-neon-glow)}
