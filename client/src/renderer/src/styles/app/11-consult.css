@@ -1,28 +1,24 @@
 /* ---------- Màn Khám bệnh ----------
-   Hàng chờ là ngăn kéo nổi bám cạnh thanh bên (đóng còn tab "Hàng chờ").
+   Hàng chờ là ngăn kéo nổi bên phải, mở bằng nút vuông nhỏ đè lên mép phải màn hình.
    Phiếu khám: vùng nội dung rộng → 3 cột (Khám | Chẩn đoán | Cột phụ); hẹp hơn → Khám ở trên, dưới 2 cột; rất hẹp → 1 cột. */
 
-.app{--side-w:300px}
-.app.collapsed{--side-w:76px}
-@media (max-width:1400px){.app:not(.collapsed){--side-w:256px}}
-@media (max-width:900px){.app{--side-w:0px}}
 
 .doc{position:relative}
-.doc:not(.qopen)>.doc-main{margin-left:14px}
-.doc.qopen:not(:has(.ch))>.doc-main{margin-left:330px}
+.content:has(>.vflow>.doc){padding:14px 16px 24px;gap:10px}
+.doc.qopen:not(:has(.ch))>.doc-main{margin-right:330px}
 
 /* Ngăn kéo hàng chờ */
-.q-drawer .queue{position:fixed;z-index:5;top:64px;bottom:0;left:var(--side-w);width:340px;margin:0;border-radius:0;border-width:0 1px 0 0;overflow-y:auto;overscroll-behavior:contain;box-shadow:16px 0 32px -18px rgb(var(--shade-rgb) / .35);transform:translateX(-104%);visibility:hidden;transition:transform .25s var(--ease),visibility 0s linear .25s}
+.q-drawer .queue{position:fixed;z-index:5;top:64px;bottom:0;right:0;width:340px;margin:0;border-radius:0;border-width:0 0 0 1px;overflow-y:auto;overscroll-behavior:contain;box-shadow:-16px 0 32px -18px rgb(var(--shade-rgb) / .35);transform:translateX(104%);visibility:hidden;transition:transform .25s var(--ease),visibility 0s linear .25s}
 .q-drawer .queue.open{transform:none;visibility:visible;transition:transform .25s var(--ease)}
 .q-drawer .qtop{padding:14px 12px 8px 14px}
 .q-drawer .qinv{height:44px}
 
-.q-handle{position:fixed;z-index:5;left:var(--side-w);top:128px;width:34px;padding:12px 0;display:flex;flex-direction:column;align-items:center;gap:8px;border:1px solid var(--border);border-left:0;border-radius:0 var(--radius-lg) var(--radius-lg) 0;background:var(--surface);color:var(--primary-ink);box-shadow:4px 4px 14px -6px rgb(var(--shade-rgb) / .3);cursor:pointer;font:inherit;transition:background .15s}
-.q-handle:hover{background:var(--primary-soft)}
-.q-handle svg.lucide{width:16px;height:16px}
-.q-handle-t{writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;font-weight:700;letter-spacing:.02em}
-.q-handle-n{min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:var(--primary);color:var(--white);font-size:12px;font-weight:700;display:grid;place-items:center}
 @media (prefers-reduced-motion:reduce){.q-drawer .queue,.q-drawer .queue.open{transition:none}}
+
+/* Nút vuông mở hàng chờ, đè lên mép phải màn hình */
+.q-fab{position:fixed;z-index:5;right:14px;top:50%;width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);color:var(--primary-ink);box-shadow:0 6px 18px -6px rgb(var(--shade-rgb) / .35);cursor:pointer;transition:background .15s,transform .15s}
+.q-fab:hover{background:var(--primary-soft);transform:translateY(-1px)}
+.q-fab-n{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:var(--primary);color:var(--white);font-size:12px;font-weight:700;display:grid;place-items:center}
 
 /* Tên bệnh nhân ở chỗ tiêu đề thanh trên cùng */
 .top .ttl:has(.pt-ttl)>h1{display:none}
@@ -38,13 +34,13 @@
 .ch-tools:has(.clin-edit){flex:1 0 100%;flex-direction:column;align-items:stretch}
 
 /* Lưới phiếu khám */
-.cgrid{display:grid;gap:12px;align-items:start;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"exam exam" "dx side"}
-.cg-exam{grid-area:exam;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr) minmax(0,1.3fr)}
+.cgrid{display:grid;gap:10px;align-items:start;grid-template-columns:minmax(0,1fr) 320px;grid-template-areas:"exam exam" "dx side"}
+.cg-exam{grid-area:exam;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
 .cg-exam>.cg-sec.field{display:flex;flex-direction:column}
 .cg-exam>.cg-sec.field textarea{flex:1}
 .cg-dx{grid-area:dx}
 .cg-side{grid-area:side}
-.cg-sec{padding:14px 16px;min-width:0}
+.cg-sec{padding:12px 14px;min-width:0}
 .cg-dx>.cg-sec+.cg-sec,.cg-side>.cg-sec+.cg-sec{border-top:1px solid var(--border)}
 .cg-exam>.cg-sec+.cg-sec{border-left:1px solid var(--border)}
 .cg-sec.field{margin:0}
@@ -54,8 +50,16 @@
 .cg-side .reminder{font-size:13px}
 
 .vitals-block .sec-t{margin-top:0}
-.cgrid .vitals-g{grid-template-columns:repeat(3,minmax(0,1fr))}
-.cgrid .bp-field{grid-column:span 2}
+/* Sinh hiệu 2 × 3: Mạch | Huyết áp · Nhiệt độ | SpO2 · Nhịp thở | Cân nặng + Chiều cao */
+.cgrid .vitals-g{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 10px}
+.cgrid .vitals-g>.field{grid-column:span 2}
+.cgrid .vitals-g>.field:nth-last-child(-n+2){grid-column:span 1}
+.cgrid .bp-in{gap:2px;padding:0 8px}
+.cgrid .bp-in .bp-num{width:34px}
+.cgrid .vitals-g .unit-in .input{padding-left:10px;padding-right:44px}
+.cgrid .vitals-g>.field:nth-last-child(-n+2) .unit-in .input{padding-left:8px;padding-right:28px}
+.cgrid .vitals-g>.field:nth-last-child(-n+2) .unit{right:8px}
+.cgrid .vitals-g .unit-in,.cgrid .vitals-g .bp-in{width:100%;max-width:none;box-sizing:border-box}
 .vitals-save{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:10px;flex-wrap:wrap}
 .cgrid .exam-signs{border:0;background:none;padding:0}
 .cgrid .exam-signs-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));max-height:230px}
@@ -65,13 +69,16 @@
 /* Gợi ý AI nằm ngay dưới chẩn đoán: mỗi gợi ý một dòng */
 .cg-dx .ai{background:none;border:0;border-radius:0;padding:0}
 .cg-dx .sugs{flex-direction:column;gap:6px}
-.cg-dx .sug{min-width:0;padding:6px 10px}
+.cg-dx .sug{display:grid;grid-template-columns:22px minmax(0,1fr) 48px auto;align-items:center;gap:4px 12px;min-width:0;padding:8px 10px}
+.cg-dx .sug .pc{text-align:right}
+.cg-dx .sug .acts{flex-basis:auto;padding-left:0;justify-content:flex-end;gap:4px}
+.cg-dx .sug .acts kbd{display:none}
+.cg-dx .sug .scope-tag{grid-column:2/-1;grid-row:2;margin-left:0}
 
 @container main (min-width:1180px){
-  .cgrid{grid-template-columns:330px minmax(0,1fr) 290px;grid-template-areas:"exam dx side"}
+  .cgrid{grid-template-columns:380px minmax(0,1fr) 320px;grid-template-areas:"exam dx side"}
   .cg-exam{grid-template-columns:minmax(0,1fr)}
   .cg-exam>.cg-sec+.cg-sec{border-left:0;border-top:1px solid var(--border)}
-  .cgrid .vitals-g{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @container main (max-width:860px){
   .cgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"exam" "dx" "side"}

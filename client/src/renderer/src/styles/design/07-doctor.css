@@ -100,7 +100,7 @@
 .qi .info .meta{font-size:13px;color:var(--ink-3)}
 .qi .wait{font-size:13px;color:var(--ink-3);white-space:nowrap}
 .qi.dim{opacity:.7}
-.doc-main{display:flex;flex-direction:column;gap:12px;min-width:0;container:main/inline-size}
+.doc-main{display:flex;flex-direction:column;gap:10px;min-width:0;container:main/inline-size}
 .ch{padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .alerts{display:flex;gap:16px;flex-wrap:wrap;font-size:var(--fs-sm);padding:8px 12px;border-radius:var(--radius);background:var(--surface-2)}
 .alerts .a{display:flex;gap:6px;align-items:center}

@@ -5,8 +5,8 @@ test('mời bệnh nhân, chẩn đoán và hoàn tất khám', async ({ page })
   await login(page, 'physician')
   await nav(page, 'Khám bệnh & Kê đơn')
   const invite = page.getByRole('button', { name: 'Mời bệnh nhân tiếp theo' }).first()
-  // Phòng trống: ngăn kéo hàng chờ mở sẵn nút mời; đang có bệnh nhân: còn tab "Hàng chờ".
-  await expect(invite.or(page.locator('.q-handle')).first()).toBeVisible()
+  // Phòng trống: ngăn kéo hàng chờ mở sẵn nút mời; đang có bệnh nhân: còn nút vuông mở hàng chờ.
+  await expect(invite.or(page.locator('.q-fab')).first()).toBeVisible()
   // Chỉ bấm Bỏ qua của thông báo ca cấp cứu (.bp-acts còn dùng cho cảnh báo cụm ca).
   const dismiss = page.locator('.bp-acts').getByRole('button', { name: 'Bỏ qua', exact: true }).first()
   for (let i = 0; i < 5 && (await dismiss.isVisible().catch(() => false)); i++) await dismiss.click()
@@ -29,7 +29,7 @@ test('mời bệnh nhân, chẩn đoán và hoàn tất khám', async ({ page })
   }
   // Có bệnh nhân thì tên lên thanh trên cùng và ngăn kéo hàng chờ tự thu lại.
   await expect(title).toBeVisible({ timeout: 20_000 })
-  await expect(page.locator('.q-handle')).toBeVisible()
+  await expect(page.locator('.q-fab')).toBeVisible()
 
   // Bệnh nhân có thể đã là ca cấp cứu vì triệu chứng nên chỉ kiểm thông báo; sinh hiệu nằm sẵn ở khối Khám.
   const save = page.getByRole('button', { name: 'Lưu sinh hiệu' })

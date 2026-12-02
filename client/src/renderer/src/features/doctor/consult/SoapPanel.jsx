@@ -11,10 +11,10 @@ import { VitalsBlock } from './ConsultTabs'
 import { dmy, ymd } from '../../../lib/format'
 import ErrorBoundary from '../../../components/ErrorBoundary'
 
-// Phiếu khám chia ba khối: Khám (sinh hiệu, O, dấu hiệu) · Chẩn đoán (lý do, S, chẩn đoán, gợi ý AI) · Cột phụ (tái khám, nhắc, lần trước).
+// Phiếu khám chia ba khối: Khám (sinh hiệu, O) · Chẩn đoán (lý do, S, chẩn đoán, gợi ý AI) · Cột phụ (dấu hiệu khi khám, tái khám, nhắc, lần trước).
 // Bố cục (3 cột hay khám ở trên) do CSS quyết theo bề rộng vùng nội dung.
 
-export function ExamCard({ visit, symptoms, onSymptoms, onRerunAi, d, set, vitals }) {
+export function ExamCard({ visit, d, set, vitals }) {
   return (
     <section className="card cg cg-exam" aria-label={translate('Examination')}>
       <div className="cg-sec cg-vitals">
@@ -26,9 +26,6 @@ export function ExamCard({ visit, symptoms, onSymptoms, onRerunAi, d, set, vital
           {translate('— Objective · Physical examination')}
         </label>
         <textarea id="soap-o" className="input" value={d.exam} onChange={(e) => set({ exam: e.target.value })} placeholder="Findings on examination…" />
-      </div>
-      <div className="cg-sec">
-        <ExamSigns visitId={visit.id} gender={visit.gender} symptoms={symptoms} onSaved={onSymptoms} onRerun={onRerunAi} />
       </div>
     </section>
   )
@@ -79,7 +76,7 @@ export function DxCard({ visit, symptoms, d, set, tried, ai, aiDecision, decideA
   )
 }
 
-export function SideCard({ visit, d, set, prev, onHistory }) {
+export function SideCard({ visit, symptoms, onSymptoms, onRerunAi, d, set, prev, onHistory }) {
   const followIn = (days) => {
     const x = new Date()
     x.setDate(x.getDate() + days)
@@ -87,6 +84,9 @@ export function SideCard({ visit, d, set, prev, onHistory }) {
   }
   return (
     <section className="card cg cg-side" aria-label={translate('Follow-up & reminders')}>
+      <div className="cg-sec">
+        <ExamSigns visitId={visit.id} gender={visit.gender} symptoms={symptoms} onSaved={onSymptoms} onRerun={onRerunAi} />
+      </div>
       <div className="cg-sec field">
         <label>{translate('Follow-up visit')}</label>
         <DateField value={d.followUp} onChange={(v) => set({ followUp: v })} />

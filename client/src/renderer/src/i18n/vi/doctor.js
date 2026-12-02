@@ -179,7 +179,6 @@ export default {
   Examination: 'Khám',
   'Follow-up & reminders': 'Tái khám và nhắc nhở',
   'Patient queue': 'Hàng chờ bệnh nhân',
-  'Waiting list': 'Hàng chờ',
   'First visit': 'Lần khám đầu',
   'Children under 12: weight is required to finalize a prescription — doses are calculated per kg.': 'Trẻ dưới 12 tuổi: bắt buộc nhập cân nặng mới chốt được đơn — liều thuốc tính theo kg.',
   'No earlier visits in the system.': 'Chưa có lần khám nào trước đây trong hệ thống.',

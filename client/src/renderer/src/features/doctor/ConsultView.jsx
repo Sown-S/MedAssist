@@ -3,28 +3,46 @@ import Icon from '../../components/Icon'
 import { translate } from '../../i18n'
 import { useAuth } from '../../context/AuthContext'
 import { useQueue, waitingOrder, readyOrder, inRoom, isMine } from '../../api/queueStore'
+import { useQueueDrawer, setQueueDrawer } from '../../stores/queueDrawer'
 import { useTakePatient, LeaveVisitModal } from './doctorShared'
 import { ServerVisit } from './consult/ServerVisit'
 import DoctorQueue, { useQueueGroups } from './consult/DoctorQueue'
 import ConsultForm from './consult/ConsultForm'
 import EmptyState from '../../components/EmptyState'
 
-// Màn Khám: phiếu khám chiếm toàn bộ bề ngang; hàng chờ là ngăn kéo nổi bám cạnh thanh bên.
+// Icon hàng ghế chờ có đồng hồ cho nút mở hàng chờ.
+function WaitingIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="4.6" r="3" />
+      <path d="M12 3v1.8h1.3" />
+      <rect x="4.6" y="10" width="4.6" height="6" rx="1" />
+      <rect x="9.7" y="10" width="4.6" height="6" rx="1" />
+      <rect x="14.8" y="10" width="4.6" height="6" rx="1" />
+      <rect x="2.4" y="12.4" width="2.2" height="4.4" rx=".6" />
+      <rect x="19.4" y="12.4" width="2.2" height="4.4" rx=".6" />
+      <path d="M2.4 16.8h19.2v1.8H2.4zM5 18.6v3M19 18.6v3M5 20.4h14" />
+    </svg>
+  )
+}
+
+// Màn Khám: phiếu khám chiếm toàn bộ bề ngang; hàng chờ là ngăn kéo nổi bên phải, mở bằng nút vuông nhỏ đè lên mép phải màn hình.
 // Phòng trống thì ngăn kéo luôn mở; mời / chọn được bệnh nhân thì ngăn kéo tự đóng.
 export default function ConsultView({ visitId, onSelect }) {
   const { user } = useAuth()
   const { visits, loaded } = useQueue()
-  const [openGroups, toggle, setGroup] = useQueueGroups()
+  const [openGroups, toggle] = useQueueGroups()
+  const drawer = useQueueDrawer()
   const [closing, setClosing] = useState(null)
   const select = (id) => {
-    if (id) setGroup('_drawer', false)
+    if (id) setQueueDrawer(false)
     onSelect(id)
   }
   const { take, next, dialog } = useTakePatient(select)
   const mine = visits.filter((v) => inRoom(v) && isMine(v, user))
   const current = visits.find((v) => v.id === visitId && inRoom(v) && isMine(v, user)) ?? mine[0] ?? null
   // Chờ tải xong hàng đợi mới tự mở, tránh ngăn kéo bật ra rồi thu lại ngay.
-  const open = (loaded && !current) || !!openGroups._drawer
+  const open = (loaded && !current) || drawer
   const waitingCount = readyOrder(visits).length
   const nextRef = useRef(next)
   nextRef.current = next
@@ -44,11 +62,11 @@ export default function ConsultView({ visitId, onSelect }) {
   const canClose = !!current
   useEffect(() => {
     if (!open || !canClose) return
-    const close = () => setGroup('_drawer', false)
+    const close = () => setQueueDrawer(false)
     const onKey = (e) => e.key === 'Escape' && !document.querySelector('.modal') && close()
     const onDown = (e) => {
       const t = e.target
-      if (drawerRef.current?.contains(t) || t.closest?.('.q-handle, .ov, .menu, .toast')) return
+      if (drawerRef.current?.contains(t) || t.closest?.('.q-fab, .ov, .menu, .toast')) return
       close()
     }
     window.addEventListener('keydown', onKey)
@@ -57,8 +75,6 @@ export default function ConsultView({ visitId, onSelect }) {
       window.removeEventListener('keydown', onKey)
       document.removeEventListener('mousedown', onDown)
     }
-    // setGroup ổn định về hành vi; chỉ gắn lại khi trạng thái mở đổi.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, canClose])
 
   return (
@@ -77,14 +93,13 @@ export default function ConsultView({ visitId, onSelect }) {
           toggle={toggle}
           open={open}
           canClose={canClose}
-          onClose={() => setGroup('_drawer', false)}
+          onClose={() => setQueueDrawer(false)}
         />
       </div>
       {!open && (
-        <button className="q-handle" onClick={() => setGroup('_drawer', true)} title={translate('Show the queue')} aria-label={translate('Show the queue')} aria-expanded={false}>
-          <Icon name="chevrons-right" />
-          <span className="q-handle-t">{translate('Waiting list')}</span>
-          {waitingCount > 0 && <span className="q-handle-n">{waitingCount}</span>}
+        <button className="q-fab" onClick={() => setQueueDrawer(true)} title={translate('Show the queue')} aria-label={translate('Show the queue')} aria-expanded={false}>
+          <WaitingIcon />
+          {waitingCount > 0 && <span className="q-fab-n">{waitingCount}</span>}
         </button>
       )}
       {current ? (

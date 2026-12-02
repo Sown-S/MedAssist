@@ -9,9 +9,8 @@ import { hhmm, todayVN } from '../../../lib/format'
 import { usePrescriptions } from '../../../api/prescriptionApi'
 
 // Hàng chờ là ngăn kéo nổi cạnh thanh bên, các nhóm thu gọn được; trạng thái nhớ theo máy.
-// _drawer: ngăn kéo đang mở (mặc định đóng, chỉ còn tab "Hàng chờ").
 const GROUPS_KEY = 'medassist_doc_queue_groups'
-const DEFAULT_OPEN = { mine: true, labs: true, waiting: true, done: false, other: false, _drawer: false }
+const DEFAULT_OPEN = { mine: true, labs: true, waiting: true, done: false, other: false }
 function readOpen() {
   try {
     return { ...DEFAULT_OPEN, ...JSON.parse(localStorage.getItem(GROUPS_KEY)) }
@@ -22,19 +21,16 @@ function readOpen() {
 
 export function useQueueGroups() {
   const [openGroups, setOpenGroups] = useState(readOpen)
-  function setGroup(key, value) {
-    setOpenGroups((cur) => {
-      const nextOpen = { ...cur, [key]: value }
-      try {
-        localStorage.setItem(GROUPS_KEY, JSON.stringify(nextOpen))
-      } catch {
-        /* không lưu được thì chỉ nhớ trong phiên */
-      }
-      return nextOpen
-    })
+  function toggle(key) {
+    const nextOpen = { ...openGroups, [key]: !openGroups[key] }
+    setOpenGroups(nextOpen)
+    try {
+      localStorage.setItem(GROUPS_KEY, JSON.stringify(nextOpen))
+    } catch {
+      /* không lưu được thì chỉ nhớ trong phiên */
+    }
   }
-  const toggle = (key) => setGroup(key, !openGroups[key])
-  return [openGroups, toggle, setGroup]
+  return [openGroups, toggle]
 }
 
 // Ngăn kéo hàng chờ của màn Khám; canClose = false khi phòng trống (luôn mở để mời người kế).
@@ -78,7 +74,7 @@ export default function DoctorQueue({ visits, user, mine, current, onSelect, tak
         </button>
         {canClose && (
           <button className="qcol-btn" onClick={onClose} title={translate('Collapse the queue')} aria-label={translate('Collapse the queue')}>
-            <Icon name="chevrons-left" />
+            <Icon name="chevrons-right" />
           </button>
         )}
       </div>

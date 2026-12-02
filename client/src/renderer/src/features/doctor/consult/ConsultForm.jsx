@@ -116,9 +116,9 @@ export default function ConsultForm({ visit, user, onDone, onNext, onVisitSaved 
       <ConsultHeader visit={visit} alerts={ai.alerts} onVisitSaved={onVisitSaved} onReassessLower={reassessLower} />
 
       <div className="cgrid">
-        <ExamCard visit={visit} symptoms={symptoms} onSymptoms={setSymptoms} onRerunAi={rerunAi} d={d} set={set} vitals={vitalsProps} />
+        <ExamCard visit={visit} d={d} set={set} vitals={vitalsProps} />
         <DxCard visit={visit} symptoms={symptoms} d={d} set={set} tried={tried} ai={ai} aiDecision={aiDecision} decideAi={decideAi} />
-        <SideCard visit={visit} d={d} set={set} prev={prev} onHistory={() => setBottomTab('hist')} />
+        <SideCard visit={visit} symptoms={symptoms} onSymptoms={setSymptoms} onRerunAi={rerunAi} d={d} set={set} prev={prev} onHistory={() => setBottomTab('hist')} />
       </div>
 
       <div className="card cg ctabs">

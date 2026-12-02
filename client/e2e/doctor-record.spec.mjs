@@ -15,10 +15,9 @@ test('bác sĩ sửa mang thai, dị ứng, bệnh nền và hạ mức ưu tiê
     await nav(page, 'Khám bệnh & Kê đơn')
     const dismiss = page.locator('.bp-acts').getByRole('button', { name: 'Bỏ qua', exact: true }).first()
     for (let i = 0; i < 5 && (await dismiss.isVisible().catch(() => false)); i++) await dismiss.click()
-    // Hàng chờ là ngăn kéo: đang thu thì mở ra để chọn đúng bệnh nhân.
+    // Hàng chờ là ngăn kéo mở bằng nút vuông bên phải: đang thu thì mở ra để chọn đúng bệnh nhân.
     await expect(page.locator('.top .pt-ttl, .queue.open').first()).toBeVisible({ timeout: 20_000 })
-    const handle = page.locator('.q-handle')
-    if (await handle.isVisible()) await handle.click()
+    if (!(await page.locator('.queue.open').isVisible())) await page.locator('.q-fab').click()
     await expect(page.locator('.queue.open')).toBeVisible()
     await page.locator('.qa-g').first().locator('.qi', { hasText: name }).click()
     const header = page.locator('.ch')
