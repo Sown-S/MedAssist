@@ -35,12 +35,17 @@
 .ch-tools:has(.clin-edit){flex:1 0 100%;flex-direction:column;align-items:stretch}
 
 /* Lưới phiếu khám */
-.cgrid{display:grid;gap:10px;align-items:start;grid-template-columns:minmax(0,1fr) 320px;grid-template-areas:"exam exam" "dx side"}
+.cgrid{display:grid;gap:10px;align-items:stretch;grid-template-columns:minmax(0,1fr) 320px;grid-template-areas:"exam exam" "dx side"}
 .cg-exam{grid-area:exam;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
 .cg-exam>.cg-sec.field{display:flex;flex-direction:column}
-.cg-exam>.cg-sec.field textarea{flex:1}
 .cg-dx{grid-area:dx}
 .cg-side{grid-area:side}
+/* Ba cột cao bằng nhau: ô Khám thực thể và danh sách Dấu hiệu khi khám dãn ra lấp chỗ trống */
+.cg-side{display:flex;flex-direction:column}
+.cg-side>.cg-sec:first-child{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+.cg-side .exam-signs{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+.cgrid .cg-side .exam-signs-grid{flex:1 1 0;max-height:none;min-height:200px;align-content:start}
+.cg-exam>.cg-sec.field textarea{min-height:120px;flex:1 1 0}
 .cg-sec{padding:12px 14px;min-width:0}
 .cg-dx>.cg-sec+.cg-sec,.cg-side>.cg-sec+.cg-sec{border-top:1px solid var(--border)}
 .cg-exam>.cg-sec+.cg-sec{border-left:1px solid var(--border)}
@@ -51,16 +56,16 @@
 .cg-side .reminder{font-size:13px}
 
 .vitals-block .sec-t{margin-top:0}
-/* Sinh hiệu: Mạch | Huyết áp · Nhiệt độ | SpO2 · Nhịp thở | Cân nặng | Chiều cao (hàng cuối 3 ô bằng nhau) */
-.cgrid .vitals-g{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 10px}
-.cgrid .vitals-g>.field{grid-column:span 3}
-.cgrid .vitals-g>.field:nth-last-child(-n+3){grid-column:span 2}
-.cgrid .bp-in{gap:2px;padding:0 8px}
-.cgrid .bp-in .bp-num{width:34px}
-.cgrid .vitals-g .unit-in .input{padding-left:10px;padding-right:44px}
-.cgrid .vitals-g>.field:nth-last-child(-n+3) .unit-in .input{padding-left:8px;padding-right:28px}
-.cgrid .vitals-g>.field:nth-last-child(-n+3) .unit{right:8px}
-.cgrid .vitals-g>.field:nth-last-child(3) .unit-in .input{padding-right:52px}
+/* Sinh hiệu: các ô bằng nhau, 3 ô mỗi hàng (Mạch | Huyết áp | Nhiệt độ · SpO2 | Nhịp thở | Cân nặng · Chiều cao) */
+.cgrid .vitals-g{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cgrid .bp-in{gap:1px;padding:0 6px}
+.cgrid .bp-in .bp-num{width:30px}
+.cgrid .bp-in{justify-content:center}
+.cgrid .bp-in .unit{display:none}
+.cgrid .bp-field label::after{content:" mmHg";font-size:11px;font-weight:400;color:var(--ink-3)}
+.cgrid .vitals-g .unit-in .input{padding-left:8px;padding-right:50px}
+.cgrid .vitals-g .unit-in .unit{right:7px}
+.cgrid :is(#v-temperature_c,#v-spo2_pct,#v-weight_kg,#v-height_cm).input{padding-right:28px}
 .cgrid .vitals-g .unit-in,.cgrid .vitals-g .bp-in{width:100%;max-width:none;box-sizing:border-box}
 .vitals-save{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:10px;flex-wrap:wrap}
 .cgrid .exam-signs{border:0;background:none;padding:0}
@@ -78,8 +83,8 @@
 .cg-dx .sug .scope-tag{grid-column:2/-1;grid-row:2;margin-left:0}
 
 @container main (min-width:1180px){
-  .cgrid{grid-template-columns:380px minmax(0,1fr) 320px;grid-template-areas:"exam dx side"}
-  .cg-exam{grid-template-columns:minmax(0,1fr)}
+  .cgrid{grid-template-columns:350px minmax(0,1fr) 320px;grid-template-areas:"exam dx side"}
+  .cg-exam{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
   .cg-exam>.cg-sec+.cg-sec{border-left:0;border-top:1px solid var(--border)}
 }
 @container main (max-width:860px){
@@ -98,3 +103,18 @@
 .ctab-b>.card>.card-h,.ctab-b>.card>.card-b{padding-left:0;padding-right:0}
 .ctab-b>.card>.card-h{padding-top:0}
 .ctab-empty{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* Hẹn tái khám: các nút +ngày cùng một hàng, chia đều */
+.cg-side .tpl{flex-wrap:nowrap;gap:6px;margin-top:8px}
+.cg-side .tpl button{flex:1 1 0;min-width:0;padding:5px 4px;text-align:center;white-space:nowrap}
+.cg-lab-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cg-link{border:0;background:none;padding:0;font:inherit;font-size:13px;color:var(--primary-ink);cursor:pointer}
+.cg-link:hover{text-decoration:underline}
+
+/* Bệnh sử dãn cao bằng cột chẩn đoán bên cạnh; ô chẩn đoán phụ dài bằng ô chẩn đoán xác định */
+.cg-dx-grid{align-items:stretch}
+.cg-dx-grid>.field{display:flex;flex-direction:column}
+.cg .cg-dx-grid>.field textarea.input{flex:1 1 auto}
+.sec-dx-row{position:relative}
+.sec-dx-row .icd-picker input{padding-right:84px}
+.sec-dx-row .sec-dx-add{position:absolute;top:4px;right:4px;height:32px}

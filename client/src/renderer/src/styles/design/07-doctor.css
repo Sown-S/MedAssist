@@ -169,5 +169,5 @@
 .rf-pending-h svg.lucide{width:15px;height:15px;flex:none;color:var(--ink-3)}
 .rf-pending-h b{color:var(--ink);font-weight:600}
 .rf-pending-v{flex-basis:100%;padding-left:23px;color:var(--ink-3)}
-.rf-pending-list{list-style:disc;margin:0;padding:4px 14px 10px 36px;columns:3 200px;column-gap:28px;font-size:var(--fs-sm);color:var(--ink-2)}
-.rf-pending-list li{break-inside:avoid;padding:2px 0}
+.rf-pending-list{list-style:disc;margin:0 0 8px;padding:2px 14px 2px 36px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));column-gap:28px;max-height:96px;overflow-y:auto;font-size:var(--fs-sm);color:var(--ink-2)}
+.rf-pending-list li{padding:2px 0}

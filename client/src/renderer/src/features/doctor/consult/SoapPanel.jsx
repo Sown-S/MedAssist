@@ -88,7 +88,14 @@ export function SideCard({ visit, symptoms, onSymptoms, onRerunAi, d, set, prev,
         <ExamSigns visitId={visit.id} gender={visit.gender} symptoms={symptoms} onSaved={onSymptoms} onRerun={onRerunAi} />
       </div>
       <div className="cg-sec field">
-        <label>{translate('Follow-up visit')}</label>
+        <div className="cg-lab-row">
+          <label>{translate('Follow-up visit')}</label>
+          {d.followUp && (
+            <button type="button" className="cg-link" onClick={() => set({ followUp: '' })}>
+              {translate('None')}
+            </button>
+          )}
+        </div>
         <DateField value={d.followUp} onChange={(v) => set({ followUp: v })} />
         <div className="tpl">
           {[3, 7, 14, 30].map((n) => (
@@ -96,11 +103,6 @@ export function SideCard({ visit, symptoms, onSymptoms, onRerunAi, d, set, prev,
               +{n} {translate('days')}
             </button>
           ))}
-          {d.followUp && (
-            <button type="button" onClick={() => set({ followUp: '' })}>
-              {translate('None')}
-            </button>
-          )}
         </div>
       </div>
       <div className="cg-sec field">
