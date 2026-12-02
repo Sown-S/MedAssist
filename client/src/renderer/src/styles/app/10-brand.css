@@ -113,7 +113,9 @@ select option:disabled{color:var(--ink-3);cursor:default}
 .kb-table td.kb-code{max-width:none;word-break:normal;overflow-wrap:anywhere;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
 .kb-table td{vertical-align:top;padding-top:14px;padding-bottom:14px;overflow-wrap:anywhere}
 .kb-table td.kb-actions{padding-top:8px;white-space:normal;text-align:left}
-.kb-table td.kb-actions .btn{display:flex;width:100%;justify-content:flex-start;margin-bottom:4px}
+.kb-table td.kb-actions .btn{display:flex;width:100%;justify-content:center;height:32px;margin-bottom:6px}
+.kb-table td.kb-actions .btn:last-child{margin-bottom:0}
+.kb-table td.kb-actions .btn.kb-danger{border-color:color-mix(in srgb,var(--warn-ink) 45%,var(--border))}
 
 /* Danh sách thông báo: mỗi mục là nút, tiêu đề một dòng + mô tả một dòng; bấm mở hộp thoại */
 .bell-menu .ni{width:100%;border:0;background:transparent;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}

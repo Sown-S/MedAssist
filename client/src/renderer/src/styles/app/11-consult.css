@@ -56,16 +56,13 @@
 .cg-side .reminder{font-size:13px}
 
 .vitals-block .sec-t{margin-top:0}
-/* Sinh hiệu: các ô bằng nhau, 3 ô mỗi hàng (Mạch | Huyết áp | Nhiệt độ · SpO2 | Nhịp thở | Cân nặng · Chiều cao) */
-.cgrid .vitals-g{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.cgrid .bp-in{gap:1px;padding:0 6px}
-.cgrid .bp-in .bp-num{width:30px}
-.cgrid .bp-in{justify-content:center}
-.cgrid .bp-in .unit{display:none}
-.cgrid .bp-field label::after{content:" mmHg";font-size:11px;font-weight:400;color:var(--ink-3)}
-.cgrid .vitals-g .unit-in .input{padding-left:8px;padding-right:50px}
-.cgrid .vitals-g .unit-in .unit{right:7px}
-.cgrid :is(#v-temperature_c,#v-spo2_pct,#v-weight_kg,#v-height_cm).input{padding-right:28px}
+/* Sinh hiệu 2 cột: Mạch | Huyết áp · Nhịp thở | SpO2 · Nhiệt độ | Cân nặng · Chiều cao */
+.cgrid .vitals-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}
+.cgrid .bp-in{gap:2px;padding:0 8px}
+.cgrid .bp-in .bp-num{width:32px}
+.cgrid .vitals-g .unit-in .input{padding-left:10px;padding-right:52px}
+.cgrid .vitals-g .unit-in .unit{right:8px}
+.cgrid :is(#v-temperature_c,#v-spo2_pct,#v-weight_kg,#v-height_cm).input{padding-right:30px}
 .cgrid .vitals-g .unit-in,.cgrid .vitals-g .bp-in{width:100%;max-width:none;box-sizing:border-box}
 .vitals-save{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:10px;flex-wrap:wrap}
 .cgrid .exam-signs{border:0;background:none;padding:0}
@@ -119,14 +116,17 @@
 .sec-dx-row .icd-picker input{padding-right:84px}
 .sec-dx-row .sec-dx-add{position:absolute;top:4px;right:4px;height:32px}
 
-/* Sinh hiệu theo thứ tự: Mạch | Huyết áp | SpO2 · Nhịp thở | Nhiệt độ | Cân nặng · Chiều cao */
+/* Thứ tự ô sinh hiệu trên màn Khám */
 .cgrid .vitals-g>.field:has(#v-heart_rate_bpm){order:1}
 .cgrid .vitals-g>.bp-field{order:2}
-.cgrid .vitals-g>.field:has(#v-spo2_pct){order:3}
-.cgrid .vitals-g>.field:has(#v-respiratory_rate_bpm){order:4}
+.cgrid .vitals-g>.field:has(#v-respiratory_rate_bpm){order:3}
+.cgrid .vitals-g>.field:has(#v-spo2_pct){order:4}
 .cgrid .vitals-g>.field:has(#v-temperature_c){order:5}
 .cgrid .vitals-g>.field:has(#v-weight_kg){order:6}
 .cgrid .vitals-g>.field:has(#v-height_cm){order:7}
+
+/* Tiêu đề bảng kê đơn in đậm */
+.rx-pane thead th{font-weight:700;color:var(--ink)}
 
 /* Lời kể lúc tiếp đón theo màu theme; nhãn và tab đậm hơn cho dễ đọc */
 .cg-dx .story{background:var(--primary-soft);border-left-color:var(--primary);color:var(--ink)}

@@ -127,16 +127,16 @@ export default function ItemsTab({ data, names, canEdit, openRelease, onChanged,
                     </td>
                     <td className="kb-actions">
                       {editable && (g.active || g.open) && (
-                        <button className="btn btn-ghost btn-sm" onClick={() => setForm({ group: g })}>
+                        <button className="btn btn-outline btn-sm" onClick={() => setForm({ group: g })}>
                           Edit
                         </button>
                       )}
                       {canEdit && g.active && (
-                        <button className="btn btn-ghost btn-sm kb-danger" onClick={() => setOff(g)}>
+                        <button className="btn btn-outline btn-sm kb-danger" onClick={() => setOff(g)}>
                           Deactivate item
                         </button>
                       )}
-                      <button className="btn btn-ghost btn-sm" onClick={() => setHistoryOf(g)}>
+                      <button className="btn btn-outline btn-sm" onClick={() => setHistoryOf(g)}>
                         Item history
                       </button>
                     </td>
