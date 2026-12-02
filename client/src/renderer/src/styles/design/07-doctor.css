@@ -75,8 +75,6 @@
 /* Ô date gốc chỉ để mở bảng lịch: ẩn nhưng nằm dưới nút để bảng lịch bật ra đúng chỗ. */
 
 /* ---------- Bác sĩ ---------- */
-.doc{display:grid;grid-template-columns:330px 1fr;gap:12px;align-items:start}
-.queue{position:sticky;top:84px}
 .qtop{display:flex;align-items:center;gap:8px;padding:14px 12px 8px 14px}
 .qtop .qinv{flex:1;min-width:0}
 .qcol-btn{flex:none;width:36px;height:36px;border:0;background:none;border-radius:var(--radius);color:var(--ink-3);display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s}
@@ -91,11 +89,6 @@
 .qa-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s var(--ease)}
 .qa-g.open .qa-b{grid-template-rows:1fr}
 .qa-b>div{overflow:hidden}.qa-g.open .qa-b>div{padding-bottom:8px}
-.doc.qmin{grid-template-columns:64px 1fr}
-.doc.qmin .qwarn,.doc.qmin .qacc,.doc.qmin .qinv span{display:none}
-.doc.qmin .qtop{flex-direction:column-reverse;padding:10px 8px;gap:6px}
-.doc.qmin .qinv{flex:none;width:44px;padding:0}
-.doc.qmin .qcol-btn svg.lucide{transform:rotate(180deg)}
 @media (prefers-reduced-motion:reduce){.qa-b,.qa-h svg.lucide{transition:none}}
 @keyframes qin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .qi{display:flex;gap:10px;padding:10px;border-radius:var(--radius);cursor:pointer;transition:background .15s;border:1px solid transparent}
@@ -108,17 +101,7 @@
 .qi .wait{font-size:13px;color:var(--ink-3);white-space:nowrap}
 .qi.dim{opacity:.7}
 .doc-main{display:flex;flex-direction:column;gap:12px;min-width:0;container:main/inline-size}
-.ch{padding:16px 20px;display:flex;flex-direction:column;gap:12px}
-.ch-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.ch-top .ava{width:48px;height:48px;font-size:var(--fs-md)}
-.ch-top h2{font-size:var(--fs-lg);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.ch-top .meta{color:var(--ink-3);display:flex;gap:12px;flex-wrap:wrap;font-size:var(--fs-sm);margin-top:2px}
-.ch-top .last{margin-left:auto;font-size:var(--fs-sm);color:var(--ink-3);text-align:right}
-.vstrip{flex-wrap:wrap}
-.vstrip .v{border:1px solid var(--border);border-radius:var(--radius);padding:6px 12px}
-.vstrip .v span{font-size:13px;color:var(--ink-3);display:block}
-.vstrip .v b{font-size:var(--fs-md);font-variant-numeric:proportional-nums;letter-spacing:-.01em}
-.vstrip .v.bad b{color:var(--danger)}
+.ch{padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .alerts{display:flex;gap:16px;flex-wrap:wrap;font-size:var(--fs-sm);padding:8px 12px;border-radius:var(--radius);background:var(--surface-2)}
 .alerts .a{display:flex;gap:6px;align-items:center}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -147,16 +130,13 @@
 .ev svg.lucide{width:15px;height:15px;margin-top:2px}
 .ev.s svg{color:var(--success)}.ev.c svg{color:var(--danger)}.ev.m svg{color:var(--warning)}
 .ai-why{font-size:var(--fs-sm);color:var(--ink-2);margin-top:10px;padding:10px 12px;background:var(--surface);border-radius:var(--radius);border:1px solid var(--border)}
-.soap{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.soap .full{grid-column:1/-1}
-.soap .field label b{color:var(--primary-ink);margin-right:4px}
+.cg .field label b{color:var(--primary-ink);margin-right:4px}
 .dx-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .dx-tag{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 6px 0 12px;border-radius:var(--radius-lg);background:var(--primary-soft);color:var(--primary-ink);font-size:var(--fs-sm);font-weight:600}
 .dx-tag.sec{background:var(--routine-soft);color:var(--ink-2)}
 .dx-tag button{border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center;width:22px;height:22px;border-radius:50%}
 .dx-tag button:hover{background:rgb(var(--black-rgb) / .08)}
 .dx-tag svg.lucide{width:14px;height:14px}
-.rx-card{border-color:color-mix(in srgb,var(--primary) 35%,transparent);box-shadow:0 0 0 3px var(--primary-soft),var(--shadow)}
 .tpl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:var(--fs-sm)}
 .tpl button{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius-lg);padding:4px 10px;cursor:pointer;font-size:13px;color:var(--ink-2)}
 .tpl button:hover{border-color:var(--primary);color:var(--primary-ink)}

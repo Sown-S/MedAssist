@@ -57,7 +57,7 @@ tr.clickable{cursor:pointer}tr.clickable:hover td{background:var(--surface-2)}
 .link-btn{border:0;background:none;padding:0;color:var(--primary-ink);font:inherit;cursor:pointer}
 .card.queue{padding:0}
 /* Thẻ chưa tách card-h / card-b vẫn có khoảng cách như .card-b. */
-.card:not(:has(>.card-h)):not(:has(>.card-b)):not(.ch):not(.queue){padding:16px 20px 20px}
+.card:not(:has(>.card-h)):not(:has(>.card-b)):not(.ch):not(.queue):not(.cg){padding:16px 20px 20px}
 .card-title{display:flex;align-items:center;gap:8px;font-size:var(--fs-md);font-weight:600;color:var(--ink);margin:0 0 12px}
 .card-title .cnt{font-size:13px;font-weight:600;background:var(--routine-soft);color:var(--ink-2);border-radius:var(--radius-lg);padding:0 8px;line-height:22px}
 /* Thanh lọc .ai-toolbar dùng kiểu .toolbar */

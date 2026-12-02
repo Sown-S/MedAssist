@@ -153,9 +153,6 @@ select option:disabled{color:var(--ink-3);cursor:default}
 .kb-change>:not(.kb-change-head){margin-left:0}
 
 /* ===== Dải sinh hiệu đầu phiếu khám: các ô bằng nhau ===== */
-.vstrip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.vstrip .v{min-width:0}
-.vstrip .v b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* Thanh bên tối, màu Mặc định: mục đang chọn là một hộp màu đơn giản, không viền phát sáng */
 :root[data-accent="default"]:is([data-theme="dark"],[data-sidebar="dark"]) .side .nav.on{background:rgb(var(--p2-rgb) / .22);box-shadow:none}

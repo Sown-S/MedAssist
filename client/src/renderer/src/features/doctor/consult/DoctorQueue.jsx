@@ -8,9 +8,10 @@ import useNewIds from '../../../hooks/useNewIds'
 import { hhmm, todayVN } from '../../../lib/format'
 import { usePrescriptions } from '../../../api/prescriptionApi'
 
-// Cột hàng đợi chia nhóm, thu gọn được; trạng thái nhớ theo máy.
+// Hàng chờ là ngăn kéo nổi cạnh thanh bên, các nhóm thu gọn được; trạng thái nhớ theo máy.
+// _drawer: ngăn kéo đang mở (mặc định đóng, chỉ còn tab "Hàng chờ").
 const GROUPS_KEY = 'medassist_doc_queue_groups'
-const DEFAULT_OPEN = { mine: true, labs: true, waiting: true, done: false, other: false, _rail: false }
+const DEFAULT_OPEN = { mine: true, labs: true, waiting: true, done: false, other: false, _drawer: false }
 function readOpen() {
   try {
     return { ...DEFAULT_OPEN, ...JSON.parse(localStorage.getItem(GROUPS_KEY)) }
@@ -19,23 +20,25 @@ function readOpen() {
   }
 }
 
-// _rail: thu cả cột thành dải icon; ConsultView cũng cần để dựng khung ngoài.
 export function useQueueGroups() {
   const [openGroups, setOpenGroups] = useState(readOpen)
-  function toggle(key) {
-    const nextOpen = { ...openGroups, [key]: !openGroups[key] }
-    setOpenGroups(nextOpen)
-    try {
-      localStorage.setItem(GROUPS_KEY, JSON.stringify(nextOpen))
-    } catch {
-      /* không lưu được thì chỉ nhớ trong phiên */
-    }
+  function setGroup(key, value) {
+    setOpenGroups((cur) => {
+      const nextOpen = { ...cur, [key]: value }
+      try {
+        localStorage.setItem(GROUPS_KEY, JSON.stringify(nextOpen))
+      } catch {
+        /* không lưu được thì chỉ nhớ trong phiên */
+      }
+      return nextOpen
+    })
   }
-  return [openGroups, toggle]
+  const toggle = (key) => setGroup(key, !openGroups[key])
+  return [openGroups, toggle, setGroup]
 }
 
-// Cột hàng đợi bên trái màn Khám: các nhóm thu gọn được, hoặc thu thành dải icon (rail).
-export default function DoctorQueue({ visits, user, mine, current, onSelect, take, next, onCloseLab, openGroups, toggle }) {
+// Ngăn kéo hàng chờ của màn Khám; canClose = false khi phòng trống (luôn mở để mời người kế).
+export default function DoctorQueue({ visits, user, mine, current, onSelect, take, next, onCloseLab, openGroups, toggle, open, canClose, onClose }) {
   const now = useNow()
   const fresh = useNewIds(visits.map((v) => v.id))
   // Chỉ tải đơn đã chốt khi nhóm "Xong hôm nay" đang mở.
@@ -65,32 +68,24 @@ export default function DoctorQueue({ visits, user, mine, current, onSelect, tak
     return n === undefined ? '' : ' · ' + n + ' ' + translate(n === 1 ? 'drug' : 'drugs')
   }
 
-  const rail = openGroups._rail
   const tone = (v, g) => (g.key === 'done' || g.key === 'other' ? 'routine' : v.triage === 'emergency' ? 'danger' : v.priority ? 'warning' : 'routine')
   return (
-    <div className="card queue">
+    <aside className={'card queue' + (open ? ' open' : '')} aria-label={translate('Patient queue')}>
       <div className="qtop">
         <button className="btn btn-primary qinv" onClick={next} title={translate('Call next patient') + ' (Alt+N)'}>
           <Icon name="megaphone" />
           <span>{translate('Call next patient')}</span>
         </button>
-        <button
-          className="qcol-btn"
-          onClick={() => toggle('_rail')}
-          title={translate(rail ? 'Show the queue' : 'Collapse the queue')}
-          aria-label={translate(rail ? 'Show the queue' : 'Collapse the queue')}
-        >
-          <Icon name="chevrons-left" />
-        </button>
+        {canClose && (
+          <button className="qcol-btn" onClick={onClose} title={translate('Collapse the queue')} aria-label={translate('Collapse the queue')}>
+            <Icon name="chevrons-left" />
+          </button>
+        )}
       </div>
-      {!rail && (
-        <>
-          <div className="p-0 px-14">
-            <InviteBar compact onStart={take} />
-          </div>
-          {mine.length > 0 && <p className="qwarn">{translate('Finish or send the current patient for lab tests before calling the next one.')}</p>}
-        </>
-      )}
+      <div className="p-0 px-14">
+        <InviteBar compact onStart={take} />
+      </div>
+      {mine.length > 0 && <p className="qwarn">{translate('Finish or send the current patient for lab tests before calling the next one.')}</p>}
       <div className="qacc">
         {groups.map((g) => {
           const on = openGroups[g.key]
@@ -198,6 +193,6 @@ export default function DoctorQueue({ visits, user, mine, current, onSelect, tak
           )
         })}
       </div>
-    </div>
+    </aside>
   )
 }

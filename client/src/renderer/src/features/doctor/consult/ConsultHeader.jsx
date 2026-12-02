@@ -3,101 +3,43 @@ import PatientAlerts from '../../clinical/PatientAlerts'
 import { translate } from '../../../i18n'
 import { ClinicalInfoEditor } from './ClinicalInfoEditor'
 import { PregnancyEditor } from './PregnancyEditor'
-import { num, isChild } from './rxDraft'
-import { dmy, hhmm } from '../../../lib/format'
-import { askPregnancy, PREGNANCY_LABEL } from '../../../domain/patient'
-import Badge from '../../../components/Badge'
+import { hhmm } from '../../../lib/format'
 import LowerPriorityButton from '../../clinical/LowerPriorityButton'
+import PatientTitle from './PatientTitle'
 
-const initials = (name = '') =>
-  name
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(-2)
-    .map((w) => w[0].toUpperCase())
-    .join('')
-
-const STATUS_CHIP = { waiting: 'WAITING', in_exam: 'IN CONSULTATION', labs: 'WAITING FOR LABS' }
-
-// Đầu phiếu: tên, sinh hiệu, lần khám trước, cờ đỏ, dị ứng, thông tin lâm sàng.
-export default function ConsultHeader({ visit, vit, prev, alerts, onVisitSaved, onReassessLower }) {
-  const strip = [
-    ['Pulse', vit.heart_rate_bpm || '—', num(vit.heart_rate_bpm) > 100],
-    ['Blood pressure', vit.systolic_bp_mmhg ? vit.systolic_bp_mmhg + '/' + (vit.diastolic_bp_mmhg || '—') : '—'],
-    ['Temp', vit.temperature_c ? vit.temperature_c + '°' : '—', num(vit.temperature_c) >= 38.5],
-    ['SpO2', vit.spo2_pct ? vit.spo2_pct + '%' : '—', vit.spo2_pct && num(vit.spo2_pct) < 94],
-    ['Body weight', vit.weight_kg ? vit.weight_kg + ' kg' : isChild(visit) ? translate('required') : '—', isChild(visit) && !(num(vit.weight_kg) > 0)]
-  ]
+// Đầu phiếu: tên bệnh nhân lên thanh trên cùng; ở đây còn cờ đỏ, trả đơn, dị ứng và nút sửa thông tin lâm sàng.
+export default function ConsultHeader({ visit, alerts, onVisitSaved, onReassessLower }) {
   return (
-    <div className="card ch">
-      <div className="ch-top">
-        <div className="ava" aria-hidden="true">
-          {initials(visit.name)}
-        </div>
-        <div className="minw-0">
-          <h2>
-            {visit.name}
-            {visit.triage === 'emergency' ? <Badge tone="danger">{translate('Emergency')}</Badge> : visit.priority ? <Badge tone="warning">{translate('Priority')}</Badge> : null}
-            {STATUS_CHIP[visit.status] && <span className="plain">{translate(STATUS_CHIP[visit.status])}</span>}
-          </h2>
-          <div className="meta">
-            <span className="num">
-              {String(visit.ticket).padStart(3, '0')} · {visit.patientCode ?? visit.patientId}
-            </span>
-            <span>
-              {visit.age !== '' ? visit.age + ' ' + translate('yrs') + ' · ' : ''}
-              {translate(visit.gender)}
-            </span>
-            {askPregnancy(visit.gender, visit.age) &&
-              (visit.pregnancy === 'yes' ? <Badge tone="warning">{translate(PREGNANCY_LABEL.yes)}</Badge> : <span className="muted">{translate(PREGNANCY_LABEL[visit.pregnancy ?? ''])}</span>)}
-            {visit.phone && <span className="num">{visit.phone}</span>}
+    <>
+      <PatientTitle visit={visit} />
+      <div className="card ch">
+        {visit.returnNote && (
+          <div className="banner w">
+            <Icon name="triangle-alert" />
+            <div className="txt">
+              <b>
+                {translate('Sent back by')} {visit.returnNote.by} · {hhmm(visit.returnNote.at)} — {translate('not enough stock, please change these drugs')}
+              </b>
+              {visit.returnNote.text}
+            </div>
           </div>
-        </div>
-        <div className="last">
-          {translate('Last visit')}
-          <br />
-          <b className="text-ink">{prev ? dmy(prev.rxAt ?? prev.statusAt) + ' · ' + (prev.diagnosis || '—') : translate('First visit')}</b>
-        </div>
-      </div>
-
-      <div className="vstrip">
-        {strip.map(([l, v, bad]) => (
-          <div key={l} className={'v' + (bad ? ' bad' : '')}>
-            <span>{translate(l)}</span>
-            <b className="num">{v}</b>
+        )}
+        {alerts.map((f) => (
+          <div key={f.rule_key} className="banner d">
+            <Icon name="siren" />
+            <div className="txt">
+              <b>{translate(f.rule_type === 'RED_FLAG' ? 'Red flag' : 'Priority')}</b>
+              {f.reason_text}
+            </div>
           </div>
         ))}
+        <PatientAlerts p={visit} />
+        <div className="ch-tools">
+          <ClinicalInfoEditor visit={visit} onVisitSaved={onVisitSaved} />
+          <PregnancyEditor visit={visit} onVisitSaved={onVisitSaved} />
+          {(visit.triage === 'emergency' || visit.priority) && onReassessLower && <LowerPriorityButton onConfirm={onReassessLower} className="btn btn-ghost btn-sm" />}
+        </div>
       </div>
-
-      {visit.returnNote && (
-        <div className="banner w">
-          <Icon name="triangle-alert" />
-          <div className="txt">
-            <b>
-              {translate('Sent back by')} {visit.returnNote.by} · {hhmm(visit.returnNote.at)} — {translate('not enough stock, please change these drugs')}
-            </b>
-            {visit.returnNote.text}
-          </div>
-        </div>
-      )}
-      {alerts.map((f) => (
-        <div key={f.rule_key} className="banner d">
-          <Icon name="siren" />
-          <div className="txt">
-            <b>{translate(f.rule_type === 'RED_FLAG' ? 'Red flag' : 'Priority')}</b>
-            {f.reason_text}
-          </div>
-        </div>
-      ))}
-      {(visit.triage === 'emergency' || visit.priority) && onReassessLower && (
-        <div className="d-flex justify-end">
-          <LowerPriorityButton onConfirm={onReassessLower} className="btn btn-ghost btn-sm" />
-        </div>
-      )}
-      <PatientAlerts p={visit} />
-      <ClinicalInfoEditor visit={visit} onVisitSaved={onVisitSaved} />
-      <PregnancyEditor visit={visit} onVisitSaved={onVisitSaved} />
-    </div>
+    </>
   )
 }

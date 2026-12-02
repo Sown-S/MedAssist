@@ -62,7 +62,6 @@
 .span-all{grid-column:1 / -1 !important}
 .text-center{text-align:center !important}
 .text-danger{color:var(--danger) !important}
-.text-ink{color:var(--ink) !important}
 .text-right{text-align:right !important}
 .text-warning{color:var(--warning) !important}
 .w-30{width:30px !important}

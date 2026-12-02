@@ -1,0 +1,91 @@
+/* ---------- Màn Khám bệnh ----------
+   Hàng chờ là ngăn kéo nổi bám cạnh thanh bên (đóng còn tab "Hàng chờ").
+   Phiếu khám: vùng nội dung rộng → 3 cột (Khám | Chẩn đoán | Cột phụ); hẹp hơn → Khám ở trên, dưới 2 cột; rất hẹp → 1 cột. */
+
+.app{--side-w:300px}
+.app.collapsed{--side-w:76px}
+@media (max-width:1400px){.app:not(.collapsed){--side-w:256px}}
+@media (max-width:900px){.app{--side-w:0px}}
+
+.doc{position:relative}
+.doc:not(.qopen)>.doc-main{margin-left:14px}
+.doc.qopen:not(:has(.ch))>.doc-main{margin-left:330px}
+
+/* Ngăn kéo hàng chờ */
+.q-drawer .queue{position:fixed;z-index:5;top:64px;bottom:0;left:var(--side-w);width:340px;margin:0;border-radius:0;border-width:0 1px 0 0;overflow-y:auto;overscroll-behavior:contain;box-shadow:16px 0 32px -18px rgb(var(--shade-rgb) / .35);transform:translateX(-104%);visibility:hidden;transition:transform .25s var(--ease),visibility 0s linear .25s}
+.q-drawer .queue.open{transform:none;visibility:visible;transition:transform .25s var(--ease)}
+.q-drawer .qtop{padding:14px 12px 8px 14px}
+.q-drawer .qinv{height:44px}
+
+.q-handle{position:fixed;z-index:5;left:var(--side-w);top:128px;width:34px;padding:12px 0;display:flex;flex-direction:column;align-items:center;gap:8px;border:1px solid var(--border);border-left:0;border-radius:0 var(--radius-lg) var(--radius-lg) 0;background:var(--surface);color:var(--primary-ink);box-shadow:4px 4px 14px -6px rgb(var(--shade-rgb) / .3);cursor:pointer;font:inherit;transition:background .15s}
+.q-handle:hover{background:var(--primary-soft)}
+.q-handle svg.lucide{width:16px;height:16px}
+.q-handle-t{writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;font-weight:700;letter-spacing:.02em}
+.q-handle-n{min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:var(--primary);color:var(--white);font-size:12px;font-weight:700;display:grid;place-items:center}
+@media (prefers-reduced-motion:reduce){.q-drawer .queue,.q-drawer .queue.open{transition:none}}
+
+/* Tên bệnh nhân ở chỗ tiêu đề thanh trên cùng */
+.top .ttl:has(.pt-ttl)>h1{display:none}
+.pt-ttl{min-width:0}
+.pt-ttl h2{font-size:var(--fs-md);line-height:1.3;display:flex;align-items:center;gap:8px;min-width:0}
+.pt-ttl h2>.clip{min-width:0}
+.pt-ttl .meta{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--ink-3);white-space:nowrap;overflow:hidden}
+
+/* Dải cảnh báo dưới thanh trên */
+.ch .banner,.ch .clin-edit{flex:1 0 100%}
+.ch .alerts{flex:1 1 auto;padding:6px 10px}
+.ch-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:auto}
+.ch-tools:has(.clin-edit){flex:1 0 100%;flex-direction:column;align-items:stretch}
+
+/* Lưới phiếu khám */
+.cgrid{display:grid;gap:12px;align-items:start;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"exam exam" "dx side"}
+.cg-exam{grid-area:exam;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr) minmax(0,1.3fr)}
+.cg-exam>.cg-sec.field{display:flex;flex-direction:column}
+.cg-exam>.cg-sec.field textarea{flex:1}
+.cg-dx{grid-area:dx}
+.cg-side{grid-area:side}
+.cg-sec{padding:14px 16px;min-width:0}
+.cg-dx>.cg-sec+.cg-sec,.cg-side>.cg-sec+.cg-sec{border-top:1px solid var(--border)}
+.cg-exam>.cg-sec+.cg-sec{border-left:1px solid var(--border)}
+.cg-sec.field{margin:0}
+.cg textarea.input{min-height:92px}
+.cg-dx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cg-last{margin:0 0 6px;font-size:var(--fs-sm);color:var(--ink-2)}
+.cg-side .reminder{font-size:13px}
+
+.vitals-block .sec-t{margin-top:0}
+.cgrid .vitals-g{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cgrid .bp-field{grid-column:span 2}
+.vitals-save{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:10px;flex-wrap:wrap}
+.cgrid .exam-signs{border:0;background:none;padding:0}
+.cgrid .exam-signs-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));max-height:230px}
+.cgrid .sym-r{flex-wrap:wrap;row-gap:6px}
+.cgrid .sym-r .sn{flex:1 1 140px}
+
+/* Gợi ý AI nằm ngay dưới chẩn đoán: mỗi gợi ý một dòng */
+.cg-dx .ai{background:none;border:0;border-radius:0;padding:0}
+.cg-dx .sugs{flex-direction:column;gap:6px}
+.cg-dx .sug{min-width:0;padding:6px 10px}
+
+@container main (min-width:1180px){
+  .cgrid{grid-template-columns:330px minmax(0,1fr) 290px;grid-template-areas:"exam dx side"}
+  .cg-exam{grid-template-columns:minmax(0,1fr)}
+  .cg-exam>.cg-sec+.cg-sec{border-left:0;border-top:1px solid var(--border)}
+  .cgrid .vitals-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container main (max-width:860px){
+  .cgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"exam" "dx" "side"}
+  .cg-exam{grid-template-columns:minmax(0,1fr)}
+  .cg-exam>.cg-sec+.cg-sec{border-left:0;border-top:1px solid var(--border)}
+  .cg-dx-grid{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Khung dưới: Thuốc · Xét nghiệm · Lời dặn / Kế hoạch · Tiền sử */
+.ctabs .utabs{padding:0 16px;overflow-y:hidden}
+.utabs .cnt{min-width:20px;padding:0 6px;box-sizing:border-box;border-radius:10px;background:var(--routine-soft);color:var(--ink-2);font-size:12px;line-height:20px;text-align:center}
+.utabs button.on .cnt{background:var(--primary-soft);color:var(--primary-ink)}
+.ctab-b{padding:16px}
+.ctab-b>.card{border:0;box-shadow:none;background:none}
+.ctab-b>.card>.card-h,.ctab-b>.card>.card-b{padding-left:0;padding-right:0}
+.ctab-b>.card>.card-h{padding-top:0}
+.ctab-empty{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
