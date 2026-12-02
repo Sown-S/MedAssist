@@ -118,3 +118,24 @@
 .sec-dx-row{position:relative}
 .sec-dx-row .icd-picker input{padding-right:84px}
 .sec-dx-row .sec-dx-add{position:absolute;top:4px;right:4px;height:32px}
+
+/* Sinh hiệu theo thứ tự: Mạch | Huyết áp | SpO2 · Nhịp thở | Nhiệt độ | Cân nặng · Chiều cao */
+.cgrid .vitals-g>.field:has(#v-heart_rate_bpm){order:1}
+.cgrid .vitals-g>.bp-field{order:2}
+.cgrid .vitals-g>.field:has(#v-spo2_pct){order:3}
+.cgrid .vitals-g>.field:has(#v-respiratory_rate_bpm){order:4}
+.cgrid .vitals-g>.field:has(#v-temperature_c){order:5}
+.cgrid .vitals-g>.field:has(#v-weight_kg){order:6}
+.cgrid .vitals-g>.field:has(#v-height_cm){order:7}
+
+/* Lời kể lúc tiếp đón theo màu theme; nhãn và tab đậm hơn cho dễ đọc */
+.cg-dx .story{background:var(--primary-soft);border-left-color:var(--primary);color:var(--ink)}
+.cg-dx .lab{color:var(--ink);font-weight:600}
+.ctabs .utabs button{font-weight:700;color:var(--ink-2)}
+.ctabs .utabs button.on{color:var(--primary-ink)}
+
+/* Bộ lọc thay đổi trong bản phát hành tri thức: 3 cột đều, không lệch dòng */
+.kb-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1 1 100%}
+.kb-seg button{justify-content:center}
+.kb-seg .num{color:var(--ink-3);font-weight:600}
+.kb-seg button.on .num{color:var(--primary-ink)}
