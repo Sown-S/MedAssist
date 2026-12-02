@@ -207,3 +207,6 @@ td>.acts{display:flex;justify-content:flex-end;gap:4px;flex-wrap:nowrap;white-sp
 .srv-card.compact .srv-acts .btn{height:34px;font-size:13px}
 .srv-card.compact .srv-acts .btn svg{width:15px;height:15px}
 .srv-card.compact .srv-state{padding:7px 10px;font-size:12px}
+/* Theme tối: nút đỏ chữ trắng đủ tương phản (≥ 4.5:1) cho chữ nhỏ, vd nút cờ đỏ ở hàng chờ lễ tân */
+:root[data-theme="dark"] .btn-danger{background:color-mix(in srgb,var(--danger) 72%,rgb(var(--shade-rgb)))}
+:root[data-theme="dark"] .btn-danger:hover:not(:disabled){background:var(--red-700)}
