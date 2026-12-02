@@ -15,7 +15,7 @@ function BpField({ value, onChange, errorKeys }) {
       id={'v-' + k}
       type="text"
       inputMode="numeric"
-      className={'input' + (errorKeys.has(k) ? ' bad' : '')}
+      className={'bp-num' + (errorKeys.has(k) ? ' bad' : '')}
       placeholder={ph}
       aria-label={translate(label)}
       title={translate(label)}
@@ -28,7 +28,7 @@ function BpField({ value, onChange, errorKeys }) {
       <label htmlFor={'v-' + SYS} title={translate('Blood pressure') + ' (' + SYS_UNIT + ')'}>
         {translate('Blood pressure')}
       </label>
-      <div className="bp-in">
+      <div className={'bp-in' + (bad ? ' bad' : '')}>
         {num(SYS, vitalDef(SYS).placeholder, 'Systolic BP')}
         <span className="bp-sep" aria-hidden="true">
           /

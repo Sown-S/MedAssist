@@ -2,7 +2,7 @@
 /* Bác sĩ: hàng đợi, khám, kê đơn, tủ thuốc */
 
 /* Luôn từ cột 2 tới hết: màn hẹp chỉ còn 2 cột, “span 2” sẽ đẩy ô xuống dưới hàng đợi. */
-.doc-ta{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:9px;font-size:14px;font-family:inherit;background:var(--field-bg);color:var(--ink);resize:vertical;}
+.doc-ta{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:14px;font-family:inherit;background:var(--field-bg);color:var(--ink);resize:vertical;}
 .doc-ta:focus{outline:none;border-color:var(--accent);}
 .req{color:var(--warn-ink);}
 
@@ -16,7 +16,7 @@
 .brief-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:13px;color:var(--ink);}
 .brief-grid>div,.brief-last{display:flex;flex-direction:column;gap:3px;}
 .brief-k{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);}
-.brief-last{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-alt);font-size:13px;color:var(--ink);}
+.brief-last{margin-top:10px;padding:10px 12px;border-radius:var(--radius);background:var(--surface-alt);font-size:13px;color:var(--ink);}
 .brief-last small{font-size:12px;color:var(--ink-soft);}
 @media (max-width:640px){.brief-grid{grid-template-columns:1fr;}}
 
@@ -49,13 +49,13 @@
 .srv-top{display:flex;align-items:center;justify-content:space-between;}
 .srv-label{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink-soft);}
 .srv-label svg{width:14px;height:14px;}
-.srv-close{width:24px;height:24px;border-radius:7px;border:none;background:none;color:var(--ink-soft);cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.srv-close{width:24px;height:24px;border-radius:var(--radius-sm);border:none;background:none;color:var(--ink-soft);cursor:pointer;display:flex;align-items:center;justify-content:center;}
 .srv-close:hover{background:var(--surface-alt);color:var(--ink);}
 .srv-close svg{width:14px;height:14px;}
 .srv-row{display:flex;gap:6px;}
 .srv-field{flex:1;min-width:0;position:relative;display:flex;align-items:center;}
 .srv-field>svg{position:absolute;left:11px;width:16px;height:16px;color:var(--ink-soft);pointer-events:none;}
-.srv-field input{width:100%;box-sizing:border-box;padding:10px 12px 10px 35px;border:1px solid var(--border);border-radius:10px;background:var(--field-bg);color:var(--ink);font-family:var(--font);font-size:14px;transition:border-color .15s;}
+.srv-field input{width:100%;box-sizing:border-box;padding:10px 12px 10px 35px;border:1px solid var(--border);border-radius:var(--radius);background:var(--field-bg);color:var(--ink);font-family:var(--font);font-size:14px;transition:border-color .15s;}
 .srv-field input::placeholder{color:var(--ink-soft);}
 .srv-field input:focus{outline:none;border-color:var(--accent);}
 .srv-field.good input{border-color:var(--green-border);}
@@ -86,7 +86,7 @@
 .qa-g+.qa-g{border-top:1px solid var(--border)}
 .qa-h{width:100%;display:flex;align-items:center;border:0;background:none;border-radius:var(--radius);cursor:pointer;text-align:left;transition:background .15s,color .15s}
 .qa-h:hover{background:var(--surface-2);color:var(--ink)}
-.qa-h .cnt{min-width:26px;padding:0 8px;border-radius:999px;background:var(--routine-soft);color:var(--ink-2);font-size:13px;line-height:22px;text-align:center;letter-spacing:0}
+.qa-h .cnt{min-width:26px;padding:0 8px;border-radius:var(--radius-lg);background:var(--routine-soft);color:var(--ink-2);font-size:13px;line-height:22px;text-align:center;letter-spacing:0}
 .qa-h svg.lucide{width:16px;height:16px;color:var(--ink-3);transition:transform .2s var(--ease)}.qa-g.open .qa-h svg.lucide:not(.qa-ic){transform:rotate(90deg)}
 .qa-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s var(--ease)}
 .qa-g.open .qa-b{grid-template-rows:1fr}
@@ -122,7 +122,7 @@
 .alerts{display:flex;gap:16px;flex-wrap:wrap;font-size:var(--fs-sm);padding:8px 12px;border-radius:var(--radius);background:var(--surface-2)}
 .alerts .a{display:flex;gap:6px;align-items:center}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--border);font-size:var(--fs-sm);background:var(--surface)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:var(--radius-lg);border:1px solid var(--border);font-size:var(--fs-sm);background:var(--surface)}
 .chip svg.lucide{width:15px;height:15px}
 .chip.yes{border-color:color-mix(in srgb,var(--ink) 25%,transparent);font-weight:600;color:var(--ink)}
 .chip.no{color:var(--ink-3);text-decoration:line-through}
@@ -151,14 +151,14 @@
 .soap .full{grid-column:1/-1}
 .soap .field label b{color:var(--primary-ink);margin-right:4px}
 .dx-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.dx-tag{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 6px 0 12px;border-radius:999px;background:var(--primary-soft);color:var(--primary-ink);font-size:var(--fs-sm);font-weight:600}
+.dx-tag{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 6px 0 12px;border-radius:var(--radius-lg);background:var(--primary-soft);color:var(--primary-ink);font-size:var(--fs-sm);font-weight:600}
 .dx-tag.sec{background:var(--routine-soft);color:var(--ink-2)}
 .dx-tag button{border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center;width:22px;height:22px;border-radius:50%}
 .dx-tag button:hover{background:rgb(var(--black-rgb) / .08)}
 .dx-tag svg.lucide{width:14px;height:14px}
 .rx-card{border-color:color-mix(in srgb,var(--primary) 35%,transparent);box-shadow:0 0 0 3px var(--primary-soft),var(--shadow)}
 .tpl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:var(--fs-sm)}
-.tpl button{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:4px 10px;cursor:pointer;font-size:13px;color:var(--ink-2)}
+.tpl button{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius-lg);padding:4px 10px;cursor:pointer;font-size:13px;color:var(--ink-2)}
 .tpl button:hover{border-color:var(--primary);color:var(--primary-ink)}
 .rx-tbl td{padding:8px 10px}
 .rx-tbl .input{height:34px;padding:0 8px;font-size:var(--fs-sm)}

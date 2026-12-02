@@ -26,10 +26,10 @@
 .fbx-t h1 span{color:var(--primary)}
 .fbx-t p{font-size:var(--fs-md);color:var(--ink-3);max-width:380px}
 .fbx-c{position:relative;width:590px;height:520px;justify-self:center}
-.cx-photo{position:absolute;left:210px;top:30px;width:330px;height:440px;border-radius:28px;overflow:hidden;background:var(--photo-bg);box-shadow:0 24px 60px -18px rgb(var(--p-rgb) / .45);display:flex;align-items:center}
+.cx-photo{position:absolute;left:210px;top:30px;width:330px;height:440px;border-radius:var(--radius-lg);overflow:hidden;background:var(--photo-bg);box-shadow:0 24px 60px -18px rgb(var(--p-rgb) / .45);display:flex;align-items:center}
 .cx-photo img{display:block;width:100%;height:100%;object-fit:cover}
 .cx-bar{position:absolute;left:16px;right:16px;top:14px;height:4px;border-radius:2px;background:rgb(var(--white-rgb) / .35)}.cx-bar i{display:block;width:38%;height:100%;border-radius:2px;background:var(--white)}
-.cx-time{position:absolute;right:14px;top:30px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:12px;background:rgb(var(--white-rgb) / .95);color:var(--primary-ink);font-weight:700;font-size:var(--fs-sm);box-shadow:0 6px 16px rgb(var(--shade-rgb) / .15)}
+.cx-time{position:absolute;right:14px;top:30px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:var(--radius);background:rgb(var(--white-rgb) / .95);color:var(--primary-ink);font-weight:700;font-size:var(--fs-sm);box-shadow:0 6px 16px rgb(var(--shade-rgb) / .15)}
 .cx-time svg.lucide{width:16px;height:16px}
 .cx-by{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:var(--fs-sm);color:var(--ink-3)}
 .cx-by span{display:inline-flex;align-items:center;gap:6px}.cx-by svg.lucide{width:15px;height:15px;color:var(--ink-3)}
@@ -46,14 +46,14 @@
 .login-form .sub{margin-top:-10px;color:var(--ink-3)}
 .login-form .field label{font-size:16px}
 .login-form .input{height:52px;font-size:var(--fs-md);padding:0 16px}
-.login-form .btn-primary{height:54px;font-size:17px;border-radius:999px}
+.login-form .btn-primary{height:54px;font-size:17px;border-radius:var(--radius-lg)}
 .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .role{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;border:1px solid var(--border-strong);border-radius:var(--radius);cursor:pointer;font-weight:600;font-size:var(--fs-sm);background:var(--surface);transition:all .15s;color:var(--ink-2)}
 .role svg.lucide{width:22px;height:22px}
 .role:hover{border-color:var(--primary)}
 .role.on{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-ink);box-shadow:0 0 0 3px var(--primary-soft)}
 .pw{position:relative}
-.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--ink-3);cursor:pointer;width:40px;height:40px;display:grid;place-items:center;border-radius:6px}
+.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--ink-3);cursor:pointer;width:40px;height:40px;display:grid;place-items:center;border-radius:var(--radius-sm)}
 .pw button:hover{background:var(--surface-2)}
 .err{display:none;align-items:center;gap:8px;color:var(--danger);background:var(--danger-soft);padding:10px 12px;border-radius:var(--radius);font-size:var(--fs-sm)}
 .spin{width:18px;height:18px;border:2px solid rgb(var(--white-rgb) / .5);border-top-color:var(--white);border-radius:50%;animation:rot .7s linear infinite;flex:none}
@@ -63,7 +63,7 @@
 .srv-box{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface-2);padding:14px;display:flex;flex-direction:column;gap:8px}
 .srv{display:flex;gap:8px}.srv .input{height:46px;font-size:var(--fs-base)}.srv .btn{height:46px}
 .lang{display:flex;justify-content:center;align-items:center;gap:6px}
-.lang button{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:8px;border:1px solid transparent;background:none;color:var(--ink-2);font-size:var(--fs-sm);font-weight:600;cursor:pointer}
+.lang button{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:var(--radius-sm);border:1px solid transparent;background:none;color:var(--ink-2);font-size:var(--fs-sm);font-weight:600;cursor:pointer}
 .lang button:hover{background:var(--surface-2)}
 .lang button.on{border-color:var(--border);background:var(--primary-soft);color:var(--primary-ink)}
 .lang .sep{width:1px;height:20px;background:var(--border);margin:0 4px}
