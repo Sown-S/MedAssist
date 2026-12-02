@@ -16,7 +16,8 @@
 @media (prefers-reduced-motion:reduce){.q-drawer .queue,.q-drawer .queue.open{transition:none}}
 
 /* Nút vuông mở hàng chờ, đè lên mép phải màn hình */
-.q-fab{position:fixed;z-index:5;right:14px;top:50%;width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);color:var(--primary-ink);box-shadow:0 6px 18px -6px rgb(var(--shade-rgb) / .35);cursor:pointer;transition:background .15s,transform .15s}
+.q-fab{position:fixed;z-index:5;right:14px;top:50%;width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);color:var(--ico-a);box-shadow:0 6px 18px -6px rgb(var(--shade-rgb) / .35);cursor:pointer;transition:background .15s,transform .15s}
+.q-fab svg{stroke:url(#ico-grad)}
 .q-fab:hover{background:var(--primary-soft);transform:translateY(-1px)}
 .q-fab-n{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:var(--primary);color:var(--white);font-size:12px;font-weight:700;display:grid;place-items:center}
 
@@ -50,15 +51,16 @@
 .cg-side .reminder{font-size:13px}
 
 .vitals-block .sec-t{margin-top:0}
-/* Sinh hiệu 2 × 3: Mạch | Huyết áp · Nhiệt độ | SpO2 · Nhịp thở | Cân nặng + Chiều cao */
-.cgrid .vitals-g{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 10px}
-.cgrid .vitals-g>.field{grid-column:span 2}
-.cgrid .vitals-g>.field:nth-last-child(-n+2){grid-column:span 1}
+/* Sinh hiệu: Mạch | Huyết áp · Nhiệt độ | SpO2 · Nhịp thở | Cân nặng | Chiều cao (hàng cuối 3 ô bằng nhau) */
+.cgrid .vitals-g{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 10px}
+.cgrid .vitals-g>.field{grid-column:span 3}
+.cgrid .vitals-g>.field:nth-last-child(-n+3){grid-column:span 2}
 .cgrid .bp-in{gap:2px;padding:0 8px}
 .cgrid .bp-in .bp-num{width:34px}
 .cgrid .vitals-g .unit-in .input{padding-left:10px;padding-right:44px}
-.cgrid .vitals-g>.field:nth-last-child(-n+2) .unit-in .input{padding-left:8px;padding-right:28px}
-.cgrid .vitals-g>.field:nth-last-child(-n+2) .unit{right:8px}
+.cgrid .vitals-g>.field:nth-last-child(-n+3) .unit-in .input{padding-left:8px;padding-right:28px}
+.cgrid .vitals-g>.field:nth-last-child(-n+3) .unit{right:8px}
+.cgrid .vitals-g>.field:nth-last-child(3) .unit-in .input{padding-right:52px}
 .cgrid .vitals-g .unit-in,.cgrid .vitals-g .bp-in{width:100%;max-width:none;box-sizing:border-box}
 .vitals-save{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:10px;flex-wrap:wrap}
 .cgrid .exam-signs{border:0;background:none;padding:0}

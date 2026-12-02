@@ -13,15 +13,11 @@ import EmptyState from '../../components/EmptyState'
 // Icon hàng ghế chờ có đồng hồ cho nút mở hàng chờ.
 function WaitingIcon() {
   return (
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <circle cx="12" cy="4.6" r="3" />
-      <path d="M12 3v1.8h1.3" />
-      <rect x="4.6" y="10" width="4.6" height="6" rx="1" />
-      <rect x="9.7" y="10" width="4.6" height="6" rx="1" />
-      <rect x="14.8" y="10" width="4.6" height="6" rx="1" />
-      <rect x="2.4" y="12.4" width="2.2" height="4.4" rx=".6" />
-      <rect x="19.4" y="12.4" width="2.2" height="4.4" rx=".6" />
-      <path d="M2.4 16.8h19.2v1.8H2.4zM5 18.6v3M19 18.6v3M5 20.4h14" />
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="4.8" r="2.8" />
+      <path d="M12 3.4v1.6h1.2" />
+      <path d="M5.2 15.6v-4.4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v4.4M10.2 15.6v-4.4a1 1 0 0 1 1-1h1.6a1 1 0 0 1 1 1v4.4M13.8 15.6v-4.4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v4.4" />
+      <path d="M3 13.2h2.2v2.4M21 13.2h-2.2v2.4M3 13.2v4.4h18v-4.4M5.2 17.6v3M18.8 17.6v3" />
     </svg>
   )
 }
