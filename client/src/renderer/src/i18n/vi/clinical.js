@@ -14,7 +14,7 @@ export default {
   'Not the same person — create a new record': 'Không phải cùng người — tạo hồ sơ mới',
   'Re-assess, allow lowering': 'Đánh giá lại, cho phép hạ mức',
   'Re-assess with the current data — the priority may be lowered and the red flag removed; this action is logged.':
-    'Đánh giá lại theo dữ liệu hiện tại, có thể hạ mức và gỡ cờ đỏ; thao tác được ghi nhật ký.',
+    'Đánh giá lại theo dữ liệu hiện tại, có thể hạ mức và gỡ mức cấp cứu; thao tác được ghi nhật ký.',
   'Beyond the clinic’s capability': 'Vượt khả năng chuyên môn của phòng khám',
   'At the patient’s request': 'Theo yêu cầu người bệnh',
   'Reason for referral': 'Lý do chuyển',
