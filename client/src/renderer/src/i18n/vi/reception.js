@@ -1,7 +1,6 @@
 // Tiếp đón: hàng chờ, gọi số, hoá đơn, đơn thuốc.
 export default {
   'Reception desk': 'Quầy tiếp đón',
-  'All patient records — search, view visit history and check a patient in': 'Danh sách hồ sơ bệnh nhân của phòng khám — tìm, xem lịch sử khám và tiếp đón lại',
   'Could not load the patient list from the server.': 'Không tải được danh sách bệnh nhân từ máy chủ.',
   'Record code': 'Mã hồ sơ',
   'Visit history': 'Lịch sử khám',
@@ -12,7 +11,6 @@ export default {
   'Emergency cases': 'Ca cấp cứu',
   'Total awaiting payment': 'Tổng chờ thu',
   'visits today': 'lượt khám hôm nay',
-  'Patients waiting at the desk — dispense the prescription and collect payment': 'Bệnh nhân đang chờ ở quầy — cấp phát thuốc và thu tiền',
   'Full name (with or without accents)': 'Họ tên (có dấu hay không dấu đều được)',
   'Patient code, e.g. BN-3F2A9C1B': 'Mã BN, vd BN-3F2A9C1B',
   'Year of birth': 'Năm sinh',
@@ -60,9 +58,6 @@ export default {
   'Please wait until your number is called.': 'Vui lòng chờ đến lượt được gọi số.',
   'Payment receipt': 'Biên lai thu tiền',
   'Collected by': 'Người thu',
-  'Reception dashboard': 'Bảng điều khiển lễ tân',
-  'Today’s queue, prescriptions and payments at a glance': 'Hàng chờ, đơn thuốc và thanh toán hôm nay trong một màn hình',
-  'Call patients by the number they hold and follow each step': 'Gọi bệnh nhân theo số đang cầm và theo dõi từng bước',
   'Prescriptions today': 'Đơn thuốc hôm nay',
   'waiting for transfer': 'chờ chuyển khoản',
   Step: 'Bước',
@@ -78,7 +73,6 @@ export default {
   'Invoice history': 'Lịch sử hoá đơn',
   'Review paid and cancelled invoices': 'Xem lại hoá đơn đã thu, đã huỷ',
   'Nobody is waiting to pay.': 'Không có ai chờ thu tiền.',
-  'Call patients': 'Gọi bệnh nhân',
   'Not paid': 'Chưa thanh toán',
   'Waiting for transfer': 'Chờ chuyển khoản',
   'Pick a date': 'Chọn ngày',
@@ -91,9 +85,6 @@ export default {
   'No prescriptions in this period.': 'Không có đơn thuốc nào trong kỳ này.',
   'Try another period or clear the filters.': 'Thử chọn kỳ khác hoặc bỏ bớt bộ lọc.',
   'Collected today': 'Đã thu hôm nay',
-  'Doctors’ prescriptions by day, week or month — view only, to check invoices': 'Đơn thuốc bác sĩ kê theo ngày, tuần, tháng — chỉ xem, để đối chiếu hoá đơn',
-  'Revenue by day, week and month — who has paid, who is waiting for a transfer and who has not paid yet':
-    'Doanh thu theo ngày, tuần, tháng — ai đã thanh toán, ai đang chờ chuyển khoản, ai chưa thanh toán',
   // Thu hồi đơn để sửa (màn Đơn thuốc của bác sĩ)
   'Recall to edit (not yet paid)': 'Thu hồi để sửa (chưa thu tiền)',
   'Recall this prescription? Stock is returned and the unpaid invoice is cancelled; you then edit and finalize it again.':

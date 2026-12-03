@@ -23,14 +23,8 @@ import Badge from '../../components/Badge'
 // Công cụ cho nhà phát triển (giả lập mất mạng…): chỉ hiện khi VITE_DEV_TOOLS=true.
 const DEV_TOOLS = import.meta.env.VITE_DEV_TOOLS === 'true'
 
-const VIEWS = {
-  home: { title: 'Reception dashboard', sub: 'Today’s queue, prescriptions and payments at a glance' },
-  queue: { title: 'Waiting queue', sub: 'Call patients by the number they hold and follow each step' },
-  patients: { title: 'Patients', sub: 'All patient records — search, view visit history and check a patient in' },
-  payments: { title: 'Dispensing & payment', sub: 'Patients waiting at the desk — dispense the prescription and collect payment' },
-  invoices: { title: 'Invoices', sub: 'Revenue by day, week and month — who has paid, who is waiting for a transfer and who has not paid yet' },
-  prescriptions: { title: 'Prescriptions', sub: 'Doctors’ prescriptions by day, week or month — view only, to check invoices' }
-}
+// Các màn của Lễ tân, chọn qua ?view=; tiêu đề hiển thị ở thanh trên.
+const VIEWS = new Set(['home', 'queue', 'patients', 'payments', 'invoices', 'prescriptions'])
 
 function useOnline() {
   const [online, setOnline] = useState(navigator.onLine)
@@ -55,7 +49,7 @@ export default function Reception() {
   // Tiếng “ding” ở quầy mỗi khi bác sĩ mời bệnh nhân.
   useCallAnnouncer()
   const [params, setParams] = useSearchParams()
-  const view = VIEWS[params.get('view')] ? params.get('view') : 'home'
+  const view = VIEWS.has(params.get('view')) ? params.get('view') : 'home'
   const go = (v, status) => setParams(v === 'home' ? {} : { view: v, ...(status ? { status } : {}) })
   // Chuông thông báo mở danh sách lượt tồn bằng ?stale=1.
   useEffect(() => {

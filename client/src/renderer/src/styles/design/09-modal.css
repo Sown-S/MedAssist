@@ -15,7 +15,8 @@
 .confirm{display:flex;gap:14px;align-items:center}
 .confirm p{color:var(--ink);font-size:var(--fs-md);line-height:1.45;margin:0}
 .confirm b{color:var(--ink)}
-.toasts{position:fixed;top:20px;right:20px;display:flex;flex-direction:column;gap:10px;z-index:60}
+/* Ngay dưới thanh trên (64px), canh phải theo ô tài khoản để không che tên người dùng. */
+.toasts{position:fixed;top:76px;right:20px;display:flex;flex-direction:column;gap:10px;z-index:60}
 .toast{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--success);box-shadow:var(--shadow-lg);border-radius:var(--radius);padding:12px 16px;min-width:300px;max-width:440px;animation:tin .25s var(--ease)}
 .toast > svg.lucide{color:var(--success)}
 .toast.warning{border-left-color:var(--warning)}.toast.warning > svg.lucide{color:var(--warning)}

@@ -117,6 +117,7 @@ button.sr{width:100%;border:0;background:none;text-align:left;font:inherit;color
 @media (max-height:800px){
   .side .brand{height:56px;margin-bottom:2px}
   .top{height:56px}
+  .toasts{top:68px}
 }
 
 /* Viền focus thống nhất cho mọi phần tử bấm được khi đi bằng Tab. */
