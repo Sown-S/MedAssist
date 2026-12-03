@@ -7,9 +7,10 @@ test('mời bệnh nhân, chẩn đoán và hoàn tất khám', async ({ page })
   const invite = page.getByRole('button', { name: 'Mời bệnh nhân tiếp theo' }).first()
   // Phòng trống: ngăn kéo hàng chờ mở sẵn nút mời; đang có bệnh nhân: còn nút vuông mở hàng chờ.
   await expect(invite.or(page.locator('.q-fab')).first()).toBeVisible()
-  // Chỉ bấm Bỏ qua của thông báo ca cấp cứu (.bp-acts còn dùng cho cảnh báo cụm ca).
-  const dismiss = page.locator('.bp-acts').getByRole('button', { name: 'Bỏ qua', exact: true }).first()
-  for (let i = 0; i < 5 && (await dismiss.isVisible().catch(() => false)); i++) await dismiss.click()
+  // Chuông tự mở khi dữ liệu mẫu có ca cấp cứu chưa ai mời: bấm X để đóng trước khi thao tác.
+  await expect(page.locator('.top .pt-ttl, .queue.open').first()).toBeVisible({ timeout: 20_000 })
+  const bellX = page.locator('.bell-x')
+  if (await bellX.isVisible().catch(() => false)) await bellX.click()
 
   // Đã có người trong phòng thì khám tiếp; phòng trống thì ngăn kéo hàng chờ luôn mở để mời người kế.
   const title = page.locator('.top .pt-ttl')

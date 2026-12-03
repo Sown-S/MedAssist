@@ -18,7 +18,7 @@ export default function useNotifications(user) {
     live = [
       ...redFlags
         .filter((r) => isPendingFlag(r) && !r.doctorReview)
-        .map((r) => ({ id: r.id, icon: 'siren', title: translate('Red-flag case') + ' — ' + r.name, note: translate(r.signs) || '—', time: hhmm(r.at), urgent: true, to: '/doctor' })),
+        .map((r) => ({ id: r.id, icon: 'siren', title: translate('Red-flag case') + ' — ' + r.name, note: translate(r.signs) || '—', time: hhmm(r.at), urgent: true, emergency: true, to: '/doctor' })),
       ...visits
         .filter((v) => inRoom(v) && v.returnNote && isMine(v, user))
         .map((v) => ({
