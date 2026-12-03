@@ -3,14 +3,26 @@
 /* Lớp bọc trung gian giữ bố cục flex của .content */
 .vflow{display:contents}
 /* Nhiều popup cạnh chuông cùng lúc thì xếp chồng. */
-.bell-stack{position:absolute;right:-6px;top:calc(100% + 10px);width:340px;display:flex;flex-direction:column;gap:10px;z-index:29}
-.bell-stack:empty{display:none}
-.bell-stack .bell-pop{position:relative;right:auto;top:auto;width:auto}
-.bell-stack .bell-pop+.bell-pop::before{display:none}
-.bell-pop .bp-t .bp-sign{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:2px 0 4px}
-.bell-pop .bp-t .bp-meta{display:block;margin:0 0 10px;font-size:13px;color:var(--ink-3)}
-.bell-pop .bp-t .bp-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0}
-.bell-pop .bp-t .cluster-alerts span{margin:0}
+/* Khung chuông: popup của màn (một popup mỗi trang) + danh sách thông báo phân trang */
+.bell-panel{position:absolute;right:-6px;top:calc(100% + 10px);width:360px;z-index:60;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);animation:bellpop .16s ease-out}
+.bell-panel[hidden]{display:none}
+.bell-panel::before{content:"";position:absolute;top:-7px;right:20px;width:12px;height:12px;background:var(--surface);border-left:1px solid var(--border);border-top:1px solid var(--border);transform:rotate(45deg)}
+.bell-panel .bell-scroll{max-height:calc(100vh - 110px);overflow:auto;padding:8px;display:flex;flex-direction:column;gap:8px}
+.bell-pager{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px}
+.bell-pager:has(.mini-pager:only-child){justify-content:center}
+.bell-pager:not(:has(.mini-pager)){display:none}
+.bell-panel .bell-menu{position:static;display:block;min-width:0;padding:0;border:0;box-shadow:none;background:transparent;animation:none}
+.mini-pager{display:inline-flex;align-items:center;gap:6px}
+.mp-btn{width:28px;height:28px;display:grid;place-items:center;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);color:var(--ink-2);cursor:pointer}
+.mp-btn:hover:not(:disabled){background:var(--primary);border-color:var(--primary);color:var(--white)}
+.mp-btn:disabled{opacity:.4;cursor:default}
+.mp-btn svg{width:16px;height:16px}
+.mp-in{width:38px;height:28px;text-align:center;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface-2);color:var(--ink);font:inherit;font-size:13px}
+.mp-in:focus{outline:2px solid var(--primary);outline-offset:1px}
+.mp-of{font-size:13px;color:var(--ink-3)}
+.bell-btn.ring svg{transform-origin:50% 10%;animation:bellring 4s ease-in-out infinite}
+:root[data-motion="reduce"] .bell-btn.ring svg,:root[data-motion="reduce"] .bell-panel{animation:none}
+@media (prefers-reduced-motion:reduce){.bell-btn.ring svg,.bell-panel{animation:none}}
 /* Thẻ đã có .card-h + .card-b thì khung ngoài không padding */
 .card:has(>.card-h),.card:has(>.card-b){padding:0}
 /* Chưa có ai cần gọi: dải gọi nhẹ hơn (số mờ, bóng nhỏ) */
@@ -29,9 +41,9 @@
 /* Ô ngày sinh: gõ dd/mm/yyyy hoặc chọn lịch (nút lịch trong ô) */
 .dob-input{position:relative;display:flex}
 .dob-input .input{flex:1;min-width:0;padding-right:40px}
-.dob-input .dob-cal{position:absolute;right:4px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:6px;background:none;color:var(--ink-3);cursor:pointer}
+.dob-input .dob-cal{position:absolute;right:4px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:var(--radius-sm);background:none;color:var(--ink-3);cursor:pointer}
 .dob-input .dob-cal:hover{background:var(--surface-2);color:var(--ink)}
-.dob-input .dob-native{position:absolute;right:0;bottom:0;width:38px;height:100%;opacity:0;pointer-events:none}
+.dob-input.open .input{border-color:var(--logo-a)}
 .pl-summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:var(--fs-sm);color:var(--ink-3);margin-bottom:8px}
 /* Dòng bảng bấm được (mở chi tiết / thu tiền) */
 tr.clickable{cursor:pointer}tr.clickable:hover td{background:var(--surface-2)}
@@ -45,9 +57,9 @@ tr.clickable{cursor:pointer}tr.clickable:hover td{background:var(--surface-2)}
 .link-btn{border:0;background:none;padding:0;color:var(--primary-ink);font:inherit;cursor:pointer}
 .card.queue{padding:0}
 /* Thẻ chưa tách card-h / card-b vẫn có khoảng cách như .card-b. */
-.card:not(:has(>.card-h)):not(:has(>.card-b)):not(.ch):not(.queue){padding:16px 20px 20px}
+.card:not(:has(>.card-h)):not(:has(>.card-b)):not(.ch):not(.queue):not(.cg){padding:16px 20px 20px}
 .card-title{display:flex;align-items:center;gap:8px;font-size:var(--fs-md);font-weight:600;color:var(--ink);margin:0 0 12px}
-.card-title .cnt{font-size:13px;font-weight:600;background:var(--routine-soft);color:var(--ink-2);border-radius:999px;padding:0 8px;line-height:22px}
+.card-title .cnt{font-size:13px;font-weight:600;background:var(--routine-soft);color:var(--ink-2);border-radius:var(--radius-lg);padding:0 8px;line-height:22px}
 /* Thanh lọc .ai-toolbar dùng kiểu .toolbar */
 .vtab svg.lucide{width:18px;height:18px}.settings>.set-main{min-width:0;display:flex;flex-direction:column;gap:16px}
 .modal>form{display:flex;flex-direction:column;min-height:0;max-height:inherit}
@@ -71,7 +83,7 @@ tr.sub-row>td{background:var(--surface-2)}
 .skel{display:flex;flex-direction:column;gap:10px;padding:4px 0}
 .skel-row{display:flex;gap:14px;align-items:center;height:36px;padding:0 4px;border-bottom:1px solid var(--border)}
 .skel.compact .skel-row{height:24px;border-bottom:0}
-.skel i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--surface-2) 0%,var(--border) 50%,var(--surface-2) 100%);background-size:200% 100%;animation:skel 1.3s ease-in-out infinite}
+.skel i{display:block;height:12px;border-radius:var(--radius-sm);background:linear-gradient(90deg,var(--surface-2) 0%,var(--border) 50%,var(--surface-2) 100%);background-size:200% 100%;animation:skel 1.3s ease-in-out infinite}
 @keyframes skel{0%{background-position:100% 0}100%{background-position:-100% 0}}
 @media (prefers-reduced-motion:reduce){.skel i{animation:none}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

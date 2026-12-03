@@ -43,12 +43,6 @@ const ITEMS = [
 export default function RoadmapPage() {
   return (
     <div className="vflow">
-      <div className="pg-h">
-        <div>
-          <h2>Future roadmap</h2>
-          <p>Items outside the current project scope — noted for future expansion after graduation</p>
-        </div>
-      </div>
       <div className="road">
         {ITEMS.map((it) => (
           <div className="card" key={it.title}>

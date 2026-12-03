@@ -1,7 +1,21 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
-import { render, screen, cleanup } from '@testing-library/react'
+import { render, screen, cleanup, fireEvent } from '@testing-library/react'
 import { setLang } from '../src/renderer/src/i18n/index.js'
-import ClusterAlerts from '../src/renderer/src/features/clinical/ClusterAlerts.jsx'
+import useClusterNotice from '../src/renderer/src/hooks/useClusterNotice.js'
+
+// Hiện các dòng cảnh báo như hộp thoại thông báo của chuông.
+function Probe() {
+  const c = useClusterNotice(true)
+  if (!c) return null
+  return (
+    <div>
+      {c.lines.map((l) => (
+        <p key={l}>{l}</p>
+      ))}
+      <button onClick={c.markSeen}>seen</button>
+    </div>
+  )
+}
 import { validate } from '../src/renderer/src/features/admin/settings/settingsForm.js'
 
 // GET /reports/clusters khi mở Dashboard (Admin, bác sĩ); PUT /admin/settings/alerts.cluster ở tab Vận hành.
@@ -41,27 +55,33 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-describe('Banner cảnh báo cụm ca', () => {
+describe('Cảnh báo cụm ca trong chuông', () => {
   it('mỗi cảnh báo một dòng, phân biệt chẩn đoán / triệu chứng', async () => {
     handle = (path) => (path === '/api/v1/reports/clusters' ? [200, REPORT] : null)
-    render(<ClusterAlerts />)
+    render(<Probe />)
     expect(await screen.findByText('Diagnosis Cúm mùa: 6 cases in 7 days (previous periods averaged 1.25)')).toBeTruthy()
     expect(screen.getByText('Symptom Sốt cao: 9 cases in 7 days (previous periods averaged 3)')).toBeTruthy()
-    expect(document.querySelectorAll('.cluster-alerts button')).toHaveLength(0)
   })
 
   it('tiếng Việt: dấu phẩy thập phân, đổi chữ Chẩn đoán / Triệu chứng', async () => {
     setLang('vi')
     handle = (path) => (path === '/api/v1/reports/clusters' ? [200, REPORT] : null)
-    render(<ClusterAlerts />)
+    render(<Probe />)
     expect(await screen.findByText('Chẩn đoán Cúm mùa: 6 ca trong 7 ngày (trung bình các kỳ trước 1,25)')).toBeTruthy()
     expect(screen.getByText('Triệu chứng Sốt cao: 9 ca trong 7 ngày (trung bình các kỳ trước 3)')).toBeTruthy()
+  })
+
+  it('Đã xem → ẩn tới khi danh sách cảnh báo đổi', async () => {
+    handle = (path) => (path === '/api/v1/reports/clusters' ? [200, REPORT] : null)
+    const { container } = render(<Probe />)
+    fireEvent.click(await screen.findByText('seen'))
+    expect(container.innerHTML).toBe('')
   })
 
   it('không có cảnh báo, 403 hay mất kết nối → không hiện gì', async () => {
     for (const reply of [() => [200, { ...REPORT, alerts: [] }], () => [403, { error: { code: 'FORBIDDEN' } }], () => null]) {
       handle = reply
-      const { container, unmount } = render(<ClusterAlerts />)
+      const { container, unmount } = render(<Probe />)
       await new Promise((ok) => setTimeout(ok, 0))
       expect(container.innerHTML).toBe('')
       unmount()

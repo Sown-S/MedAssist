@@ -6,8 +6,7 @@ import RedFlagModal from './RedFlagModal'
 import SearchModal from './SearchModal'
 import StaleVisitsModal from './StaleVisitsModal'
 import Icon from '../../components/Icon'
-import BellPortal from '../../layout/BellPortal'
-import { useQueue, useQueueSync, useStaleSync } from '../../api/queueStore'
+import { useQueueSync, useStaleSync } from '../../api/queueStore'
 import { translate } from '../../i18n'
 import Dashboard from './Dashboard'
 import QueueView from './QueueView'
@@ -23,8 +22,6 @@ import Badge from '../../components/Badge'
 
 // Công cụ cho nhà phát triển (giả lập mất mạng…): chỉ hiện khi VITE_DEV_TOOLS=true.
 const DEV_TOOLS = import.meta.env.VITE_DEV_TOOLS === 'true'
-
-const STALE_SEEN_KEY = 'medassist_stale_seen'
 
 const VIEWS = {
   home: { title: 'Reception dashboard', sub: 'Today’s queue, prescriptions and payments at a glance' },
@@ -54,13 +51,7 @@ export default function Reception() {
   useQueueSync() // hỏi lại hàng đợi vài giây một lần
   useStaleSync()
   const { user } = useAuth()
-  const { stale = [] } = useQueue()
   const [staleOpen, setStaleOpen] = useState(false)
-  const [staleSeen, setStaleSeen] = useState(() => sessionStorage.getItem(STALE_SEEN_KEY) === '1')
-  const hideStale = () => {
-    sessionStorage.setItem(STALE_SEEN_KEY, '1')
-    setStaleSeen(true)
-  }
   // Tiếng “ding” ở quầy mỗi khi bác sĩ mời bệnh nhân.
   useCallAnnouncer()
   const [params, setParams] = useSearchParams()
@@ -117,7 +108,7 @@ export default function Reception() {
   return (
     <div className="content view">
       <div className={view === 'home' ? 'rhome' : 'vflow'}>
-        {view === 'home' ? (
+        {view === 'home' && (
           <HomeGreeting
             crumb="Receptionist"
             name={user.name}
@@ -130,15 +121,6 @@ export default function Reception() {
           >
             {actions}
           </HomeGreeting>
-        ) : (
-          view !== 'queue' && (
-            <div className="pg-h">
-              <div>
-                <h2>{VIEWS[view].title}</h2>
-                <p>{VIEWS[view].sub}</p>
-              </div>
-            </div>
-          )
         )}
 
         {DEV_TOOLS && (
@@ -149,31 +131,6 @@ export default function Reception() {
               Simulate a network outage
             </label>
           </div>
-        )}
-
-        {/* Lượt tồn từ ngày trước hiện ở popup đỏ cạnh chuông. */}
-        {stale.length > 0 && !staleSeen && (
-          <BellPortal>
-            {stale.length > 0 && !staleSeen && (
-              <div className="bell-pop" role="alert">
-                <div className="ico d">
-                  <Icon name="history" />
-                </div>
-                <div className="bp-t">
-                  <b>
-                    {stale.length} {translate('open visits from previous days')}
-                  </b>
-                  <span>{translate('Close them with a reason, or collect payment if the patient came back.')}</span>
-                  <button className="btn btn-danger btn-sm" onClick={() => (hideStale(), setStaleOpen(true))}>
-                    {translate('Review')}
-                  </button>
-                </div>
-                <button className="btn btn-ghost btn-icon" onClick={hideStale} title={translate('Close')} aria-label={translate('Close')}>
-                  <Icon name="x" />
-                </button>
-              </div>
-            )}
-          </BellPortal>
         )}
 
         <OfflineBanner className="mt-0 mb-14">

@@ -3,11 +3,47 @@ import Icon from '../components/Icon'
 import ChangePasswordModal from '../features/auth/ChangePasswordModal'
 import HelpModal from './HelpModal'
 import SettingsModal from './settings/SettingsModal'
-import Clip from '../components/Clip'
+import Modal, { ModalHeader } from '../components/Modal'
+import Pager from '../components/Pager'
 import useNotifications from '../hooks/useNotifications'
 import { OPEN_EVENT } from '../hooks/useGlobalKeys'
 import { LANGUAGES, getLang, setLang, translate } from '../i18n'
 import { useNavigate } from 'react-router-dom'
+
+const PER_PAGE = 5
+
+// Hộp thoại của một thông báo: tiêu đề, nội dung đầy đủ, nút mở trang liên quan; bấm X để tắt.
+function NoticeDialog({ n, onClose, onGo }) {
+  return (
+    <Modal open size="sm">
+      <ModalHeader title={n.title} onClose={onClose} />
+      <div className="modal-b notice-b">
+        <div className={'ico ' + (n.urgent ? 'd' : (n.tone ?? (n.icon ? 'n' : 'w')))}>
+          <Icon name={n.icon ?? 'package-x'} />
+        </div>
+        <div className="minw-0">
+          {(n.lines ?? [n.note]).map((l, i) => (
+            <p key={i}>{l}</p>
+          ))}
+          {n.time && <small className="muted">{n.time}</small>}
+        </div>
+      </div>
+      <div className="modal-f">
+        {n.onSeen && (
+          <button className="btn btn-outline" onClick={() => (n.onSeen(), onClose())}>
+            {translate('Mark as seen')}
+          </button>
+        )}
+        <span className="sp" />
+        {n.to && (
+          <button className="btn btn-primary" onClick={() => onGo(n.to)}>
+            {translate(n.toLabel ?? 'Open')}
+          </button>
+        )}
+      </div>
+    </Modal>
+  )
+}
 
 // Cụm nút góc phải thanh trên: chuông thông báo, ngôn ngữ, trợ giúp, cài đặt, tài khoản.
 export default function TopActions({ user, onSignOut }) {
@@ -17,7 +53,17 @@ export default function TopActions({ user, onSignOut }) {
   const langRef = useRef(null)
   const acctRef = useRef(null)
   const { live, all: notifications } = useNotifications(user)
+  const [notice, setNotice] = useState(null)
+  const [listPage, setListPage] = useState(0)
+  const listPages = Math.max(1, Math.ceil(notifications.length / PER_PAGE))
+  const shown = notifications.slice(listPage * PER_PAGE, (listPage + 1) * PER_PAGE)
   const navigate = useNavigate()
+  const bellOpen = open === 'bell'
+  const ringing = !bellOpen && unread && live.length > 0
+
+  useEffect(() => {
+    if (listPage >= listPages) setListPage(listPages - 1)
+  }, [listPage, listPages])
   // Đổi ngôn ngữ: giao diện đổi ngay, không hiện thông báo.
   function chooseLanguage(code) {
     if (code !== getLang()) setLang(code)
@@ -49,52 +95,65 @@ export default function TopActions({ user, onSignOut }) {
     <>
       <div className="tb bell" ref={bellRef}>
         <button
-          className="btn btn-ghost btn-icon"
+          className={'btn btn-ghost btn-icon bell-btn' + (ringing ? ' ring' : '')}
           title={translate('Notifications')}
           aria-label={translate('Notifications')}
           aria-haspopup="dialog"
-          aria-expanded={open === 'bell'}
+          aria-expanded={bellOpen}
           onClick={() => {
-            setOpen(open === 'bell' ? null : 'bell')
+            setOpen(bellOpen ? null : 'bell')
             setUnread(false)
           }}
         >
           <Icon name="bell" />
         </button>
         {(unread || live.length > 0) && notifications.length > 0 && <span className="badge-dot" />}
-        {open === 'bell' && (
-          <div className="menu open bell-menu">
-            <div className="bell-scroll">
-              <div className="mh">Notifications</div>
-              {notifications.map((n) => (
-                <div
-                  className={'ni' + (n.to ? ' pointer' : '')}
-                  key={n.id}
-                  onClick={() => {
-                    if (!n.to) return
-                    setOpen(null)
-                    navigate(n.to)
-                  }}
-                >
-                  <div className={'ico w-30 h-30 ' + (n.urgent ? 'd' : n.icon ? 'n' : 'w')}>
-                    <Icon name={n.icon ?? 'package-x'} />
-                  </div>
-                  <div className="minw-0 grow">
-                    <Clip as="b" title={n.title}>
-                      {n.title}
-                    </Clip>
-                    <Clip lines={2} className="muted" title={n.title} full={n.note + (n.time ? ' · ' + n.time : '')}>
-                      {n.note}
-                      {n.time ? ' · ' + n.time : ''}
-                    </Clip>
-                  </div>
+        <div className="bell-panel" hidden={!bellOpen} role="dialog" aria-label={translate('Notifications')}>
+          <div className="bell-scroll">
+            {bellOpen && (
+              <div className="menu open bell-menu">
+                <div className="mh">Notifications</div>
+                {shown.map((n) => (
+                  <button
+                    type="button"
+                    className="ni"
+                    key={n.id}
+                    onClick={() => {
+                      setOpen(null)
+                      setNotice(n)
+                    }}
+                  >
+                    <div className={'ico w-30 h-30 ' + (n.urgent ? 'd' : (n.tone ?? (n.icon ? 'n' : 'w')))}>
+                      <Icon name={n.icon ?? 'package-x'} />
+                    </div>
+                    <div className="minw-0 grow">
+                      <b className="ni-t">{n.title}</b>
+                      <span className="ni-n muted">
+                        {n.note}
+                        {n.time ? ' · ' + n.time : ''}
+                      </span>
+                    </div>
+                  </button>
+                ))}
+                {!notifications.length && <div className="ni muted">No notifications.</div>}
+                <div className="bell-pager">
+                  <Pager page={listPage} total={listPages} onChange={setListPage} />
                 </div>
-              ))}
-              {!notifications.length && <div className="ni muted">No notifications.</div>}
-            </div>
+              </div>
+            )}
           </div>
-        )}
+        </div>
       </div>
+      {notice && (
+        <NoticeDialog
+          n={notifications.find((x) => x.id === notice.id) ?? notice}
+          onClose={() => setNotice(null)}
+          onGo={(to) => {
+            setNotice(null)
+            navigate(to)
+          }}
+        />
+      )}
       <div className="tb" ref={langRef}>
         {ib('languages', 'Language', () => setOpen(open === 'lang' ? null : 'lang'))}
         {open === 'lang' && (

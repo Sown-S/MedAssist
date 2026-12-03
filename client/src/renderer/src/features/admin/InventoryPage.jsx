@@ -13,10 +13,6 @@ export default function InventoryPage({ onNavigate }) {
   return (
     <div className="vflow">
       <div className="pg-h">
-        <div>
-          <h2>Stock &amp; expiry</h2>
-          <p>Stock by batch, expiry dates and every stock movement. Drug master data lives in Catalog management › Drugs &amp; supplies.</p>
-        </div>
         <div className="act">
           <button className="btn btn-outline" onClick={() => onNavigate('drugs')}>
             <Icon name="library" />

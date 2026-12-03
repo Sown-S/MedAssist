@@ -2,13 +2,16 @@ import { translate } from '../i18n'
 import { useQueue, isMine, inRoom, atLabs, isPendingFlag } from '../api/queueStore'
 import { useInventory, stockOf } from '../api/inventoryStore'
 import { hhmm } from '../lib/format'
+import useClusterNotice from './useClusterNotice'
 
 // Tính tại máy từ hàng chờ và kho vì không có API thông báo; live = việc cần làm ngay, all thêm cảnh báo kho.
 export default function useNotifications(user) {
   const { redFlags, visits, stale = [] } = useQueue()
   const inv = useInventory()
   const doctor = user.roleKey === 'doctor'
+  const admin = user.roleKey === 'admin'
   const consult = (id) => '/doctor?view=consult' + (id ? '&visit=' + id : '')
+  const cluster = useClusterNotice(doctor || admin)
 
   let live = []
   if (doctor) {
@@ -76,5 +79,22 @@ export default function useNotifications(user) {
         }
       ]
     : []
-  return { live, all: [...live, ...stock] }
+  // Cụm ca là xu hướng, không cần làm ngay: nằm trong danh sách, mở ra xem đủ các dòng.
+  const clusters = cluster
+    ? [
+        {
+          id: 'cluster',
+          icon: 'trending-up',
+          tone: 'p',
+          title: translate('Case cluster alert') + ' · ' + cluster.count,
+          note: cluster.lines[0],
+          lines: cluster.lines,
+          time: '',
+          to: admin ? '/reports' : null,
+          toLabel: 'Open reports',
+          onSeen: cluster.markSeen
+        }
+      ]
+    : []
+  return { live, all: [...live, ...clusters, ...stock] }
 }

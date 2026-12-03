@@ -13,7 +13,7 @@
 .tbl-wrap tr.pointer.on>td{background:var(--primary-soft)}
 .tbl-wrap tr.audit-open>td{background:var(--surface-2);padding:12px 16px 14px}
 .audit-detail p{margin:0 0 8px}
-.audit-detail .audit-kv{width:auto;min-width:min(640px,100%);border:1px solid var(--border);border-radius:8px;border-collapse:separate;border-spacing:0;background:var(--surface);font-size:var(--fs-sm)}
+.audit-detail .audit-kv{width:auto;min-width:min(640px,100%);border:1px solid var(--border);border-radius:var(--radius-sm);border-collapse:separate;border-spacing:0;background:var(--surface);font-size:var(--fs-sm)}
 .audit-detail .audit-kv th,.audit-detail .audit-kv td{padding:6px 12px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top;overflow-wrap:anywhere}
 .audit-detail .audit-kv tr:last-child td{border-bottom:0}
 .audit-detail .audit-kv td:first-child{color:var(--ink-3);white-space:nowrap}
@@ -33,7 +33,7 @@
 .content.view.pg-stage .kpis>:nth-child(3),.content.view.pg-stage .grid-3.dk>:nth-child(3){animation-delay:150ms}
 .content.view.pg-stage .kpis>:nth-child(n+4),.content.view.pg-stage .grid-3.dk>:nth-child(n+4){animation-delay:190ms}
 /* Ô số liệu chưa có dữ liệu: một vạch khung xương nhấp nháy đúng chỗ con số. */
-.skel-n{display:inline-block;width:56px;height:.8em;vertical-align:middle;border-radius:6px;background:linear-gradient(90deg,var(--surface-2) 0%,var(--border) 50%,var(--surface-2) 100%);background-size:200% 100%;animation:skel 1.3s ease-in-out infinite}
+.skel-n{display:inline-block;width:56px;height:.8em;vertical-align:middle;border-radius:var(--radius-sm);background:linear-gradient(90deg,var(--surface-2) 0%,var(--border) 50%,var(--surface-2) 100%);background-size:200% 100%;animation:skel 1.3s ease-in-out infinite}
 :root[data-theme="dark"] .skel-n{background:linear-gradient(90deg,var(--night-skeleton) 0%,var(--night-skeleton-n) 50%,var(--night-skeleton) 100%);background-size:200% 100%}
 @media (prefers-reduced-motion:reduce){.content.view.pg-stage>*,.content.view.pg-stage>:only-child>*,.content.view.pg-stage .kpis>*,.content.view.pg-stage .grid-3.dk>*{animation:none}.skel-n{animation:none}}
 
@@ -131,21 +131,16 @@ select.input,select.select{field-sizing:fixed}
 :root[data-accent="sunset"]:is([data-theme="dark"],[data-sidebar="dark"]) .side .brand .logo:not(:where(.brand-pulse.warn .logo,.brand-pulse.down .logo)){filter:drop-shadow(0 0 4px rgb(var(--p3-rgb) / .7)) drop-shadow(0 0 12px var(--orange-glow))}:root:not([data-accent="default"]) .greet h2 .hi{background:var(--g-text);-webkit-background-clip:text;background-clip:text;color:transparent}
 :root:not([data-accent="default"]) .btn-primary{background:var(--g-btn);border-color:transparent}
 :root:not([data-accent="default"]) .btn-primary:not(:disabled):hover{background:var(--g-btn-hi);box-shadow:0 6px 18px -6px var(--g-glow)}
-:root:not([data-accent="default"]) :is(.calling,.calling.idle){background:var(--g-sky)}:root:not([data-accent="default"]) :is(.app .main::before,.side .nav-scroll::after){background-image:radial-gradient(var(--g-dots) 1.4px,transparent 1.6px)}
+:root:not([data-accent="default"]) :is(.calling,.calling.idle){background:var(--g-sky)}
 :root:not([data-accent="default"])[data-sidebar="dark"]:not([data-theme="dark"]) .side{background:var(--g-side)}
 :root:not([data-accent="default"]):is([data-theme="dark"],[data-sidebar="dark"]) .side .nav.on{background:var(--g-nav)}
 :root:not([data-accent="default"]):is([data-theme="dark"],[data-sidebar="dark"]) .side .nav.on::before{background:var(--g-neon);box-shadow:0 0 10px var(--g-neon-glow)}
 :root:not([data-accent="default"]) .net-bar i{background:var(--g-bar);box-shadow:0 0 6px var(--g-glow)}
 :root:not([data-accent="default"])[data-theme="dark"] .net-bar i{box-shadow:0 0 8px var(--g-glow),0 0 14px color-mix(in srgb,var(--g-glow) 40%,transparent)}
 /* Cài đặt: hàng Màu phòng khám dạng băng chuyền (3 ô một lần, nút ‹ › hai bên) */
-.pick-car{position:relative;display:flex;align-items:center;gap:8px}
-.pick-grid.car{flex:1;min-width:0;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:3px;margin:-3px}
-.pick-grid.car::-webkit-scrollbar{display:none}
+.pick-car{position:relative;align-items:center;gap:8px}
+.pick-grid.car{flex:1;min-width:0;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory}
 .pick-grid.car>.pick{flex:0 0 calc((100% - 24px) / 3);scroll-snap-align:start}
-.pick-arr{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--border);background:var(--surface);color:var(--ink-2);cursor:pointer;box-shadow:0 1px 3px rgb(var(--shade-rgb) / .08);transition:background .15s,color .15s,opacity .15s}
-.pick-arr:hover:not(:disabled){background:var(--primary-soft);color:var(--primary-ink);border-color:color-mix(in srgb,var(--primary) 35%,var(--border))}
-.pick-arr:disabled{opacity:.35;cursor:default}
-.pick-arr svg{width:18px;height:18px}
 /* Màn đăng nhập: chọn màu phòng khám */
 .lset-sw{display:grid;grid-template-columns:1fr 1fr}
 .lset-sw button{justify-content:flex-start;padding:0 10px}
