@@ -10,6 +10,7 @@ Metric definitions follow `server/scripts/run_eval.py` identically.
 from __future__ import annotations
 
 import argparse
+import ast
 import csv
 import hashlib
 import json
@@ -17,7 +18,7 @@ from pathlib import Path
 from statistics import mean
 
 TOP_K = 3
-FOCUS_GROUPS = ("musculoskeletal", "respiratory", "ent")
+REPORT_SPECIALTIES = ("musculoskeletal", "respiratory", "ent")
 GROUP_LABELS_VI = {
     "musculoskeletal": "Cơ xương khớp",
     "respiratory": "Hô hấp",
@@ -79,6 +80,17 @@ def load_condition_folders(conditions_dir: Path) -> dict[str, str]:
                         mapping[fm_code] = sub.name
                     break
     return mapping
+
+
+def load_focus_scope(repo_root: Path) -> dict:
+    """Read the default literal without importing the server and its dependencies."""
+    source = repo_root / "server/app/validation/settings_validators.py"
+    for node in ast.parse(source.read_text(encoding="utf-8")).body:
+        if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) and node.target.id == "SETTINGS":
+            for key, entry in zip(node.value.keys, node.value.values):
+                if ast.literal_eval(key) == "ai.focus_scope":
+                    return ast.literal_eval(entry.elts[1])
+    raise ValueError(f"Missing default ai.focus_scope in {source}")
 
 
 def score_case(row: dict) -> dict:
@@ -158,11 +170,12 @@ def build_markdown(
     mode_results: dict[str, dict],
     per_case_full: list[dict],
     equal_ro_full: bool,
+    scope: dict,
 ) -> str:
     res_sha = sha256_file(results_path)
     cases_note = (
         f"; đối chiếu `cases.csv` (`{len(per_case_full) * 2}` dòng DDx khớp `0` sai lệch, "
-        f"`SHA-256 = {sha256_file(cases_path)}`)"
+        f"`SHA-256 (LF) = {hashlib.sha256(cases_path.read_text(encoding='utf-8').encode('utf-8')).hexdigest()}`)"
         if cases_path and cases_path.is_file()
         else ""
     )
@@ -171,18 +184,22 @@ def build_markdown(
         "# Tách nhóm trọng tâm chẩn đoán phân biệt ngày 30/11/2026",
         "",
         "Tài liệu này tính riêng độ chính xác chẩn đoán phân biệt (DDx) cho **nhóm trọng tâm** "
-        "(Cơ xương khớp, Hô hấp, Tai mũi họng) và **nhóm ngoài trọng tâm** từ kết quả đánh giá "
+        "và **nhóm ngoài trọng tâm** từ kết quả đánh giá "
         "chính thức ngày **30/11/2026** (không chạy lại pipeline và không sử dụng bộ chưa đóng băng `testset_trong_tam_v1`).",
         "",
         "- **Tập dữ liệu:** `testset-v1.5-frozen` (`20` ca có nhãn DDx trong tổng số `85` ca lâm sàng; "
         "`testset_sha256 = 34a6b896db336e3c2f753a968ba8331afa3ba3550d1787d17ca142b6be279085`)",
         f"- **Phiên bản & tri thức:** server `0.2.7`, `KB-2026.12.5` (`results.json` `{results_path.stat().st_size}` bytes, "
         f"`SHA-256 = {res_sha}`{cases_note})",
-        "- **Phân nhóm theo `knowledge/conditions/`:** mỗi ca được gán nhóm theo thư mục chuyên khoa của mã bệnh "
-        "trong `expected_top` (trùng khớp 100% với `disease_group` trong `results.json` và không có ca trộn chéo nhóm). "
-        "Tổng cộng có **10 ca trọng tâm** (`6` Cơ xương khớp `musculoskeletal`, `2` Hô hấp `respiratory`, `2` Tai mũi họng `ent`) "
-        "và **10 ca ngoài trọng tâm** (`4` Truyền nhiễm `infectious`, `4` Da liễu `dermatology`, `2` Mắt `ophthalmology`).",
-        "- **Lưu ý cỡ mẫu:** mỗi nhóm chỉ có **$n = 10$ ca** nên các con số chỉ dùng để **mô tả**, không dùng suy diễn hay kết luận thống kê.",
+        "- **Phạm vi chính thức** theo mặc định `ai.focus_scope` trong `server/app/validation/settings_validators.py` "
+        "(quyết định #20, ERD v2.3). Một mã bệnh thuộc phạm vi nếu chuyên khoa của mã nằm trong "
+        + ", ".join(f"`{g}`" for g in scope["groups"]) + " hoặc mã có tên trong danh sách sau: "
+        + ", ".join(f"`{c}`" for c in scope["conditions"]) + ".",
+        "- **Quy ước theo ca.** Một ca thuộc nhóm trọng tâm khi **mọi mã trong `expected_top`** đều thuộc phạm vi. "
+        "Ca có nhãn lẫn được tính một lần vào nhóm ngoài trọng tâm. CLIN-001 và CLIN-002 có cả `cum_mua` "
+        "(trong phạm vi) và `soi` (ngoài phạm vi). Cả hai nhãn của CLIN-017 đều ngoài phạm vi.",
+        f"- **Cỡ mẫu.** Nhóm trọng tâm có {mode_results['Full']['focus']['n']} ca, nhóm ngoài trọng tâm có "
+        f"{mode_results['Full']['non_focus']['n']} ca. Các chỉ số chỉ dùng để mô tả.",
         "",
         "## Công thức tính (khớp `server/scripts/run_eval.py` và `summary.md`)",
         "",
@@ -223,8 +240,8 @@ def build_markdown(
     for mode in ("RuleOnly", "Full"):
         mr = mode_results[mode]
         for label, key in (
-            ("Nhóm trọng tâm (CXK + HH + TMH)", "focus"),
-            ("Ngoài trọng tâm (TN + DL + Mắt)", "non_focus"),
+            ("Nhóm trọng tâm", "focus"),
+            ("Ngoài trọng tâm", "non_focus"),
             ("**Tổng cộng (tất cả DDx)**", "all"),
         ):
             m = mr[key]
@@ -237,12 +254,14 @@ def build_markdown(
 
     lines.extend([
         "",
-        "### Chi tiết 3 chuyên khoa trong nhóm trọng tâm (mô tả, cả `RuleOnly` và `Full`)",
+        "### Theo chuyên khoa (cả `RuleOnly` và `Full`)",
+        "",
+        "Bảng tính trên toàn bộ ca của từng chuyên khoa. Hai ca tai mũi họng bao gồm cả CLIN-017.",
         "",
         "| Chuyên khoa | Thư mục `knowledge/conditions/` | Số ca | Top-1 | Top-3 | P / R / F1 macro (Top-3) |",
         "|---|---|---:|---:|---:|---:|",
     ])
-    for g in FOCUS_GROUPS:
+    for g in REPORT_SPECIALTIES:
         sg = mode_results["Full"]["subgroups"][g]
         lines.append(
             f"| {GROUP_LABELS_VI[g]} | `{g}` | {sg['n']} | "
@@ -297,6 +316,7 @@ def main() -> None:
     conditions_dir = find_conditions_dir([Path(__file__).resolve(), results_path, Path.cwd()], args.conditions_dir)
 
     cond_folder = load_condition_folders(conditions_dir)
+    scope = load_focus_scope(Path(__file__).resolve().parents[3])
     data = json.loads(results_path.read_text(encoding="utf-8"))
 
     csv_checked = verify_cases_csv(cases_path, data) if cases_path.is_file() else 0
@@ -322,7 +342,10 @@ def main() -> None:
                 )
             sc = score_case(row)
             sc["folder"] = folder
-            sc["in_focus"] = folder in FOCUS_GROUPS
+            sc["in_focus"] = all(
+                cond_folder[code] in scope["groups"] or code in scope["conditions"]
+                for code in row["expected_top"]
+            )
             scored.append(sc)
 
         focus_rows = [r for r in scored if r["in_focus"]]
@@ -341,8 +364,8 @@ def main() -> None:
             "focus": aggregate_metrics(focus_rows),
             "non_focus": aggregate_metrics(non_focus_rows),
             "subgroups": {
-                g: aggregate_metrics([r for r in focus_rows if r["folder"] == g])
-                for g in FOCUS_GROUPS
+                g: aggregate_metrics([r for r in scored if r["folder"] == g])
+                for g in REPORT_SPECIALTIES
             },
         }
         per_case_by_mode[mode] = scored
@@ -375,6 +398,7 @@ def main() -> None:
             mode_results=mode_results,
             per_case_full=per_case_by_mode["Full"],
             equal_ro_full=equal_ro_full,
+            scope=scope,
         )
         out_path.write_bytes(md_content.encode("utf-8"))
         print(f"Wrote {out_path} ({out_path.stat().st_size} bytes, SHA-256={sha256_file(out_path)})")

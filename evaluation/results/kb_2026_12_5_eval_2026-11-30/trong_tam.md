@@ -1,11 +1,12 @@
 # Tách nhóm trọng tâm chẩn đoán phân biệt ngày 30/11/2026
 
-Tài liệu này tính riêng độ chính xác chẩn đoán phân biệt (DDx) cho **nhóm trọng tâm** (Cơ xương khớp, Hô hấp, Tai mũi họng) và **nhóm ngoài trọng tâm** từ kết quả đánh giá chính thức ngày **30/11/2026** (không chạy lại pipeline và không sử dụng bộ chưa đóng băng `testset_trong_tam_v1`).
+Tài liệu này tính riêng độ chính xác chẩn đoán phân biệt (DDx) cho **nhóm trọng tâm** và **nhóm ngoài trọng tâm** từ kết quả đánh giá chính thức ngày **30/11/2026** (không chạy lại pipeline và không sử dụng bộ chưa đóng băng `testset_trong_tam_v1`).
 
 - **Tập dữ liệu:** `testset-v1.5-frozen` (`20` ca có nhãn DDx trong tổng số `85` ca lâm sàng; `testset_sha256 = 34a6b896db336e3c2f753a968ba8331afa3ba3550d1787d17ca142b6be279085`)
-- **Phiên bản & tri thức:** server `0.2.7`, `KB-2026.12.5` (`results.json` `106837` bytes, `SHA-256 = 5cff1d975c40ef530f1d966775a7e032689630ae51b8f34e754d538027dc6e50`; đối chiếu `cases.csv` (`40` dòng DDx khớp `0` sai lệch, `SHA-256 = 98da1be797b7beba87bfe542b024ef5954099dfec14877e89a14583c4d3d96c5`))
-- **Phân nhóm theo `knowledge/conditions/`:** mỗi ca được gán nhóm theo thư mục chuyên khoa của mã bệnh trong `expected_top` (trùng khớp 100% với `disease_group` trong `results.json` và không có ca trộn chéo nhóm). Tổng cộng có **10 ca trọng tâm** (`6` Cơ xương khớp `musculoskeletal`, `2` Hô hấp `respiratory`, `2` Tai mũi họng `ent`) và **10 ca ngoài trọng tâm** (`4` Truyền nhiễm `infectious`, `4` Da liễu `dermatology`, `2` Mắt `ophthalmology`).
-- **Lưu ý cỡ mẫu:** mỗi nhóm chỉ có **$n = 10$ ca** nên các con số chỉ dùng để **mô tả**, không dùng suy diễn hay kết luận thống kê.
+- **Phiên bản & tri thức:** server `0.2.7`, `KB-2026.12.5` (`results.json` `106837` bytes, `SHA-256 = 5cff1d975c40ef530f1d966775a7e032689630ae51b8f34e754d538027dc6e50`; đối chiếu `cases.csv` (`40` dòng DDx khớp `0` sai lệch, `SHA-256 (LF) = 98da1be797b7beba87bfe542b024ef5954099dfec14877e89a14583c4d3d96c5`))
+- **Phạm vi chính thức** theo mặc định `ai.focus_scope` trong `server/app/validation/settings_validators.py` (quyết định #20, ERD v2.3). Một mã bệnh thuộc phạm vi nếu chuyên khoa của mã nằm trong `musculoskeletal` hoặc mã có tên trong danh sách sau: `cam_lanh_thong_thuong`, `cum_mua`, `hong_thanh_quan_viem_mui_hong_cap_tinh`, `viem_hong_cap_tinh`, `viem_amidan_cap_va_man_tinh`, `viem_thanh_quan_cap_tinh`, `viem_mui_xoang_cap_tinh`, `viem_mui_xoang_di_ung`, `viem_tai_giua_cap_tinh_tre_em`, `hen_phe_quan`, `phoi_tac_nghen_man_tinh`.
+- **Quy ước theo ca.** Một ca thuộc nhóm trọng tâm khi **mọi mã trong `expected_top`** đều thuộc phạm vi. Ca có nhãn lẫn được tính một lần vào nhóm ngoài trọng tâm. CLIN-001 và CLIN-002 có cả `cum_mua` (trong phạm vi) và `soi` (ngoài phạm vi). Cả hai nhãn của CLIN-017 đều ngoài phạm vi.
+- **Cỡ mẫu.** Nhóm trọng tâm có 9 ca, nhóm ngoài trọng tâm có 11 ca. Các chỉ số chỉ dùng để mô tả.
 
 ## Công thức tính (khớp `server/scripts/run_eval.py` và `summary.md`)
 
@@ -24,14 +25,16 @@ Trên cả `20/20` ca DDx ngày 30/11, chế độ **RuleOnly** và **Full** cho
 
 | Chế độ | Nhóm | Số ca | Top-1 | Top-3 | P macro (Top-3) | R macro (Top-3) | F1 macro (Top-3) |
 |---|---|---:|---:|---:|---:|---:|---:|
-| RuleOnly | Nhóm trọng tâm (CXK + HH + TMH) | 10 | 100,0% (10/10) | 100,0% (10/10) | 50,0% | 90,0% | 62,0% |
-| RuleOnly | Ngoài trọng tâm (TN + DL + Mắt) | 10 | 70,0% (7/10) | 90,0% (9/10) | 40,0% | 81,7% | 51,7% |
+| RuleOnly | Nhóm trọng tâm | 9 | 100,0% (9/9) | 100,0% (9/9) | 48,1% | 88,9% | 60,0% |
+| RuleOnly | Ngoài trọng tâm | 11 | 72,7% (8/11) | 90,9% (10/11) | 42,4% | 83,3% | 54,2% |
 | RuleOnly | **Tổng cộng (tất cả DDx)** | 20 | 85,0% (17/20) | 95,0% (19/20) | 45,0% | 85,8% | 56,8% |
-| Full | Nhóm trọng tâm (CXK + HH + TMH) | 10 | 100,0% (10/10) | 100,0% (10/10) | 50,0% | 90,0% | 62,0% |
-| Full | Ngoài trọng tâm (TN + DL + Mắt) | 10 | 70,0% (7/10) | 90,0% (9/10) | 40,0% | 81,7% | 51,7% |
+| Full | Nhóm trọng tâm | 9 | 100,0% (9/9) | 100,0% (9/9) | 48,1% | 88,9% | 60,0% |
+| Full | Ngoài trọng tâm | 11 | 72,7% (8/11) | 90,9% (10/11) | 42,4% | 83,3% | 54,2% |
 | Full | **Tổng cộng (tất cả DDx)** | 20 | 85,0% (17/20) | 95,0% (19/20) | 45,0% | 85,8% | 56,8% |
 
-### Chi tiết 3 chuyên khoa trong nhóm trọng tâm (mô tả, cả `RuleOnly` và `Full`)
+### Theo chuyên khoa (cả `RuleOnly` và `Full`)
+
+Bảng tính trên toàn bộ ca của từng chuyên khoa. Hai ca tai mũi họng bao gồm cả CLIN-017.
 
 | Chuyên khoa | Thư mục `knowledge/conditions/` | Số ca | Top-1 | Top-3 | P / R / F1 macro (Top-3) |
 |---|---|---:|---:|---:|---:|
@@ -55,7 +58,7 @@ Trên cả `20/20` ca DDx ngày 30/11, chế độ **RuleOnly** và **Full** cho
 | `CLIN-011` | Trọng tâm | Cơ xương khớp (`musculoskeletal`) | `viem_cot_song_dinh_khop`, `benh_viem_khop_phan_ung` | `viem_cot_song_dinh_khop`, `benh_viem_khop_vay_nen`, `nhiem_chlamydia_trachomatis_sinh_duc_tiet_nieu` | Đạt | Đạt | 33,3% / 50,0% / 40,0% |
 | `CLIN-013` | Trọng tâm | Cơ xương khớp (`musculoskeletal`) | `dau_than_kinh_toa`, `hoi_chung_dau_that_lung`, `benh_thoai_hoa_cot_song_that_lung` | `dau_than_kinh_toa`, `benh_thoai_hoa_cot_song_that_lung`, `hoi_chung_dau_that_lung` | Đạt | Đạt | 100,0% / 100,0% / 100,0% |
 | `CLIN-014` | Trọng tâm | Cơ xương khớp (`musculoskeletal`) | `hoi_chung_co_vai_canh_tay`, `benh_thoai_hoa_cot_song_co` | `benh_thoai_hoa_cot_song_co`, `hoi_chung_co_vai_canh_tay`, `hoi_chung_dau_nhuc_so_mat` | Đạt | Đạt | 66,7% / 100,0% / 80,0% |
-| `CLIN-017` | Trọng tâm | Tai mũi họng (`ent`) | `viem_tai_giua_man_tinh_co_cholesteatoma`, `viem_tai_giua_man_tinh` | `viem_tai_giua_man_tinh`, `viem_tai_giua_man_tre_em`, `viem_tai_giua_man_tinh_co_cholesteatoma` | Đạt | Đạt | 66,7% / 100,0% / 80,0% |
+| `CLIN-017` | Ngoài trọng tâm | Tai mũi họng (`ent`) | `viem_tai_giua_man_tinh_co_cholesteatoma`, `viem_tai_giua_man_tinh` | `viem_tai_giua_man_tinh`, `viem_tai_giua_man_tre_em`, `viem_tai_giua_man_tinh_co_cholesteatoma` | Đạt | Đạt | 66,7% / 100,0% / 80,0% |
 | `CLIN-018` | Trọng tâm | Tai mũi họng (`ent`) | `viem_mui_xoang_di_ung` | `viem_mui_xoang_di_ung`, `cam_lanh_thong_thuong`, `papilloma_u_nhu_mui_xoang` | Đạt | Đạt | 33,3% / 100,0% / 50,0% |
 | `CLIN-019` | Ngoài trọng tâm | Da liễu (`dermatology`) | `benh_ghe`, `viem_da_co_dia` | `viem_am_ho_am_dao_do_nam_candida`, `benh_lichen_phang`, `benh_choc` | Trượt | Trượt | 0,0% / 0,0% / 0,0% |
 | `CLIN-020` | Ngoài trọng tâm | Da liễu (`dermatology`) | `benh_zona` | `benh_zona`, `benh_lichen_phang`, `benh_thuy_dau` | Đạt | Đạt | 33,3% / 100,0% / 50,0% |
