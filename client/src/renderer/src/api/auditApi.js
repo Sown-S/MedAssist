@@ -15,9 +15,38 @@ export const ACTION_LABEL = {
   EXPORT: 'Exported',
   APPROVE: 'Approved',
   REJECT: 'Rejected',
-  RETIRE: 'Turned off',
+  RETIRE: 'Item deactivated',
   AI_ASSESSMENT: 'AI assessment'
 }
+// Tên bảng server ghi trong target_entity → nhãn hiển thị; bảng mới chưa có nhãn thì hiện nguyên tên.
+export const ENTITY_LABEL = {
+  users: 'Account',
+  patient: 'Patient',
+  visit: 'Visit record',
+  diagnosis: 'Diagnosis',
+  prescription: 'Prescription record',
+  prescription_item: 'Prescription line',
+  service_order: 'Service order',
+  service_order_item: 'Service order line',
+  invoice: 'Invoice',
+  drug: 'Drug catalog item',
+  inventory_batch: 'Drug batch',
+  service: 'Service',
+  service_package: 'Service package',
+  room: 'Room',
+  system_setting: 'System setting',
+  knowledge_release: 'Knowledge release',
+  knowledge_source: 'Knowledge source',
+  symptom: 'Symptom',
+  condition: 'Condition',
+  condition_symptom: 'Symptom–condition link',
+  guideline_excerpt: 'Guideline excerpt',
+  triage_rule: 'Triage rule',
+  ai_assessment_log: 'AI assessment record',
+  audit_log: 'Activity log',
+  report: 'Report'
+}
+export const entityLabel = (t) => (t ? (ENTITY_LABEL[t] ?? t) : '')
 export const ACTION_TONE = { LOGIN_FAILED: 'b-danger', DELETE: 'b-danger', RETIRE: 'b-warning', REJECT: 'b-warning', APPROVE: 'b-success', EXPORT: 'b-info', AI_ASSESSMENT: 'b-info' }
 
 // from / to là ngày yyyy-mm-dd theo giờ Việt Nam.

@@ -51,15 +51,43 @@ const DISMISS = [
   ['broad', 'Rule too broad']
 ]
 
+// Dấu hiệu cờ đỏ chưa loại trừ (complete_now của Node 1), không thuộc bệnh nào: một dòng thu gọn, sinh hiệu chưa đo hiện sẵn.
+const isVital = (x) => x.symptom_code.startsWith('vital_signs.')
+function RuledOutPending({ items }) {
+  const [open, setOpen] = useState(false)
+  const vitals = items.filter(isVital).map(missingName)
+  return (
+    <div className={'rf-pending' + (open ? ' open' : '')}>
+      <button type="button" className="rf-pending-h" onClick={() => setOpen(!open)} aria-expanded={open}>
+        <Icon name="shield-alert" />
+        <b>
+          {translate('Danger signs not yet ruled out')} ({items.length})
+        </b>
+        <Icon name={open ? 'chevron-down' : 'chevron-right'} />
+        {vitals.length > 0 && (
+          <span className="rf-pending-v">
+            {translate('Not measured')}: {vitals.join(', ')}
+          </span>
+        )}
+      </button>
+      {open && (
+        <ul className="rf-pending-list">
+          {items.map((x) => (
+            <li key={x.symptom_code}>{missingName(x)}</li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
+
 // Luôn ghi rõ là gợi ý chưa xác nhận; decisions do trang cha giữ để ghi khi chốt đơn.
-const UNKNOWN_SHOWN = 6
 
 export default function AssessmentCard({ a, decisions, onAccept, onDismiss }) {
   const [dismissing, setDismissing] = useState(null)
   const [open, setOpen] = useState(false)
   const st = STATUS[a.ai_status]
-  const hasDetail = a.candidates.length > 0 || a.complete_now.length > UNKNOWN_SHOWN
-  const unknown = open ? a.complete_now : a.complete_now.slice(0, UNKNOWN_SHOWN)
+  const hasDetail = a.candidates.length > 0
   return (
     <div className={'ai' + (open ? ' open' : '')}>
       <div className="ai-h">
@@ -190,17 +218,7 @@ export default function AssessmentCard({ a, decisions, onAccept, onDismiss }) {
       {['Ready', 'Degraded'].includes(a.ai_status) && !a.candidates.length && (
         <p className="muted small mt-8">{translate('No condition in the approved knowledge base matches the symptoms recorded at check-in.')}</p>
       )}
-      {a.complete_now.length > 0 && (
-        <p className="hint-w">
-          <b>{translate('Still unknown — ask or measure')}:</b> {unknown.map(missingName).join(', ')}
-          {!open && a.complete_now.length > UNKNOWN_SHOWN && (
-            <button className="link-btn" onClick={() => setOpen(true)}>
-              {' '}
-              +{a.complete_now.length - UNKNOWN_SHOWN} {translate('more')}
-            </button>
-          )}
-        </p>
-      )}
+      {a.complete_now.length > 0 && <RuledOutPending items={a.complete_now} />}
       {open && (
         <p className="muted small mt-8">
           {translate('Knowledge')} {a.knowledge_release ?? '—'} · {translate('model')} {a.model_version ?? '—'} · {translate('prompt')} {a.prompt_version ?? '—'}

@@ -46,10 +46,6 @@ export default function RoomsPage({ onNavigate }) {
   return (
     <div className="vflow">
       <div className="pg-h">
-        <div>
-          <h2>Rooms</h2>
-          <p>Consultation rooms and the lab room. Each consultation room has one doctor, assigned in Staff accounts.</p>
-        </div>
         <div className="act">
           <button className="btn btn-outline" onClick={() => onNavigate?.('staff')}>
             <Icon name="users" />

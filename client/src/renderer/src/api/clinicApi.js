@@ -3,6 +3,7 @@ import { apiGet, apiPost, apiRequest, ApiError } from './client'
 import { checkShape, listOf } from './validate'
 import { PatientOut, QueueItem } from './schemas.gen'
 import { VITAL_KEYS } from '../domain/vitals'
+import { translate } from '../i18n'
 
 const V1 = '/api/v1'
 
@@ -205,7 +206,8 @@ export const triageOf = (priority) => (priority === 'Emergency' ? 'emergency' : 
 export const missingName = (x) => {
   if (!x.symptom_code.startsWith('vital_signs.')) return x.symptom_name
   const key = x.symptom_code.slice('vital_signs.'.length)
-  return VITAL_KEYS.find((d) => d.key === key)?.label ?? key
+  const label = VITAL_KEYS.find((d) => d.key === key)?.label
+  return label ? translate(label) : key
 }
 
 // Hỏi lại mỗi ~2 giây; server tự dừng sau 30 giây, client chờ tối đa timeoutMs. Failed / Skipped → AI_UNAVAILABLE.

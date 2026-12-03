@@ -54,11 +54,6 @@ export default function BillingLiveView({ mode, readOnly, onPay }) {
               {translate('Refresh')}
             </button>
           </div>
-          <p className="muted small m-0 mb-10">
-            {mode === 'invoices'
-              ? translate('Visits with work left at the desk. Invoices already issued are listed by day below.')
-              : translate('Only visits with work left at the desk are listed. Paid invoices and earlier prescriptions are in each patient’s history.')}
-          </p>
           <div className="tbl-wrap" tabIndex={0}>
             <table>
               <thead>
@@ -164,7 +159,7 @@ function InvoiceHistory({ readOnly, onPay, reloadKey }) {
           {!list && !error && <Skeleton rows={5} cols={5} />}
           {list && (
             <div className="tbl-wrap" tabIndex={0}>
-              <table>
+              <table className="inv-hist">
                 <thead>
                   <tr>
                     <th>Invoice</th>

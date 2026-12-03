@@ -14,15 +14,8 @@
 :root{
   --brand-blue:#1877F2;
   --brand-teal:#12B5A6;
-  --tile-green:#1E9E57;
-  --tile-green-soft:#E3F6EC;
   --tile-red:#E5383B;
   --tile-red-soft:#FDE7E8;
-  --tile-amber:#E08A00;
-  --tile-amber-soft:#FFF2DC;
-  --tile-violet:#7353E8;
-  --tile-violet-soft:#EFEAFE;
-  --tile-teal:#0E9AA7;
   --paper-2:#F6F7F9;
   --paper-ink:#16222B;
   --night-bg:#0D141B;
@@ -56,9 +49,6 @@
   --night-skeleton-hi:#243140;
   --slate-100:#f1f5f9;
   --gray-100:#F1F3F5;
-  --tile-teal-soft:#DDF5F7;
-  --tile-gray:#6B7A88;
-  --tile-gray-soft:#EEF1F4;
   --day-line:#E1E6ED;
   --day-line-2:#E6EBF1;
   --day-side-top:#FAFBFE;
@@ -95,7 +85,6 @@
   --badge-ai-shadow:rgba(122,75,0,.45);
   --badge-heart:#F02849;
   --badge-heart-shadow:rgba(240,40,73,.55);
-  --night-dots:rgba(125,179,255,.28);
   --night-logo:#5EA0FF;
   --chart-c0:#94A1AC;
   --chart-c1:#0EA5E9;
@@ -149,8 +138,9 @@
   --info-soft:#E7F0FD;
   --routine:#94A1AC;
   --routine-soft:#EEF1F4;
-  --radius:8px;
-  --radius-lg:12px;
+  --radius-sm:4px;
+  --radius:5px;
+  --radius-lg:7px;
   --shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);
   --shadow-lg:0 12px 32px rgba(16,24,40,.14);
   --fs-sm:14px;
@@ -227,8 +217,8 @@
   --border:#DFE4EB;
   --border-strong:#C3CCD7;
   --ink:#101828;
-  --ink-2:#344150;
-  --ink-3:#566474;
+  --ink-2:#2B3645;
+  --ink-3:#4A5868;
   --sidebar-muted:#6A7888;
   --shadow:0 1px 2px rgba(16,24,40,.06),0 6px 18px -8px rgba(16,24,40,.14);
 }
@@ -307,7 +297,6 @@
   --g-neon:linear-gradient(180deg,#5AA8FF,#2EE0C4);
   --g-neon-glow:rgba(90,168,255,.85);
   --g-nav:linear-gradient(90deg,rgba(59,130,246,.30),rgba(59,130,246,.08) 85%);
-  --g-dots:rgb(var(--p-rgb) / .28);
   --g-bg:#EAF0F8;
   --g-bar:linear-gradient(90deg,#1877F2,#0EA5E9 60%,#2DD4BF);
 }
@@ -339,7 +328,6 @@
   --g-neon:linear-gradient(180deg,#2EE6C8,#38C6F4);
   --g-neon-glow:rgba(46,230,200,.85);
   --g-nav:linear-gradient(90deg,rgba(14,169,151,.32),rgba(14,169,151,.08) 85%);
-  --g-dots:rgba(10,143,128,.36);
   --g-bg:#E5F2F0;
   --g-bar:linear-gradient(90deg,#0A8F80,#0EA997 55%,#0891B2);
 }
@@ -366,7 +354,6 @@
   --g-neon:linear-gradient(180deg,#F472B6,#FB923C);
   --g-neon-glow:rgba(244,114,182,.9);
   --g-nav:linear-gradient(90deg,rgba(236,72,153,.26),rgba(147,51,234,.08) 85%);
-  --g-dots:rgba(236,72,153,.32);
   --g-bg:#F6F1FA;
   --g-bar:linear-gradient(90deg,#9333EA,#EC4899 55%,#FB923C);
 }
@@ -381,3 +368,22 @@
 :root:not([data-accent="default"]):not([data-theme="dark"]){
   --bg:var(--g-bg);
 }
+
+/* Màu cuối dải thương hiệu (đầu dải là --primary): ô số liệu, biểu tượng, lịch dùng cặp này để khớp thanh bên */
+:root{--brand-end:#0FA89A}
+:root[data-accent="blue"]{--brand-end:#0EA5E9}
+:root[data-accent="teal"]{--brand-end:#0891B2}
+:root[data-accent="sunset"]{--brand-end:#EC4899}
+:root[data-theme="dark"]{--brand-end:#2EC4B0}
+:root[data-accent="blue"][data-theme="dark"]{--brand-end:#38BDF8}
+:root[data-accent="teal"][data-theme="dark"]{--brand-end:#38C6F4}
+:root[data-accent="sunset"][data-theme="dark"]{--brand-end:#F472B6}
+/* Thanh bên tối (màu mặc định / xanh): chữ phụ sáng hơn để đạt tương phản 4.5:1 */
+:root[data-sidebar="dark"]:not([data-theme="dark"]):not([data-accent="teal"]):not([data-accent="sunset"]){--sidebar-muted:#93A3B4}
+/* Nét icon trong ô: chuyển từ đậm sang nhạt cùng tông thanh bên của từng màu phòng khám */
+:root{--ico-a:#1D4ED8;--ico-b:#38BDF8;--ico-d-b:#F87171}
+:root[data-accent="teal"]{--ico-a:#0B6B60;--ico-b:#2DD4BF}
+:root[data-accent="sunset"]{--ico-a:#7E22CE;--ico-b:#E879F9}
+:root[data-theme="dark"]{--ico-a:#60A5FA;--ico-b:#7DD3FC;--ico-d-b:#FCA5A5}
+:root[data-accent="teal"][data-theme="dark"]{--ico-a:#2BB8A6;--ico-b:#7EF0DF}
+:root[data-accent="sunset"][data-theme="dark"]{--ico-a:#B07CF7;--ico-b:#F0ABFC}

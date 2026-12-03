@@ -27,11 +27,10 @@ export function SecondaryDx({ list, onChange, gender }) {
       {list.map((x) => (
         <SexWarning key={x} text={x} gender={gender} label />
       ))}
-      <div className="d-flex gap-8 items-start">
-        <div className="grow">
-          <ICDPicker value={text} gender={gender} onChange={setText} onPick={add} />
-        </div>
-        <button className="btn btn-ghost btn-sm mt-4" disabled={!text.trim()} onClick={() => add(text)}>
+      {/* Nút Thêm nằm trong ô để ô chẩn đoán phụ dài bằng ô chẩn đoán xác định. */}
+      <div className="sec-dx-row">
+        <ICDPicker value={text} gender={gender} onChange={setText} onPick={add} />
+        <button className="btn btn-ghost btn-sm sec-dx-add" disabled={!text.trim()} onClick={() => add(text)}>
           <Icon name="plus" />
           {translate('Add')}
         </button>

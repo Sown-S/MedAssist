@@ -18,8 +18,9 @@ import ConsultHeader from './ConsultHeader'
 import ConsultActionBar from './ConsultActionBar'
 import LabResultsEntry from './LabResultsEntry'
 import RxEditor from './RxEditor'
-import SoapPanel from './SoapPanel'
-import { VitalsTab, HistoryTab } from './ConsultTabs'
+import { ExamCard, DxCard, SideCard, PlanTab } from './SoapPanel'
+import { HistoryTab } from './ConsultTabs'
+import Icon from '../../../components/Icon'
 import { useRxLines } from './useRxLines'
 import { useConsultShortcuts } from './useConsultShortcuts'
 import { useLabResults } from './useLabResults'
@@ -35,7 +36,13 @@ export default function ConsultForm({ visit, user, onDone, onNext, onVisitSaved 
   const issueOf = (it) => serverStockIssue(it, srv.drugs)
   const past = usePastVisits(visit)
   const [d, setD] = useState(() => draftOf(visit))
-  const [tab, setTab] = useState('clin')
+  // Khung dưới: Thuốc · Xét nghiệm · Lời dặn / Kế hoạch · Tiền sử.
+  const [tab, setBottomTab] = useState('rx')
+  // Chốt đơn báo thiếu sinh hiệu → đưa con trỏ tới ô sinh hiệu đang lỗi (khối Khám luôn hiện).
+  const setTab = (t) => {
+    if (t !== 'vitals') return setBottomTab(t)
+    setTimeout(() => document.querySelector('.vitals-block .invalid input, .vitals-block input')?.focus(), 0)
+  }
   const [aiDecision, setAiDecision] = useState({})
   const [deleteTarget, setDeleteTarget] = useState(null)
   const [labOpen, setLabOpen] = useState(false)
@@ -87,67 +94,98 @@ export default function ConsultForm({ visit, user, onDone, onNext, onVisitSaved 
     printPrescription({ ...visit, ...d, weight: d.vitals.weight_kg, rxAt: null }, inv.drugs, user.name)
   }
   const prev = past[0]
-  const vit = d.vitals
+
+  const vitalsProps = {
+    vitals: d.vitals,
+    onChange: setVital,
+    tried: tried || vitalsTried,
+    needWeight: tried && needWeight,
+    vitalErr,
+    dirty: vitalsDirty,
+    onSave: saveVitals
+  }
+  const tabs = [
+    ['rx', translate('Medicines'), d.rx.length],
+    ['lab', translate('Lab tests'), labOrders.length],
+    ['plan', translate('Advice & plan')],
+    ['hist', translate('History')]
+  ]
 
   return (
     <div className="doc-main">
-      <ConsultHeader visit={visit} vit={vit} prev={prev} alerts={ai.alerts} onVisitSaved={onVisitSaved} onReassessLower={reassessLower} />
+      <ConsultHeader visit={visit} alerts={ai.alerts} onVisitSaved={onVisitSaved} onReassessLower={reassessLower} />
 
-      <div className="card">
-        <div className="utabs">
-          <button className={tab === 'clin' ? 'on' : ''} onClick={() => setTab('clin')}>
-            Consultation (SOAP)
-          </button>
-          <button className={(tab === 'vitals' ? 'on' : '') + (tried && needWeight ? ' err' : '')} onClick={() => setTab('vitals')}>
-            Vitals
-          </button>
-          <button className={tab === 'hist' ? 'on' : ''} onClick={() => setTab('hist')}>
-            History
-          </button>
-        </div>
-        <div className="card-b">
-          {tab === 'clin' && (
-            <SoapPanel visit={visit} symptoms={symptoms} onSymptoms={setSymptoms} onRerunAi={rerunAi} d={d} set={set} tried={tried} ai={ai} aiDecision={aiDecision} decideAi={decideAi} />
-          )}
-
-          {tab === 'vitals' && (
-            <VitalsTab visit={visit} vitals={d.vitals} onChange={setVital} tried={tried || vitalsTried} needWeight={tried && needWeight} vitalErr={vitalErr} dirty={vitalsDirty} onSave={saveVitals} />
-          )}
-          {tab === 'hist' && <HistoryTab visit={visit} />}
-        </div>
+      <div className="cgrid">
+        <ExamCard visit={visit} d={d} set={set} vitals={vitalsProps} />
+        <DxCard visit={visit} symptoms={symptoms} d={d} set={set} tried={tried} ai={ai} aiDecision={aiDecision} decideAi={decideAi} />
+        <SideCard visit={visit} symptoms={symptoms} onSymptoms={setSymptoms} onRerunAi={rerunAi} d={d} set={set} prev={prev} onHistory={() => setBottomTab('hist')} />
       </div>
 
-      <LabResultsEntry
-        visit={visit}
-        labOrders={labOrders}
-        labResults={d.labResults}
-        resultOf={resultOf}
-        conclusionOf={conclusionOf}
-        onResult={(key, value) => set({ labResults: { ...d.labResults, [key]: value } })}
-        onConclusion={(id, value) => set({ labConclusions: { ...d.labConclusions, [id]: value } })}
-        onCancelRow={setCancelRow}
-        onSave={() => saveLabResults({ toast: true })}
-        error={so.error}
-      />
-
-      <div className="card rx-card">
-        <RxEditor
-          rx={d.rx}
-          tried={tried}
-          srvDrugs={srv.drugs}
-          issueOf={issueOf}
-          issues={issues}
-          short={short}
-          last={last}
-          setLine={setLine}
-          setDose={setDose}
-          onAdd={addDrug}
-          onTemplate={applyTemplate}
-          onRepeat={() => applyLines(last.rx)}
-          onRemove={setDeleteTarget}
-        />
-
-        {tried && problem && <p className="small text-warning m-0 mt-12">{translate(problem)}</p>}
+      <div className="card cg ctabs">
+        <div className="utabs" role="tablist">
+          {tabs.map(([k, label, n]) => (
+            <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setBottomTab(k)}>
+              {label}
+              {n > 0 && <span className="cnt">{n}</span>}
+            </button>
+          ))}
+        </div>
+        {tab === 'rx' && (
+          <div className="rx-pane">
+            <RxEditor
+              rx={d.rx}
+              tried={tried}
+              srvDrugs={srv.drugs}
+              issueOf={issueOf}
+              issues={issues}
+              short={short}
+              last={last}
+              setLine={setLine}
+              setDose={setDose}
+              onAdd={addDrug}
+              onTemplate={applyTemplate}
+              onRepeat={() => applyLines(last.rx)}
+              onRemove={setDeleteTarget}
+            />
+            {tried && problem && <p className="small text-warning m-0 mt-12">{translate(problem)}</p>}
+          </div>
+        )}
+        {tab === 'lab' && (
+          <div className="ctab-b">
+            {labOrders.length ? (
+              <LabResultsEntry
+                visit={visit}
+                labOrders={labOrders}
+                labResults={d.labResults}
+                resultOf={resultOf}
+                conclusionOf={conclusionOf}
+                onResult={(key, value) => set({ labResults: { ...d.labResults, [key]: value } })}
+                onConclusion={(id, value) => set({ labConclusions: { ...d.labConclusions, [id]: value } })}
+                onCancelRow={setCancelRow}
+                onSave={() => saveLabResults({ toast: true })}
+                error={so.error}
+              />
+            ) : (
+              <div className="ctab-empty">
+                <span className="muted">{translate('No lab tests ordered for this visit.')}</span>
+                <button className="btn btn-outline btn-sm" onClick={() => setLabOpen(true)}>
+                  <Icon name="flask-conical" />
+                  {translate('Order lab tests')}
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+        {tab === 'plan' && (
+          <div className="ctab-b">
+            <PlanTab d={d} set={set} />
+          </div>
+        )}
+        {tab === 'hist' && (
+          <div className="ctab-b">
+            <HistoryTab visit={visit} />
+          </div>
+        )}
       </div>
 
       <ConsultActionBar

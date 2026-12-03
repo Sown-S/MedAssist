@@ -8,7 +8,7 @@ button,input,select,textarea{font-family:inherit;}
 html{background:var(--bg-solid);color-scheme:light;}
 ::-webkit-scrollbar{width:8px;height:8px;}
 ::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent;}
-::-webkit-scrollbar-thumb{background:rgb(var(--shade-rgb) / .18);border-radius:10px;}
+::-webkit-scrollbar-thumb{background:rgb(var(--shade-rgb) / .18);border-radius:var(--radius);}
 ::-webkit-scrollbar-thumb:hover{background:rgb(var(--shade-rgb) / .32);}
 
 /* ======== 02-topbar-layout ======== */
@@ -16,7 +16,7 @@ html{background:var(--bg-solid);color-scheme:light;}
 
 .avatar{width:32px;height:32px;border-radius:50%;background:var(--primary-soft);color:var(--primary-ink);display:flex;align-items:center;justify-content:center;font-family:var(--font);font-weight:700;font-size:14px;flex-shrink:0;}
 
-.icon-btn{background:none;border:none;font-size:19px;color:var(--ink-soft);cursor:pointer;padding:5px;border-radius:8px;position:relative;display:flex;transition:background .15s,color .15s;}
+.icon-btn{background:none;border:none;font-size:19px;color:var(--ink-soft);cursor:pointer;padding:5px;border-radius:var(--radius-sm);position:relative;display:flex;transition:background .15s,color .15s;}
 .icon-btn:hover{background:var(--surface-hover);color:var(--ink);}
 .icon-btn .dot{position:absolute;top:2px;right:2px;width:7px;height:7px;border-radius:50%;background:var(--warn);}
 
@@ -33,18 +33,16 @@ html{background:var(--bg-solid);color-scheme:light;}
 
 .time{font-variant-numeric:tabular-nums;font-size:12px;color:var(--ink-soft);}
 .field.full{grid-column:1/-1;}
-.field input,.field textarea,.field select{padding:9px 11px;border:1px solid var(--border);border-radius:9px;font-family:var(--font);font-size:14.5px;background:var(--field-bg);color:var(--ink);}
+.field input,.field textarea,.field select{padding:9px 11px;border:1px solid var(--border);border-radius:var(--radius-sm);font-family:var(--font);font-size:14.5px;background:var(--field-bg);color:var(--ink);}
 .field input::placeholder,.field textarea::placeholder{color:var(--placeholder);}
-.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--accent);}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;}
 
-.symptom-box{background:var(--surface-alt);border-radius:10px;padding:11px 13px;font-size:14px;line-height:1.5;color:var(--ink);}
+.symptom-box{background:var(--surface-alt);border-radius:var(--radius);padding:11px 13px;font-size:14px;line-height:1.5;color:var(--ink);}
 
 .rx-search{display:flex;gap:8px;margin-bottom:10px;}
-.rx-search input{flex:1;padding:9px 11px;border:1px solid var(--border);border-radius:9px;font-size:14px;background:var(--field-bg);color:var(--ink);}
+.rx-search input{flex:1;padding:9px 11px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:14px;background:var(--field-bg);color:var(--ink);}
 
 /* Cảnh báo cụm ca: mỗi chẩn đoán / triệu chứng một dòng */
-.cluster-alerts{margin:0 0 14px;}
-.cluster-alerts .txt span{display:block;line-height:1.5;}
 
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
@@ -58,6 +56,5 @@ svg.lucide{width:18px;height:18px;stroke-width:2;flex:none}
 
 /* Phải đứng trước design/02 để kiểu chuẩn của nút / thẻ ghi đè. */
 .kb-danger{color:var(--warn-ink);}
-.btn kbd{font-variant-numeric:tabular-nums;font-size:10.5px;padding:1px 5px;border-radius:5px;border:1px solid currentColor;opacity:.6;margin-left:4px;}
-.redflag-alert{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:12px;border-radius:12px;background:rgb(var(--red-rgb) / .18);border:1px solid rgb(var(--red-rgb) / .55);color:var(--warn-ink);font-size:13.5px;}
+.btn kbd{font-variant-numeric:tabular-nums;font-size:10.5px;padding:1px 5px;border-radius:var(--radius-sm);border:1px solid currentColor;opacity:.6;margin-left:4px;}
 .icon-btn.danger{color:var(--warn-ink);}

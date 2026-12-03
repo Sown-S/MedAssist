@@ -144,7 +144,7 @@ export function ChangeList({ detail, ctx, onDrop }) {
         ))}
       </div>
       <div className="toolbar">
-        <div className="seg">
+        <div className="seg kb-seg">
           <button className={kind === 'all' ? 'on' : ''} onClick={() => setKind('all')}>
             {translate('All')} <span className="num">{count('all')}</span>
           </button>

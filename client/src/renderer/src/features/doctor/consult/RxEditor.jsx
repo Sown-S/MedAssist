@@ -73,7 +73,7 @@ export default function RxEditor({ rx, tried, srvDrugs, issueOf, issues, short, 
                   const daily = perDay(it.dose)
                   return (
                     <tr key={it.id} className={bad ? 'pr-danger' : ''}>
-                      <td className="minw-170">
+                      <td className="minw-170 rx-name">
                         <b className="fw-500">{it.name}</b>
                         {issue ? (
                           <div className="small text-danger">
@@ -86,13 +86,10 @@ export default function RxEditor({ rx, tried, srvDrugs, issueOf, issues, short, 
                             )}
                           </div>
                         ) : (
-                          daily > 0 && (
-                            <div className="muted small">
-                              {daily} {unitVi(it.unit)}/{translate('day')}
-                            </div>
-                          )
+                          // Luôn có dòng phụ để ô "Bắt buộc mua" của mọi dòng thẳng hàng.
+                          <div className="muted small">{daily > 0 ? `${daily} ${unitVi(it.unit)}/${translate('day')}` : '—'}</div>
                         )}
-                        <label className="check mt-4 fs-13" title={translate('Reception warns the patient if they decide not to buy this drug')}>
+                        <label className="check fs-13" title={translate('Reception warns the patient if they decide not to buy this drug')}>
                           <input type="checkbox" checked={it.essential} onChange={() => setLine(it.id, { essential: !it.essential })} />
                           {translate('Must buy — warn reception')}
                         </label>

@@ -156,20 +156,20 @@ export function StockTab({ inv, user }) {
                   Drug
                 </SortTh>
                 <th>Unit</th>
-                <SortTh k="usable" sort={sort} onSort={setSort} className="num">
+                <SortTh k="usable" sort={sort} onSort={setSort} className="r num">
                   On hand
                 </SortTh>
                 <th className="r num">Threshold</th>
-                <SortTh k="cover" sort={sort} onSort={setSort} className="num">
+                <SortTh k="cover" sort={sort} onSort={setSort} className="r num">
                   Days of cover
                 </SortTh>
-                <SortTh k="reorder" sort={sort} onSort={setSort} className="num">
+                <SortTh k="reorder" sort={sort} onSort={setSort} className="r num">
                   Suggested reorder
                 </SortTh>
                 <SortTh k="expiry" sort={sort} onSort={setSort}>
                   Nearest usable expiry
                 </SortTh>
-                <SortTh k="value" sort={sort} onSort={setSort} className="num">
+                <SortTh k="value" sort={sort} onSort={setSort} className="r num">
                   Stock value
                 </SortTh>
                 <th>Status</th>

@@ -88,7 +88,7 @@ Dữ liệu nạp sẵn:
 - Lượt khám cũ trong 2–3 tuần trước ngày nạp: 34 lượt, gồm 31 lượt đã xong (có chẩn đoán, đơn thuốc, hóa đơn), 2 lượt chuyển
   tuyến, 1 lượt hủy.
   Báo cáo, lịch sử khám, danh sách đơn thuốc theo tuần/tháng có số liệu ngay.
-- **Hàng đợi hôm nay** (15 lượt): số 001 đã xong, 002 chờ cấp phát và thu tiền, 003 bác sĩ `bs01` đang khám, 004–005 cờ đỏ
+- **Hàng đợi hôm nay** (15 lượt): số 001 đã xong, 002 chờ cấp phát và thu tiền, 003 bác sĩ `bs01` đang khám, 004–005 ca cấp cứu
   (Cấp cứu), 006–010 đã check-in, 011–015 chờ check-in. Bệnh nhân số 001, 002, 003 và 008 có lượt khám cũ để xem lịch sử.
 
 Hàng đợi chỉ tạo khi hôm nay chưa có lượt nào. Kiểm thử sang ngày khác thì chạy lại lệnh `up` (dịch vụ `seed` tự tạo hàng đợi
@@ -103,9 +103,9 @@ Kết quả mong đợi theo luật của bản tri thức trong thư mục `kno
 | 1 | Bất kỳ | Đăng nhập sai mật khẩu 5 lần, rồi đăng nhập đúng | Tài khoản bị khóa tạm 5 phút; `admin` mở khóa ở **Quản trị › Quản lý tài khoản** |
 | 2 | Quản trị | Tạo tài khoản lễ tân mới, đăng nhập bằng tài khoản đó | Bắt buộc đổi mật khẩu trước khi làm việc khác |
 | 3 | Lễ tân | **+ Đăng ký bệnh nhân mới** (F2), nhập lời kể, triệu chứng Có / Không / Chưa rõ, sinh hiệu | Lượt khám có số thứ tự, mức ưu tiên hiện ngay |
-| 4 | Lễ tân | Tiếp đón người lớn có SpO2 = 88 | Cờ đỏ, mức **Cấp cứu**, đứng đầu hàng chờ; gợi ý AI ở trạng thái Bỏ qua |
+| 4 | Lễ tân | Tiếp đón người lớn có SpO2 = 88 | Ca cấp cứu, mức **Cấp cứu**, đứng đầu hàng chờ; gợi ý AI ở trạng thái Bỏ qua |
 | 5 | Lễ tân | Nhiệt độ 38,5°C (không có triệu chứng nguy hiểm) | **Ưu tiên cao**; 38,4°C thì **Thường** |
-| 6 | Lễ tân | Người lớn nhịp thở 32, không nhập cân nặng | Mục **Hỏi ngay** đòi cân nặng (ngưỡng nhịp thở tính theo cân nặng) |
+| 6 | Lễ tân | Người lớn nhịp thở 32, các sinh hiệu khác bình thường | **Cấp cứu** (suy hô hấp: nhịp thở ≥ 30 lần/phút từ đủ 12 tuổi); nhịp thở 29 thì **Thường** |
 | 7 | Lễ tân | Check-in bệnh nhân số 011 | Chuyển sang nhóm đã check-in, bác sĩ mời được |
 | 8 | Bác sĩ `bs02` | **Mời bệnh nhân tiếp theo** | Mời người có mức ưu tiên cao nhất đã check-in; màn Lễ tân hiện "Mời số … vào Phòng khám 02" |
 | 9 | Bác sĩ `bs02` | Nhận khám, xem thẻ **Gợi ý tham khảo** | Tối đa 3 bệnh, có bằng chứng ủng hộ / phản bác / còn thiếu; nhãn *Chỉ theo luật* khi LLM tắt |
@@ -117,7 +117,7 @@ Kết quả mong đợi theo luật của bản tri thức trong thư mục `kno
 | 15 | Bác sĩ | **Hồ sơ bệnh nhân**, tìm bệnh nhân số 001 | Thấy lượt khám cũ: chẩn đoán, sinh hiệu, đơn thuốc |
 | 16 | Lễ tân / Quản trị | **Tồn kho & hạn dùng** | Cảnh báo lô sắp hết hạn và thuốc dưới ngưỡng; nhập lô mới |
 | 17 | Quản trị → Bác sĩ | **Cấu hình AI**: soạn sửa một mục tri thức, gửi duyệt; `bs02` duyệt ở **Duyệt tri thức** | Bản mới Active; người soạn không tự duyệt được |
-| 18 | Quản trị | **Cấu hình AI** › tắt khẩn cấp một luật | Luật ngừng áp dụng ngay cho ca tiếp đón sau |
+| 18 | Quản trị | **Cấu hình AI** › **Vô hiệu hoá** một luật | Luật ngừng áp dụng ngay cho ca tiếp đón sau |
 | 19 | Quản trị | **Báo cáo**, **Lịch sử hoạt động** | Doanh thu, số lượt, tỉ lệ AI khớp chẩn đoán; nhật ký có mọi lượt xem / sửa |
 | 20 | Bất kỳ | `… stop api` trong lúc app đang mở, rồi `… start api` | Trong vài giây app hiện băng **mất kết nối**, khóa mọi nút ghi; có lại thì tự mở |
 

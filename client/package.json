@@ -1,6 +1,6 @@
 {
   "name": "medassist-app",
-  "version": "0.2.7",
+  "version": "0.2.8",
   "description": "MedAssist — Clinical Decision Support System for Outpatient Clinics (Electron + React desktop client)",
   "main": "./out/main/index.js",
   "author": "C1SE.28",
@@ -62,10 +62,12 @@
     "appId": "vn.edu.dtu.c1se28.medassist",
     "productName": "MedAssist",
     "directories": {
-      "output": "dist"
+      "output": "dist",
+      "buildResources": "resources"
     },
     "files": [
-      "out/**/*"
+      "out/**/*",
+      "resources/icon.png"
     ],
     "extraResources": [
       {

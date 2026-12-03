@@ -4,7 +4,7 @@ import Button from '../../components/Button'
 import Icon from '../../components/Icon'
 import { useToast } from '../../context/ToastContext'
 import { translate } from '../../i18n'
-import { ACTION_TYPES, ACTION_LABEL, ACTION_TONE as TONE, listAuditLogs, exportAuditLogs } from '../../api/auditApi'
+import { ACTION_TYPES, ACTION_LABEL, ACTION_TONE as TONE, ENTITY_LABEL, entityLabel, listAuditLogs, exportAuditLogs } from '../../api/auditApi'
 import Skeleton from '../../components/Skeleton'
 import { ErrorNote } from '../../components/DataState'
 import Clip from '../../components/Clip'
@@ -97,10 +97,6 @@ export default function HistoryPage() {
   return (
     <div className="vflow">
       <div className="pg-h">
-        <div>
-          <h2>Activity history</h2>
-          <p>Who did what and when — sign-ins, record views, changes, approvals and AI assessments. Entries can never be edited or deleted.</p>
-        </div>
         <div className="act">
           <Button className="btn btn-outline" onClick={() => download('xlsx')}>
             <Icon name="download" />
@@ -140,13 +136,14 @@ export default function HistoryPage() {
               onChange={(v) => setDraft({ ...draft, from: v })}
             />
             <DateField className="w-160" title={translate('To')} aria-label={translate('To')} placeholder={translate('To')} value={draft.to} onChange={(v) => setDraft({ ...draft, to: v })} />
-            <input
-              className="input w-210 h-40"
-              value={draft.target_entity}
-              onChange={(e) => setDraft({ ...draft, target_entity: e.target.value })}
-              placeholder={translate('Object (table)') + ': visit, patient…'}
-              aria-label={translate('Object (table)')}
-            />
+            <select className="select w-210" value={draft.target_entity} onChange={(e) => setDraft({ ...draft, target_entity: e.target.value })} aria-label={translate('Object')}>
+              <option value="">{translate('All objects')}</option>
+              {Object.entries(ENTITY_LABEL).map(([k, label]) => (
+                <option key={k} value={k}>
+                  {translate(label)}
+                </option>
+              ))}
+            </select>
             <button className="btn btn-ghost btn-sm" onClick={() => (setDraft(EMPTY), setPage(0), setFilters(EMPTY))}>
               {translate('Clear filters')}
             </button>
@@ -193,13 +190,13 @@ export default function HistoryPage() {
                         <td className="num">{when(x.created_at)}</td>
                         <td>{x.username ?? (x.attempted_username ? <span className="sp-warn">{x.attempted_username}</span> : <span className="muted">—</span>)}</td>
                         <td>
-                          {['low', 'warn'].includes(TONE[x.action_type]) ? (
+                          {TONE[x.action_type] ? (
                             <span className={'badge ' + TONE[x.action_type]}>{translate(ACTION_LABEL[x.action_type] ?? x.action_type)}</span>
                           ) : (
                             translate(ACTION_LABEL[x.action_type] ?? x.action_type)
                           )}
                         </td>
-                        <td className="num">{x.target_entity}</td>
+                        <td title={x.target_entity}>{translate(entityLabel(x.target_entity))}</td>
                         <td className="muted">
                           {changes(x) ? (
                             <Clip lines={2} title={translate('Changed fields')}>

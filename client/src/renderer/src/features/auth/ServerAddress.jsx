@@ -5,7 +5,7 @@ import { translate } from '../../i18n'
 import { getBaseUrl, setBaseUrl, subscribeBaseUrl, normalizeUrl } from '../../api/serverConfig'
 
 // Vẫn lưu được khi chưa kết nối (vd server đang khởi động).
-export default function ServerAddress({ onSaved, onClose, variant }) {
+export default function ServerAddress({ onSaved, onClose, variant, compact = false }) {
   const current = useSyncExternalStore(subscribeBaseUrl, getBaseUrl)
   const [value, setValue] = useState(current)
   const [status, setStatus] = useState({ state: 'idle' })
@@ -36,16 +36,18 @@ export default function ServerAddress({ onSaved, onClose, variant }) {
     const st = status.state === 'fail' ? 'bad' : status.state === 'ok' ? 'good' : status.state === 'checking' ? 'wait' : 'idle'
     const changed = normalizeUrl(value) !== current
     return (
-      <div className="srv-card">
-        <div className="srv-card-h">
-          <span className="srv-ic">
-            <Icon name="server" />
-          </span>
-          <div>
-            <b>{translate('Clinic server address')}</b>
-            <span>{translate('Saved on this computer only — ask the administrator for the address.')}</span>
+      <div className={'srv-card' + (compact ? ' compact' : '')}>
+        {!compact && (
+          <div className="srv-card-h">
+            <span className="srv-ic">
+              <Icon name="server" />
+            </span>
+            <div>
+              <b>{translate('Clinic server address')}</b>
+              <span>{translate('Saved on this computer only — ask the administrator for the address.')}</span>
+            </div>
           </div>
-        </div>
+        )}
         <div className={'srv-input' + (st === 'bad' ? ' bad' : st === 'good' ? ' good' : '')}>
           <Icon name="globe" />
           <input
@@ -73,10 +75,12 @@ export default function ServerAddress({ onSaved, onClose, variant }) {
             {translate('Save address')}
           </button>
         </div>
-        <div className={'srv-state ' + st} role="status">
-          <Icon name={st === 'bad' ? 'circle-alert' : st === 'good' ? 'circle-check' : st === 'wait' ? 'loader' : 'info'} />
-          <span>{status.text ?? translate('Example: https://192.168.1.10 or http://127.0.0.1:8000 when the server runs on this computer.')}</span>
-        </div>
+        {status.text && (
+          <div className={'srv-state ' + st} role="status">
+            <Icon name={st === 'bad' ? 'circle-alert' : st === 'good' ? 'circle-check' : 'loader'} />
+            <span>{status.text}</span>
+          </div>
+        )}
       </div>
     )
   }

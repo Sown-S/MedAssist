@@ -24,6 +24,8 @@ from app.services import settings_service
 
 _LEADING_SYMPTOM_TAG_RE = re.compile(r"^\s*\[([a-z0-9]+(?:_[a-z0-9]+)*)\]\s*")
 _INLINE_SYMPTOM_TAG_RE = re.compile(r"\[([a-z0-9]+(?:_[a-z0-9]+)*)\]")
+# Câu ví dụ trong prompt reasoning_v4.txt; model đôi khi chép nguyên văn, không mang thông tin nên không hiển thị.
+_PROMPT_EXAMPLE_REASON = "Hỗ trợ gợi ý này; cần xác nhận dấu hiệu còn thiếu."
 
 
 def _clean_explanation(raw: Any, symptom_map: Mapping[str, str] | None = None) -> str | None:
@@ -37,6 +39,8 @@ def _clean_explanation(raw: Any, symptom_map: Mapping[str, str] | None = None) -
     stripped = _LEADING_SYMPTOM_TAG_RE.sub("", text, count=1).strip()
     if stripped:
         text = stripped
+    if text.rstrip(". ") == _PROMPT_EXAMPLE_REASON.rstrip("."):
+        return None
     if names:
         text = _INLINE_SYMPTOM_TAG_RE.sub(lambda m: names.get(m.group(1), m.group(1)), text)
     return text

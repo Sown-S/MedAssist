@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Icon ứng dụng: nét nhịp tim của Logo (components/Icon.jsx) chuyển màu như logo trên thanh bên tối (load-blue → load-teal trong tokens.css) trên nền vuông bo góc màu trắng.
+     Xuất lại PNG: rsvg-convert -w 1024 -h 1024 resources/icon.svg -o resources/icon.png -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="beat" x1="7" y1="0" x2="35" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5AA8FF"/>
+      <stop offset="1" stop-color="#2EE0C4"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="64" x2="0" y2="960" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F3F6FA"/>
+    </linearGradient>
+  </defs>
+  <rect x="64" y="64" width="896" height="896" rx="200" fill="url(#bg)" stroke="#DCE3EC" stroke-width="8"/>
+  <g transform="translate(52 40.5) scale(23)">
+    <path d="M7 22h5l3-9 5 15 4-11 2.5 5H33" fill="none" stroke="url(#beat)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="33" cy="22" r="1.9" fill="#2EE0C4"/>
+  </g>
+</svg>

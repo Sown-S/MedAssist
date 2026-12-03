@@ -189,6 +189,19 @@ def test_candidates_strip_leading_symptom_code_tag_in_explanation():
     )
 
 
+@pytest.mark.parametrize(
+    "reason",
+    [
+        "[cough] Hỗ trợ gợi ý này; cần xác nhận dấu hiệu còn thiếu.",
+        "[cough] Hỗ trợ gợi ý này; cần xác nhận dấu hiệu còn thiếu",
+    ],
+)
+def test_candidates_hide_copied_prompt_example_reason(reason):
+    projected = assessment_service._candidates({"candidates": [candidate(reason=reason)]}, {"cough": "Ho"})[0]
+    assert projected["explanation"] is None
+    assert projected["supporting"]
+
+
 def test_offline_full_mode_uses_session_local_when_db_not_passed(monkeypatch):
     captured = {}
 

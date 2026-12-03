@@ -4,12 +4,14 @@ import { LANGUAGES, getLang, setLang, translate } from '../../i18n'
 import { COLOR_MODES, ACCENTS, getColorMode, setColorMode, getAccent, setAccent } from '../../theme/appTheme'
 import { getBaseUrl } from '../../api/serverConfig'
 import { useServerOnline } from '../../api/connectivity'
+import ServerAddress from './ServerAddress'
 
 // Lựa chọn áp dụng ngay và lưu trên máy, cùng chỗ với Cài đặt trong app.
-export default function LoginSettings({ onServer }) {
+export default function LoginSettings() {
   const [open, setOpen] = useState(false)
   const [mode, setMode] = useState(getColorMode)
   const [accent, setAccentState] = useState(getAccent)
+  const [editSrv, setEditSrv] = useState(false)
   const online = useServerOnline()
   const ref = useRef(null)
 
@@ -87,17 +89,16 @@ export default function LoginSettings({ onServer }) {
                 </b>
                 <small className={online ? 'ok' : ''}>{translate(online ? 'Connected' : 'Offline')}</small>
               </span>
-              <button
-                type="button"
-                className="btn btn-outline btn-sm"
-                onClick={() => {
-                  setOpen(false)
-                  onServer?.()
-                }}
-              >
-                {translate('Change address')}
+              <button type="button" className="btn btn-outline btn-sm" aria-expanded={editSrv} onClick={() => setEditSrv(!editSrv)}>
+                {translate(editSrv ? 'Close' : 'Change address')}
               </button>
             </div>
+            {/* Đổi địa chỉ ngay trong hộp cài đặt, ngay dưới địa chỉ hiện tại. */}
+            {editSrv && (
+              <div className="lset-srv-edit">
+                <ServerAddress variant="login" compact onSaved={() => setEditSrv(false)} />
+              </div>
+            )}
           </div>
         </div>
       )}

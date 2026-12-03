@@ -4,6 +4,7 @@ import { apiGet } from './client'
 import { fold } from '../lib/format'
 import { queryClient } from '../lib/queryClient'
 import { keepForSession } from '../lib/queryStore'
+import { drugDisplayName } from '../domain/drugName'
 
 const V1 = '/api/v1'
 // Cache TanStack Query: nạp một lần khi cần, tải lại bằng reloadServerDrugs sau khi tồn kho đổi.
@@ -11,16 +12,10 @@ const KEY = ['drugs', 'prescribing']
 keepForSession('drugs')
 const NONE = []
 
-// Tên thương mại + hàm lượng, thiếu tên thương mại thì dùng hoạt chất; tên đã có hàm lượng thì không ghép lại.
-const nameOf = (d) => {
-  const base = d.trade_name && d.trade_name !== d.generic_name ? d.trade_name : d.generic_name
-  return base && d.strength && base.includes(d.strength) ? base : [base, d.strength].filter(Boolean).join(' ')
-}
-
 export function toDrug(d, stock) {
   return {
     id: d.drug_id,
-    name: nameOf(d),
+    name: drugDisplayName(d),
     ingredient: d.generic_name,
     tradeName: d.trade_name,
     strength: d.strength,

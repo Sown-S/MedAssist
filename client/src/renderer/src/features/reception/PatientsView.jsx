@@ -105,14 +105,14 @@ export default function PatientsView({ readOnly, onCheckIn }) {
                         <b className="clip maxw-260">{p.name}</b>
                       </div>
                     </td>
-                    <td className="r num">
+                    <td className="num">
                       {p.dob}{' '}
                       <span className="muted small">
                         · {ageOf(p.dob)} {translate('yrs')}
                       </span>
                     </td>
                     <td>{translate(p.gender)}</td>
-                    <td className="r num">{p.phone || '—'}</td>
+                    <td className="num">{p.phone || '—'}</td>
                     <td>
                       <div className="acts">
                         <button className="btn btn-ghost btn-icon" title={translate('Visit history')} aria-label={translate('Visit history')} onClick={() => setHistory(p)}>

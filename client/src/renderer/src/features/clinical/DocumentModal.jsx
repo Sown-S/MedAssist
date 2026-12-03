@@ -151,7 +151,7 @@ export default function DocumentModal({ subject, onClose, mode = 'print', target
             <label>
               Referred to <span className="req">*</span>
             </label>
-            {mode === 'print' || mode === 'reprint' ? (
+            {mode === 'reprint' ? (
               <input className="input" type="text" autoFocus value={ref.to} onChange={(e) => setR({ to: e.target.value })} placeholder="e.g. Emergency department, Provincial General Hospital" />
             ) : (
               <FacilityInput value={ref.to} onChange={(to, facilityId = null) => setR({ to, facilityId })} />

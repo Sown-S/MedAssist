@@ -1,17 +1,15 @@
 import { useNavigate } from 'react-router-dom'
 import StatCard from '../../components/StatCard'
 import Icon from '../../components/Icon'
-import BellPortal from '../../layout/BellPortal'
 import { LoadingBlock, ErrorBlock } from '../../components/DataState'
 import { useApiData, useServerQuery } from '../../hooks/useApiData'
 import { listAccounts } from '../../api/accountStore'
 import { useInventory, stockOf } from '../../api/inventoryStore'
 import { checkHealth } from '../../api/client'
-import { listAuditLogs, ACTION_LABEL, ACTION_TONE } from '../../api/auditApi'
+import { listAuditLogs, ACTION_LABEL, ACTION_TONE, entityLabel } from '../../api/auditApi'
 import { getSettings } from '../../api/settingsStore'
 import { rangeOf, reportPath, fillDays, percent } from '../../api/reportsApi'
 import { translate } from '../../i18n'
-import ClusterAlerts from '../clinical/ClusterAlerts'
 import LineChart from '../../components/LineChart'
 import HomeGreeting from '../../layout/HomeGreeting'
 import { useAuth } from '../../context/AuthContext'
@@ -100,7 +98,7 @@ function ServerActivity({ items, onOpen }) {
               <td>
                 <span className={'badge ' + (ACTION_TONE[x.action_type] ?? '')}>{translate(ACTION_LABEL[x.action_type] ?? x.action_type)}</span>
               </td>
-              <td className="muted">{x.target_entity ?? '—'}</td>
+              <td className="muted">{x.target_entity ? translate(entityLabel(x.target_entity)) : '—'}</td>
             </tr>
           ))}
           {items && !items.length && (
@@ -156,11 +154,6 @@ export default function DashboardPage({ onNavigate }) {
         </HomeGreeting>
       </div>
 
-      <BellPortal>
-        <ErrorBoundary inline>
-          <ClusterAlerts onOpenReport={() => navigate('/reports')} />
-        </ErrorBoundary>
-      </BellPortal>
       {e1 && <ErrorBlock message={translate('Could not load today’s figures') + ': ' + e1} onRetry={reloadSummary} />}
       {accountsError && <ErrorBlock message={translate('Could not load staff accounts') + ': ' + translate(accountsError)} />}
 
@@ -281,7 +274,7 @@ export default function DashboardPage({ onNavigate }) {
                     </div>
                     <div className="r">
                       <div className="t">
-                        <span>{translate("of AI suggestions matched the doctor's confirmed diagnosis")}</span>
+                        <span>{translate("AI suggestions matching the doctor's confirmed diagnosis")}</span>
                         <b className="fs-lg">{percent(ai.decisions.acceptance_rate)}</b>
                       </div>
                     </div>

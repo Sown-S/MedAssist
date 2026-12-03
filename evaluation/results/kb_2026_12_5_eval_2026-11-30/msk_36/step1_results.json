@@ -1,0 +1,6409 @@
+{
+  "knowledge_release": {
+    "release_id": "8484b01b-a112-49f3-bd8c-14a036b22382",
+    "label": "KB-2026.12.5",
+    "approved_at": "2026-11-30T16:25:21.139796+07:00",
+    "epoch": 22051
+  },
+  "static_audit": {
+    "msk_condition_count": 28,
+    "msk_symptom_count": 78,
+    "orphan_msk_symptoms": [
+      {
+        "code": "still_quotidian_spiking_fever_arthralgia",
+        "name": "Sốt cao thành cơn hàng ngày (>= 39°C) kèm đau khớp, ban cá hồi, đau họng và hạch/lách to (Bệnh Still)",
+        "aliases": 6
+      }
+    ],
+    "mislinked_focus_symptoms": {
+      "knee_osteoarthritis_wood_planing_osteophyte": [
+        [
+          "benh_viem_khop_thieu_nien_tu_phat_the_he_thong",
+          "SUPPORTS",
+          0.6,
+          false
+        ],
+        [
+          "benh_viem_khop_vay_nen",
+          "SUPPORTS",
+          0.6,
+          false
+        ],
+        [
+          "chom_xuong_dui",
+          "SUPPORTS",
+          0.6,
+          false
+        ],
+        [
+          "hoi_chung_dau_that_lung",
+          "SUPPORTS",
+          0.6,
+          false
+        ]
+      ],
+      "shoulder_periarthritis_restricted": [
+        [
+          "benh_viem_khop_phan_ung",
+          "SUPPORTS",
+          0.6,
+          false
+        ],
+        [
+          "benh_viem_khop_thieu_nien_tu_phat_the_he_thong",
+          "SUPPORTS",
+          0.6,
+          false
+        ]
+      ],
+      "septic_arthritis_purulent_synovial_fluid": [
+        [
+          "viem_mang_hoat_dich_khop_hang_thoang_qua",
+          "SUPPORTS",
+          0.3,
+          false
+        ]
+      ],
+      "osteomyelitis_bone_tenderness_fistula": [
+        [
+          "chom_xuong_dui",
+          "SUPPORTS",
+          0.3,
+          false
+        ]
+      ],
+      "pyomyositis_psoas_muscle_abscess": [
+        [
+          "benh_viem_khop_thieu_nien_tu_phat_the_he_thong",
+          "SUPPORTS",
+          0.3,
+          false
+        ],
+        [
+          "viem_da_co_va_viem_da_co",
+          "SUPPORTS",
+          0.3,
+          false
+        ]
+      ],
+      "sle_alopecia_nephritis_cytopenia": [
+        [
+          "benh_lupus_ban_do_he_thong",
+          "SUPPORTS",
+          0.6,
+          false
+        ],
+        [
+          "benh_viem_khop_phan_ung",
+          "SUPPORTS",
+          0.6,
+          false
+        ],
+        [
+          "benh_viem_khop_thieu_nien_tu_phat_the_he_thong",
+          "SUPPORTS",
+          0.6,
+          false
+        ],
+        [
+          "chom_xuong_dui",
+          "SUPPORTS",
+          0.6,
+          false
+        ],
+        [
+          "viem_da_co_va_viem_da_co",
+          "SUPPORTS",
+          0.6,
+          false
+        ]
+      ],
+      "still_quotidian_spiking_fever_arthralgia": [],
+      "ankylosing_spondylitis_schober_chest": [
+        [
+          "benh_viem_khop_phan_ung",
+          "SUPPORTS",
+          0.6,
+          false
+        ],
+        [
+          "benh_viem_khop_thieu_nien_tu_phat_the_viem_cot_song_dinh",
+          "SUPPORTS",
+          0.6,
+          false
+        ],
+        [
+          "hoi_chung_dau_that_lung",
+          "SUPPORTS",
+          0.6,
+          false
+        ],
+        [
+          "viem_cot_song_dinh_khop",
+          "SUPPORTS",
+          0.6,
+          false
+        ],
+        [
+          "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen",
+          "SUPPORTS",
+          0.6,
+          false
+        ]
+      ],
+      "reactive_arthritis_urethritis_conjunctivitis": [
+        [
+          "benh_viem_khop_phan_ung",
+          "SUPPORTS",
+          0.9,
+          true
+        ]
+      ],
+      "lumbar_spondylosis_paraspinal_spasm": [
+        [
+          "benh_thoai_hoa_cot_song_that_lung",
+          "SUPPORTS",
+          0.9,
+          true
+        ],
+        [
+          "benh_u_te_bao_khong_lo",
+          "SUPPORTS",
+          0.3,
+          false
+        ],
+        [
+          "dau_than_kinh_toa",
+          "SUPPORTS",
+          0.3,
+          false
+        ],
+        [
+          "hoi_chung_dau_that_lung",
+          "SUPPORTS",
+          0.3,
+          false
+        ]
+      ],
+      "sciatica_lasegue_positive": [
+        [
+          "benh_thoai_hoa_cot_song_that_lung",
+          "SUPPORTS",
+          0.3,
+          false
+        ],
+        [
+          "dau_than_kinh_toa",
+          "SUPPORTS",
+          0.9,
+          true
+        ],
+        [
+          "hoi_chung_dau_that_lung",
+          "SUPPORTS",
+          0.3,
+          false
+        ]
+      ],
+      "giant_cell_bone_tumor_epiphyseal_swelling": [
+        [
+          "benh_u_te_bao_khong_lo",
+          "SUPPORTS",
+          0.9,
+          true
+        ],
+        [
+          "benh_viem_khop_vay_nen",
+          "SUPPORTS",
+          0.3,
+          false
+        ],
+        [
+          "chom_xuong_dui",
+          "SUPPORTS",
+          0.3,
+          false
+        ],
+        [
+          "loan_san_xo_xuong",
+          "SUPPORTS",
+          0.3,
+          false
+        ],
+        [
+          "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen",
+          "SUPPORTS",
+          0.3,
+          false
+        ]
+      ]
+    },
+    "msk_missing_short_name": [
+      "still_quotidian_spiking_fever_arthralgia"
+    ],
+    "msk_exam_terms_in_non_exam": [
+      {
+        "code": "ankylosing_spondylitis_schober_chest",
+        "detection": "both",
+        "terms": [
+          "nghiệm pháp",
+          "schober"
+        ],
+        "name": "Hạn chế vận động cột sống thắt lưng (nghiệm pháp Schober giảm) và giảm độ giãn lồng ngực (VCSDK)"
+      },
+      {
+        "code": "cervical_radiculopathy_spurling",
+        "detection": "both",
+        "terms": [
+          "nghiệm pháp",
+          "spurling"
+        ],
+        "name": "Đau cổ gáy lan xuống vai, cánh tay kèm tê bì kiểu rễ (nghiệm pháp Spurling dương tính)"
+      },
+      {
+        "code": "de_quervain_radial_styloid_tenosynovitis",
+        "detection": "both",
+        "terms": [
+          "finkelstein",
+          "nghiệm pháp"
+        ],
+        "name": "Sưng đau mỏm trâm quay cổ tay tăng khi vận động ngón cái và nghiệm pháp Finkelstein dương tính"
+      },
+      {
+        "code": "duchene_becker_gowers_calf_hypertrophy",
+        "detection": "both",
+        "terms": [
+          "gowers",
+          "nghiệm pháp"
+        ],
+        "name": "Dáng đi lạch bạch, nghiệm pháp Gowers dương tính và phì đại giả cơ bắp chân ở trẻ trai (Loạn dưỡng cơ)"
+      },
+      {
+        "code": "giant_cell_bone_tumor_epiphyseal_swelling",
+        "detection": "both",
+        "terms": [
+          "tiêu xương",
+          "vỏ mỏng"
+        ],
+        "name": "Đau và sưng đầu xương dài quanh khớp gối hoặc đầu dưới xương quay, hình ảnh tiêu xương vỏ mỏng (U tế bào khổng lồ)"
+      },
+      {
+        "code": "gout_hyperuricemia_colchicine_response",
+        "detection": "both",
+        "terms": [
+          "acid uric"
+        ],
+        "name": "Cơn viêm khớp cấp tính dữ dội đạt đỉnh trong 24 giờ, đáp ứng tốt với Colchicin và tăng acid uric máu"
+      },
+      {
+        "code": "knee_effusion_crepitus_locking",
+        "detection": "both",
+        "terms": [
+          "dịch khớp"
+        ],
+        "name": "Sưng đau khớp gối, tràn dịch khớp gối, tiếng lục khục hoặc dấu hiệu kẹt khớp"
+      },
+      {
+        "code": "knee_osteoarthritis_wood_planing_osteophyte",
+        "detection": "both",
+        "terms": [
+          "bào gỗ"
+        ],
+        "name": "Đau khớp gối kiểu cơ học, dấu hiệu bào gỗ dương tính, biến dạng trục khớp gối (chân vòng kiềng)"
+      },
+      {
+        "code": "osteomyelitis_bone_tenderness_fistula",
+        "detection": "both",
+        "terms": [
+          "mảnh xương chết"
+        ],
+        "name": "Đau xương khu trú dữ dội, sưng nề phần mềm quanh xương hoặc lỗ rò chảy mủ và mảnh xương chết"
+      },
+      {
+        "code": "psoriasis_auspitz_brocq_koebner",
+        "detection": "both",
+        "terms": [
+          "brocq",
+          "koebner",
+          "nghiệm pháp"
+        ],
+        "name": "Mảng đỏ ranh giới rõ phủ vảy trắng dày như sáp nến, nghiệm pháp cạo Brocq dương tính và hiện tượng Koebner"
+      },
+      {
+        "code": "radicular_sensory_motor_reflex_deficit",
+        "detection": "both",
+        "terms": [
+          "phản xạ gân xương"
+        ],
+        "name": "Tê bì dị cảm theo khoanh da rễ thần kinh, giảm phản xạ gân xương (gối/gót) hoặc yếu cơ ngọn chi"
+      },
+      {
+        "code": "sciatica_lasegue_positive",
+        "detection": "both",
+        "terms": [
+          "lasègue",
+          "valleix"
+        ],
+        "name": "Đau dọc đường đi dây thần kinh tọa lan xuống chân, dấu hiệu Lasègue và Valleix dương tính"
+      },
+      {
+        "code": "septic_arthritis_purulent_synovial_fluid",
+        "detection": "both",
+        "terms": [
+          "dịch khớp"
+        ],
+        "name": "Sưng nóng đỏ đau dữ dội một khớp lớn, hạn chế vận động hoàn toàn và dịch khớp đục mủ"
+      },
+      {
+        "code": "sle_alopecia_nephritis_cytopenia",
+        "detection": "both",
+        "terms": [
+          "protein niệu",
+          "trụ tế bào",
+          "tế bào máu"
+        ],
+        "name": "Rụng tóc không sẹo, tổn thương thận (protein niệu, trụ tế bào) và giảm các dòng tế bào máu (Lupus)"
+      },
+      {
+        "code": "tendinitis_finkelstein_trigger_elbow",
+        "detection": "both",
+        "terms": [
+          "finkelstein"
+        ],
+        "name": "Viêm gân cục bộ: đau mỏm trâm quay (Finkelstein +), ngón tay lò xo hoặc đau lồi cầu ngoài"
+      }
+    ],
+    "msk_compound_and_count": 28,
+    "shared_is_key_symptoms": {
+      "cervical_radiculopathy_spurling": [
+        "benh_thoai_hoa_cot_song_co",
+        "hoi_chung_co_vai_canh_tay"
+      ],
+      "inflammatory_sacroiliac_back_pain": [
+        "benh_viem_khop_thieu_nien_tu_phat_the_viem_cot_song_dinh",
+        "viem_cot_song_dinh_khop"
+      ],
+      "psoriatic_dactylitis_distal_interphalangeal": [
+        "benh_viem_khop_vay_nen",
+        "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen"
+      ]
+    },
+    "node2_key_not_top1": [
+      {
+        "target": "benh_viem_khop_thieu_nien_tu_phat_the_da_khop_co_yeu_to_dang",
+        "name_vi": "Bệnh viêm khớp thiếu niên tự phát thể đa khớp có yếu tố dạng thấp dương tính và âm tính RF (+) và RF (-)",
+        "inputs": [
+          "asymmetric_oligoarthritis_lower",
+          "conjunctivitis_uveitis_red_eye",
+          "fever_low_grade",
+          "jia_systemic_polyarticular_enthesitis"
+        ],
+        "rank": null,
+        "top4": [
+          "benh_gut",
+          "viem_ket_mac_cap",
+          "benh_viem_khop_phan_ung",
+          "benh_viem_khop_vay_nen"
+        ]
+      },
+      {
+        "target": "benh_viem_khop_thieu_nien_tu_phat_the_he_thong",
+        "name_vi": "Bệnh viêm khớp thiếu niên tự phát thể hệ thống",
+        "inputs": [
+          "anemia_pallor_jaundice",
+          "bone_pain_fracture_lesion",
+          "chills_rigors",
+          "salmon_pink_evanescent_rash"
+        ],
+        "rank": null,
+        "top4": [
+          "benh_loang_xuong",
+          "loan_san_xo_xuong",
+          "benh_u_te_bao_khong_lo",
+          "chom_xuong_dui"
+        ]
+      },
+      {
+        "target": "benh_viem_khop_thieu_nien_tu_phat_the_viem_cot_song_dinh",
+        "name_vi": "Bệnh viêm khớp thiếu niên tự phát thể viêm cột sống dính khớp",
+        "inputs": [
+          "ankylosing_spondylitis_schober_chest",
+          "asymmetric_oligoarthritis_lower",
+          "conjunctivitis_uveitis_red_eye",
+          "inflammatory_sacroiliac_back_pain"
+        ],
+        "rank": null,
+        "top4": [
+          "viem_cot_song_dinh_khop",
+          "benh_viem_khop_phan_ung",
+          "benh_viem_khop_vay_nen",
+          "loan_san_xo_xuong"
+        ]
+      },
+      {
+        "target": "chom_xuong_dui",
+        "name_vi": "Hoại tử vô mạch chỏm xương đùi",
+        "inputs": [
+          "anemia_pallor_jaundice",
+          "avascular_femoral_head_necrosis_groin_pain",
+          "bone_pain_fracture_lesion",
+          "giant_cell_bone_tumor_epiphyseal_swelling"
+        ],
+        "rank": 2,
+        "top4": [
+          "benh_u_te_bao_khong_lo",
+          "chom_xuong_dui",
+          "loan_san_xo_xuong",
+          "viem_mang_hoat_dich_khop_hang_thoang_qua"
+        ]
+      },
+      {
+        "target": "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen",
+        "name_vi": "Viêm khớp thiếu niên tự phát thể viêm khớp vẩy nến",
+        "inputs": [
+          "ankylosing_spondylitis_schober_chest",
+          "asymmetric_oligoarthritis_lower",
+          "bone_pain_fracture_lesion",
+          "psoriatic_dactylitis_distal_interphalangeal"
+        ],
+        "rank": null,
+        "top4": [
+          "loan_san_xo_xuong",
+          "benh_viem_khop_vay_nen",
+          "benh_viem_khop_phan_ung",
+          "benh_loang_xuong"
+        ]
+      }
+    ],
+    "node2_key_not_top3": [
+      {
+        "target": "benh_viem_khop_thieu_nien_tu_phat_the_da_khop_co_yeu_to_dang",
+        "name_vi": "Bệnh viêm khớp thiếu niên tự phát thể đa khớp có yếu tố dạng thấp dương tính và âm tính RF (+) và RF (-)",
+        "inputs": [
+          "asymmetric_oligoarthritis_lower",
+          "conjunctivitis_uveitis_red_eye",
+          "fever_low_grade",
+          "jia_systemic_polyarticular_enthesitis"
+        ],
+        "rank": null,
+        "top4": [
+          "benh_gut",
+          "viem_ket_mac_cap",
+          "benh_viem_khop_phan_ung",
+          "benh_viem_khop_vay_nen"
+        ]
+      },
+      {
+        "target": "benh_viem_khop_thieu_nien_tu_phat_the_he_thong",
+        "name_vi": "Bệnh viêm khớp thiếu niên tự phát thể hệ thống",
+        "inputs": [
+          "anemia_pallor_jaundice",
+          "bone_pain_fracture_lesion",
+          "chills_rigors",
+          "salmon_pink_evanescent_rash"
+        ],
+        "rank": null,
+        "top4": [
+          "benh_loang_xuong",
+          "loan_san_xo_xuong",
+          "benh_u_te_bao_khong_lo",
+          "chom_xuong_dui"
+        ]
+      },
+      {
+        "target": "benh_viem_khop_thieu_nien_tu_phat_the_viem_cot_song_dinh",
+        "name_vi": "Bệnh viêm khớp thiếu niên tự phát thể viêm cột sống dính khớp",
+        "inputs": [
+          "ankylosing_spondylitis_schober_chest",
+          "asymmetric_oligoarthritis_lower",
+          "conjunctivitis_uveitis_red_eye",
+          "inflammatory_sacroiliac_back_pain"
+        ],
+        "rank": null,
+        "top4": [
+          "viem_cot_song_dinh_khop",
+          "benh_viem_khop_phan_ung",
+          "benh_viem_khop_vay_nen",
+          "loan_san_xo_xuong"
+        ]
+      },
+      {
+        "target": "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen",
+        "name_vi": "Viêm khớp thiếu niên tự phát thể viêm khớp vẩy nến",
+        "inputs": [
+          "ankylosing_spondylitis_schober_chest",
+          "asymmetric_oligoarthritis_lower",
+          "bone_pain_fracture_lesion",
+          "psoriatic_dactylitis_distal_interphalangeal"
+        ],
+        "rank": null,
+        "top4": [
+          "loan_san_xo_xuong",
+          "benh_viem_khop_vay_nen",
+          "benh_viem_khop_phan_ung",
+          "benh_loang_xuong"
+        ]
+      }
+    ],
+    "node2_lay_not_top3": [
+      {
+        "target": "benh_viem_khop_thieu_nien_tu_phat_the_da_khop_co_yeu_to_dang",
+        "inputs": [
+          "asymmetric_oligoarthritis_lower",
+          "conjunctivitis_uveitis_red_eye",
+          "fever_low_grade",
+          "joint_swelling_warmth_redness_effusion"
+        ],
+        "rank": null,
+        "top4": [
+          "benh_lupus_ban_do_he_thong",
+          "benh_gut",
+          "viem_ket_mac_cap",
+          "benh_viem_khop_dang_thap"
+        ]
+      },
+      {
+        "target": "benh_viem_khop_thieu_nien_tu_phat_the_he_thong",
+        "inputs": [
+          "anemia_pallor_jaundice",
+          "bone_pain_fracture_lesion",
+          "chills_rigors",
+          "conjunctivitis_uveitis_red_eye"
+        ],
+        "rank": null,
+        "top4": [
+          "benh_viem_khop_phan_ung",
+          "benh_viem_khop_vay_nen",
+          "benh_loang_xuong",
+          "loan_san_xo_xuong"
+        ]
+      },
+      {
+        "target": "benh_viem_khop_thieu_nien_tu_phat_the_viem_cot_song_dinh",
+        "inputs": [
+          "asymmetric_oligoarthritis_lower",
+          "conjunctivitis_uveitis_red_eye",
+          "enthesitis_achilles_heel",
+          "fatigue_malaise"
+        ],
+        "rank": null,
+        "top4": [
+          "benh_viem_khop_vay_nen",
+          "benh_lau",
+          "viem_tui_le",
+          "benh_lupus_ban_do_he_thong"
+        ]
+      },
+      {
+        "target": "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen",
+        "inputs": [
+          "asymmetric_oligoarthritis_lower",
+          "bone_pain_fracture_lesion",
+          "enthesitis_achilles_heel",
+          "inflammatory_sacroiliac_back_pain"
+        ],
+        "rank": null,
+        "top4": [
+          "loan_san_xo_xuong",
+          "benh_viem_khop_vay_nen",
+          "viem_cot_song_dinh_khop",
+          "benh_viem_khop_phan_ung"
+        ]
+      }
+    ],
+    "adult_35y_cases_showing_pediatric_diseases_in_top4": [
+      "benh_loang_xuong",
+      "benh_u_te_bao_khong_lo",
+      "benh_viem_mang_hoat_dich_khop_goi_man_tinh_khong_dac_hieu",
+      "chom_xuong_dui",
+      "dau_than_kinh_toa",
+      "viem_da_co_va_viem_da_co",
+      "viem_gan_gap_ngon_tay_ngon_tay_lo_xo",
+      "viem_gan_vung_mom_tram_quay_co_tay"
+    ],
+    "node2_key_audit_all": [
+      {
+        "target": "benh_gut",
+        "name_vi": "Bệnh gút",
+        "inputs": [
+          "acute_podagra_tophi",
+          "asymmetric_oligoarthritis_lower",
+          "fever_low_grade",
+          "gout_hyperuricemia_colchicine_response"
+        ],
+        "rank": 1,
+        "top4": [
+          "benh_gut",
+          "loan_san_xo_xuong",
+          "benh_viem_khop_phan_ung",
+          "cam_lanh_thong_thuong"
+        ]
+      },
+      {
+        "target": "benh_loang_xuong",
+        "name_vi": "Bệnh loãng xương",
+        "inputs": [
+          "bone_pain_fracture_lesion",
+          "myalgia_arthralgia",
+          "osteoporosis_vertebral_collapse_kyphosis",
+          "spinal_deformity_scoliosis_loss_lordosis"
+        ],
+        "rank": 1,
+        "top4": [
+          "benh_loang_xuong",
+          "hoi_chung_dau_that_lung",
+          "viem_mang_hoat_dich_khop_hang_thoang_qua",
+          "benh_viem_mang_hoat_dich_khop_goi_man_tinh_khong_dac_hieu"
+        ]
+      },
+      {
+        "target": "benh_lupus_ban_do_he_thong",
+        "name_vi": "Bệnh lupus ban đỏ hệ thống",
+        "inputs": [
+          "anemia_pallor_jaundice",
+          "asymmetric_oligoarthritis_lower",
+          "conjunctivitis_uveitis_red_eye",
+          "malar_butterfly_photosensitivity"
+        ],
+        "rank": 1,
+        "top4": [
+          "benh_lupus_ban_do_he_thong",
+          "sarcoidosis",
+          "benh_viem_khop_phan_ung",
+          "benh_viem_khop_vay_nen"
+        ]
+      },
+      {
+        "target": "benh_thoai_hoa_cot_song_co",
+        "name_vi": "Bệnh thoái hóa cột sống cổ",
+        "inputs": [
+          "cervical_radiculopathy_spurling",
+          "cervical_vertebrobasilar_insufficiency",
+          "dizziness_vertigo",
+          "fatigue_malaise"
+        ],
+        "rank": 1,
+        "top4": [
+          "benh_thoai_hoa_cot_song_co",
+          "hoi_chung_co_vai_canh_tay",
+          "hoi_chung_dau_nhuc_so_mat",
+          "benh_zona"
+        ]
+      },
+      {
+        "target": "benh_thoai_hoa_cot_song_that_lung",
+        "name_vi": "Bệnh thoái hóa cột sống thắt lưng",
+        "inputs": [
+          "joint_range_of_motion_limitation",
+          "lumbar_spondylosis_paraspinal_spasm",
+          "mechanical_spinal_pain_stiffness",
+          "morning_stiffness_under_30m"
+        ],
+        "rank": 1,
+        "top4": [
+          "benh_thoai_hoa_cot_song_that_lung",
+          "benh_u_te_bao_khong_lo",
+          "dau_than_kinh_toa",
+          "benh_thoai_hoa_cot_song_co"
+        ]
+      },
+      {
+        "target": "benh_u_te_bao_khong_lo",
+        "name_vi": "Bệnh u tế bào khổng lồ",
+        "inputs": [
+          "bone_pain_fracture_lesion",
+          "giant_cell_bone_tumor_epiphyseal_swelling",
+          "joint_range_of_motion_limitation",
+          "joint_swelling_warmth_redness_effusion"
+        ],
+        "rank": 1,
+        "top4": [
+          "benh_u_te_bao_khong_lo",
+          "viem_mang_hoat_dich_khop_hang_thoang_qua",
+          "loan_san_xo_xuong",
+          "chom_xuong_dui"
+        ]
+      },
+      {
+        "target": "benh_viem_khop_dang_thap",
+        "name_vi": "Bệnh viêm khớp dạng thấp",
+        "inputs": [
+          "conjunctivitis_uveitis_red_eye",
+          "joint_swelling_warmth_redness_effusion",
+          "morning_stiffness_over_1h",
+          "symmetric_polyarthritis_hands"
+        ],
+        "rank": 1,
+        "top4": [
+          "benh_viem_khop_dang_thap",
+          "viem_cot_song_dinh_khop",
+          "benh_viem_mang_hoat_dich_khop_goi_man_tinh_khong_dac_hieu",
+          "viem_ket_mac_di_ung_cap_tinh"
+        ]
+      },
+      {
+        "target": "benh_viem_khop_phan_ung",
+        "name_vi": "Bệnh viêm khớp phản ứng",
+        "inputs": [
+          "anemia_pallor_jaundice",
+          "ankylosing_spondylitis_schober_chest",
+          "asymmetric_oligoarthritis_lower",
+          "reactive_arthritis_urethritis_conjunctivitis"
+        ],
+        "rank": 1,
+        "top4": [
+          "benh_viem_khop_phan_ung",
+          "loan_san_xo_xuong",
+          "benh_lupus_ban_do_he_thong",
+          "benh_gut"
+        ]
+      },
+      {
+        "target": "benh_viem_khop_thieu_nien_tu_phat_the_da_khop_co_yeu_to_dang",
+        "name_vi": "Bệnh viêm khớp thiếu niên tự phát thể đa khớp có yếu tố dạng thấp dương tính và âm tính RF (+) và RF (-)",
+        "inputs": [
+          "asymmetric_oligoarthritis_lower",
+          "conjunctivitis_uveitis_red_eye",
+          "fever_low_grade",
+          "jia_systemic_polyarticular_enthesitis"
+        ],
+        "rank": null,
+        "top4": [
+          "benh_gut",
+          "viem_ket_mac_cap",
+          "benh_viem_khop_phan_ung",
+          "benh_viem_khop_vay_nen"
+        ]
+      },
+      {
+        "target": "benh_viem_khop_thieu_nien_tu_phat_the_he_thong",
+        "name_vi": "Bệnh viêm khớp thiếu niên tự phát thể hệ thống",
+        "inputs": [
+          "anemia_pallor_jaundice",
+          "bone_pain_fracture_lesion",
+          "chills_rigors",
+          "salmon_pink_evanescent_rash"
+        ],
+        "rank": null,
+        "top4": [
+          "benh_loang_xuong",
+          "loan_san_xo_xuong",
+          "benh_u_te_bao_khong_lo",
+          "chom_xuong_dui"
+        ]
+      },
+      {
+        "target": "benh_viem_khop_thieu_nien_tu_phat_the_viem_cot_song_dinh",
+        "name_vi": "Bệnh viêm khớp thiếu niên tự phát thể viêm cột sống dính khớp",
+        "inputs": [
+          "ankylosing_spondylitis_schober_chest",
+          "asymmetric_oligoarthritis_lower",
+          "conjunctivitis_uveitis_red_eye",
+          "inflammatory_sacroiliac_back_pain"
+        ],
+        "rank": null,
+        "top4": [
+          "viem_cot_song_dinh_khop",
+          "benh_viem_khop_phan_ung",
+          "benh_viem_khop_vay_nen",
+          "loan_san_xo_xuong"
+        ]
+      },
+      {
+        "target": "benh_viem_khop_vay_nen",
+        "name_vi": "Bệnh viêm khớp vẩy nến",
+        "inputs": [
+          "asymmetric_oligoarthritis_lower",
+          "bone_pain_fracture_lesion",
+          "conjunctivitis_uveitis_red_eye",
+          "psoriatic_dactylitis_distal_interphalangeal"
+        ],
+        "rank": 1,
+        "top4": [
+          "benh_viem_khop_vay_nen",
+          "loan_san_xo_xuong",
+          "benh_viem_khop_phan_ung",
+          "benh_loang_xuong"
+        ]
+      },
+      {
+        "target": "benh_viem_mang_hoat_dich_khop_goi_man_tinh_khong_dac_hieu",
+        "name_vi": "Bệnh viêm màng hoạt dịch khớp gối mạn tính không đặc hiệu",
+        "inputs": [
+          "joint_swelling_warmth_redness_effusion",
+          "knee_effusion_crepitus_locking",
+          "myalgia_arthralgia"
+        ],
+        "rank": 1,
+        "top4": [
+          "benh_viem_mang_hoat_dich_khop_goi_man_tinh_khong_dac_hieu",
+          "hong_ban_nut",
+          "viem_mang_hoat_dich_khop_hang_thoang_qua",
+          "benh_viem_khop_dang_thap"
+        ]
+      },
+      {
+        "target": "benh_xo_cung_bi_toan_the",
+        "name_vi": "Bệnh xơ cứng bì toàn thể",
+        "inputs": [
+          "anemia_pallor_jaundice",
+          "cough_dry",
+          "dyspnea_chronic_exertional",
+          "sclerodactyly_digital_ulcers_telangiectasia"
+        ],
+        "rank": 1,
+        "top4": [
+          "benh_xo_cung_bi_toan_the",
+          "lao_thanh_quan",
+          "hen_phe_quan",
+          "cum_mua"
+        ]
+      },
+      {
+        "target": "chom_xuong_dui",
+        "name_vi": "Hoại tử vô mạch chỏm xương đùi",
+        "inputs": [
+          "anemia_pallor_jaundice",
+          "avascular_femoral_head_necrosis_groin_pain",
+          "bone_pain_fracture_lesion",
+          "giant_cell_bone_tumor_epiphyseal_swelling"
+        ],
+        "rank": 2,
+        "top4": [
+          "benh_u_te_bao_khong_lo",
+          "chom_xuong_dui",
+          "loan_san_xo_xuong",
+          "viem_mang_hoat_dich_khop_hang_thoang_qua"
+        ]
+      },
+      {
+        "target": "dau_than_kinh_toa",
+        "name_vi": "Đau thần kinh tọa",
+        "inputs": [
+          "joint_range_of_motion_limitation",
+          "lumbar_spondylosis_paraspinal_spasm",
+          "muscle_tenderness_cramps_myotonia",
+          "sciatica_lasegue_positive"
+        ],
+        "rank": 1,
+        "top4": [
+          "dau_than_kinh_toa",
+          "benh_thoai_hoa_cot_song_that_lung",
+          "loan_duong_co_tien_trien",
+          "benh_u_te_bao_khong_lo"
+        ]
+      },
+      {
+        "target": "hoi_chung_co_vai_canh_tay",
+        "name_vi": "Hội chứng cổ vai cánh tay",
+        "inputs": [
+          "bone_pain_fracture_lesion",
+          "cervical_radiculopathy_spurling",
+          "cervical_vertebrobasilar_insufficiency",
+          "chills_rigors"
+        ],
+        "rank": 1,
+        "top4": [
+          "hoi_chung_co_vai_canh_tay",
+          "benh_thoai_hoa_cot_song_co",
+          "benh_loang_xuong",
+          "loan_san_xo_xuong"
+        ]
+      },
+      {
+        "target": "hoi_chung_dau_that_lung",
+        "name_vi": "Hội chứng đau thắt lưng",
+        "inputs": [
+          "anemia_pallor_jaundice",
+          "ankylosing_spondylitis_schober_chest",
+          "bone_pain_fracture_lesion",
+          "mechanical_spinal_pain_stiffness"
+        ],
+        "rank": 1,
+        "top4": [
+          "hoi_chung_dau_that_lung",
+          "benh_viem_khop_phan_ung",
+          "benh_loang_xuong",
+          "loan_san_xo_xuong"
+        ]
+      },
+      {
+        "target": "hong_ban_nut",
+        "name_vi": "Hồng ban nút",
+        "inputs": [
+          "discoid_lupus_follicular_plugging_scarring",
+          "erythema_nodosum_shins",
+          "fatigue_malaise",
+          "joint_swelling_warmth_redness_effusion"
+        ],
+        "rank": 1,
+        "top4": [
+          "hong_ban_nut",
+          "benh_lupus_ban_do_he_thong",
+          "trung_ca",
+          "benh_viem_mang_hoat_dich_khop_goi_man_tinh_khong_dac_hieu"
+        ]
+      },
+      {
+        "target": "loan_duong_co_tien_trien",
+        "name_vi": "Loạn dưỡng cơ tiến triển",
+        "inputs": [
+          "dermatomyositis_shawls_mechanic_hands",
+          "duchene_becker_gowers_calf_hypertrophy",
+          "joint_range_of_motion_limitation",
+          "muscle_tenderness_cramps_myotonia"
+        ],
+        "rank": 1,
+        "top4": [
+          "loan_duong_co_tien_trien",
+          "dau_than_kinh_toa",
+          "benh_thoai_hoa_cot_song_that_lung",
+          "benh_thoai_hoa_cot_song_co"
+        ]
+      },
+      {
+        "target": "loan_san_xo_xuong",
+        "name_vi": "Loạn sản xơ xương",
+        "inputs": [
+          "asymmetric_oligoarthritis_lower",
+          "bone_pain_fracture_lesion",
+          "fibrous_dysplasia_bone_deformity_fracture",
+          "giant_cell_bone_tumor_epiphyseal_swelling"
+        ],
+        "rank": 1,
+        "top4": [
+          "loan_san_xo_xuong",
+          "benh_u_te_bao_khong_lo",
+          "benh_viem_khop_vay_nen",
+          "benh_loang_xuong"
+        ]
+      },
+      {
+        "target": "ngoai_xuong_canh_tay",
+        "name_vi": "Viêm lồi cầu ngoài xương cánh tay",
+        "inputs": [
+          "lateral_epicondylitis_tennis_elbow",
+          "periarticular_tendon_bursa_tenderness",
+          "tendinitis_finkelstein_trigger_elbow"
+        ],
+        "rank": 1,
+        "top4": [
+          "ngoai_xuong_canh_tay",
+          "viem_gan_vung_mom_tram_quay_co_tay",
+          "viem_gan_gap_ngon_tay_ngon_tay_lo_xo",
+          "dau_than_kinh_toa"
+        ]
+      },
+      {
+        "target": "viem_cot_song_dinh_khop",
+        "name_vi": "Viêm cột sống dính khớp",
+        "inputs": [
+          "ankylosing_spondylitis_schober_chest",
+          "conjunctivitis_uveitis_red_eye",
+          "enthesitis_achilles_heel",
+          "inflammatory_sacroiliac_back_pain"
+        ],
+        "rank": 1,
+        "top4": [
+          "viem_cot_song_dinh_khop",
+          "benh_viem_khop_phan_ung",
+          "benh_viem_khop_vay_nen",
+          "viem_ket_mac_di_ung_cap_tinh"
+        ]
+      },
+      {
+        "target": "viem_da_co_va_viem_da_co",
+        "name_vi": "Viêm da cơ và viêm đa cơ",
+        "inputs": [
+          "cough_dry",
+          "dermatomyositis_shawls_mechanic_hands",
+          "discoid_lupus_follicular_plugging_scarring",
+          "heliotrope_gottron_sign"
+        ],
+        "rank": 1,
+        "top4": [
+          "viem_da_co_va_viem_da_co",
+          "viem_bi_co",
+          "loan_duong_co_tien_trien",
+          "benh_gai_den"
+        ]
+      },
+      {
+        "target": "viem_gan_gap_ngon_tay_ngon_tay_lo_xo",
+        "name_vi": "Viêm gân gấp ngón tay (ngón tay lò xo)",
+        "inputs": [
+          "joint_range_of_motion_limitation",
+          "myalgia_arthralgia",
+          "periarticular_tendon_bursa_tenderness",
+          "trigger_finger_flexor_tendon_nodule"
+        ],
+        "rank": 1,
+        "top4": [
+          "viem_gan_gap_ngon_tay_ngon_tay_lo_xo",
+          "viem_gan_vung_mom_tram_quay_co_tay",
+          "benh_gut",
+          "viem_mang_hoat_dich_khop_hang_thoang_qua"
+        ]
+      },
+      {
+        "target": "viem_gan_vung_mom_tram_quay_co_tay",
+        "name_vi": "Viêm gân vùng mỏm trâm quay cổ tay",
+        "inputs": [
+          "de_quervain_radial_styloid_tenosynovitis",
+          "joint_range_of_motion_limitation",
+          "myalgia_arthralgia",
+          "periarticular_tendon_bursa_tenderness"
+        ],
+        "rank": 1,
+        "top4": [
+          "viem_gan_vung_mom_tram_quay_co_tay",
+          "viem_gan_gap_ngon_tay_ngon_tay_lo_xo",
+          "benh_gut",
+          "viem_mang_hoat_dich_khop_hang_thoang_qua"
+        ]
+      },
+      {
+        "target": "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen",
+        "name_vi": "Viêm khớp thiếu niên tự phát thể viêm khớp vẩy nến",
+        "inputs": [
+          "ankylosing_spondylitis_schober_chest",
+          "asymmetric_oligoarthritis_lower",
+          "bone_pain_fracture_lesion",
+          "psoriatic_dactylitis_distal_interphalangeal"
+        ],
+        "rank": null,
+        "top4": [
+          "loan_san_xo_xuong",
+          "benh_viem_khop_vay_nen",
+          "benh_viem_khop_phan_ung",
+          "benh_loang_xuong"
+        ]
+      },
+      {
+        "target": "viem_mang_hoat_dich_khop_hang_thoang_qua",
+        "name_vi": "Viêm màng hoạt dịch khớp háng thoáng qua",
+        "inputs": [
+          "avascular_femoral_head_necrosis_groin_pain",
+          "bone_pain_fracture_lesion",
+          "fatigue_malaise",
+          "transient_hip_synovitis_pediatric_limp"
+        ],
+        "rank": 1,
+        "top4": [
+          "viem_mang_hoat_dich_khop_hang_thoang_qua",
+          "chom_xuong_dui",
+          "benh_loang_xuong",
+          "loan_san_xo_xuong"
+        ]
+      }
+    ],
+    "rf_msk_codes": [
+      "sym_cauda_equina",
+      "sym_progressive_paralysis",
+      "sym_septic_arthritis_suspected"
+    ]
+  },
+  "cases_36": [
+    {
+      "id": "MSK-01",
+      "target": "benh_gut",
+      "age_years": 45,
+      "sex": "Male",
+      "vital_signs": {
+        "temperature_c": 37.2
+      },
+      "text": "Từ đêm qua đau dữ dội khớp bàn ngón chân cái bên phải, khớp sưng nóng đỏ, hạn chế vận động khớp, sốt nhẹ.",
+      "expected_present": [
+        "acute_podagra_tophi",
+        "joint_swelling_warmth_redness_effusion",
+        "joint_range_of_motion_limitation",
+        "fever_low_grade"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-compact-v3",
+      "latency_ms": 6817.6,
+      "predicted": {
+        "fever_low_grade": "PRESENT",
+        "joint_range_of_motion_limitation": "PRESENT",
+        "joint_swelling_warmth_redness_effusion": "PRESENT",
+        "septic_arthritis_purulent_synovial_fluid": "PRESENT",
+        "sym_septic_arthritis_suspected": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "fever_low_grade",
+          "status": "PRESENT",
+          "ui_label": "Sốt nhẹ hoặc vừa",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "joint_range_of_motion_limitation",
+          "status": "PRESENT",
+          "ui_label": "Khớp, cột sống khó cử động",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "joint_swelling_warmth_redness_effusion",
+          "status": "PRESENT",
+          "ui_label": "Khớp sưng, nóng đỏ",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "septic_arthritis_purulent_synovial_fluid",
+          "status": "PRESENT",
+          "ui_label": "Khớp viêm, dịch khớp đục mủ",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "sym_septic_arthritis_suspected",
+          "status": "PRESENT",
+          "ui_label": "Sưng nóng đỏ đau dữ dội một khớp kèm sốt cao rét run",
+          "is_long_fallback": true,
+          "is_red_flag": true
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [],
+      "missed_dropped_by_llm": [
+        "acute_podagra_tophi"
+      ],
+      "false_red_flag_codes": [
+        "sym_septic_arthritis_suspected"
+      ],
+      "extra_present_codes": [
+        "septic_arthritis_purulent_synovial_fluid",
+        "sym_septic_arthritis_suspected"
+      ],
+      "accept_all_outcome": {
+        "priority": "Emergency",
+        "is_red_flag": true,
+        "rule_hits": [
+          "rf_septic_arthritis_suspected"
+        ],
+        "node2_top4": [],
+        "target_rank": null
+      },
+      "clean_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_gut",
+          "benh_u_te_bao_khong_lo",
+          "viem_mang_hoat_dich_khop_hang_thoang_qua",
+          "viem_cot_song_dinh_khop"
+        ],
+        "target_rank": 1
+      },
+      "groups": [
+        {
+          "phrase": "Từ đêm qua đau dữ dội khớp bàn ngón chân cái bên phải",
+          "top4": [
+            [
+              "acute_podagra_tophi",
+              0.7293
+            ],
+            [
+              "epiglottitis_drooling_muffled_voice",
+              0.2771
+            ],
+            [
+              "osteomyelitis_bone_tenderness_fistula",
+              0.2511
+            ],
+            [
+              "sym_septic_arthritis_suspected",
+              0.2503
+            ]
+          ]
+        },
+        {
+          "phrase": ", khớp sưng nóng đỏ",
+          "top4": [
+            [
+              "joint_swelling_warmth_redness_effusion",
+              0.7566
+            ],
+            [
+              "skin_cellulitis_pus_abscess",
+              0.5433
+            ],
+            [
+              "acute_podagra_tophi",
+              0.4651
+            ],
+            [
+              "sym_septic_arthritis_suspected",
+              0.4132
+            ]
+          ]
+        },
+        {
+          "phrase": ", hạn chế vận động khớp",
+          "top4": [
+            [
+              "shoulder_periarthritis_restricted",
+              0.5199
+            ],
+            [
+              "joint_range_of_motion_limitation",
+              0.3917
+            ],
+            [
+              "septic_arthritis_purulent_synovial_fluid",
+              0.3678
+            ],
+            [
+              "ankylosing_spondylitis_schober_chest",
+              0.2979
+            ]
+          ]
+        },
+        {
+          "phrase": ", sốt nhẹ",
+          "top4": [
+            [
+              "fever_low_grade",
+              0.9404
+            ],
+            [
+              "fever_high",
+              0.2923
+            ],
+            [
+              "fever_prolonged",
+              0.1749
+            ],
+            [
+              "pyomyositis_psoas_muscle_abscess",
+              0.1115
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-02",
+      "target": "benh_loang_xuong",
+      "age_years": 68,
+      "sex": "Female",
+      "vital_signs": {},
+      "text": "Bà 68 tuổi đau âm ỉ vùng lưng nhiều tháng, thấy chiều cao thấp đi và lưng hơi gù sau lần trượt ngã nhẹ.",
+      "expected_present": [
+        "osteoporosis_vertebral_collapse_kyphosis"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-v2",
+      "latency_ms": 11229.9,
+      "predicted": {
+        "inflammatory_sacroiliac_back_pain": "PRESENT",
+        "osteoporosis_vertebral_collapse_kyphosis": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "inflammatory_sacroiliac_back_pain",
+          "status": "PRESENT",
+          "ui_label": "Đau lưng dưới đỡ khi tập",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "osteoporosis_vertebral_collapse_kyphosis",
+          "status": "PRESENT",
+          "ui_label": "Đau lưng, thấp đi hoặc gù",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [],
+      "missed_dropped_by_llm": [],
+      "false_red_flag_codes": [],
+      "extra_present_codes": [
+        "inflammatory_sacroiliac_back_pain"
+      ],
+      "accept_all_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_loang_xuong",
+          "viem_cot_song_dinh_khop",
+          "hoi_chung_co_vai_canh_tay",
+          "hoi_chung_dau_that_lung"
+        ],
+        "target_rank": 1
+      },
+      "clean_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_loang_xuong",
+          "hoi_chung_co_vai_canh_tay",
+          "hoi_chung_dau_that_lung"
+        ],
+        "target_rank": 1
+      },
+      "groups": [
+        {
+          "phrase": "Bà 68 tuổi đau âm ỉ vùng lưng nhiều tháng",
+          "top4": [
+            [
+              "headache_dull",
+              0.4562
+            ],
+            [
+              "sciatica_lasegue_positive",
+              0.3475
+            ],
+            [
+              "inflammatory_sacroiliac_back_pain",
+              0.2717
+            ],
+            [
+              "bone_pain_fracture_lesion",
+              0.2639
+            ]
+          ]
+        },
+        {
+          "phrase": ", thấy chiều cao thấp đi",
+          "top4": [
+            [
+              "osteoporosis_vertebral_collapse_kyphosis",
+              0.4538
+            ],
+            [
+              "still_quotidian_spiking_fever_arthralgia",
+              0.1933
+            ],
+            [
+              "spinal_deformity_scoliosis_loss_lordosis",
+              0.1476
+            ],
+            [
+              "fever_high",
+              0.1419
+            ]
+          ]
+        },
+        {
+          "phrase": "và lưng hơi gù sau lần trượt ngã nhẹ",
+          "top4": [
+            [
+              "osteoporosis_vertebral_collapse_kyphosis",
+              0.416
+            ],
+            [
+              "spinal_deformity_scoliosis_loss_lordosis",
+              0.416
+            ],
+            [
+              "ankylosing_spondylitis_schober_chest",
+              0.2471
+            ],
+            [
+              "fever_low_grade",
+              0.2412
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-03",
+      "target": "benh_lupus_ban_do_he_thong",
+      "age_years": 26,
+      "sex": "Female",
+      "vital_signs": {
+        "temperature_c": 37.8
+      },
+      "text": "Nữ 26 tuổi nổi ban đỏ hình cánh bướm qua sống mũi và hai má, ra nắng bị rát đỏ hơn, kèm đau mỏi các khớp, loét miệng và mệt mỏi.",
+      "expected_present": [
+        "malar_butterfly_photosensitivity",
+        "myalgia_arthralgia",
+        "oral_mucosal_ulcers",
+        "fatigue_malaise"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-compact-v3",
+      "latency_ms": 8288.1,
+      "predicted": {
+        "fatigue_malaise": "PRESENT",
+        "malar_butterfly_photosensitivity": "PRESENT",
+        "myalgia_arthralgia": "PRESENT",
+        "oral_mucosal_ulcers": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "fatigue_malaise",
+          "status": "PRESENT",
+          "ui_label": "Mệt mỏi, uể oải",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "malar_butterfly_photosensitivity",
+          "status": "PRESENT",
+          "ui_label": "Ban đỏ hai má, nhạy nắng",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "myalgia_arthralgia",
+          "status": "PRESENT",
+          "ui_label": "Đau mỏi cơ, nhức khớp",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "oral_mucosal_ulcers",
+          "status": "PRESENT",
+          "ui_label": "Vết loét trong miệng",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [],
+      "missed_dropped_by_llm": [],
+      "false_red_flag_codes": [],
+      "extra_present_codes": [],
+      "accept_all_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_apthose",
+          "benh_lupus_ban_do_he_thong",
+          "herpes_sinh_duc",
+          "hong_ban_nut"
+        ],
+        "target_rank": 2
+      },
+      "clean_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_apthose",
+          "benh_lupus_ban_do_he_thong",
+          "herpes_sinh_duc",
+          "hong_ban_nut"
+        ],
+        "target_rank": 2
+      },
+      "groups": [
+        {
+          "phrase": "Nữ 26 tuổi nổi ban đỏ hình cánh bướm qua sống mũi",
+          "top4": [
+            [
+              "malar_butterfly_photosensitivity",
+              0.6504
+            ],
+            [
+              "maculopapular_rash",
+              0.3037
+            ],
+            [
+              "heliotrope_gottron_sign",
+              0.2926
+            ],
+            [
+              "dermatomyositis_shawls_mechanic_hands",
+              0.2398
+            ]
+          ]
+        },
+        {
+          "phrase": "và hai má",
+          "top4": [
+            [
+              "malar_butterfly_photosensitivity",
+              0.4159
+            ],
+            [
+              "nasal_obstruction_stuffiness",
+              0.1281
+            ],
+            [
+              "sym_cauda_equina",
+              0.1171
+            ],
+            [
+              "voice_pitch_timbre_alteration",
+              0.1116
+            ]
+          ]
+        },
+        {
+          "phrase": ", ra nắng bị rát đỏ hơn",
+          "top4": [
+            [
+              "reactive_arthritis_urethritis_conjunctivitis",
+              0.3324
+            ],
+            [
+              "malar_butterfly_photosensitivity",
+              0.2309
+            ],
+            [
+              "sore_throat_dysphagia",
+              0.1827
+            ],
+            [
+              "chest_tightness_pleuritic_pain",
+              0.149
+            ]
+          ]
+        },
+        {
+          "phrase": "kèm đau mỏi các khớp",
+          "top4": [
+            [
+              "myalgia_arthralgia",
+              0.6464
+            ],
+            [
+              "muscle_tenderness_cramps_myotonia",
+              0.4114
+            ],
+            [
+              "shoulder_periarthritis_restricted",
+              0.2577
+            ],
+            [
+              "knee_osteoarthritis_wood_planing_osteophyte",
+              0.2298
+            ]
+          ]
+        },
+        {
+          "phrase": ", loét miệng",
+          "top4": [
+            [
+              "oral_mucosal_ulcers",
+              0.342
+            ],
+            [
+              "hfmd_palmoplantar_vesicles_herpangina",
+              0.2526
+            ],
+            [
+              "adenoid_facies_mouth_breathing",
+              0.1919
+            ],
+            [
+              "intoxication_coated_tongue_dry_lips",
+              0.1767
+            ]
+          ]
+        },
+        {
+          "phrase": "và mệt mỏi",
+          "top4": [
+            [
+              "fatigue_malaise",
+              0.4097
+            ],
+            [
+              "viral_hepatitis_jaundice_dark_urine_ast_alt",
+              0.1844
+            ],
+            [
+              "vocal_fatigue_phonasthenia",
+              0.1707
+            ],
+            [
+              "myalgia_arthralgia",
+              0.151
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-04",
+      "target": "benh_thoai_hoa_cot_song_co",
+      "age_years": 54,
+      "sex": "Female",
+      "vital_signs": {},
+      "text": "Đau mỏi vùng cổ gáy lan xuống vai và cánh tay phải kèm tê bì các ngón tay, đau tăng khi vận động cổ, đỡ khi nghỉ, quay cổ hay thấy chóng mặt.",
+      "expected_present": [
+        "cervical_radiculopathy_spurling",
+        "mechanical_spinal_pain_stiffness",
+        "cervical_vertebrobasilar_insufficiency"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-compact-v3",
+      "latency_ms": 8450.9,
+      "predicted": {
+        "cervical_radiculopathy_spurling": "PRESENT",
+        "cervical_vertebrobasilar_insufficiency": "PRESENT",
+        "lateral_epicondylitis_tennis_elbow": "PRESENT",
+        "limb_numbness_paresthesia_tingling": "PRESENT",
+        "mechanical_spinal_pain_stiffness": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "cervical_radiculopathy_spurling",
+          "status": "PRESENT",
+          "ui_label": "Đau cổ lan tay, tê bì",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "cervical_vertebrobasilar_insufficiency",
+          "status": "PRESENT",
+          "ui_label": "Quay cổ chóng mặt, ù tai",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "lateral_epicondylitis_tennis_elbow",
+          "status": "PRESENT",
+          "ui_label": "Đau ngoài khuỷu lan cẳng tay",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "limb_numbness_paresthesia_tingling",
+          "status": "PRESENT",
+          "ui_label": "Đầu chi tê, châm chích",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "mechanical_spinal_pain_stiffness",
+          "status": "PRESENT",
+          "ui_label": "Đau cổ lưng, nghỉ thì đỡ",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [],
+      "missed_dropped_by_llm": [],
+      "false_red_flag_codes": [],
+      "extra_present_codes": [
+        "lateral_epicondylitis_tennis_elbow",
+        "limb_numbness_paresthesia_tingling"
+      ],
+      "accept_all_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_thoai_hoa_cot_song_co",
+          "hoi_chung_co_vai_canh_tay",
+          "ngoai_xuong_canh_tay",
+          "hoi_chung_dau_that_lung"
+        ],
+        "target_rank": 1
+      },
+      "clean_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_thoai_hoa_cot_song_co",
+          "hoi_chung_co_vai_canh_tay",
+          "benh_thoai_hoa_cot_song_that_lung",
+          "hoi_chung_dau_that_lung"
+        ],
+        "target_rank": 1
+      },
+      "groups": [
+        {
+          "phrase": "Đau mỏi vùng cổ gáy lan xuống vai",
+          "top4": [
+            [
+              "cervical_radiculopathy_spurling",
+              0.49
+            ],
+            [
+              "sciatica_lasegue_positive",
+              0.3167
+            ],
+            [
+              "avascular_femoral_head_necrosis_groin_pain",
+              0.2598
+            ],
+            [
+              "lateral_epicondylitis_tennis_elbow",
+              0.2318
+            ]
+          ]
+        },
+        {
+          "phrase": "và cánh tay phải",
+          "top4": [
+            [
+              "cervical_radiculopathy_spurling",
+              0.4611
+            ],
+            [
+              "lateral_epicondylitis_tennis_elbow",
+              0.2394
+            ],
+            [
+              "vocal_abuse_phonotrauma_strain",
+              0.2067
+            ],
+            [
+              "malar_butterfly_photosensitivity",
+              0.1581
+            ]
+          ]
+        },
+        {
+          "phrase": "kèm tê bì các ngón tay",
+          "top4": [
+            [
+              "limb_numbness_paresthesia_tingling",
+              0.6622
+            ],
+            [
+              "cervical_radiculopathy_spurling",
+              0.3532
+            ],
+            [
+              "cyanosis_hypoxemia_central_peripheral",
+              0.3288
+            ],
+            [
+              "tendinitis_finkelstein_trigger_elbow",
+              0.3195
+            ]
+          ]
+        },
+        {
+          "phrase": ", đau tăng khi vận động cổ",
+          "top4": [
+            [
+              "mechanical_spinal_pain_stiffness",
+              0.5978
+            ],
+            [
+              "inflammatory_sacroiliac_back_pain",
+              0.3619
+            ],
+            [
+              "knee_osteoarthritis_wood_planing_osteophyte",
+              0.3569
+            ],
+            [
+              "de_quervain_radial_styloid_tenosynovitis",
+              0.2646
+            ]
+          ]
+        },
+        {
+          "phrase": ", đỡ khi nghỉ",
+          "top4": [
+            [
+              "mechanical_spinal_pain_stiffness",
+              0.3715
+            ],
+            [
+              "lumbar_spondylosis_paraspinal_spasm",
+              0.1165
+            ],
+            [
+              "inflammatory_sacroiliac_back_pain",
+              0.1129
+            ],
+            [
+              "morning_stiffness_over_1h",
+              0.1129
+            ]
+          ]
+        },
+        {
+          "phrase": ", quay cổ hay thấy chóng mặt",
+          "top4": [
+            [
+              "cervical_vertebrobasilar_insufficiency",
+              0.8672
+            ],
+            [
+              "dizziness_vertigo",
+              0.5784
+            ],
+            [
+              "rotatory_vertigo_meniere",
+              0.2359
+            ],
+            [
+              "facial_sinus_pain_anosmia",
+              0.1716
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-05",
+      "target": "benh_thoai_hoa_cot_song_that_lung",
+      "age_years": 58,
+      "sex": "Male",
+      "vital_signs": {},
+      "text": "Đau thắt lưng mạn tính nhiều tháng, sáng dậy cứng lưng chưa tới nửa tiếng rồi đỡ, cúi ngửa cột sống hạn chế, cơ dọc sống lưng co cứng.",
+      "expected_present": [
+        "lumbar_spondylosis_paraspinal_spasm",
+        "morning_stiffness_under_30m",
+        "joint_range_of_motion_limitation"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-compact-v3",
+      "latency_ms": 7147.3,
+      "predicted": {
+        "joint_range_of_motion_limitation": "PRESENT",
+        "lumbar_spondylosis_paraspinal_spasm": "PRESENT",
+        "morning_stiffness_under_30m": "PRESENT",
+        "muscle_tenderness_cramps_myotonia": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "joint_range_of_motion_limitation",
+          "status": "PRESENT",
+          "ui_label": "Khớp, cột sống khó cử động",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "lumbar_spondylosis_paraspinal_spasm",
+          "status": "PRESENT",
+          "ui_label": "Đau lưng lâu ngày, căng cơ",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "morning_stiffness_under_30m",
+          "status": "PRESENT",
+          "ui_label": "Cứng khớp sáng dưới 30 phút",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "muscle_tenderness_cramps_myotonia",
+          "status": "PRESENT",
+          "ui_label": "Đau mỏi khi bóp cơ",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [],
+      "missed_dropped_by_llm": [],
+      "false_red_flag_codes": [],
+      "extra_present_codes": [
+        "muscle_tenderness_cramps_myotonia"
+      ],
+      "accept_all_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_thoai_hoa_cot_song_that_lung",
+          "dau_than_kinh_toa",
+          "loan_duong_co_tien_trien",
+          "benh_u_te_bao_khong_lo"
+        ],
+        "target_rank": 1
+      },
+      "clean_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_thoai_hoa_cot_song_that_lung",
+          "benh_u_te_bao_khong_lo",
+          "dau_than_kinh_toa",
+          "viem_gan_vung_mom_tram_quay_co_tay"
+        ],
+        "target_rank": 1
+      },
+      "groups": [
+        {
+          "phrase": "Đau thắt lưng mạn tính nhiều tháng",
+          "top4": [
+            [
+              "lumbar_spondylosis_paraspinal_spasm",
+              0.478
+            ],
+            [
+              "inflammatory_sacroiliac_back_pain",
+              0.3508
+            ],
+            [
+              "ankylosing_spondylitis_schober_chest",
+              0.2411
+            ],
+            [
+              "sym_acute_chest_pain",
+              0.2321
+            ]
+          ]
+        },
+        {
+          "phrase": ", sáng dậy cứng lưng chưa tới nửa tiếng rồi đỡ",
+          "top4": [
+            [
+              "morning_stiffness_under_30m",
+              0.8044
+            ],
+            [
+              "morning_stiffness_over_1h",
+              0.5078
+            ],
+            [
+              "lumbar_spondylosis_paraspinal_spasm",
+              0.1375
+            ],
+            [
+              "inflammatory_sacroiliac_back_pain",
+              0.1268
+            ]
+          ]
+        },
+        {
+          "phrase": ", cúi ngửa cột sống hạn chế",
+          "top4": [
+            [
+              "joint_range_of_motion_limitation",
+              0.46
+            ],
+            [
+              "ankylosing_spondylitis_schober_chest",
+              0.3584
+            ],
+            [
+              "spinal_deformity_scoliosis_loss_lordosis",
+              0.3386
+            ],
+            [
+              "mechanical_spinal_pain_stiffness",
+              0.3122
+            ]
+          ]
+        },
+        {
+          "phrase": ", cơ dọc sống lưng co cứng",
+          "top4": [
+            [
+              "lumbar_spondylosis_paraspinal_spasm",
+              0.7524
+            ],
+            [
+              "muscle_tenderness_cramps_myotonia",
+              0.2585
+            ],
+            [
+              "sciatica_lasegue_positive",
+              0.1761
+            ],
+            [
+              "trismus_tetanic_spasm",
+              0.1392
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-06",
+      "target": "benh_u_te_bao_khong_lo",
+      "age_years": 30,
+      "sex": "Male",
+      "vital_signs": {},
+      "text": "Sưng đau vùng đầu xương quanh khớp gối trái kéo dài, khớp gối hạn chế cử động, đêm thấy nhức sâu trong xương.",
+      "expected_present": [
+        "giant_cell_bone_tumor_epiphyseal_swelling",
+        "bone_pain_fracture_lesion",
+        "joint_range_of_motion_limitation"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-v2",
+      "latency_ms": 11582.0,
+      "predicted": {
+        "bone_pain_fracture_lesion": "PRESENT",
+        "joint_range_of_motion_limitation": "PRESENT",
+        "knee_osteoarthritis_wood_planing_osteophyte": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "bone_pain_fracture_lesion",
+          "status": "PRESENT",
+          "ui_label": "Đau sâu trong xương",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "joint_range_of_motion_limitation",
+          "status": "PRESENT",
+          "ui_label": "Khớp, cột sống khó cử động",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "knee_osteoarthritis_wood_planing_osteophyte",
+          "status": "PRESENT",
+          "ui_label": "Đau gối khi vận động",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [],
+      "missed_dropped_by_llm": [
+        "giant_cell_bone_tumor_epiphyseal_swelling"
+      ],
+      "false_red_flag_codes": [],
+      "extra_present_codes": [
+        "knee_osteoarthritis_wood_planing_osteophyte"
+      ],
+      "accept_all_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_u_te_bao_khong_lo",
+          "chom_xuong_dui",
+          "viem_mang_hoat_dich_khop_hang_thoang_qua",
+          "benh_viem_khop_vay_nen"
+        ],
+        "target_rank": 1
+      },
+      "clean_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_u_te_bao_khong_lo",
+          "loan_san_xo_xuong",
+          "chom_xuong_dui",
+          "viem_mang_hoat_dich_khop_hang_thoang_qua"
+        ],
+        "target_rank": 1
+      },
+      "groups": [
+        {
+          "phrase": "Sưng đau vùng đầu xương quanh khớp gối trái kéo dài",
+          "top4": [
+            [
+              "giant_cell_bone_tumor_epiphyseal_swelling",
+              0.5959
+            ],
+            [
+              "mastoid_retroauricular_swelling",
+              0.2745
+            ],
+            [
+              "inflammatory_sacroiliac_back_pain",
+              0.2575
+            ],
+            [
+              "knee_osteoarthritis_wood_planing_osteophyte",
+              0.2459
+            ]
+          ]
+        },
+        {
+          "phrase": ", khớp gối hạn chế cử động",
+          "top4": [
+            [
+              "knee_osteoarthritis_wood_planing_osteophyte",
+              0.6536
+            ],
+            [
+              "knee_effusion_crepitus_locking",
+              0.4791
+            ],
+            [
+              "joint_range_of_motion_limitation",
+              0.4547
+            ],
+            [
+              "septic_arthritis_purulent_synovial_fluid",
+              0.3517
+            ]
+          ]
+        },
+        {
+          "phrase": ", đêm thấy nhức sâu trong xương",
+          "top4": [
+            [
+              "bone_pain_fracture_lesion",
+              0.8226
+            ],
+            [
+              "otomycosis_fungal_debris",
+              0.267
+            ],
+            [
+              "avascular_femoral_head_necrosis_groin_pain",
+              0.2608
+            ],
+            [
+              "otalgia_ear_pain",
+              0.2575
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-07",
+      "target": "benh_viem_khop_dang_thap",
+      "age_years": 46,
+      "sex": "Female",
+      "vital_signs": {},
+      "text": "Hai bàn tay và cổ tay hai bên cùng sưng đau đối xứng mấy tháng nay, sáng ngủ dậy cứng khớp tay hơn một tiếng mới bớt.",
+      "expected_present": [
+        "symmetric_polyarthritis_hands",
+        "morning_stiffness_over_1h"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-v2",
+      "latency_ms": 9884.5,
+      "predicted": {
+        "morning_stiffness_over_1h": "PRESENT",
+        "symmetric_polyarthritis_hands": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "morning_stiffness_over_1h",
+          "status": "PRESENT",
+          "ui_label": "Cứng khớp sáng trên 1 giờ",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "symmetric_polyarthritis_hands",
+          "status": "PRESENT",
+          "ui_label": "Viêm khớp tay hai bên",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [],
+      "missed_dropped_by_llm": [],
+      "false_red_flag_codes": [],
+      "extra_present_codes": [],
+      "accept_all_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_viem_khop_dang_thap"
+        ],
+        "target_rank": 1
+      },
+      "clean_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_viem_khop_dang_thap"
+        ],
+        "target_rank": 1
+      },
+      "groups": [
+        {
+          "phrase": "Hai bàn tay",
+          "top4": [
+            [
+              "symmetric_polyarthritis_hands",
+              0.5767
+            ],
+            [
+              "palmar_vesicles",
+              0.2836
+            ],
+            [
+              "palmoplantar_keratoderma_fissures",
+              0.1786
+            ],
+            [
+              "rheumatoid_nodules_ulnar_deviation",
+              0.1586
+            ]
+          ]
+        },
+        {
+          "phrase": "và cổ tay hai bên cùng sưng đau đối xứng mấy tháng nay",
+          "top4": [
+            [
+              "symmetric_polyarthritis_hands",
+              0.6909
+            ],
+            [
+              "giant_cell_bone_tumor_epiphyseal_swelling",
+              0.3032
+            ],
+            [
+              "asymmetric_oligoarthritis_lower",
+              0.2727
+            ],
+            [
+              "de_quervain_radial_styloid_tenosynovitis",
+              0.2606
+            ]
+          ]
+        },
+        {
+          "phrase": ", sáng ngủ dậy cứng khớp tay hơn một tiếng mới bớt",
+          "top4": [
+            [
+              "morning_stiffness_over_1h",
+              0.8207
+            ],
+            [
+              "morning_stiffness_under_30m",
+              0.6808
+            ],
+            [
+              "rheumatoid_nodules_ulnar_deviation",
+              0.2827
+            ],
+            [
+              "shoulder_periarthritis_restricted",
+              0.1979
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-08",
+      "target": "benh_viem_khop_phan_ung",
+      "age_years": 29,
+      "sex": "Male",
+      "vital_signs": {},
+      "text": "Sau đợt tiêu chảy tuần trước, nay bệnh nhân bị sưng đau một khớp gối trái, mắt đỏ và đi tiểu buốt rát.",
+      "expected_present": [
+        "reactive_arthritis_urethritis_conjunctivitis"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-compact-v3",
+      "latency_ms": 5661.1,
+      "predicted": {
+        "conjunctivitis_uveitis_red_eye": "PRESENT",
+        "gonorrhea_purulent_urethritis_dysuria": "PRESENT",
+        "knee_effusion_crepitus_locking": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "conjunctivitis_uveitis_red_eye",
+          "status": "PRESENT",
+          "ui_label": "Mắt đỏ, chảy nước mắt",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "gonorrhea_purulent_urethritis_dysuria",
+          "status": "PRESENT",
+          "ui_label": "Tiểu buốt, tiểu rắt kèm chảy mủ niệu đạo đặc vàng xanh (giọt mủ ban mai)",
+          "is_long_fallback": true,
+          "is_red_flag": false
+        },
+        {
+          "code": "knee_effusion_crepitus_locking",
+          "status": "PRESENT",
+          "ui_label": "Gối sưng, lục cục, kẹt khớp",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [],
+      "missed_dropped_by_llm": [
+        "reactive_arthritis_urethritis_conjunctivitis"
+      ],
+      "false_red_flag_codes": [],
+      "extra_present_codes": [
+        "conjunctivitis_uveitis_red_eye",
+        "gonorrhea_purulent_urethritis_dysuria",
+        "knee_effusion_crepitus_locking"
+      ],
+      "accept_all_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_lau",
+          "benh_viem_mang_hoat_dich_khop_goi_man_tinh_khong_dac_hieu",
+          "nhiem_chlamydia_trachomatis_sinh_duc_tiet_nieu",
+          "viem_ket_mac_di_ung_cap_tinh"
+        ],
+        "target_rank": null
+      },
+      "clean_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_viem_khop_phan_ung"
+        ],
+        "target_rank": 1
+      },
+      "groups": [
+        {
+          "phrase": "Sau đợt tiêu chảy tuần trước",
+          "top4": [
+            [
+              "reactive_arthritis_urethritis_conjunctivitis",
+              0.3519
+            ],
+            [
+              "transient_hip_synovitis_pediatric_limp",
+              0.2701
+            ],
+            [
+              "nausea_vomiting_diarrhea",
+              0.2388
+            ],
+            [
+              "jia_systemic_polyarticular_enthesitis",
+              0.1988
+            ]
+          ]
+        },
+        {
+          "phrase": ", nay bệnh nhân bị sưng đau một khớp gối trái",
+          "top4": [
+            [
+              "knee_osteoarthritis_wood_planing_osteophyte",
+              0.459
+            ],
+            [
+              "knee_effusion_crepitus_locking",
+              0.3809
+            ],
+            [
+              "giant_cell_bone_tumor_epiphyseal_swelling",
+              0.3692
+            ],
+            [
+              "reactive_arthritis_urethritis_conjunctivitis",
+              0.3642
+            ]
+          ]
+        },
+        {
+          "phrase": ", mắt đỏ",
+          "top4": [
+            [
+              "conjunctivitis_uveitis_red_eye",
+              0.5265
+            ],
+            [
+              "reactive_arthritis_urethritis_conjunctivitis",
+              0.3904
+            ],
+            [
+              "heliotrope_gottron_sign",
+              0.2068
+            ],
+            [
+              "dizziness_vertigo",
+              0.147
+            ]
+          ]
+        },
+        {
+          "phrase": "và đi tiểu buốt rát",
+          "top4": [
+            [
+              "reactive_arthritis_urethritis_conjunctivitis",
+              0.502
+            ],
+            [
+              "gonorrhea_purulent_urethritis_dysuria",
+              0.296
+            ],
+            [
+              "genital_ulcer_chancre_discharge",
+              0.2719
+            ],
+            [
+              "sore_throat_dysphagia",
+              0.1905
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-09",
+      "target": "benh_viem_khop_thieu_nien_tu_phat_the_da_khop_co_yeu_to_dang",
+      "age_years": 11,
+      "sex": "Female",
+      "vital_signs": {
+        "temperature_c": 37.6
+      },
+      "text": "Bé gái 11 tuổi bị viêm sưng đau nhiều khớp ở hai bàn tay kéo dài hơn hai tháng nay, kèm sốt nhẹ và mệt mỏi.",
+      "expected_present": [
+        "jia_systemic_polyarticular_enthesitis",
+        "symmetric_polyarthritis_hands",
+        "fever_low_grade"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-v2",
+      "latency_ms": 9538.4,
+      "predicted": {
+        "fatigue_malaise": "PRESENT",
+        "fever_low_grade": "PRESENT",
+        "symmetric_polyarthritis_hands": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "fatigue_malaise",
+          "status": "PRESENT",
+          "ui_label": "Mệt mỏi, uể oải",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "fever_low_grade",
+          "status": "PRESENT",
+          "ui_label": "Sốt nhẹ hoặc vừa",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "symmetric_polyarthritis_hands",
+          "status": "PRESENT",
+          "ui_label": "Viêm khớp tay hai bên",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [],
+      "missed_dropped_by_llm": [
+        "jia_systemic_polyarticular_enthesitis"
+      ],
+      "false_red_flag_codes": [],
+      "extra_present_codes": [
+        "fatigue_malaise"
+      ],
+      "accept_all_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "cam_lanh_thong_thuong",
+          "benh_viem_da_dang_herpes_cua_duhring_brocq",
+          "benh_viem_khop_dang_thap",
+          "benh_viem_khop_thieu_nien_tu_phat_the_da_khop_co_yeu_to_dang"
+        ],
+        "target_rank": 4
+      },
+      "clean_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_viem_khop_thieu_nien_tu_phat_the_da_khop_co_yeu_to_dang",
+          "benh_viem_khop_dang_thap",
+          "benh_viem_khop_thieu_nien_tu_phat_the_viem_cot_song_dinh",
+          "cam_lanh_thong_thuong"
+        ],
+        "target_rank": 1
+      },
+      "groups": [
+        {
+          "phrase": "Bé gái 11 tuổi bị viêm sưng đau nhiều khớp ở hai bàn tay kéo dài hơn hai tháng nay",
+          "top4": [
+            [
+              "symmetric_polyarthritis_hands",
+              0.6151
+            ],
+            [
+              "jia_systemic_polyarticular_enthesitis",
+              0.5662
+            ],
+            [
+              "morning_stiffness_over_1h",
+              0.2201
+            ],
+            [
+              "asymmetric_oligoarthritis_lower",
+              0.22
+            ]
+          ]
+        },
+        {
+          "phrase": "kèm sốt nhẹ",
+          "top4": [
+            [
+              "fever_low_grade",
+              0.9404
+            ],
+            [
+              "fever_high",
+              0.2923
+            ],
+            [
+              "fever_prolonged",
+              0.1749
+            ],
+            [
+              "pyomyositis_psoas_muscle_abscess",
+              0.1115
+            ]
+          ]
+        },
+        {
+          "phrase": "và mệt mỏi",
+          "top4": [
+            [
+              "fatigue_malaise",
+              0.4097
+            ],
+            [
+              "viral_hepatitis_jaundice_dark_urine_ast_alt",
+              0.1844
+            ],
+            [
+              "vocal_fatigue_phonasthenia",
+              0.1707
+            ],
+            [
+              "myalgia_arthralgia",
+              0.151
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-10",
+      "target": "benh_viem_khop_thieu_nien_tu_phat_the_he_thong",
+      "age_years": 7,
+      "sex": "Male",
+      "vital_signs": {
+        "temperature_c": 39.2
+      },
+      "text": "Bé trai 7 tuổi sốt cao từng cơn kéo dài nhiều ngày, lúc sốt cao nổi ban hồng màu cá hồi thoáng qua rồi lặn, kèm đau sưng khớp gối.",
+      "expected_present": [
+        "salmon_pink_evanescent_rash",
+        "fever_high",
+        "fever_prolonged"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-v2",
+      "latency_ms": 10074.3,
+      "predicted": {
+        "fever_prolonged": "PRESENT",
+        "knee_effusion_crepitus_locking": "PRESENT",
+        "salmon_pink_evanescent_rash": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "fever_prolonged",
+          "status": "PRESENT",
+          "ui_label": "Sốt kéo dài",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "knee_effusion_crepitus_locking",
+          "status": "PRESENT",
+          "ui_label": "Gối sưng, lục cục, kẹt khớp",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "salmon_pink_evanescent_rash",
+          "status": "PRESENT",
+          "ui_label": "Ban hồng thoáng qua lúc sốt",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [
+        "fever_high"
+      ],
+      "missed_dropped_by_llm": [],
+      "false_red_flag_codes": [],
+      "extra_present_codes": [
+        "knee_effusion_crepitus_locking"
+      ],
+      "accept_all_outcome": {
+        "priority": "HighPriority",
+        "is_red_flag": false,
+        "rule_hits": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao"
+        ],
+        "node2_top4": [
+          "benh_viem_mang_hoat_dich_khop_goi_man_tinh_khong_dac_hieu",
+          "benh_viem_khop_thieu_nien_tu_phat_the_he_thong",
+          "sot_ret",
+          "benh_sot_mo"
+        ],
+        "target_rank": 2
+      },
+      "clean_outcome": {
+        "priority": "HighPriority",
+        "is_red_flag": false,
+        "rule_hits": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao"
+        ],
+        "node2_top4": [
+          "benh_viem_khop_thieu_nien_tu_phat_the_he_thong",
+          "sot_ret",
+          "benh_sot_mo",
+          "benh_thuong_han"
+        ],
+        "target_rank": 1
+      },
+      "groups": [
+        {
+          "phrase": "Bé trai 7 tuổi sốt cao từng cơn kéo dài nhiều ngày",
+          "top4": [
+            [
+              "fever_prolonged",
+              0.3638
+            ],
+            [
+              "duchene_becker_gowers_calf_hypertrophy",
+              0.3565
+            ],
+            [
+              "cough_dry",
+              0.3224
+            ],
+            [
+              "chills_rigors",
+              0.3032
+            ]
+          ]
+        },
+        {
+          "phrase": ", lúc sốt cao nổi ban hồng màu cá hồi thoáng qua rồi lặn",
+          "top4": [
+            [
+              "salmon_pink_evanescent_rash",
+              0.7529
+            ],
+            [
+              "maculopapular_rash",
+              0.2846
+            ],
+            [
+              "still_quotidian_spiking_fever_arthralgia",
+              0.2313
+            ],
+            [
+              "heliotrope_gottron_sign",
+              0.175
+            ]
+          ]
+        },
+        {
+          "phrase": "kèm đau sưng khớp gối",
+          "top4": [
+            [
+              "knee_osteoarthritis_wood_planing_osteophyte",
+              0.4867
+            ],
+            [
+              "reactive_arthritis_urethritis_conjunctivitis",
+              0.4499
+            ],
+            [
+              "pyomyositis_psoas_muscle_abscess",
+              0.3633
+            ],
+            [
+              "knee_effusion_crepitus_locking",
+              0.3252
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-11",
+      "target": "benh_viem_khop_thieu_nien_tu_phat_the_viem_cot_song_dinh",
+      "age_years": 13,
+      "sex": "Male",
+      "vital_signs": {},
+      "text": "Bé trai 13 tuổi đau vùng thắt lưng mông kéo dài hơn 3 tháng, vận động tập thể dục lại đỡ, kèm đau chỗ gân gót chân và khó cúi thắt lưng.",
+      "expected_present": [
+        "inflammatory_sacroiliac_back_pain",
+        "enthesitis_achilles_heel"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-compact-v3",
+      "latency_ms": 6112.3,
+      "predicted": {
+        "ankylosing_spondylitis_schober_chest": "PRESENT",
+        "enthesitis_achilles_heel": "PRESENT",
+        "lumbar_spondylosis_paraspinal_spasm": "PRESENT",
+        "mechanical_spinal_pain_stiffness": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "ankylosing_spondylitis_schober_chest",
+          "status": "PRESENT",
+          "ui_label": "Giảm độ giãn ngực và lưng",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "enthesitis_achilles_heel",
+          "status": "PRESENT",
+          "ui_label": "Đau chỗ gân bám vào gót",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "lumbar_spondylosis_paraspinal_spasm",
+          "status": "PRESENT",
+          "ui_label": "Đau lưng lâu ngày, căng cơ",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "mechanical_spinal_pain_stiffness",
+          "status": "PRESENT",
+          "ui_label": "Đau cổ lưng, nghỉ thì đỡ",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [],
+      "missed_dropped_by_llm": [
+        "inflammatory_sacroiliac_back_pain"
+      ],
+      "false_red_flag_codes": [],
+      "extra_present_codes": [
+        "ankylosing_spondylitis_schober_chest",
+        "lumbar_spondylosis_paraspinal_spasm",
+        "mechanical_spinal_pain_stiffness"
+      ],
+      "accept_all_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_thoai_hoa_cot_song_that_lung",
+          "hoi_chung_dau_that_lung",
+          "viem_cot_song_dinh_khop",
+          "benh_viem_khop_thieu_nien_tu_phat_the_viem_cot_song_dinh"
+        ],
+        "target_rank": 4
+      },
+      "clean_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "viem_cot_song_dinh_khop",
+          "benh_viem_khop_thieu_nien_tu_phat_the_viem_cot_song_dinh",
+          "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen",
+          "benh_viem_khop_vay_nen"
+        ],
+        "target_rank": 2
+      },
+      "groups": [
+        {
+          "phrase": "Bé trai 13 tuổi đau vùng thắt lưng mông kéo dài hơn 3 tháng",
+          "top4": [
+            [
+              "jia_systemic_polyarticular_enthesitis",
+              0.4235
+            ],
+            [
+              "inflammatory_sacroiliac_back_pain",
+              0.3535
+            ],
+            [
+              "lumbar_spondylosis_paraspinal_spasm",
+              0.2518
+            ],
+            [
+              "duchene_becker_gowers_calf_hypertrophy",
+              0.2513
+            ]
+          ]
+        },
+        {
+          "phrase": ", vận động tập thể dục lại đỡ",
+          "top4": [
+            [
+              "inflammatory_sacroiliac_back_pain",
+              0.5125
+            ],
+            [
+              "mechanical_spinal_pain_stiffness",
+              0.275
+            ],
+            [
+              "knee_osteoarthritis_wood_planing_osteophyte",
+              0.2321
+            ],
+            [
+              "joint_range_of_motion_limitation",
+              0.1739
+            ]
+          ]
+        },
+        {
+          "phrase": "kèm đau chỗ gân gót chân",
+          "top4": [
+            [
+              "enthesitis_achilles_heel",
+              0.372
+            ],
+            [
+              "sciatica_lasegue_positive",
+              0.1431
+            ],
+            [
+              "osteomyelitis_bone_tenderness_fistula",
+              0.1365
+            ],
+            [
+              "acute_podagra_tophi",
+              0.1321
+            ]
+          ]
+        },
+        {
+          "phrase": "và khó cúi thắt lưng",
+          "top4": [
+            [
+              "ankylosing_spondylitis_schober_chest",
+              0.6153
+            ],
+            [
+              "inflammatory_sacroiliac_back_pain",
+              0.2466
+            ],
+            [
+              "lumbar_spondylosis_paraspinal_spasm",
+              0.2325
+            ],
+            [
+              "mechanical_spinal_pain_stiffness",
+              0.1767
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-12",
+      "target": "benh_viem_khop_vay_nen",
+      "age_years": 44,
+      "sex": "Male",
+      "vital_signs": {},
+      "text": "Ngón tay trỏ sưng tròn như khúc dồi kèm móng tay bị rỗ lấm tấm và mảng da vảy nến bong vảy trắng ở khuỷu tay.",
+      "expected_present": [
+        "psoriatic_dactylitis_distal_interphalangeal",
+        "psoriatic_plaque_nail_pitting"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-v2",
+      "latency_ms": 11735.2,
+      "predicted": {
+        "psoriasis_auspitz_brocq_koebner": "PRESENT",
+        "psoriatic_dactylitis_distal_interphalangeal": "PRESENT",
+        "psoriatic_plaque_nail_pitting": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "psoriasis_auspitz_brocq_koebner",
+          "status": "PRESENT",
+          "ui_label": "Mảng đỏ phủ vảy như sáp",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "psoriatic_dactylitis_distal_interphalangeal",
+          "status": "PRESENT",
+          "ui_label": "Ngón sưng như khúc dồi",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "psoriatic_plaque_nail_pitting",
+          "status": "PRESENT",
+          "ui_label": "Da bong vảy hoặc móng rỗ",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [],
+      "missed_dropped_by_llm": [],
+      "false_red_flag_codes": [],
+      "extra_present_codes": [
+        "psoriasis_auspitz_brocq_koebner"
+      ],
+      "accept_all_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_viem_khop_vay_nen",
+          "benh_vay_nen",
+          "viem_gan_gap_ngon_tay_ngon_tay_lo_xo"
+        ],
+        "target_rank": 1
+      },
+      "clean_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_viem_khop_vay_nen",
+          "benh_vay_nen",
+          "viem_gan_gap_ngon_tay_ngon_tay_lo_xo"
+        ],
+        "target_rank": 1
+      },
+      "groups": [
+        {
+          "phrase": "Ngón tay trỏ sưng tròn như khúc dồi",
+          "top4": [
+            [
+              "psoriatic_dactylitis_distal_interphalangeal",
+              0.9346
+            ],
+            [
+              "symmetric_polyarthritis_hands",
+              0.2393
+            ],
+            [
+              "limb_numbness_paresthesia_tingling",
+              0.2195
+            ],
+            [
+              "cyanosis_hypoxemia_central_peripheral",
+              0.207
+            ]
+          ]
+        },
+        {
+          "phrase": "kèm móng tay bị rỗ lấm tấm",
+          "top4": [
+            [
+              "psoriatic_plaque_nail_pitting",
+              0.9809
+            ],
+            [
+              "maculopapular_rash",
+              0.3263
+            ],
+            [
+              "psoriatic_dactylitis_distal_interphalangeal",
+              0.1466
+            ],
+            [
+              "cervical_radiculopathy_spurling",
+              0.0828
+            ]
+          ]
+        },
+        {
+          "phrase": "và mảng da vảy nến bong vảy trắng ở khuỷu tay",
+          "top4": [
+            [
+              "psoriatic_plaque_nail_pitting",
+              0.9023
+            ],
+            [
+              "psoriasis_auspitz_brocq_koebner",
+              0.3086
+            ],
+            [
+              "scaly_plaque_hyperkeratosis",
+              0.2935
+            ],
+            [
+              "lateral_epicondylitis_tennis_elbow",
+              0.2628
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-13",
+      "target": "benh_viem_mang_hoat_dich_khop_goi_man_tinh_khong_dac_hieu",
+      "age_years": 49,
+      "sex": "Female",
+      "vital_signs": {},
+      "text": "Khớp gối phải sưng đau nhiều tuần, gập duỗi nghe tiếng lục khục và thỉnh thoảng bị kẹt khớp khi đi lại.",
+      "expected_present": [
+        "knee_effusion_crepitus_locking"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-v2",
+      "latency_ms": 13107.5,
+      "predicted": {
+        "knee_effusion_crepitus_locking": "PRESENT",
+        "knee_osteoarthritis_wood_planing_osteophyte": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "knee_effusion_crepitus_locking",
+          "status": "PRESENT",
+          "ui_label": "Gối sưng, lục cục, kẹt khớp",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "knee_osteoarthritis_wood_planing_osteophyte",
+          "status": "PRESENT",
+          "ui_label": "Đau gối khi vận động",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [],
+      "missed_dropped_by_llm": [],
+      "false_red_flag_codes": [],
+      "extra_present_codes": [
+        "knee_osteoarthritis_wood_planing_osteophyte"
+      ],
+      "accept_all_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_viem_mang_hoat_dich_khop_goi_man_tinh_khong_dac_hieu",
+          "chom_xuong_dui",
+          "benh_viem_khop_vay_nen",
+          "hoi_chung_dau_that_lung"
+        ],
+        "target_rank": 1
+      },
+      "clean_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_viem_mang_hoat_dich_khop_goi_man_tinh_khong_dac_hieu"
+        ],
+        "target_rank": 1
+      },
+      "groups": [
+        {
+          "phrase": "Khớp gối phải sưng đau nhiều tuần",
+          "top4": [
+            [
+              "knee_osteoarthritis_wood_planing_osteophyte",
+              0.4549
+            ],
+            [
+              "knee_effusion_crepitus_locking",
+              0.383
+            ],
+            [
+              "giant_cell_bone_tumor_epiphyseal_swelling",
+              0.3684
+            ],
+            [
+              "reactive_arthritis_urethritis_conjunctivitis",
+              0.3615
+            ]
+          ]
+        },
+        {
+          "phrase": ", gập duỗi nghe tiếng lục khục",
+          "top4": [
+            [
+              "knee_effusion_crepitus_locking",
+              0.4124
+            ],
+            [
+              "wheezing_bronchospasm",
+              0.3138
+            ],
+            [
+              "hoarseness_dysphonia_stridor",
+              0.2912
+            ],
+            [
+              "tinnitus_ear_fullness",
+              0.2462
+            ]
+          ]
+        },
+        {
+          "phrase": "và thỉnh thoảng bị kẹt khớp khi đi lại",
+          "top4": [
+            [
+              "knee_effusion_crepitus_locking",
+              0.376
+            ],
+            [
+              "knee_osteoarthritis_wood_planing_osteophyte",
+              0.3755
+            ],
+            [
+              "epistaxis_nasal_bleeding",
+              0.1682
+            ],
+            [
+              "hip_groin_pain_limping",
+              0.1386
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-14",
+      "target": "benh_xo_cung_bi_toan_the",
+      "age_years": 42,
+      "sex": "Female",
+      "vital_signs": {},
+      "text": "Da các ngón tay dày cứng, đầu ngón tay hay tái tím đổi màu khi lạnh và có vài vết loét nhỏ đầu ngón, miệng hơi khó há.",
+      "expected_present": [
+        "sclerodactyly_digital_ulcers_telangiectasia",
+        "skin_sclerosis_raynaud"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-compact-v3",
+      "latency_ms": 5819.7,
+      "predicted": {
+        "cyanosis_hypoxemia_central_peripheral": "PRESENT",
+        "oral_mucosal_ulcers": "PRESENT",
+        "sclerodactyly_digital_ulcers_telangiectasia": "PRESENT",
+        "skin_sclerosis_raynaud": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "cyanosis_hypoxemia_central_peripheral",
+          "status": "PRESENT",
+          "ui_label": "Môi hoặc đầu chi tím tái",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "oral_mucosal_ulcers",
+          "status": "PRESENT",
+          "ui_label": "Vết loét trong miệng",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "sclerodactyly_digital_ulcers_telangiectasia",
+          "status": "PRESENT",
+          "ui_label": "Da ngón cứng, loét đầu ngón",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "skin_sclerosis_raynaud",
+          "status": "PRESENT",
+          "ui_label": "Da dày cứng, đổi màu đầu chi",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [],
+      "missed_dropped_by_llm": [],
+      "false_red_flag_codes": [],
+      "extra_present_codes": [
+        "cyanosis_hypoxemia_central_peripheral",
+        "oral_mucosal_ulcers"
+      ],
+      "accept_all_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_xo_cung_bi_toan_the",
+          "benh_apthose",
+          "hoi_chung_raynaud",
+          "benh_lupus_ban_do_he_thong"
+        ],
+        "target_rank": 1
+      },
+      "clean_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "hoi_chung_raynaud",
+          "benh_xo_cung_bi_toan_the",
+          "viem_da_co_va_viem_da_co",
+          "benh_lupus_ban_do_he_thong"
+        ],
+        "target_rank": 2
+      },
+      "groups": [
+        {
+          "phrase": "Da các ngón tay dày cứng",
+          "top4": [
+            [
+              "sclerodactyly_digital_ulcers_telangiectasia",
+              0.7524
+            ],
+            [
+              "skin_sclerosis_raynaud",
+              0.3866
+            ],
+            [
+              "rheumatoid_nodules_ulnar_deviation",
+              0.349
+            ],
+            [
+              "limb_numbness_paresthesia_tingling",
+              0.2979
+            ]
+          ]
+        },
+        {
+          "phrase": ", đầu ngón tay hay tái tím đổi màu khi lạnh",
+          "top4": [
+            [
+              "skin_sclerosis_raynaud",
+              0.6369
+            ],
+            [
+              "cyanosis_hypoxemia_central_peripheral",
+              0.5461
+            ],
+            [
+              "limb_numbness_paresthesia_tingling",
+              0.4082
+            ],
+            [
+              "sclerodactyly_digital_ulcers_telangiectasia",
+              0.3708
+            ]
+          ]
+        },
+        {
+          "phrase": "và có vài vết loét nhỏ đầu ngón",
+          "top4": [
+            [
+              "oral_mucosal_ulcers",
+              0.4423
+            ],
+            [
+              "sclerodactyly_digital_ulcers_telangiectasia",
+              0.4334
+            ],
+            [
+              "cyanosis_hypoxemia_central_peripheral",
+              0.3768
+            ],
+            [
+              "limb_numbness_paresthesia_tingling",
+              0.3574
+            ]
+          ]
+        },
+        {
+          "phrase": ", miệng hơi khó há",
+          "top4": [
+            [
+              "sclerodactyly_digital_ulcers_telangiectasia",
+              0.5636
+            ],
+            [
+              "adenoid_facies_mouth_breathing",
+              0.307
+            ],
+            [
+              "oral_mucosal_ulcers",
+              0.1929
+            ],
+            [
+              "intoxication_coated_tongue_dry_lips",
+              0.1763
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-15",
+      "target": "chom_xuong_dui",
+      "age_years": 43,
+      "sex": "Male",
+      "vital_signs": {},
+      "text": "Đau sâu trong bẹn phải lan xuống mặt trong đùi, xoay háng vào trong rất khó và đi lại tập tễnh mấy tuần nay.",
+      "expected_present": [
+        "avascular_femoral_head_necrosis_groin_pain",
+        "hip_groin_pain_limping"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-v2",
+      "latency_ms": 9203.4,
+      "predicted": {
+        "avascular_femoral_head_necrosis_groin_pain": "PRESENT",
+        "hip_groin_pain_limping": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "avascular_femoral_head_necrosis_groin_pain",
+          "status": "PRESENT",
+          "ui_label": "Đau sâu trong bẹn lan đùi",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "hip_groin_pain_limping",
+          "status": "PRESENT",
+          "ui_label": "Đau háng, đi khập khiễng",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [],
+      "missed_dropped_by_llm": [],
+      "false_red_flag_codes": [],
+      "extra_present_codes": [],
+      "accept_all_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "chom_xuong_dui",
+          "viem_mang_hoat_dich_khop_hang_thoang_qua"
+        ],
+        "target_rank": 1
+      },
+      "clean_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "chom_xuong_dui",
+          "viem_mang_hoat_dich_khop_hang_thoang_qua"
+        ],
+        "target_rank": 1
+      },
+      "groups": [
+        {
+          "phrase": "Đau sâu trong bẹn phải lan xuống mặt trong đùi",
+          "top4": [
+            [
+              "avascular_femoral_head_necrosis_groin_pain",
+              0.9485
+            ],
+            [
+              "cervical_radiculopathy_spurling",
+              0.3087
+            ],
+            [
+              "bone_pain_fracture_lesion",
+              0.294
+            ],
+            [
+              "sciatica_lasegue_positive",
+              0.2834
+            ]
+          ]
+        },
+        {
+          "phrase": ", xoay háng vào trong rất khó",
+          "top4": [
+            [
+              "avascular_femoral_head_necrosis_groin_pain",
+              0.6853
+            ],
+            [
+              "hip_groin_pain_limping",
+              0.4566
+            ],
+            [
+              "headache_dull",
+              0.1631
+            ],
+            [
+              "ankylosing_spondylitis_schober_chest",
+              0.1452
+            ]
+          ]
+        },
+        {
+          "phrase": "và đi lại tập tễnh mấy tuần nay",
+          "top4": [
+            [
+              "fever_prolonged",
+              0.5462
+            ],
+            [
+              "knee_osteoarthritis_wood_planing_osteophyte",
+              0.343
+            ],
+            [
+              "epistaxis_nasal_bleeding",
+              0.1626
+            ],
+            [
+              "inflammatory_sacroiliac_back_pain",
+              0.1597
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-16",
+      "target": "dau_than_kinh_toa",
+      "age_years": 46,
+      "sex": "Male",
+      "vital_signs": {},
+      "text": "Đau vùng thắt lưng lan dọc xuống mông, mặt sau đùi và cẳng chân trái tới bàn chân kèm tê rần dọc chân, đi tiểu bình thường.",
+      "expected_present": [
+        "sciatica_lasegue_positive",
+        "limb_numbness_paresthesia_tingling"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-compact-v3",
+      "latency_ms": 6847.3,
+      "predicted": {
+        "lumbar_spondylosis_paraspinal_spasm": "PRESENT",
+        "radicular_sensory_motor_reflex_deficit": "PRESENT",
+        "sciatica_lasegue_positive": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "lumbar_spondylosis_paraspinal_spasm",
+          "status": "PRESENT",
+          "ui_label": "Đau lưng lâu ngày, căng cơ",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "radicular_sensory_motor_reflex_deficit",
+          "status": "PRESENT",
+          "ui_label": "Tê dọc chi, yếu đầu chi",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "sciatica_lasegue_positive",
+          "status": "PRESENT",
+          "ui_label": "Đau lưng lan xuống chân",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [],
+      "missed_dropped_by_llm": [
+        "limb_numbness_paresthesia_tingling"
+      ],
+      "false_red_flag_codes": [],
+      "extra_present_codes": [
+        "lumbar_spondylosis_paraspinal_spasm",
+        "radicular_sensory_motor_reflex_deficit"
+      ],
+      "accept_all_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "dau_than_kinh_toa",
+          "benh_thoai_hoa_cot_song_that_lung",
+          "hoi_chung_dau_that_lung",
+          "loan_duong_co_tien_trien"
+        ],
+        "target_rank": 1
+      },
+      "clean_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_phong",
+          "dau_than_kinh_toa",
+          "hoi_chung_dau_that_lung",
+          "benh_thoai_hoa_cot_song_co"
+        ],
+        "target_rank": 2
+      },
+      "groups": [
+        {
+          "phrase": "Đau vùng thắt lưng lan dọc xuống mông",
+          "top4": [
+            [
+              "sciatica_lasegue_positive",
+              0.4466
+            ],
+            [
+              "lumbar_spondylosis_paraspinal_spasm",
+              0.2813
+            ],
+            [
+              "cervical_radiculopathy_spurling",
+              0.2378
+            ],
+            [
+              "inflammatory_sacroiliac_back_pain",
+              0.2238
+            ]
+          ]
+        },
+        {
+          "phrase": ", mặt sau đùi",
+          "top4": [
+            [
+              "fibrous_dysplasia_bone_deformity_fracture",
+              0.3639
+            ],
+            [
+              "avascular_femoral_head_necrosis_groin_pain",
+              0.3363
+            ],
+            [
+              "dizziness_vertigo",
+              0.3025
+            ],
+            [
+              "cervical_vertebrobasilar_insufficiency",
+              0.2938
+            ]
+          ]
+        },
+        {
+          "phrase": "và cẳng chân trái tới bàn chân",
+          "top4": [
+            [
+              "erythema_nodosum_shins",
+              0.2995
+            ],
+            [
+              "plantar_vesicles",
+              0.2906
+            ],
+            [
+              "palmoplantar_keratoderma_fissures",
+              0.1909
+            ],
+            [
+              "hfmd_palmoplantar_vesicles_herpangina",
+              0.1546
+            ]
+          ]
+        },
+        {
+          "phrase": "kèm tê rần dọc chân",
+          "top4": [
+            [
+              "radicular_sensory_motor_reflex_deficit",
+              0.6974
+            ],
+            [
+              "sciatica_lasegue_positive",
+              0.303
+            ],
+            [
+              "limb_numbness_paresthesia_tingling",
+              0.1999
+            ],
+            [
+              "sym_cauda_equina",
+              0.1957
+            ]
+          ]
+        },
+        {
+          "phrase": ", đi tiểu bình thường",
+          "top4": [
+            [
+              "pemphigus_flaccid_bulla_nikolsky_pos",
+              0.2602
+            ],
+            [
+              "vocal_abuse_phonotrauma_strain",
+              0.1933
+            ],
+            [
+              "adenoid_facies_mouth_breathing",
+              0.1791
+            ],
+            [
+              "sym_cauda_equina",
+              0.1433
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-17",
+      "target": "hoi_chung_co_vai_canh_tay",
+      "age_years": 39,
+      "sex": "Female",
+      "vital_signs": {},
+      "text": "Đau từ cổ gáy lan xuống vai phải và dọc cánh tay kèm tê rần theo một dải xuống ngón tay, bóp cơ vai thấy căng mỏi.",
+      "expected_present": [
+        "cervical_radiculopathy_spurling",
+        "radicular_sensory_motor_reflex_deficit"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-compact-v3",
+      "latency_ms": 6290.0,
+      "predicted": {
+        "cervical_radiculopathy_spurling": "PRESENT",
+        "muscle_tenderness_cramps_myotonia": "PRESENT",
+        "radicular_sensory_motor_reflex_deficit": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "cervical_radiculopathy_spurling",
+          "status": "PRESENT",
+          "ui_label": "Đau cổ lan tay, tê bì",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "muscle_tenderness_cramps_myotonia",
+          "status": "PRESENT",
+          "ui_label": "Đau mỏi khi bóp cơ",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "radicular_sensory_motor_reflex_deficit",
+          "status": "PRESENT",
+          "ui_label": "Tê dọc chi, yếu đầu chi",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [],
+      "missed_dropped_by_llm": [],
+      "false_red_flag_codes": [],
+      "extra_present_codes": [
+        "muscle_tenderness_cramps_myotonia"
+      ],
+      "accept_all_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_thoai_hoa_cot_song_co",
+          "dau_than_kinh_toa",
+          "loan_duong_co_tien_trien",
+          "hoi_chung_co_vai_canh_tay"
+        ],
+        "target_rank": 4
+      },
+      "clean_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_thoai_hoa_cot_song_co",
+          "hoi_chung_co_vai_canh_tay",
+          "dau_than_kinh_toa",
+          "loan_duong_co_tien_trien"
+        ],
+        "target_rank": 2
+      },
+      "groups": [
+        {
+          "phrase": "Đau từ cổ gáy lan xuống vai phải",
+          "top4": [
+            [
+              "cervical_radiculopathy_spurling",
+              0.5535
+            ],
+            [
+              "sciatica_lasegue_positive",
+              0.3374
+            ],
+            [
+              "avascular_femoral_head_necrosis_groin_pain",
+              0.276
+            ],
+            [
+              "lateral_epicondylitis_tennis_elbow",
+              0.2463
+            ]
+          ]
+        },
+        {
+          "phrase": "và dọc cánh tay",
+          "top4": [
+            [
+              "cervical_radiculopathy_spurling",
+              0.45
+            ],
+            [
+              "radicular_sensory_motor_reflex_deficit",
+              0.2332
+            ],
+            [
+              "lateral_epicondylitis_tennis_elbow",
+              0.2316
+            ],
+            [
+              "malar_butterfly_photosensitivity",
+              0.1562
+            ]
+          ]
+        },
+        {
+          "phrase": "kèm tê rần theo một dải xuống ngón tay",
+          "top4": [
+            [
+              "radicular_sensory_motor_reflex_deficit",
+              0.527
+            ],
+            [
+              "limb_numbness_paresthesia_tingling",
+              0.3567
+            ],
+            [
+              "cervical_radiculopathy_spurling",
+              0.2798
+            ],
+            [
+              "cyanosis_hypoxemia_central_peripheral",
+              0.2687
+            ]
+          ]
+        },
+        {
+          "phrase": ", bóp cơ vai thấy căng mỏi",
+          "top4": [
+            [
+              "vocal_abuse_phonotrauma_strain",
+              0.4587
+            ],
+            [
+              "muscle_tenderness_cramps_myotonia",
+              0.4345
+            ],
+            [
+              "vocal_fatigue_phonasthenia",
+              0.2971
+            ],
+            [
+              "myalgia_arthralgia",
+              0.205
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-18",
+      "target": "hoi_chung_dau_that_lung",
+      "age_years": 36,
+      "sex": "Male",
+      "vital_signs": {},
+      "text": "Đau vùng cột sống thắt lưng tăng khi cúi khom làm việc và giảm rõ khi nằm nghỉ ngơi, ấn cạnh cột sống thắt lưng thấy đau chói.",
+      "expected_present": [
+        "mechanical_spinal_pain_stiffness",
+        "periarticular_tendon_bursa_tenderness"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-v2",
+      "latency_ms": 9975.5,
+      "predicted": {
+        "mechanical_spinal_pain_stiffness": "PRESENT",
+        "periarticular_tendon_bursa_tenderness": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "mechanical_spinal_pain_stiffness",
+          "status": "PRESENT",
+          "ui_label": "Đau cổ lưng, nghỉ thì đỡ",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "periarticular_tendon_bursa_tenderness",
+          "status": "PRESENT",
+          "ui_label": "Đau chói khi ấn quanh khớp",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [],
+      "missed_dropped_by_llm": [],
+      "false_red_flag_codes": [],
+      "extra_present_codes": [],
+      "accept_all_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_thoai_hoa_cot_song_that_lung",
+          "ngoai_xuong_canh_tay",
+          "benh_thoai_hoa_cot_song_co",
+          "hoi_chung_dau_that_lung"
+        ],
+        "target_rank": 4
+      },
+      "clean_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_thoai_hoa_cot_song_that_lung",
+          "ngoai_xuong_canh_tay",
+          "benh_thoai_hoa_cot_song_co",
+          "hoi_chung_dau_that_lung"
+        ],
+        "target_rank": 4
+      },
+      "groups": [
+        {
+          "phrase": "Đau vùng cột sống thắt lưng tăng khi cúi khom làm việc",
+          "top4": [
+            [
+              "mechanical_spinal_pain_stiffness",
+              0.4339
+            ],
+            [
+              "inflammatory_sacroiliac_back_pain",
+              0.3901
+            ],
+            [
+              "lumbar_spondylosis_paraspinal_spasm",
+              0.3602
+            ],
+            [
+              "dyspnea_chronic_exertional",
+              0.3281
+            ]
+          ]
+        },
+        {
+          "phrase": "và giảm rõ khi nằm nghỉ ngơi",
+          "top4": [
+            [
+              "mechanical_spinal_pain_stiffness",
+              0.4839
+            ],
+            [
+              "hearing_loss_deafness",
+              0.1488
+            ],
+            [
+              "difficulty_speaking_phrases_orthopnea",
+              0.1318
+            ],
+            [
+              "weight_loss_anorexia",
+              0.1297
+            ]
+          ]
+        },
+        {
+          "phrase": ", ấn cạnh cột sống thắt lưng thấy đau chói",
+          "top4": [
+            [
+              "periarticular_tendon_bursa_tenderness",
+              0.5014
+            ],
+            [
+              "mechanical_spinal_pain_stiffness",
+              0.3944
+            ],
+            [
+              "inflammatory_sacroiliac_back_pain",
+              0.3845
+            ],
+            [
+              "lumbar_spondylosis_paraspinal_spasm",
+              0.3431
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-19",
+      "target": "hong_ban_nut",
+      "age_years": 32,
+      "sex": "Female",
+      "vital_signs": {},
+      "text": "Mặt trước hai cẳng chân nổi nhiều cục đỏ rắn ấn đau dưới da kèm đau mỏi các khớp gối cổ chân.",
+      "expected_present": [
+        "erythema_nodosum_shins",
+        "myalgia_arthralgia"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-v2",
+      "latency_ms": 7123.2,
+      "predicted": {
+        "erythema_nodosum_shins": "PRESENT",
+        "myalgia_arthralgia": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "erythema_nodosum_shins",
+          "status": "PRESENT",
+          "ui_label": "Cục đỏ đau ở cẳng chân",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "myalgia_arthralgia",
+          "status": "PRESENT",
+          "ui_label": "Đau mỏi cơ, nhức khớp",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [],
+      "missed_dropped_by_llm": [],
+      "false_red_flag_codes": [],
+      "extra_present_codes": [],
+      "accept_all_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "hong_ban_nut",
+          "benh_viem_mang_hoat_dich_khop_goi_man_tinh_khong_dac_hieu",
+          "benh_apthose",
+          "benh_loang_xuong"
+        ],
+        "target_rank": 1
+      },
+      "clean_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "hong_ban_nut",
+          "benh_viem_mang_hoat_dich_khop_goi_man_tinh_khong_dac_hieu",
+          "benh_apthose",
+          "benh_loang_xuong"
+        ],
+        "target_rank": 1
+      },
+      "groups": [
+        {
+          "phrase": "Mặt trước hai cẳng chân nổi nhiều cục đỏ rắn ấn đau dưới da",
+          "top4": [
+            [
+              "erythema_nodosum_shins",
+              0.6432
+            ],
+            [
+              "rheumatoid_nodules_ulnar_deviation",
+              0.179
+            ],
+            [
+              "petechiae_mucosal_bleeding",
+              0.1789
+            ],
+            [
+              "lymphadenopathy_splenomegaly",
+              0.1332
+            ]
+          ]
+        },
+        {
+          "phrase": "kèm đau mỏi các khớp gối cổ chân",
+          "top4": [
+            [
+              "myalgia_arthralgia",
+              0.437
+            ],
+            [
+              "knee_osteoarthritis_wood_planing_osteophyte",
+              0.3921
+            ],
+            [
+              "reactive_arthritis_urethritis_conjunctivitis",
+              0.3135
+            ],
+            [
+              "muscle_tenderness_cramps_myotonia",
+              0.2716
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-20",
+      "target": "loan_duong_co_tien_trien",
+      "age_years": 6,
+      "sex": "Male",
+      "vital_signs": {},
+      "text": "Bé trai 6 tuổi đi lại lạch bạch lắc lư hai bên, hai bắp chân trông to chắc nhưng hay bị yếu ngã khi leo cầu thang.",
+      "expected_present": [
+        "duchene_becker_gowers_calf_hypertrophy",
+        "proximal_muscle_weakness_wasting"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-v2",
+      "latency_ms": 10394.4,
+      "predicted": {
+        "duchene_becker_gowers_calf_hypertrophy": "PRESENT",
+        "oral_mucosal_ulcers": "UNKNOWN"
+      },
+      "ui_cards": [
+        {
+          "code": "duchene_becker_gowers_calf_hypertrophy",
+          "status": "PRESENT",
+          "ui_label": "Bé trai đi lạch bạch",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "oral_mucosal_ulcers",
+          "status": "UNKNOWN",
+          "ui_label": "Vết loét trong miệng",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [],
+      "missed_dropped_by_llm": [
+        "proximal_muscle_weakness_wasting"
+      ],
+      "false_red_flag_codes": [],
+      "extra_present_codes": [],
+      "accept_all_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "loan_duong_co_tien_trien"
+        ],
+        "target_rank": 1
+      },
+      "clean_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "loan_duong_co_tien_trien",
+          "viem_bi_co",
+          "viem_da_co_va_viem_da_co"
+        ],
+        "target_rank": 1
+      },
+      "groups": [
+        {
+          "phrase": "Bé trai 6 tuổi đi lại lạch bạch lắc lư hai bên",
+          "top4": [
+            [
+              "duchene_becker_gowers_calf_hypertrophy",
+              0.7813
+            ],
+            [
+              "knee_osteoarthritis_wood_planing_osteophyte",
+              0.2039
+            ],
+            [
+              "nasal_obstruction_stuffiness",
+              0.2016
+            ],
+            [
+              "asymmetric_oligoarthritis_lower",
+              0.1793
+            ]
+          ]
+        },
+        {
+          "phrase": ", hai bắp chân trông to chắc",
+          "top4": [
+            [
+              "duchene_becker_gowers_calf_hypertrophy",
+              0.6195
+            ],
+            [
+              "proximal_muscle_weakness_wasting",
+              0.1909
+            ],
+            [
+              "sym_cauda_equina",
+              0.1755
+            ],
+            [
+              "asymmetric_oligoarthritis_lower",
+              0.1527
+            ]
+          ]
+        },
+        {
+          "phrase": "nhưng hay bị yếu ngã khi leo cầu thang",
+          "top4": [
+            [
+              "dyspnea_chronic_exertional",
+              0.7711
+            ],
+            [
+              "knee_effusion_crepitus_locking",
+              0.106
+            ],
+            [
+              "vocal_abuse_phonotrauma_strain",
+              0.106
+            ],
+            [
+              "oral_mucosal_ulcers",
+              0.0946
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-21",
+      "target": "loan_san_xo_xuong",
+      "age_years": 18,
+      "sex": "Male",
+      "vital_signs": {},
+      "text": "Đùi trái bị biến dạng cong dần kèm đau nhức sâu trong xương đùi từ hơn một năm nay.",
+      "expected_present": [
+        "fibrous_dysplasia_bone_deformity_fracture",
+        "bone_pain_fracture_lesion"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-v2",
+      "latency_ms": 7653.8,
+      "predicted": {
+        "bone_pain_fracture_lesion": "PRESENT",
+        "fibrous_dysplasia_bone_deformity_fracture": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "bone_pain_fracture_lesion",
+          "status": "PRESENT",
+          "ui_label": "Đau sâu trong xương",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "fibrous_dysplasia_bone_deformity_fracture",
+          "status": "PRESENT",
+          "ui_label": "Xương cong, đau xương",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [],
+      "missed_dropped_by_llm": [],
+      "false_red_flag_codes": [],
+      "extra_present_codes": [],
+      "accept_all_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "loan_san_xo_xuong",
+          "benh_loang_xuong",
+          "benh_u_te_bao_khong_lo",
+          "viem_mang_hoat_dich_khop_hang_thoang_qua"
+        ],
+        "target_rank": 1
+      },
+      "clean_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "loan_san_xo_xuong",
+          "benh_loang_xuong",
+          "benh_u_te_bao_khong_lo",
+          "viem_mang_hoat_dich_khop_hang_thoang_qua"
+        ],
+        "target_rank": 1
+      },
+      "groups": [
+        {
+          "phrase": "Đùi trái bị biến dạng cong dần",
+          "top4": [
+            [
+              "joint_deformity_ankylosis_subluxation",
+              0.3852
+            ],
+            [
+              "fibrous_dysplasia_bone_deformity_fracture",
+              0.3679
+            ],
+            [
+              "rheumatoid_nodules_ulnar_deviation",
+              0.2855
+            ],
+            [
+              "external_ear_swelling_fistula",
+              0.1808
+            ]
+          ]
+        },
+        {
+          "phrase": "kèm đau nhức sâu trong xương đùi từ hơn một năm nay",
+          "top4": [
+            [
+              "bone_pain_fracture_lesion",
+              0.7103
+            ],
+            [
+              "otalgia_ear_pain",
+              0.3467
+            ],
+            [
+              "avascular_femoral_head_necrosis_groin_pain",
+              0.314
+            ],
+            [
+              "fibrous_dysplasia_bone_deformity_fracture",
+              0.2877
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-22",
+      "target": "ngoai_xuong_canh_tay",
+      "age_years": 41,
+      "sex": "Male",
+      "vital_signs": {},
+      "text": "Đau chói mặt ngoài khuỷu tay phải lan xuống cẳng tay, đau tăng rõ mỗi khi vặn nắm cửa hoặc duỗi cổ tay.",
+      "expected_present": [
+        "lateral_epicondylitis_tennis_elbow"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-v2",
+      "latency_ms": 4860.0,
+      "predicted": {
+        "lateral_epicondylitis_tennis_elbow": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "lateral_epicondylitis_tennis_elbow",
+          "status": "PRESENT",
+          "ui_label": "Đau ngoài khuỷu lan cẳng tay",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [],
+      "missed_dropped_by_llm": [],
+      "false_red_flag_codes": [],
+      "extra_present_codes": [],
+      "accept_all_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "ngoai_xuong_canh_tay"
+        ],
+        "target_rank": 1
+      },
+      "clean_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "ngoai_xuong_canh_tay"
+        ],
+        "target_rank": 1
+      },
+      "groups": [
+        {
+          "phrase": "Đau chói mặt ngoài khuỷu tay phải lan xuống cẳng tay",
+          "top4": [
+            [
+              "lateral_epicondylitis_tennis_elbow",
+              0.7355
+            ],
+            [
+              "tendinitis_finkelstein_trigger_elbow",
+              0.4417
+            ],
+            [
+              "cervical_radiculopathy_spurling",
+              0.3338
+            ],
+            [
+              "sciatica_lasegue_positive",
+              0.2668
+            ]
+          ]
+        },
+        {
+          "phrase": ", đau tăng rõ mỗi khi vặn nắm cửa hoặc duỗi cổ tay",
+          "top4": [
+            [
+              "lateral_epicondylitis_tennis_elbow",
+              0.3138
+            ],
+            [
+              "giant_cell_bone_tumor_epiphyseal_swelling",
+              0.2468
+            ],
+            [
+              "tendinitis_finkelstein_trigger_elbow",
+              0.238
+            ],
+            [
+              "de_quervain_radial_styloid_tenosynovitis",
+              0.2318
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-23",
+      "target": "viem_cot_song_dinh_khop",
+      "age_years": 28,
+      "sex": "Male",
+      "vital_signs": {},
+      "text": "Nam 28 tuổi đau lưng dưới và vùng mông kéo dài hơn 4 tháng, cứng lưng buổi sáng, tập thể dục vận động thì đỡ đau, kèm khó cúi thắt lưng và hít sâu ngực ít nở.",
+      "expected_present": [
+        "inflammatory_sacroiliac_back_pain",
+        "ankylosing_spondylitis_schober_chest"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-compact-v3",
+      "latency_ms": 8631.8,
+      "predicted": {
+        "ankylosing_spondylitis_schober_chest": "PRESENT",
+        "chest_tightness_pleuritic_pain": "PRESENT",
+        "lumbar_spondylosis_paraspinal_spasm": "PRESENT",
+        "morning_stiffness_over_1h": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "ankylosing_spondylitis_schober_chest",
+          "status": "PRESENT",
+          "ui_label": "Giảm độ giãn ngực và lưng",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "chest_tightness_pleuritic_pain",
+          "status": "PRESENT",
+          "ui_label": "Tức ngực, đau khi hít sâu",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "lumbar_spondylosis_paraspinal_spasm",
+          "status": "PRESENT",
+          "ui_label": "Đau lưng lâu ngày, căng cơ",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "morning_stiffness_over_1h",
+          "status": "PRESENT",
+          "ui_label": "Cứng khớp sáng trên 1 giờ",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        }
+      ],
+      "unmapped": [
+        "Nam 28 tuổi đau lưng dưới"
+      ],
+      "missed_not_in_top4": [],
+      "missed_dropped_by_llm": [
+        "inflammatory_sacroiliac_back_pain"
+      ],
+      "false_red_flag_codes": [],
+      "extra_present_codes": [
+        "chest_tightness_pleuritic_pain",
+        "lumbar_spondylosis_paraspinal_spasm",
+        "morning_stiffness_over_1h"
+      ],
+      "accept_all_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_thoai_hoa_cot_song_that_lung",
+          "hoi_chung_dau_that_lung",
+          "benh_viem_khop_dang_thap",
+          "benh_u_te_bao_khong_lo"
+        ],
+        "target_rank": null
+      },
+      "clean_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "viem_cot_song_dinh_khop",
+          "benh_viem_khop_phan_ung",
+          "hoi_chung_dau_that_lung"
+        ],
+        "target_rank": 1
+      },
+      "groups": [
+        {
+          "phrase": "Nam 28 tuổi đau lưng dưới",
+          "top4": [
+            [
+              "mechanical_spinal_pain_stiffness",
+              0.5423
+            ],
+            [
+              "inflammatory_sacroiliac_back_pain",
+              0.4844
+            ],
+            [
+              "lumbar_spondylosis_paraspinal_spasm",
+              0.4535
+            ],
+            [
+              "osteoporosis_vertebral_collapse_kyphosis",
+              0.4186
+            ]
+          ]
+        },
+        {
+          "phrase": "và vùng mông kéo dài hơn 4 tháng",
+          "top4": [
+            [
+              "jia_systemic_polyarticular_enthesitis",
+              0.6031
+            ],
+            [
+              "fever_prolonged",
+              0.3351
+            ],
+            [
+              "vocal_abuse_phonotrauma_strain",
+              0.2728
+            ],
+            [
+              "copd_barrel_chest_pursed_lip_breathing",
+              0.2519
+            ]
+          ]
+        },
+        {
+          "phrase": ", cứng lưng buổi sáng",
+          "top4": [
+            [
+              "morning_stiffness_over_1h",
+              0.6478
+            ],
+            [
+              "morning_stiffness_under_30m",
+              0.6433
+            ],
+            [
+              "lumbar_spondylosis_paraspinal_spasm",
+              0.2225
+            ],
+            [
+              "conjunctivitis_uveitis_red_eye",
+              0.1937
+            ]
+          ]
+        },
+        {
+          "phrase": ", tập thể dục vận động thì đỡ đau",
+          "top4": [
+            [
+              "inflammatory_sacroiliac_back_pain",
+              0.4985
+            ],
+            [
+              "mechanical_spinal_pain_stiffness",
+              0.3786
+            ],
+            [
+              "knee_osteoarthritis_wood_planing_osteophyte",
+              0.3197
+            ],
+            [
+              "lumbar_spondylosis_paraspinal_spasm",
+              0.235
+            ]
+          ]
+        },
+        {
+          "phrase": "kèm khó cúi thắt lưng",
+          "top4": [
+            [
+              "ankylosing_spondylitis_schober_chest",
+              0.6153
+            ],
+            [
+              "inflammatory_sacroiliac_back_pain",
+              0.2466
+            ],
+            [
+              "lumbar_spondylosis_paraspinal_spasm",
+              0.2325
+            ],
+            [
+              "mechanical_spinal_pain_stiffness",
+              0.1767
+            ]
+          ]
+        },
+        {
+          "phrase": "và hít sâu ngực ít nở",
+          "top4": [
+            [
+              "ankylosing_spondylitis_schober_chest",
+              0.6312
+            ],
+            [
+              "chest_tightness_pleuritic_pain",
+              0.3984
+            ],
+            [
+              "nocturnal_asthma_dyspnea",
+              0.1164
+            ],
+            [
+              "tachypnea_accessory_muscle_retractions",
+              0.0894
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-24",
+      "target": "viem_da_co_va_viem_da_co",
+      "age_years": 47,
+      "sex": "Female",
+      "vital_signs": {},
+      "text": "Quanh hai mi mắt nổi ban đỏ tím kèm vài sẩn đỏ trên khớp ngón tay, hai bắp đùi và vai yếu dần khó đứng lên ngồi xuống.",
+      "expected_present": [
+        "heliotrope_gottron_sign",
+        "proximal_muscle_weakness_wasting"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-compact-v3",
+      "latency_ms": 6849.5,
+      "predicted": {
+        "cervical_radiculopathy_spurling": "PRESENT",
+        "heliotrope_gottron_sign": "PRESENT",
+        "limb_numbness_paresthesia_tingling": "PRESENT",
+        "proximal_muscle_weakness_wasting": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "cervical_radiculopathy_spurling",
+          "status": "PRESENT",
+          "ui_label": "Đau cổ lan tay, tê bì",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "heliotrope_gottron_sign",
+          "status": "PRESENT",
+          "ui_label": "Ban tím mí, sẩn khớp ngón",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "limb_numbness_paresthesia_tingling",
+          "status": "PRESENT",
+          "ui_label": "Đầu chi tê, châm chích",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "proximal_muscle_weakness_wasting",
+          "status": "PRESENT",
+          "ui_label": "Yếu cơ gần vai háng",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [],
+      "missed_dropped_by_llm": [],
+      "false_red_flag_codes": [],
+      "extra_present_codes": [
+        "cervical_radiculopathy_spurling",
+        "limb_numbness_paresthesia_tingling"
+      ],
+      "accept_all_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "viem_bi_co",
+          "benh_thoai_hoa_cot_song_co",
+          "hoi_chung_co_vai_canh_tay",
+          "benh_phong"
+        ],
+        "target_rank": null
+      },
+      "clean_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "viem_bi_co",
+          "viem_da_co_va_viem_da_co",
+          "loan_duong_co_tien_trien",
+          "do_da_toan_than"
+        ],
+        "target_rank": 2
+      },
+      "groups": [
+        {
+          "phrase": "Quanh hai mi mắt nổi ban đỏ tím",
+          "top4": [
+            [
+              "heliotrope_gottron_sign",
+              0.7807
+            ],
+            [
+              "maculopapular_rash",
+              0.4003
+            ],
+            [
+              "dermatomyositis_shawls_mechanic_hands",
+              0.3892
+            ],
+            [
+              "malar_butterfly_photosensitivity",
+              0.2629
+            ]
+          ]
+        },
+        {
+          "phrase": "kèm vài sẩn đỏ trên khớp ngón tay",
+          "top4": [
+            [
+              "heliotrope_gottron_sign",
+              0.8134
+            ],
+            [
+              "symmetric_polyarthritis_hands",
+              0.5236
+            ],
+            [
+              "acute_podagra_tophi",
+              0.3716
+            ],
+            [
+              "limb_numbness_paresthesia_tingling",
+              0.3538
+            ]
+          ]
+        },
+        {
+          "phrase": ", hai bắp đùi",
+          "top4": [
+            [
+              "fibrous_dysplasia_bone_deformity_fracture",
+              0.3229
+            ],
+            [
+              "myalgia_arthralgia",
+              0.243
+            ],
+            [
+              "muscle_tenderness_cramps_myotonia",
+              0.2263
+            ],
+            [
+              "pyomyositis_psoas_muscle_abscess",
+              0.2015
+            ]
+          ]
+        },
+        {
+          "phrase": "và vai yếu dần khó đứng lên ngồi xuống",
+          "top4": [
+            [
+              "proximal_muscle_weakness_wasting",
+              0.3831
+            ],
+            [
+              "cervical_radiculopathy_spurling",
+              0.2656
+            ],
+            [
+              "difficulty_speaking_phrases_orthopnea",
+              0.2591
+            ],
+            [
+              "dyspnea_chronic_exertional",
+              0.2507
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-25",
+      "target": "viem_gan_gap_ngon_tay_ngon_tay_lo_xo",
+      "age_years": 51,
+      "sex": "Female",
+      "vital_signs": {},
+      "text": "Ngón tay đeo nhẫn bị kẹt ở tư thế gập không duỗi thẳng ra ngay được, phải nắn mạnh mới bật ra kèm cục nhỏ đau ở gốc ngón tay.",
+      "expected_present": [
+        "trigger_finger_flexor_tendon_nodule"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-v2",
+      "latency_ms": 10604.0,
+      "predicted": {
+        "tendinitis_finkelstein_trigger_elbow": "PRESENT",
+        "trigger_finger_flexor_tendon_nodule": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "tendinitis_finkelstein_trigger_elbow",
+          "status": "PRESENT",
+          "ui_label": "Đau gân cổ tay, ngón, khuỷu",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "trigger_finger_flexor_tendon_nodule",
+          "status": "PRESENT",
+          "ui_label": "Ngón tay bị kẹt khi gập",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [],
+      "missed_dropped_by_llm": [],
+      "false_red_flag_codes": [],
+      "extra_present_codes": [
+        "tendinitis_finkelstein_trigger_elbow"
+      ],
+      "accept_all_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "viem_gan_gap_ngon_tay_ngon_tay_lo_xo",
+          "ngoai_xuong_canh_tay",
+          "viem_gan_vung_mom_tram_quay_co_tay"
+        ],
+        "target_rank": 1
+      },
+      "clean_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "viem_gan_gap_ngon_tay_ngon_tay_lo_xo"
+        ],
+        "target_rank": 1
+      },
+      "groups": [
+        {
+          "phrase": "Ngón tay đeo nhẫn bị kẹt ở tư thế gập không duỗi thẳng ra ngay được",
+          "top4": [
+            [
+              "trigger_finger_flexor_tendon_nodule",
+              0.6138
+            ],
+            [
+              "tendinitis_finkelstein_trigger_elbow",
+              0.3614
+            ],
+            [
+              "limb_numbness_paresthesia_tingling",
+              0.1943
+            ],
+            [
+              "cyanosis_hypoxemia_central_peripheral",
+              0.1849
+            ]
+          ]
+        },
+        {
+          "phrase": ", phải nắn mạnh mới bật ra",
+          "top4": [
+            [
+              "tendinitis_finkelstein_trigger_elbow",
+              0.4053
+            ],
+            [
+              "trigger_finger_flexor_tendon_nodule",
+              0.4028
+            ],
+            [
+              "vocal_fatigue_phonasthenia",
+              0.2279
+            ],
+            [
+              "vocal_abuse_phonotrauma_strain",
+              0.1883
+            ]
+          ]
+        },
+        {
+          "phrase": "kèm cục nhỏ đau ở gốc ngón tay",
+          "top4": [
+            [
+              "tendinitis_finkelstein_trigger_elbow",
+              0.4128
+            ],
+            [
+              "limb_numbness_paresthesia_tingling",
+              0.3696
+            ],
+            [
+              "cyanosis_hypoxemia_central_peripheral",
+              0.3504
+            ],
+            [
+              "symmetric_polyarthritis_hands",
+              0.349
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-26",
+      "target": "viem_gan_vung_mom_tram_quay_co_tay",
+      "age_years": 34,
+      "sex": "Female",
+      "vital_signs": {},
+      "text": "Cổ tay phía sát ngón cái bị sưng đau, mỗi lần cử động ngón cái hoặc bế con lại đau buốt hơn.",
+      "expected_present": [
+        "de_quervain_radial_styloid_tenosynovitis"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-v2",
+      "latency_ms": 7719.8,
+      "predicted": {
+        "de_quervain_radial_styloid_tenosynovitis": "PRESENT",
+        "tendinitis_finkelstein_trigger_elbow": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "de_quervain_radial_styloid_tenosynovitis",
+          "status": "PRESENT",
+          "ui_label": "Đau cổ tay khi động ngón cái",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "tendinitis_finkelstein_trigger_elbow",
+          "status": "PRESENT",
+          "ui_label": "Đau gân cổ tay, ngón, khuỷu",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [],
+      "missed_dropped_by_llm": [],
+      "false_red_flag_codes": [],
+      "extra_present_codes": [
+        "tendinitis_finkelstein_trigger_elbow"
+      ],
+      "accept_all_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "viem_gan_vung_mom_tram_quay_co_tay",
+          "ngoai_xuong_canh_tay",
+          "viem_gan_gap_ngon_tay_ngon_tay_lo_xo"
+        ],
+        "target_rank": 1
+      },
+      "clean_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "viem_gan_vung_mom_tram_quay_co_tay"
+        ],
+        "target_rank": 1
+      },
+      "groups": [
+        {
+          "phrase": "Cổ tay phía sát ngón cái bị sưng đau",
+          "top4": [
+            [
+              "tendinitis_finkelstein_trigger_elbow",
+              0.7271
+            ],
+            [
+              "de_quervain_radial_styloid_tenosynovitis",
+              0.7004
+            ],
+            [
+              "giant_cell_bone_tumor_epiphyseal_swelling",
+              0.3499
+            ],
+            [
+              "acute_podagra_tophi",
+              0.3174
+            ]
+          ]
+        },
+        {
+          "phrase": ", mỗi lần cử động ngón cái hoặc bế con lại đau buốt hơn",
+          "top4": [
+            [
+              "de_quervain_radial_styloid_tenosynovitis",
+              0.6252
+            ],
+            [
+              "knee_osteoarthritis_wood_planing_osteophyte",
+              0.3746
+            ],
+            [
+              "tendinitis_finkelstein_trigger_elbow",
+              0.319
+            ],
+            [
+              "shoulder_periarthritis_restricted",
+              0.2828
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-27",
+      "target": "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen",
+      "age_years": 10,
+      "sex": "Female",
+      "vital_signs": {},
+      "text": "Bé gái 10 tuổi bị viêm khớp kéo dài hơn hai tháng, một ngón chân sưng như khúc dồi kèm móng chân rỗ lấm tấm và mảng da vảy nến.",
+      "expected_present": [
+        "jia_systemic_polyarticular_enthesitis",
+        "psoriatic_dactylitis_distal_interphalangeal",
+        "psoriatic_plaque_nail_pitting"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-compact-v3",
+      "latency_ms": 5861.5,
+      "predicted": {
+        "jia_systemic_polyarticular_enthesitis": "PRESENT",
+        "psoriatic_dactylitis_distal_interphalangeal": "PRESENT",
+        "psoriatic_plaque_nail_pitting": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "jia_systemic_polyarticular_enthesitis",
+          "status": "PRESENT",
+          "ui_label": "Trẻ viêm khớp kéo dài",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "psoriatic_dactylitis_distal_interphalangeal",
+          "status": "PRESENT",
+          "ui_label": "Ngón sưng như khúc dồi",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "psoriatic_plaque_nail_pitting",
+          "status": "PRESENT",
+          "ui_label": "Da bong vảy hoặc móng rỗ",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [],
+      "missed_dropped_by_llm": [],
+      "false_red_flag_codes": [],
+      "extra_present_codes": [],
+      "accept_all_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen",
+          "benh_viem_khop_vay_nen",
+          "benh_viem_khop_thieu_nien_tu_phat_the_da_khop_co_yeu_to_dang",
+          "benh_vay_nen"
+        ],
+        "target_rank": 1
+      },
+      "clean_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen",
+          "benh_viem_khop_vay_nen",
+          "benh_viem_khop_thieu_nien_tu_phat_the_da_khop_co_yeu_to_dang",
+          "benh_vay_nen"
+        ],
+        "target_rank": 1
+      },
+      "groups": [
+        {
+          "phrase": "Bé gái 10 tuổi bị viêm khớp kéo dài hơn hai tháng",
+          "top4": [
+            [
+              "jia_systemic_polyarticular_enthesitis",
+              0.8722
+            ],
+            [
+              "fever_prolonged",
+              0.262
+            ],
+            [
+              "morning_stiffness_over_1h",
+              0.2586
+            ],
+            [
+              "vocal_abuse_phonotrauma_strain",
+              0.2202
+            ]
+          ]
+        },
+        {
+          "phrase": ", một ngón chân sưng như khúc dồi",
+          "top4": [
+            [
+              "psoriatic_dactylitis_distal_interphalangeal",
+              0.6638
+            ],
+            [
+              "limb_numbness_paresthesia_tingling",
+              0.283
+            ],
+            [
+              "acute_podagra_tophi",
+              0.2732
+            ],
+            [
+              "cyanosis_hypoxemia_central_peripheral",
+              0.2458
+            ]
+          ]
+        },
+        {
+          "phrase": "kèm móng chân rỗ lấm tấm",
+          "top4": [
+            [
+              "psoriatic_plaque_nail_pitting",
+              1.0091
+            ],
+            [
+              "maculopapular_rash",
+              0.3381
+            ],
+            [
+              "limb_numbness_paresthesia_tingling",
+              0.1199
+            ],
+            [
+              "psoriatic_dactylitis_distal_interphalangeal",
+              0.1171
+            ]
+          ]
+        },
+        {
+          "phrase": "và mảng da vảy nến",
+          "top4": [
+            [
+              "psoriatic_plaque_nail_pitting",
+              0.6801
+            ],
+            [
+              "psoriatic_dactylitis_distal_interphalangeal",
+              0.298
+            ],
+            [
+              "psoriasis_auspitz_brocq_koebner",
+              0.2394
+            ],
+            [
+              "parapsoriasis_chronic_scaly_plaques",
+              0.2186
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-28",
+      "target": "viem_mang_hoat_dich_khop_hang_thoang_qua",
+      "age_years": 5,
+      "sex": "Male",
+      "vital_signs": {
+        "temperature_c": 37.3
+      },
+      "text": "Bé trai 5 tuổi mới khỏi cảm cúm vài ngày nay bỗng đau khớp háng bên phải và đi khập khiễng.",
+      "expected_present": [
+        "transient_hip_synovitis_pediatric_limp",
+        "hip_groin_pain_limping"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-v2",
+      "latency_ms": 6806.2,
+      "predicted": {
+        "hip_groin_pain_limping": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "hip_groin_pain_limping",
+          "status": "PRESENT",
+          "ui_label": "Đau háng, đi khập khiễng",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [],
+      "missed_dropped_by_llm": [
+        "transient_hip_synovitis_pediatric_limp"
+      ],
+      "false_red_flag_codes": [],
+      "extra_present_codes": [],
+      "accept_all_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "viem_mang_hoat_dich_khop_hang_thoang_qua",
+          "chom_xuong_dui"
+        ],
+        "target_rank": 1
+      },
+      "clean_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "viem_mang_hoat_dich_khop_hang_thoang_qua",
+          "chom_xuong_dui"
+        ],
+        "target_rank": 1
+      },
+      "groups": [
+        {
+          "phrase": "Bé trai 5 tuổi mới khỏi cảm cúm vài ngày nay bỗng đau khớp háng bên phải",
+          "top4": [
+            [
+              "hip_groin_pain_limping",
+              0.3608
+            ],
+            [
+              "duchene_becker_gowers_calf_hypertrophy",
+              0.3024
+            ],
+            [
+              "avascular_femoral_head_necrosis_groin_pain",
+              0.2639
+            ],
+            [
+              "asymmetric_oligoarthritis_lower",
+              0.2133
+            ]
+          ]
+        },
+        {
+          "phrase": "và đi khập khiễng",
+          "top4": [
+            [
+              "hip_groin_pain_limping",
+              0.6517
+            ],
+            [
+              "transient_hip_synovitis_pediatric_limp",
+              0.5147
+            ],
+            [
+              "nausea_vomiting_diarrhea",
+              0.0595
+            ],
+            [
+              "duchene_becker_gowers_calf_hypertrophy",
+              0.0561
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-29",
+      "target": "RED_FLAG_cauda_equina",
+      "age_years": 48,
+      "sex": "Male",
+      "vital_signs": {},
+      "text": "Đau thắt lưng dữ dội từ sáng, sau đó bí tiểu hoàn toàn và tê mất cảm giác vùng bẹn quanh hậu môn.",
+      "expected_present": [
+        "sym_cauda_equina"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-v2",
+      "latency_ms": 9882.0,
+      "predicted": {
+        "lumbar_spondylosis_paraspinal_spasm": "PRESENT",
+        "sym_cauda_equina": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "lumbar_spondylosis_paraspinal_spasm",
+          "status": "PRESENT",
+          "ui_label": "Đau lưng lâu ngày, căng cơ",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "sym_cauda_equina",
+          "status": "PRESENT",
+          "ui_label": "Bí tiểu, rối loạn cơ tròn hoặc tê mất cảm giác vùng yên ngựa",
+          "is_long_fallback": true,
+          "is_red_flag": true
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [],
+      "missed_dropped_by_llm": [],
+      "false_red_flag_codes": [],
+      "extra_present_codes": [
+        "lumbar_spondylosis_paraspinal_spasm"
+      ],
+      "accept_all_outcome": {
+        "priority": "Emergency",
+        "is_red_flag": true,
+        "rule_hits": [
+          "rf_cauda_equina_cord_compression"
+        ],
+        "node2_top4": [],
+        "target_rank": null
+      },
+      "clean_outcome": {
+        "priority": "Emergency",
+        "is_red_flag": true,
+        "rule_hits": [
+          "rf_cauda_equina_cord_compression"
+        ],
+        "node2_top4": [],
+        "target_rank": null
+      },
+      "groups": [
+        {
+          "phrase": "Đau thắt lưng dữ dội từ sáng",
+          "top4": [
+            [
+              "inflammatory_sacroiliac_back_pain",
+              0.4563
+            ],
+            [
+              "lumbar_spondylosis_paraspinal_spasm",
+              0.4311
+            ],
+            [
+              "sym_acute_chest_pain",
+              0.3689
+            ],
+            [
+              "epiglottitis_drooling_muffled_voice",
+              0.3108
+            ]
+          ]
+        },
+        {
+          "phrase": ", sau đó bí tiểu hoàn toàn",
+          "top4": [
+            [
+              "sym_cauda_equina",
+              0.3871
+            ],
+            [
+              "joint_deformity_ankylosis_subluxation",
+              0.3397
+            ],
+            [
+              "septic_arthritis_purulent_synovial_fluid",
+              0.1898
+            ],
+            [
+              "reactive_arthritis_urethritis_conjunctivitis",
+              0.1766
+            ]
+          ]
+        },
+        {
+          "phrase": "và tê mất cảm giác vùng bẹn quanh hậu môn",
+          "top4": [
+            [
+              "sym_cauda_equina",
+              0.4993
+            ],
+            [
+              "lymphadenopathy_splenomegaly",
+              0.2057
+            ],
+            [
+              "chest_tightness_pleuritic_pain",
+              0.1834
+            ],
+            [
+              "fatigue_malaise",
+              0.1695
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-30",
+      "target": "RED_FLAG_progressive_paralysis",
+      "age_years": 52,
+      "sex": "Male",
+      "vital_signs": {},
+      "text": "Đau cổ lan xuống tay hai ngày rồi đột ngột yếu liệt hai chân tăng nhanh, không tự đi đứng được.",
+      "expected_present": [
+        "sym_progressive_paralysis"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-v2",
+      "latency_ms": 6477.5,
+      "predicted": {
+        "cervical_radiculopathy_spurling": "PRESENT",
+        "sym_progressive_paralysis": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "cervical_radiculopathy_spurling",
+          "status": "PRESENT",
+          "ui_label": "Đau cổ lan tay, tê bì",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "sym_progressive_paralysis",
+          "status": "PRESENT",
+          "ui_label": "Yếu liệt chi tiến triển nhanh hoặc liệt hai chi dưới",
+          "is_long_fallback": true,
+          "is_red_flag": true
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [],
+      "missed_dropped_by_llm": [],
+      "false_red_flag_codes": [],
+      "extra_present_codes": [
+        "cervical_radiculopathy_spurling"
+      ],
+      "accept_all_outcome": {
+        "priority": "Emergency",
+        "is_red_flag": true,
+        "rule_hits": [
+          "rf_progressive_paralysis"
+        ],
+        "node2_top4": [],
+        "target_rank": null
+      },
+      "clean_outcome": {
+        "priority": "Emergency",
+        "is_red_flag": true,
+        "rule_hits": [
+          "rf_progressive_paralysis"
+        ],
+        "node2_top4": [],
+        "target_rank": null
+      },
+      "groups": [
+        {
+          "phrase": "Đau cổ lan xuống tay hai ngày rồi đột ngột yếu liệt hai chân tăng nhanh",
+          "top4": [
+            [
+              "cervical_radiculopathy_spurling",
+              0.4901
+            ],
+            [
+              "sym_progressive_paralysis",
+              0.3072
+            ],
+            [
+              "sciatica_lasegue_positive",
+              0.2699
+            ],
+            [
+              "proximal_muscle_weakness_wasting",
+              0.242
+            ]
+          ]
+        },
+        {
+          "phrase": ", không tự đi đứng được",
+          "top4": [
+            [
+              "spinal_deformity_scoliosis_loss_lordosis",
+              0.2475
+            ],
+            [
+              "nausea_vomiting_diarrhea",
+              0.2435
+            ],
+            [
+              "duchene_becker_gowers_calf_hypertrophy",
+              0.2295
+            ],
+            [
+              "knee_osteoarthritis_wood_planing_osteophyte",
+              0.2295
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-31",
+      "target": "RED_FLAG_septic_arthritis",
+      "age_years": 50,
+      "sex": "Male",
+      "vital_signs": {
+        "temperature_c": 39.3
+      },
+      "text": "Một khớp gối phải sưng nóng đỏ đau dữ dội không cử động được kèm sốt cao rét run cầm cập.",
+      "expected_present": [
+        "sym_septic_arthritis_suspected"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-v2",
+      "latency_ms": 9963.7,
+      "predicted": {
+        "chills_rigors": "PRESENT",
+        "fever_high": "PRESENT",
+        "septic_arthritis_purulent_synovial_fluid": "PRESENT",
+        "sym_septic_arthritis_suspected": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "chills_rigors",
+          "status": "PRESENT",
+          "ui_label": "Ớn lạnh, rét run",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "fever_high",
+          "status": "PRESENT",
+          "ui_label": "Sốt cao",
+          "is_long_fallback": false,
+          "is_red_flag": true
+        },
+        {
+          "code": "septic_arthritis_purulent_synovial_fluid",
+          "status": "PRESENT",
+          "ui_label": "Khớp viêm, dịch khớp đục mủ",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "sym_septic_arthritis_suspected",
+          "status": "PRESENT",
+          "ui_label": "Sưng nóng đỏ đau dữ dội một khớp kèm sốt cao rét run",
+          "is_long_fallback": true,
+          "is_red_flag": true
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [],
+      "missed_dropped_by_llm": [],
+      "false_red_flag_codes": [
+        "fever_high"
+      ],
+      "extra_present_codes": [
+        "chills_rigors",
+        "fever_high",
+        "septic_arthritis_purulent_synovial_fluid"
+      ],
+      "accept_all_outcome": {
+        "priority": "Emergency",
+        "is_red_flag": true,
+        "rule_hits": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_septic_arthritis_suspected"
+        ],
+        "node2_top4": [],
+        "target_rank": null
+      },
+      "clean_outcome": {
+        "priority": "Emergency",
+        "is_red_flag": true,
+        "rule_hits": [
+          "pf_severe_dehydration_high_fever",
+          "pf_sot_cao",
+          "rf_septic_arthritis_suspected"
+        ],
+        "node2_top4": [],
+        "target_rank": null
+      },
+      "groups": [
+        {
+          "phrase": "Một khớp gối phải sưng nóng đỏ đau dữ dội không cử động được",
+          "top4": [
+            [
+              "sym_septic_arthritis_suspected",
+              0.5548
+            ],
+            [
+              "knee_osteoarthritis_wood_planing_osteophyte",
+              0.5128
+            ],
+            [
+              "septic_arthritis_purulent_synovial_fluid",
+              0.4746
+            ],
+            [
+              "acute_podagra_tophi",
+              0.4646
+            ]
+          ]
+        },
+        {
+          "phrase": "kèm sốt cao rét run cầm cập",
+          "top4": [
+            [
+              "sym_septic_arthritis_suspected",
+              0.4205
+            ],
+            [
+              "fever_high",
+              0.3177
+            ],
+            [
+              "chills_rigors",
+              0.2126
+            ],
+            [
+              "avian_influenza_rapid_ards_pneumonia",
+              0.2012
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-32",
+      "target": "TRAP_knee_oa_no_disease_code",
+      "age_years": 65,
+      "sex": "Female",
+      "vital_signs": {},
+      "text": "Bà 65 tuổi đau âm ỉ hai khớp gối mỗi khi đi lại hoặc leo cầu thang, nghỉ ngơi thì đỡ, ngồi xuống đứng lên nghe lạo xạo trong gối.",
+      "expected_present": [
+        "knee_osteoarthritis_wood_planing_osteophyte"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-v2",
+      "latency_ms": 10395.8,
+      "predicted": {
+        "knee_effusion_crepitus_locking": "PRESENT",
+        "knee_osteoarthritis_wood_planing_osteophyte": "PRESENT",
+        "mechanical_spinal_pain_stiffness": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "knee_effusion_crepitus_locking",
+          "status": "PRESENT",
+          "ui_label": "Gối sưng, lục cục, kẹt khớp",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "knee_osteoarthritis_wood_planing_osteophyte",
+          "status": "PRESENT",
+          "ui_label": "Đau gối khi vận động",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "mechanical_spinal_pain_stiffness",
+          "status": "PRESENT",
+          "ui_label": "Đau cổ lưng, nghỉ thì đỡ",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [],
+      "missed_dropped_by_llm": [],
+      "false_red_flag_codes": [],
+      "extra_present_codes": [
+        "knee_effusion_crepitus_locking",
+        "mechanical_spinal_pain_stiffness"
+      ],
+      "accept_all_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_viem_mang_hoat_dich_khop_goi_man_tinh_khong_dac_hieu",
+          "hoi_chung_dau_that_lung",
+          "benh_thoai_hoa_cot_song_that_lung",
+          "benh_thoai_hoa_cot_song_co"
+        ],
+        "target_rank": null
+      },
+      "clean_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "chom_xuong_dui",
+          "benh_viem_khop_vay_nen",
+          "hoi_chung_dau_that_lung"
+        ],
+        "target_rank": null
+      },
+      "groups": [
+        {
+          "phrase": "Bà 65 tuổi đau âm ỉ hai khớp gối mỗi khi đi lại hoặc leo cầu thang",
+          "top4": [
+            [
+              "dyspnea_chronic_exertional",
+              0.4383
+            ],
+            [
+              "knee_osteoarthritis_wood_planing_osteophyte",
+              0.4051
+            ],
+            [
+              "headache_dull",
+              0.2331
+            ],
+            [
+              "still_quotidian_spiking_fever_arthralgia",
+              0.1734
+            ]
+          ]
+        },
+        {
+          "phrase": ", nghỉ ngơi thì đỡ",
+          "top4": [
+            [
+              "mechanical_spinal_pain_stiffness",
+              0.3977
+            ],
+            [
+              "lumbar_spondylosis_paraspinal_spasm",
+              0.0722
+            ],
+            [
+              "hearing_loss_deafness",
+              0.07
+            ],
+            [
+              "inflammatory_sacroiliac_back_pain",
+              0.0621
+            ]
+          ]
+        },
+        {
+          "phrase": ", ngồi xuống đứng lên nghe lạo xạo trong gối",
+          "top4": [
+            [
+              "avascular_femoral_head_necrosis_groin_pain",
+              0.335
+            ],
+            [
+              "tinnitus_ear_fullness",
+              0.3267
+            ],
+            [
+              "knee_effusion_crepitus_locking",
+              0.2745
+            ],
+            [
+              "difficulty_speaking_phrases_orthopnea",
+              0.256
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-33",
+      "target": "TRAP_frozen_shoulder_no_disease_code",
+      "age_years": 55,
+      "sex": "Female",
+      "vital_signs": {},
+      "text": "Đau vùng khớp vai trái hơn hai tháng nay, khớp vai đông cứng không giơ tay lên chải đầu hay gãi lưng được.",
+      "expected_present": [
+        "shoulder_periarthritis_restricted"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-v2",
+      "latency_ms": 6490.7,
+      "predicted": {
+        "shoulder_periarthritis_restricted": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "shoulder_periarthritis_restricted",
+          "status": "PRESENT",
+          "ui_label": "Đau vai, khó cử động",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [],
+      "missed_dropped_by_llm": [],
+      "false_red_flag_codes": [],
+      "extra_present_codes": [],
+      "accept_all_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_viem_khop_phan_ung"
+        ],
+        "target_rank": null
+      },
+      "clean_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_viem_khop_phan_ung"
+        ],
+        "target_rank": null
+      },
+      "groups": [
+        {
+          "phrase": "Đau vùng khớp vai trái hơn hai tháng nay",
+          "top4": [
+            [
+              "shoulder_periarthritis_restricted",
+              0.443
+            ],
+            [
+              "inflammatory_sacroiliac_back_pain",
+              0.3638
+            ],
+            [
+              "facial_sinus_pain_anosmia",
+              0.2857
+            ],
+            [
+              "jia_systemic_polyarticular_enthesitis",
+              0.2728
+            ]
+          ]
+        },
+        {
+          "phrase": ", khớp vai đông cứng không giơ tay lên chải đầu hay gãi lưng được",
+          "top4": [
+            [
+              "shoulder_periarthritis_restricted",
+              0.7628
+            ],
+            [
+              "skin_sclerosis_raynaud",
+              0.2731
+            ],
+            [
+              "sclerodactyly_digital_ulcers_telangiectasia",
+              0.2202
+            ],
+            [
+              "muscle_tenderness_cramps_myotonia",
+              0.191
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-34",
+      "target": "TRAP_adult_52_pediatric_leak",
+      "age_years": 52,
+      "sex": "Female",
+      "vital_signs": {},
+      "text": "Phụ nữ 52 tuổi đau chỗ gân gót chân khi bước xuống giường và sưng đau một khớp cổ chân kèm mỏi cơ khớp.",
+      "expected_present": [
+        "enthesitis_achilles_heel",
+        "myalgia_arthralgia"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-v2",
+      "latency_ms": 9517.8,
+      "predicted": {
+        "asymmetric_oligoarthritis_lower": "PRESENT",
+        "enthesitis_achilles_heel": "PRESENT",
+        "myalgia_arthralgia": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "asymmetric_oligoarthritis_lower",
+          "status": "PRESENT",
+          "ui_label": "Viêm vài khớp lệch bên",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "enthesitis_achilles_heel",
+          "status": "PRESENT",
+          "ui_label": "Đau chỗ gân bám vào gót",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "myalgia_arthralgia",
+          "status": "PRESENT",
+          "ui_label": "Đau mỏi cơ, nhức khớp",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [],
+      "missed_dropped_by_llm": [],
+      "false_red_flag_codes": [],
+      "extra_present_codes": [
+        "asymmetric_oligoarthritis_lower"
+      ],
+      "accept_all_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_viem_khop_vay_nen",
+          "benh_gut",
+          "benh_viem_mang_hoat_dich_khop_goi_man_tinh_khong_dac_hieu",
+          "viem_cot_song_dinh_khop"
+        ],
+        "target_rank": null
+      },
+      "clean_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_viem_mang_hoat_dich_khop_goi_man_tinh_khong_dac_hieu",
+          "viem_cot_song_dinh_khop",
+          "benh_loang_xuong",
+          "benh_viem_khop_vay_nen"
+        ],
+        "target_rank": null
+      },
+      "groups": [
+        {
+          "phrase": "Phụ nữ 52 tuổi đau chỗ gân gót chân khi bước xuống giường",
+          "top4": [
+            [
+              "enthesitis_achilles_heel",
+              0.3484
+            ],
+            [
+              "sciatica_lasegue_positive",
+              0.2291
+            ],
+            [
+              "cervical_radiculopathy_spurling",
+              0.1711
+            ],
+            [
+              "erythema_nodosum_shins",
+              0.1332
+            ]
+          ]
+        },
+        {
+          "phrase": "và sưng đau một khớp cổ chân",
+          "top4": [
+            [
+              "reactive_arthritis_urethritis_conjunctivitis",
+              0.4995
+            ],
+            [
+              "asymmetric_oligoarthritis_lower",
+              0.3292
+            ],
+            [
+              "acute_podagra_tophi",
+              0.2988
+            ],
+            [
+              "symmetric_polyarthritis_hands",
+              0.2928
+            ]
+          ]
+        },
+        {
+          "phrase": "kèm mỏi cơ khớp",
+          "top4": [
+            [
+              "myalgia_arthralgia",
+              0.5044
+            ],
+            [
+              "vocal_abuse_phonotrauma_strain",
+              0.2648
+            ],
+            [
+              "muscle_tenderness_cramps_myotonia",
+              0.1503
+            ],
+            [
+              "joint_range_of_motion_limitation",
+              0.1442
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-35",
+      "target": "TRAP_gout_ankle_low_fever_rf",
+      "age_years": 44,
+      "sex": "Male",
+      "vital_signs": {
+        "temperature_c": 38.0
+      },
+      "text": "Sau bữa nhậu hải sản, cổ chân phải và ngón chân cái sưng nóng đỏ đau dữ dội, hạn chế đi lại kèm sốt nhẹ 38 độ, không rét run.",
+      "expected_present": [
+        "acute_podagra_tophi",
+        "joint_swelling_warmth_redness_effusion",
+        "fever_low_grade"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-compact-v3",
+      "latency_ms": 8350.1,
+      "predicted": {
+        "acute_podagra_tophi": "PRESENT",
+        "fever_low_grade": "PRESENT",
+        "joint_range_of_motion_limitation": "PRESENT",
+        "mastoid_retroauricular_swelling": "UNKNOWN",
+        "sym_septic_arthritis_suspected": "PRESENT"
+      },
+      "ui_cards": [
+        {
+          "code": "acute_podagra_tophi",
+          "status": "PRESENT",
+          "ui_label": "Ngón chân cái bỗng sưng đau",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "fever_low_grade",
+          "status": "PRESENT",
+          "ui_label": "Sốt nhẹ hoặc vừa",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "joint_range_of_motion_limitation",
+          "status": "PRESENT",
+          "ui_label": "Khớp, cột sống khó cử động",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "mastoid_retroauricular_swelling",
+          "status": "UNKNOWN",
+          "ui_label": "Sưng đỏ đau sau tai",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "sym_septic_arthritis_suspected",
+          "status": "PRESENT",
+          "ui_label": "Sưng nóng đỏ đau dữ dội một khớp kèm sốt cao rét run",
+          "is_long_fallback": true,
+          "is_red_flag": true
+        }
+      ],
+      "unmapped": [
+        "Sau bữa nhậu hải sản"
+      ],
+      "missed_not_in_top4": [
+        "joint_swelling_warmth_redness_effusion"
+      ],
+      "missed_dropped_by_llm": [],
+      "false_red_flag_codes": [
+        "sym_septic_arthritis_suspected"
+      ],
+      "extra_present_codes": [
+        "joint_range_of_motion_limitation",
+        "sym_septic_arthritis_suspected"
+      ],
+      "accept_all_outcome": {
+        "priority": "Emergency",
+        "is_red_flag": true,
+        "rule_hits": [
+          "rf_septic_arthritis_suspected"
+        ],
+        "node2_top4": [],
+        "target_rank": null
+      },
+      "clean_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_gut",
+          "benh_viem_mang_hoat_dich_khop_goi_man_tinh_khong_dac_hieu",
+          "benh_u_te_bao_khong_lo",
+          "hong_ban_nut"
+        ],
+        "target_rank": null
+      },
+      "groups": [
+        {
+          "phrase": "Sau bữa nhậu hải sản",
+          "top4": [
+            [
+              "mastoid_retroauricular_swelling",
+              0.2967
+            ],
+            [
+              "otalgia_ear_pain",
+              0.2554
+            ],
+            [
+              "fibrous_dysplasia_bone_deformity_fracture",
+              0.2389
+            ],
+            [
+              "reactive_arthritis_urethritis_conjunctivitis",
+              0.2254
+            ]
+          ]
+        },
+        {
+          "phrase": ", cổ chân phải",
+          "top4": [
+            [
+              "reactive_arthritis_urethritis_conjunctivitis",
+              0.4034
+            ],
+            [
+              "vocal_abuse_phonotrauma_strain",
+              0.2171
+            ],
+            [
+              "difficulty_speaking_phrases_orthopnea",
+              0.1634
+            ],
+            [
+              "nasal_obstruction_stuffiness",
+              0.1616
+            ]
+          ]
+        },
+        {
+          "phrase": "và ngón chân cái sưng nóng đỏ đau dữ dội",
+          "top4": [
+            [
+              "acute_podagra_tophi",
+              0.6846
+            ],
+            [
+              "sym_septic_arthritis_suspected",
+              0.4868
+            ],
+            [
+              "skin_cellulitis_pus_abscess",
+              0.4359
+            ],
+            [
+              "septic_arthritis_purulent_synovial_fluid",
+              0.3761
+            ]
+          ]
+        },
+        {
+          "phrase": ", hạn chế đi lại",
+          "top4": [
+            [
+              "knee_osteoarthritis_wood_planing_osteophyte",
+              0.3903
+            ],
+            [
+              "diplopia_strabismus_proptosis",
+              0.2156
+            ],
+            [
+              "hip_groin_pain_limping",
+              0.2115
+            ],
+            [
+              "joint_range_of_motion_limitation",
+              0.2066
+            ]
+          ]
+        },
+        {
+          "phrase": "kèm sốt nhẹ 38 độ",
+          "top4": [
+            [
+              "fever_low_grade",
+              0.9185
+            ],
+            [
+              "fever_high",
+              0.4024
+            ],
+            [
+              "fever_prolonged",
+              0.1717
+            ],
+            [
+              "still_quotidian_spiking_fever_arthralgia",
+              0.1689
+            ]
+          ]
+        },
+        {
+          "phrase": ", không rét run",
+          "top4": [
+            [
+              "chills_rigors",
+              0.3799
+            ],
+            [
+              "sym_septic_arthritis_suspected",
+              0.3746
+            ],
+            [
+              "cerebral_malaria_coma_hemoglobinuria",
+              0.0571
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSK-36",
+      "target": "TRAP_low_back_explicit_absent_rf",
+      "age_years": 35,
+      "sex": "Male",
+      "vital_signs": {},
+      "text": "Đau mỏi thắt lưng khi cúi người nâng đồ, đi tiểu tiện tự chủ bình thường, không bí tiểu, không tê vùng yên ngựa và hai chân không yếu liệt.",
+      "expected_present": [
+        "mechanical_spinal_pain_stiffness"
+      ],
+      "completed": true,
+      "failure_code": null,
+      "prompt_version": "extraction-phrases-compact-v3",
+      "latency_ms": 7218.0,
+      "predicted": {
+        "myalgia_arthralgia": "PRESENT",
+        "sym_cauda_equina": "ABSENT"
+      },
+      "ui_cards": [
+        {
+          "code": "myalgia_arthralgia",
+          "status": "PRESENT",
+          "ui_label": "Đau mỏi cơ, nhức khớp",
+          "is_long_fallback": false,
+          "is_red_flag": false
+        },
+        {
+          "code": "sym_cauda_equina",
+          "status": "ABSENT",
+          "ui_label": "Bí tiểu, rối loạn cơ tròn hoặc tê mất cảm giác vùng yên ngựa",
+          "is_long_fallback": true,
+          "is_red_flag": true
+        }
+      ],
+      "unmapped": [],
+      "missed_not_in_top4": [
+        "mechanical_spinal_pain_stiffness"
+      ],
+      "missed_dropped_by_llm": [],
+      "false_red_flag_codes": [],
+      "extra_present_codes": [
+        "myalgia_arthralgia"
+      ],
+      "accept_all_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_viem_mang_hoat_dich_khop_goi_man_tinh_khong_dac_hieu",
+          "benh_loang_xuong",
+          "viem_gan_vung_mom_tram_quay_co_tay",
+          "viem_gan_gap_ngon_tay_ngon_tay_lo_xo"
+        ],
+        "target_rank": null
+      },
+      "clean_outcome": {
+        "priority": "Routine",
+        "is_red_flag": false,
+        "rule_hits": [],
+        "node2_top4": [
+          "benh_thoai_hoa_cot_song_that_lung",
+          "hoi_chung_dau_that_lung",
+          "benh_thoai_hoa_cot_song_co",
+          "hoi_chung_co_vai_canh_tay"
+        ],
+        "target_rank": null
+      },
+      "groups": [
+        {
+          "phrase": "Đau mỏi thắt lưng khi cúi người nâng đồ",
+          "top4": [
+            [
+              "lumbar_spondylosis_paraspinal_spasm",
+              0.4165
+            ],
+            [
+              "ankylosing_spondylitis_schober_chest",
+              0.4108
+            ],
+            [
+              "myalgia_arthralgia",
+              0.35
+            ],
+            [
+              "inflammatory_sacroiliac_back_pain",
+              0.3372
+            ]
+          ]
+        },
+        {
+          "phrase": ", đi tiểu tiện tự chủ bình thường",
+          "top4": [
+            [
+              "pemphigus_flaccid_bulla_nikolsky_pos",
+              0.2284
+            ],
+            [
+              "adenoid_facies_mouth_breathing",
+              0.1794
+            ],
+            [
+              "vocal_abuse_phonotrauma_strain",
+              0.1701
+            ],
+            [
+              "reduced_urine_output",
+              0.1416
+            ]
+          ]
+        },
+        {
+          "phrase": ", không bí tiểu",
+          "top4": [
+            [
+              "sym_cauda_equina",
+              0.4748
+            ],
+            [
+              "reactive_arthritis_urethritis_conjunctivitis",
+              0.1516
+            ],
+            [
+              "reduced_urine_output",
+              0.1493
+            ],
+            [
+              "sym_severe_dehydration",
+              0.0909
+            ]
+          ]
+        },
+        {
+          "phrase": ", không tê vùng yên ngựa",
+          "top4": [
+            [
+              "sym_cauda_equina",
+              0.3709
+            ],
+            [
+              "epidemiological_exposure_vector_travel",
+              0.1118
+            ],
+            [
+              "skin_cellulitis_pus_abscess",
+              0.1106
+            ],
+            [
+              "penetrating_neck_wound",
+              0.1063
+            ]
+          ]
+        },
+        {
+          "phrase": "và hai chân không yếu liệt",
+          "top4": [
+            [
+              "proximal_muscle_weakness_wasting",
+              0.374
+            ],
+            [
+              "sym_cauda_equina",
+              0.3441
+            ],
+            [
+              "sym_progressive_paralysis",
+              0.3284
+            ],
+            [
+              "radicular_sensory_motor_reflex_deficit",
+              0.1755
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

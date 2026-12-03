@@ -5,6 +5,7 @@ import { queryClient } from '../lib/queryClient'
 import { keepForSession, watch, memoRead } from '../lib/queryStore'
 import { getSettings } from './settingsStore'
 import { apiGet, apiPost, apiRequest, ApiError } from './client'
+import { drugDisplayName } from '../domain/drugName'
 import { ymd } from '../lib/format'
 
 // Tồn sau mỗi phiếu (cột “Tồn cuối” của thẻ kho).
@@ -34,10 +35,9 @@ export function useInventory() {
 }
 
 // Server không có API mọi phiếu kho nên thẻ kho nạp theo từng thuốc khi mở.
-const liveName = (d) => [d.trade_name && d.trade_name !== d.generic_name ? d.trade_name : d.generic_name, d.strength].filter(Boolean).join(' ')
 export const fromServerDrug = (d, cost = 0) => ({
   id: d.drug_id,
-  name: liveName(d),
+  name: drugDisplayName(d),
   ingredient: d.generic_name,
   tradeName: d.trade_name,
   strength: d.strength,

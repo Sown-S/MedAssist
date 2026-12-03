@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useAuth } from '../../context/AuthContext'
 import { changePassword } from '../../api/authApi'
 import { usePasswordMinLength } from '../../api/accountStore'
-import ServerAddress from './ServerAddress'
 import UpdateBell from '../../layout/VersionBanners'
 import LoginSettings from './LoginSettings'
 import AppIcon, { Logo } from '../../components/Icon'
@@ -28,7 +27,6 @@ export default function Login() {
   const [show, setShow] = useState(false)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
-  const [serverOpen, setServerOpen] = useState(false)
   const [pending, setPending] = useState(null)
   const [np, setNp] = useState('')
   const [np2, setNp2] = useState('')
@@ -96,13 +94,12 @@ export default function Login() {
         {/* Chuông cập nhật và nút cài đặt ở góc phải trên. */}
         <div className="login-tools">
           <UpdateBell />
-          <LoginSettings onServer={() => setServerOpen((v) => !v)} />
+          <LoginSettings />
         </div>
         {!pending ? (
           <form className="login-form" noValidate onSubmit={handleSubmit}>
             <div>
               <h2>Sign in</h2>
-              <p className="sub mt-4">Choose your role and sign in with the account you were given</p>
             </div>
             {shownError && errBox(shownError)}
             <div className="field">
@@ -136,9 +133,6 @@ export default function Login() {
             <div className="secure">
               <AppIcon name="lock" />
               Secure access to your clinic workspace
-            </div>
-            <div className={'srv-panel' + (serverOpen ? ' open' : '')}>
-              <div>{serverOpen && <ServerAddress variant="login" />}</div>
             </div>
           </form>
         ) : (

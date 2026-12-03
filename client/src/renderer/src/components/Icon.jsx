@@ -319,6 +319,25 @@ export function Logo({ className = '' }) {
   )
 }
 
+// Dải màu cho nét icon trong ô (styles/app/10-brand.css dùng stroke:url(#ico-grad)); màu lấy từ biến CSS nên đổi theo theme.
+// userSpaceOnUse theo khung 24×24 của lucide để cả đường thẳng ngang (hộp bao rỗng) vẫn có màu.
+export function IconGradients() {
+  return (
+    <svg width="0" height="0" aria-hidden="true" focusable="false" className="ico-defs">
+      <defs>
+        <linearGradient id="ico-grad" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22">
+          <stop offset="0" style={{ stopColor: 'var(--ico-a)' }} />
+          <stop offset="1" style={{ stopColor: 'var(--ico-b)' }} />
+        </linearGradient>
+        <linearGradient id="ico-grad-d" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22">
+          <stop offset="0" style={{ stopColor: 'var(--danger)' }} />
+          <stop offset="1" style={{ stopColor: 'var(--ico-d-b)' }} />
+        </linearGradient>
+      </defs>
+    </svg>
+  )
+}
+
 export default function Icon({ name, size, className = '' }) {
   const Svg = ICONS[name] ?? Circle
   return <Svg className={'lucide icn ' + className} aria-hidden="true" style={size ? { width: size, height: size } : undefined} />

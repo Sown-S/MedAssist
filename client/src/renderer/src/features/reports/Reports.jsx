@@ -47,10 +47,6 @@ export default function Reports() {
   return (
     <div className="content view">
       <div className="pg-h">
-        <div>
-          <h2>Reports &amp; Statistics</h2>
-          <p>Revenue, visits and AI module performance</p>
-        </div>
         <div className="act">
           <div className="period">
             <div className="seg" role="tablist">
