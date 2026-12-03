@@ -51,7 +51,7 @@ test('bác sĩ sửa mang thai, dị ứng, bệnh nền và hạ mức ưu tiê
     await expect(title.locator('h2').getByText('Cấp cứu')).toBeVisible({ timeout: 10_000 })
     await page.locator('#v-spo2_pct').fill('98')
     await header.getByRole('button', { name: 'Đánh giá lại, cho phép hạ mức' }).click()
-    await expect(page.getByRole('alertdialog')).toContainText('có thể hạ mức và gỡ cờ đỏ')
+    await expect(page.getByRole('alertdialog')).toContainText('có thể hạ mức và gỡ mức cấp cứu')
     await page.getByRole('alertdialog').getByRole('button', { name: 'Đánh giá lại', exact: true }).click()
     await expect(page.locator('.toast').filter({ hasText: 'Đã đánh giá lại · Thường' })).toBeVisible({ timeout: 10_000 })
     await expect(title.locator('h2').getByText('Cấp cứu')).toHaveCount(0, { timeout: 10_000 })
