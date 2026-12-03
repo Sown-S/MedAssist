@@ -13,8 +13,6 @@ test('bác sĩ sửa mang thai, dị ứng, bệnh nền và hạ mức ưu tiê
   try {
     await login(page, 'physician')
     await nav(page, 'Khám bệnh & Kê đơn')
-    const dismiss = page.locator('.bp-acts').getByRole('button', { name: 'Bỏ qua', exact: true }).first()
-    for (let i = 0; i < 5 && (await dismiss.isVisible().catch(() => false)); i++) await dismiss.click()
     // Hàng chờ là ngăn kéo mở bằng nút vuông bên phải: đang thu thì mở ra để chọn đúng bệnh nhân.
     await expect(page.locator('.top .pt-ttl, .queue.open').first()).toBeVisible({ timeout: 20_000 })
     if (!(await page.locator('.queue.open').isVisible())) await page.locator('.q-fab').click()
@@ -23,6 +21,10 @@ test('bác sĩ sửa mang thai, dị ứng, bệnh nền và hạ mức ưu tiê
     const header = page.locator('.ch')
     const title = page.locator('.top .pt-ttl')
     await expect(title).toContainText(name)
+    // Dữ liệu mẫu có ca cấp cứu chưa ai mời nên chuông tự mở: bấm X để đóng trước khi thao tác trên phiếu.
+    const bellX = page.locator('.bell-x')
+    if (await bellX.isVisible().catch(() => false)) await bellX.click()
+    await expect(page.locator('.bell-panel')).toBeHidden()
     const reminder = page.locator('.reminder')
 
     // Mang thai: đầu phiếu và khung nhắc kê đơn đổi ngay, máy chủ đã ghi vào lượt khám.
