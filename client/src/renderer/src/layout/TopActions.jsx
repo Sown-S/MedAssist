@@ -11,6 +11,15 @@ import { LANGUAGES, getLang, setLang, translate } from '../i18n'
 import { useNavigate } from 'react-router-dom'
 
 const PER_PAGE = 5
+// Ca cấp cứu đã tự mở chuông trong phiên này (mỗi ca chỉ tự mở một lần, kể cả khi tải lại trang).
+const AUTO_KEY = 'medassist_bell_auto'
+const autoShown = () => {
+  try {
+    return new Set(JSON.parse(sessionStorage.getItem(AUTO_KEY) || '[]'))
+  } catch {
+    return new Set()
+  }
+}
 
 // Hộp thoại của một thông báo: tiêu đề, nội dung đầy đủ, nút mở trang liên quan; bấm X để tắt.
 function NoticeDialog({ n, onClose, onGo }) {
@@ -60,6 +69,30 @@ export default function TopActions({ user, onSignOut }) {
   const navigate = useNavigate()
   const bellOpen = open === 'bell'
   const ringing = !bellOpen && unread && live.length > 0
+  // Tự mở khi có ca cấp cứu mới: giữ mở tới khi bác sĩ bấm X, bấm chuông hoặc bấm một mục.
+  const [pinned, setPinned] = useState(false)
+  const emergencyIds = user.roleKey === 'doctor' ? live.filter((n) => n.emergency).map((n) => n.id) : []
+  const emergencyKey = emergencyIds.join('|')
+  useEffect(() => {
+    const seen = autoShown()
+    const fresh = emergencyIds.filter((id) => !seen.has(id))
+    if (!fresh.length) return
+    fresh.forEach((id) => seen.add(id))
+    try {
+      sessionStorage.setItem(AUTO_KEY, JSON.stringify([...seen]))
+    } catch {
+      /* phiên không lưu được: vẫn mở chuông */
+    }
+    setListPage(0)
+    setOpen('bell')
+    setPinned(true)
+    setUnread(false)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- chỉ chạy khi danh sách ca cấp cứu đổi
+  }, [emergencyKey])
+  const closeBell = () => {
+    setOpen(null)
+    setPinned(false)
+  }
 
   useEffect(() => {
     if (listPage >= listPages) setListPage(listPages - 1)
@@ -79,11 +112,11 @@ export default function TopActions({ user, onSignOut }) {
   // Các menu thả xuống (chuông, ngôn ngữ, tài khoản) đóng khi bấm ra ngoài.
   useEffect(() => {
     const ref = { bell: bellRef, lang: langRef, acct: acctRef }[open]
-    if (!ref) return
+    if (!ref || (open === 'bell' && pinned)) return
     const close = (e) => !ref.current?.contains(e.target) && setOpen(null)
     document.addEventListener('mousedown', close)
     return () => document.removeEventListener('mousedown', close)
-  }, [open])
+  }, [open, pinned])
 
   const ib = (icon, tip, onClick) => (
     <button className="btn btn-ghost btn-icon" title={translate(tip)} aria-label={translate(tip)} onClick={onClick}>
@@ -102,6 +135,7 @@ export default function TopActions({ user, onSignOut }) {
           aria-expanded={bellOpen}
           onClick={() => {
             setOpen(bellOpen ? null : 'bell')
+            setPinned(false)
             setUnread(false)
           }}
         >
@@ -112,14 +146,19 @@ export default function TopActions({ user, onSignOut }) {
           <div className="bell-scroll">
             {bellOpen && (
               <div className="menu open bell-menu">
-                <div className="mh">Notifications</div>
+                <div className="mh bell-mh">
+                  <span>Notifications</span>
+                  <button type="button" className="btn btn-ghost btn-icon bell-x" onClick={closeBell} title={translate('Close')} aria-label={translate('Close')}>
+                    <Icon name="x" />
+                  </button>
+                </div>
                 {shown.map((n) => (
                   <button
                     type="button"
                     className="ni"
                     key={n.id}
                     onClick={() => {
-                      setOpen(null)
+                      closeBell()
                       setNotice(n)
                     }}
                   >

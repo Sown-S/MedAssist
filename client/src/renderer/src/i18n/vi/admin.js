@@ -536,6 +536,7 @@ export default {
   'Priority floor — at least High priority': 'Mức sàn ưu tiên — ít nhất Ưu tiên cao',
   'Rule name': 'Tên luật',
   'Reason shown to doctors (one short sentence)': 'Lý do hiển thị cho bác sĩ (một câu ngắn)',
+  'Reason shown to doctors': 'Lý do hiển thị cho bác sĩ',
   'Condition (when this rule applies)': 'Điều kiện (khi nào luật áp dụng)',
   'Preview:': 'Xem trước:',
   'No active source yet — add one in the Sources tab first.': 'Chưa có nguồn đang dùng — thêm nguồn ở tab Nguồn trước.',

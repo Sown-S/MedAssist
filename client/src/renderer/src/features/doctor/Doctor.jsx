@@ -7,19 +7,14 @@ import DrugCabinetView from './DrugCabinetView'
 import PrescriptionsLive from '../prescriptions/PrescriptionsLive'
 import PatientLookup from './PatientLookup'
 
-const VIEWS = {
-  home: { icon: 'home', tab: 'Overview', title: 'Doctor dashboard', sub: 'Today’s queue, your patients and prescriptions at a glance' },
-  consult: { icon: 'stethoscope', tab: 'Consultation room', title: 'Consultation & Prescribing', sub: 'SOAP-based diagnosis, prescribing with a read-only allergy reminder, and stock checks' },
-  prescriptions: { icon: 'clipboard', tab: 'Prescriptions', title: 'Prescriptions', sub: 'Prescriptions by day, week or month — filter by doctor and payment status' },
-  drugs: { icon: 'box', tab: 'Drug cabinet', title: 'Drug cabinet', sub: 'Usable stock, expiry and price of each drug — view only' },
-  patients: { icon: 'search', tab: 'Patient records', title: 'Patient records', sub: 'Look up any patient’s history, add addenda and print documents' }
-}
+// Các màn của Bác sĩ, chọn qua ?view=; tiêu đề hiển thị ở thanh trên.
+const VIEWS = new Set(['home', 'consult', 'prescriptions', 'drugs', 'patients'])
 
 export default function Doctor() {
   const { user } = useAuth()
   useQueueSync() // hỏi lại hàng đợi vài giây một lần
   const [params, setParams] = useSearchParams()
-  const view = VIEWS[params.get('view')] ? params.get('view') : 'home'
+  const view = VIEWS.has(params.get('view')) ? params.get('view') : 'home'
   const visitId = params.get('visit')
   const go = (v, visit) => setParams(v === 'home' ? {} : { view: v, ...(visit ? { visit } : {}) })
 

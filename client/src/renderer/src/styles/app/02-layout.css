@@ -12,6 +12,8 @@
 .bell-pager:has(.mini-pager:only-child){justify-content:center}
 .bell-pager:not(:has(.mini-pager)){display:none}
 .bell-panel .bell-menu{position:static;display:block;min-width:0;padding:0;border:0;box-shadow:none;background:transparent;animation:none}
+.bell-mh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bell-mh .bell-x{width:28px;height:28px}
 .mini-pager{display:inline-flex;align-items:center;gap:6px}
 .mp-btn{width:28px;height:28px;display:grid;place-items:center;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);color:var(--ink-2);cursor:pointer}
 .mp-btn:hover:not(:disabled){background:var(--primary);border-color:var(--primary);color:var(--white)}
@@ -117,6 +119,7 @@ button.sr{width:100%;border:0;background:none;text-align:left;font:inherit;color
 @media (max-height:800px){
   .side .brand{height:56px;margin-bottom:2px}
   .top{height:56px}
+  .toasts{top:68px}
 }
 
 /* Viền focus thống nhất cho mọi phần tử bấm được khi đi bằng Tab. */
