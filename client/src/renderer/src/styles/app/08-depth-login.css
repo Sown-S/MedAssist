@@ -18,14 +18,14 @@
 /* ===== Màn đăng nhập: góc phải trên (chuông + cài đặt) ===== */
 .login-tools{position:absolute;top:22px;right:26px;z-index:20;display:flex;gap:8px}
 .lset{position:relative}
-.lset-pop{position:absolute;top:calc(100% + 10px);right:0;width:370px;padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-lg);animation:bellpop .16s ease-out}
+.lset-pop{position:absolute;top:calc(100% + 10px);right:0;width:370px;padding:14px;border-radius:var(--radius-lg);background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-lg);animation:bellpop .16s ease-out}
 .lset-pop::before{content:"";position:absolute;top:-7px;right:16px;width:12px;height:12px;background:var(--surface);border-left:1px solid var(--border);border-top:1px solid var(--border);transform:rotate(45deg)}
 .lset-h{font-size:15px;font-weight:600;color:var(--ink);margin:0 2px 10px}
 .lset-sec{padding:12px 2px 10px;border-top:1px solid var(--border)}
 .lset-l{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
-.lset-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border)}
+.lset-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:var(--radius);background:var(--surface-2);border:1px solid var(--border)}
 .lset-seg.three{grid-template-columns:1fr 1fr 1.45fr}
-.lset-seg button{height:34px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:7px;background:transparent;color:var(--ink-2);font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;white-space:nowrap}
+.lset-seg button{height:34px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--ink-2);font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;white-space:nowrap}
 .lset-seg button svg{width:15px;height:15px}
 .lset-seg button:hover:not(.on){color:var(--ink)}
 .lset-seg button.on{background:var(--surface);color:var(--primary-ink);box-shadow:0 1px 3px rgb(var(--shade-rgb) / .12);font-weight:600}
@@ -54,15 +54,15 @@
 .fbx-c .cx-dot{z-index:4}
 .cx-room,.cx-post,.cx-circle{position:absolute}
 .cx-room img,.cx-post-ph img,.cx-circle img{display:block;width:100%;height:100%;object-fit:cover}
-.cx-room{left:30px;top:120px;width:230px;height:250px;border-radius:26px;overflow:hidden;box-shadow:0 20px 44px -18px rgb(var(--shade-rgb) / .35);z-index:0}
-.cx-tag{position:absolute;left:14px;top:14px;width:34px;height:34px;border-radius:10px;background:rgb(var(--white-rgb) / .94);display:grid;place-items:center;color:var(--primary)}
+.cx-room{left:30px;top:120px;width:230px;height:250px;border-radius:var(--radius-lg);overflow:hidden;box-shadow:0 20px 44px -18px rgb(var(--shade-rgb) / .35);z-index:0}
+.cx-tag{position:absolute;left:14px;top:14px;width:34px;height:34px;border-radius:var(--radius);background:rgb(var(--white-rgb) / .94);display:grid;place-items:center;color:var(--primary)}
 .cx-tag svg{width:18px;height:18px}
-.cx-post{left:80px;top:318px;width:250px;padding:12px 12px 14px;border-radius:20px;background:var(--surface);border:1px solid var(--border);box-shadow:0 24px 48px -18px rgb(var(--shade-rgb) / .35);z-index:2;animation:float 6s ease-in-out infinite;animation-delay:-3s}
+.cx-post{left:80px;top:318px;width:250px;padding:12px 12px 14px;border-radius:var(--radius-lg);background:var(--surface);border:1px solid var(--border);box-shadow:0 24px 48px -18px rgb(var(--shade-rgb) / .35);z-index:2;animation:float 6s ease-in-out infinite;animation-delay:-3s}
 .cx-post-h{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:13px;font-weight:600;color:var(--ink)}
-.cx-post-h span{width:26px;height:26px;border-radius:8px;background:var(--primary);color:var(--white);display:grid;place-items:center}
+.cx-post-h span{width:26px;height:26px;border-radius:var(--radius-sm);background:var(--primary);color:var(--white);display:grid;place-items:center}
 .cx-post-h svg{width:15px;height:15px}
-.cx-post-ph{height:150px;border-radius:14px;overflow:hidden}
-.cx-ln{display:block;height:9px;border-radius:5px;background:var(--surface-2);margin-top:10px}
+.cx-post-ph{height:150px;border-radius:var(--radius-lg);overflow:hidden}
+.cx-ln{display:block;height:9px;border-radius:var(--radius-sm);background:var(--surface-2);margin-top:10px}
 .cx-ln.s{width:60%}
 .cx-circle{left:340px;bottom:-6px;width:150px;height:150px;border-radius:50%;overflow:hidden;border:5px solid var(--primary);background:var(--white);box-shadow:0 16px 36px -10px rgb(var(--p-rgb) / .5);z-index:3}
 /* Cụm ảnh to dần theo bề rộng để màn Windows 125% không bị ảnh nhỏ. */

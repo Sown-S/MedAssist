@@ -111,7 +111,7 @@ export default function ItemsTab({ data, names, canEdit, openRelease, onChanged,
                 const row = g.open ?? g.active ?? g.latest
                 return (
                   <tr key={g.key}>
-                    <td className="num small">{g.key}</td>
+                    <td className="small kb-code">{g.key}</td>
                     <td>
                       <Summary kind={kind} values={row.values} names={names} />
                     </td>
@@ -127,17 +127,17 @@ export default function ItemsTab({ data, names, canEdit, openRelease, onChanged,
                     </td>
                     <td className="kb-actions">
                       {editable && (g.active || g.open) && (
-                        <button className="btn btn-ghost btn-sm" onClick={() => setForm({ group: g })}>
+                        <button className="btn btn-outline btn-sm" onClick={() => setForm({ group: g })}>
                           Edit
                         </button>
                       )}
                       {canEdit && g.active && (
-                        <button className="btn btn-ghost btn-sm kb-danger" onClick={() => setOff(g)}>
-                          Turn off now
+                        <button className="btn btn-outline btn-sm kb-danger" onClick={() => setOff(g)}>
+                          Deactivate item
                         </button>
                       )}
-                      <button className="btn btn-ghost btn-sm" onClick={() => setHistoryOf(g)}>
-                        History
+                      <button className="btn btn-outline btn-sm" onClick={() => setHistoryOf(g)}>
+                        Item history
                       </button>
                     </td>
                   </tr>
@@ -149,7 +149,7 @@ export default function ItemsTab({ data, names, canEdit, openRelease, onChanged,
       )}
       <p className="muted small foot-note">
         <Icon name="lock" />{' '}
-        <span>Every change becomes a draft in the open release and only applies after a doctor approves the release. “Turn off now” is the safety switch: it applies immediately.</span>
+        <span>Every change becomes a draft in the open release and only applies after a doctor approves the release. “Deactivate item” is the safety switch: it applies immediately.</span>
       </p>
 
       <ItemFormModal
@@ -173,7 +173,7 @@ export default function ItemsTab({ data, names, canEdit, openRelease, onChanged,
         onClose={() => setOff(null)}
         onDone={(n) => {
           setOff(null)
-          showToast(translate('Turned off') + (n ? ` (+${n})` : ''))
+          showToast(translate('Item deactivated') + (n ? ` (+${n})` : ''))
           onChanged()
         }}
       />
@@ -257,7 +257,7 @@ function DeactivateModal({ kind, group, names, onClose, onDone }) {
 
   return (
     <Modal open onClose={onClose}>
-      <ModalHeader title={translate('Turn off now') + ' · ' + group.key} onClose={onClose} />
+      <ModalHeader title={translate('Deactivate item') + ' · ' + group.key} onClose={onClose} />
       <div className="modal-b">
         <div className="confirm">
           <div className="ico d">
@@ -304,7 +304,7 @@ function DeactivateModal({ kind, group, names, onClose, onDone }) {
           Cancel
         </button>
         <button className="btn btn-danger" disabled={busy || !deps || reason.trim().length < 3} onClick={confirm}>
-          Turn off now
+          Deactivate item
         </button>
       </div>
     </Modal>

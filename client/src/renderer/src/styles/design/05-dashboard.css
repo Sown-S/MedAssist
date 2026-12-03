@@ -23,7 +23,7 @@
 .lc-d .icn{width:16px;height:16px;}
 .lc{height:190px;}
 .lc-p:hover,.lc-p.on{transform:scale(1.25);}
-.lc-p em{border-radius:6px;background:var(--surface);box-shadow:var(--shadow);}
+.lc-p em{border-radius:var(--radius-sm);background:var(--surface);box-shadow:var(--shadow);}
 .lc-x{margin-top:10px;}
 
 /* ---- Trang chủ lấp đầy màn hình: hai thẻ dưới kéo dài tới đáy, ô và chữ to hơn ---- */
@@ -36,11 +36,11 @@
 /* ---- Trợ giúp ---- */
 .help-sec{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);}
 .help-sec:last-of-type{border-bottom:0;}
-.help-sec .ico{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;flex:none;background:var(--primary-soft);color:var(--primary);}
+.help-sec .ico{width:36px;height:36px;border-radius:var(--radius-sm);display:grid;place-items:center;flex:none;background:var(--primary-soft);color:var(--primary);}
 .help-sec b{display:block;font-size:15.5px;color:var(--ink);}
 .help-sec span{font-size:14px;color:var(--ink-soft);}
 .keys{margin-top:6px;}
-.keys kbd{justify-self:start;font-family:inherit;font-size:13px;font-weight:600;border:1px solid var(--border-strong);border-bottom-width:2px;background:var(--surface);color:var(--ink-2);border-radius:6px;padding:2px 8px;white-space:nowrap;}
+.keys kbd{justify-self:start;font-family:inherit;font-size:13px;font-weight:600;border:1px solid var(--border-strong);border-bottom-width:2px;background:var(--surface);color:var(--ink-2);border-radius:var(--radius-sm);padding:2px 8px;white-space:nowrap;}
 .keys span{font-size:14.5px;color:var(--ink-2);}
 
 /* ---- Popup cạnh chuông: xếp chồng nhiều thông báo ---- */
@@ -50,9 +50,6 @@
 /* Cài đặt: tiêu đề phần chữ hoa đậm, các dòng thông tin tài khoản gọn */
 /* Chuông: nội dung mỗi thông báo tối đa 2 dòng */
 
-.cluster-pop .cluster-alerts{display:flex;flex-direction:column;gap:4px;margin:6px 0 10px;font-size:13.5px;color:var(--ink-2);}
-.cluster-pop .cluster-alerts span{margin:0;}
-.cluster-pop .cl-more{border:0;background:none;padding:0;color:var(--primary-ink);font:inherit;font-size:13px;cursor:pointer;text-align:left;}
 
 /* ======== 25-pages ======== */
 /* Trang danh sách: bảng, ô tóm tắt, tab dạng nút liền, Hàng chờ lễ tân */
@@ -102,7 +99,7 @@
 /* Cấu hình AI: thẻ luật */
 
 .kb-table{width:100%;}
-.kb-table td:first-child{max-width:190px;word-break:break-all;}
+.kb-table td.kb-code{white-space:normal;font-variant-numeric:tabular-nums;}
 /* Cài đặt: menu dọc bên trái */
 .set-main{min-width:0;display:flex;flex-direction:column;gap:16px;}
 .set-main>.card{margin:0;}

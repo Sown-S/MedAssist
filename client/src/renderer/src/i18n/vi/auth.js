@@ -1,6 +1,5 @@
 // Đăng nhập, đổi mật khẩu, chọn máy chủ.
 export default {
-  'Choose your role and sign in with the account you were given': 'Chọn vai trò và đăng nhập bằng tài khoản được cấp',
   'The right patient,': 'Khám đúng người,',
   'at the right time.': 'đúng lúc, đúng ca.',
   'Bright ethics, solid expertise, complete trust.': 'Sáng y đức, vững chuyên môn, niềm tin trọn vẹn.',
@@ -28,7 +27,6 @@ export default {
   'Saved on this computer only — ask the administrator for the address.': 'Chỉ lưu trên máy này — hỏi quản trị viên để biết địa chỉ.',
   'The address has not changed': 'Địa chỉ chưa thay đổi',
   'Save address': 'Lưu địa chỉ',
-  'Example: https://192.168.1.10 or http://127.0.0.1:8000 when the server runs on this computer.': 'Ví dụ: https://192.168.1.10, hoặc http://127.0.0.1:8000 nếu máy chủ chạy ngay trên máy này.',
   'Clinic server address': 'Địa chỉ máy chủ phòng khám',
   'Cannot reach this address from this computer.': 'Máy này không kết nối được tới địa chỉ này.',
   'Server address saved for this computer.': 'Đã lưu địa chỉ server cho máy này.',
