@@ -63,11 +63,13 @@ Chạy **ở gốc repo**. Đoạn lệnh tự sinh mật khẩu và ghi cả `d
 cd "D:\Projects\Github Repo\CDSS"
 function New-Pw { -join ((48..57)+(65..90)+(97..122) | Get-Random -Count 20 | % {[char]$_}) }
 $pg=New-Pw; $owner=New-Pw; $app=New-Pw; $bk=New-Pw; $jwt=New-Pw+New-Pw+New-Pw
-[IO.File]::WriteAllText("$PWD\deploy\.env", "POSTGRES_PASSWORD=$pg`nMEDASSIST_OWNER_PASSWORD=$owner`nMEDASSIST_APP_PASSWORD=$app`nMEDASSIST_BACKUP_PASSWORD=$bk`nMEDASSIST_CREATE_EVAL_DB=0`nMEDASSIST_CREATE_TEST_DB=1`n")
-[IO.File]::WriteAllText("$PWD\server\.env", "ENVIRONMENT=dev`nDATABASE_URL=postgresql+psycopg://medassist_app:$app@127.0.0.1:5432/medassist`nMIGRATION_DATABASE_URL=postgresql+psycopg://medassist_owner:$owner@127.0.0.1:5432/medassist`nJWT_SECRET_KEY=$jwt`n")
+$bytes = New-Object byte[] 32; $rng = [Security.Cryptography.RandomNumberGenerator]::Create(); $rng.GetBytes($bytes)
+$mhkey = [Convert]::ToBase64String($bytes).Replace('+','-').Replace('/','_'); $rng.Dispose()
+[IO.File]::WriteAllText("$PWD\deploy\.env", "POSTGRES_PASSWORD=$pg`nMEDASSIST_OWNER_PASSWORD=$owner`nMEDASSIST_APP_PASSWORD=$app`nMEDASSIST_BACKUP_PASSWORD=$bk`nMEDASSIST_CREATE_EVAL_DB=0`nMEDASSIST_CREATE_TEST_DB=1`nMEDICAL_HISTORY_ENCRYPTION_KEY=$mhkey`n")
+[IO.File]::WriteAllText("$PWD\server\.env", "ENVIRONMENT=dev`nDATABASE_URL=postgresql+psycopg://medassist_app:$app@127.0.0.1:5432/medassist`nMIGRATION_DATABASE_URL=postgresql+psycopg://medassist_owner:$owner@127.0.0.1:5432/medassist`nJWT_SECRET_KEY=$jwt`nMEDICAL_HISTORY_ENCRYPTION_KEY=$mhkey`n")
 ```
 
-> Mật khẩu **chỉ được đặt khi tạo CSDL lần đầu**. Nếu sau này tạo lại `.env` mà vẫn giữ CSDL cũ → lỗi đăng nhập DB (xem [mục 10](#10-lỗi-thường-gặp)).
+> Khóa `MEDICAL_HISTORY_ENCRYPTION_KEY` phải giữ nguyên cùng database và được cất bản khôi phục riêng. Mất khóa thì không giải mã được bệnh nền. Mật khẩu CSDL **chỉ được đặt khi tạo CSDL lần đầu**; tạo lại `.env` mà vẫn giữ CSDL cũ sẽ làm lỗi đăng nhập DB (xem [mục 10](#10-lỗi-thường-gặp)).
 
 ### 2.3. Bật PostgreSQL trong Docker
 
