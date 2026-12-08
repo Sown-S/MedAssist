@@ -77,11 +77,13 @@ jobs:
       - name: Tạo server/.env cho CI
         working-directory: server
         run: |
+          MEDICAL_HISTORY_ENCRYPTION_KEY=$(python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())")
           cat > .env <<ENV
           ENVIRONMENT=dev
           DATABASE_URL=postgresql+psycopg://medassist_app:ci_app_pw@localhost:5432/medassist
           MIGRATION_DATABASE_URL=postgresql+psycopg://medassist_owner:ci_owner_pw@localhost:5432/medassist
           JWT_SECRET_KEY=ci-only-secret-key-not-used-anywhere-else-0123456789
+          MEDICAL_HISTORY_ENCRYPTION_KEY=$MEDICAL_HISTORY_ENCRYPTION_KEY
           ENV
 
       - name: Alembic dựng lược đồ và khớp ORM
@@ -192,11 +194,13 @@ jobs:
         run: |
           bash server/db/initdb/01_roles.sh
           cd server
+          MEDICAL_HISTORY_ENCRYPTION_KEY=$(python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())")
           cat > .env <<ENV
           ENVIRONMENT=dev
           DATABASE_URL=postgresql+psycopg://medassist_app:ci_app_pw@localhost:5432/medassist
           MIGRATION_DATABASE_URL=postgresql+psycopg://medassist_owner:ci_owner_pw@localhost:5432/medassist
           JWT_SECRET_KEY=ci-only-secret-key-not-used-anywhere-else-0123456789
+          MEDICAL_HISTORY_ENCRYPTION_KEY=$MEDICAL_HISTORY_ENCRYPTION_KEY
           CORS_ORIGINS=["app://medassist","http://localhost:5173"]
           ENV
           python -m alembic upgrade head
