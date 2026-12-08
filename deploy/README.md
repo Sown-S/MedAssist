@@ -51,9 +51,10 @@ Chạy PowerShell tại thư mục gốc repo.
 1. **Cấu hình**: `Copy-Item deploy\.env.example deploy\.env`, điền:
    - mật khẩu ngẫu nhiên cho `POSTGRES_PASSWORD` và 3 vai trò `MEDASSIST_*_PASSWORD`;
    - `JWT_SECRET_KEY` (tạo bằng `python -c "import secrets; print(secrets.token_urlsafe(48))"`);
+   - `MEDICAL_HISTORY_ENCRYPTION_KEY` (tạo bằng `python -c "import base64, secrets; print(base64.urlsafe_b64encode(secrets.token_bytes(32)).decode())"`). Dùng khóa riêng cho database này, không commit và cất bản khôi phục ngoài máy admin.
    - `OLLAMA_MODEL` (giữ mặc định), `CORS_ORIGINS=["app://medassist"]` (giữ mặc định).
 
-   Mật khẩu CSDL chỉ có tác dụng khi tạo volume lần đầu; đổi sau đó sẽ không đăng nhập được CSDL.
+   Mất `MEDICAL_HISTORY_ENCRYPTION_KEY` thì không đọc lại được bệnh nền đã mã hóa. Mật khẩu CSDL chỉ có tác dụng khi tạo volume lần đầu; đổi sau đó sẽ không đăng nhập được CSDL.
 2. **Chứng chỉ**: `.\deploy\scripts\new-certs.ps1 -HostName 192.168.1.10`
    (thêm tên máy nếu client gọi bằng tên: `-HostName 192.168.1.10,may-admin`; qua Tailscale thì dùng tên MagicDNS và IP 100.x,
    vd `-HostName may-admin.tail1234.ts.net,100.101.102.103`). Lần đầu script tạo CA của dự án, các lần sau chỉ cấp lại chứng chỉ máy chủ.
@@ -62,7 +63,7 @@ Chạy PowerShell tại thư mục gốc repo.
    Chỉ khi tạo CA mới mới chép `deploy\certs\medassist-root-ca.crt` (chỉ file `.crt`) sang `client\certs\` qua PR và build lại bản cài
    (`client/README.md` mục 1). Bản cài không có CA khớp sẽ từ chối kết nối.
 4. **Bật hệ thống**: `.\deploy\scripts\start.ps1` (hoặc `start.ps1 -Cpu`). Lần đầu build image, tạo CSDL, chạy migration, tải model;
-   mỗi lần bật, script nạp sẵn model vào VRAM để lần gọi AI đầu tiên không bị chậm.
+   Trước khi API chạy, bước migrate nâng schema rồi mã hóa các bệnh nền đang lưu dạng cũ; mỗi lần bật, script nạp sẵn model vào VRAM để lần gọi AI đầu tiên không bị chậm.
    Kiểm tra: mở `https://192.168.1.10/health` trên máy admin, phải thấy `"database": {"ok": true}` và `"ai": {"ok": true}`.
 5. **Tài khoản và dữ liệu**, chạy trong container `api` (mỗi lệnh `create_user` hỏi mật khẩu, tối thiểu 8 ký tự):
    ```powershell

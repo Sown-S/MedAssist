@@ -3,6 +3,7 @@
 from pathlib import Path
 from typing import Literal
 
+from cryptography.fernet import Fernet
 from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import make_url
@@ -28,6 +29,8 @@ class Settings(BaseSettings):
 
     # JWT ngắn hạn. Khóa bí mật >= 32 ký tự, chỉ nằm trong .env
     JWT_SECRET_KEY: str = Field(min_length=32)
+    # Khóa Fernet riêng; mọi tiến trình dùng cùng khóa của database.
+    MEDICAL_HISTORY_ENCRYPTION_KEY: str
     JWT_ALGORITHM: Literal["HS256"] = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = Field(default=15, ge=1, le=60)
     REFRESH_TOKEN_EXPIRE_HOURS: int = Field(default=8, ge=1, le=24)  # một ca làm việc
@@ -86,6 +89,15 @@ class Settings(BaseSettings):
             raise ValueError("DATABASE_URL phải dùng driver psycopg 3: postgresql+psycopg://...")
         if url.username in {"postgres", "medassist_owner"}:
             raise ValueError("API phải kết nối bằng medassist_app, không dùng postgres/medassist_owner")
+        return v
+
+    @field_validator("MEDICAL_HISTORY_ENCRYPTION_KEY")
+    @classmethod
+    def _check_medical_history_encryption_key(cls, v: str) -> str:
+        try:
+            Fernet(v.encode("ascii"))
+        except (ValueError, UnicodeEncodeError) as exc:
+            raise ValueError("MEDICAL_HISTORY_ENCRYPTION_KEY phải là khóa Fernet hợp lệ") from exc
         return v
 
     @field_validator("MIGRATION_DATABASE_URL")

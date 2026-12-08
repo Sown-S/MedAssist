@@ -4,6 +4,10 @@ import uuid
 from datetime import date, timedelta
 
 import pytest
+from sqlalchemy import text
+
+from app.core.database import engine
+from scripts.encrypt_medical_history import main as encrypt_legacy_medical_history
 
 
 @pytest.fixture
@@ -35,6 +39,31 @@ def test_create_patient_normalizes(client, users, nurse):
     p = r.json()
     assert p["full_name"] == "Lê Văn Cường" and p["phone"] == "0912345678" and p["address"] == "12 Nguyễn Văn Linh"
     assert p["medical_history"] == {"chronic_conditions": ["Hen phế quản"], "notes": "Theo dõi"}
+
+
+def test_medical_history_storage_and_legacy_backfill(client, nurse):
+    medical_history = {"chronic_conditions": ["Tăng huyết áp"], "notes": "Theo dõi định kỳ"}
+    created = _create(client, nurse, medical_history=medical_history)
+    assert created.status_code == 201, created.text
+    patient_id = created.json()["patient_id"]
+
+    with engine.begin() as connection:
+        connection.execute(
+            text("UPDATE patient SET medical_history = CAST(:value AS jsonb) WHERE patient_id = :patient_id"),
+            {"value": '{"chronic_conditions":["Tăng huyết áp"],"notes":"Theo dõi định kỳ"}', "patient_id": patient_id},
+        )
+
+    encrypt_legacy_medical_history()
+
+    with engine.connect() as connection:
+        stored = connection.scalar(
+            text("SELECT medical_history FROM patient WHERE patient_id = :patient_id"), {"patient_id": patient_id}
+        )
+    assert stored["_medassist_encryption"] == "fernet:v1"
+    assert "Tăng huyết áp" not in stored["ciphertext"] and "Theo dõi định kỳ" not in stored["ciphertext"]
+    assert client.get(f"/api/v1/patients/{patient_id}", headers=nurse).json()["medical_history"] == medical_history
+
+    encrypt_legacy_medical_history()
 
 
 @pytest.mark.parametrize(
