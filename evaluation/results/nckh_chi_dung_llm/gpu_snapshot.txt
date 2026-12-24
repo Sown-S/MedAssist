@@ -1,0 +1,47 @@
+﻿# GPU snapshot during official Việc 3 (nckh_chi_dung_llm, num_ctx=8192)
+Captured At: 2026-12-24T14:05:30.4026289+07:00
+
+## ollama ps
+NAME                                                     ID              SIZE      PROCESSOR          CONTEXT    UNTIL             
+hf.co/aisingapore/Gemma-SEA-LION-v3-9B-IT-GGUF:Q4_K_M    6a9ca7d6bead    6.8 GB    48%/52% CPU/GPU    8192       24 hours from now
+
+## nvidia-smi
+Thu Dec 24 14:05:30 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 621.47                 KMD Version: 621.47        CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3050 ...  WDDM  |   00000000:01:00.0  On |                  N/A |
+| N/A   56C    P0             19W /   59W |    4803MiB /   6144MiB |     36%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            4336    C+G   ...ntrolPanel\SystemSettings.exe      N/A      |
+|    0   N/A  N/A            6636    C+G   ...indows\System32\ShellHost.exe      N/A      |
+|    0   N/A  N/A            9008    C+G   ...ows\System32\NahimicSvc64.exe      N/A      |
+|    0   N/A  N/A           14332    C+G   C:\Windows\explorer.exe               N/A      |
+|    0   N/A  N/A           14856    C+G   ...y\StartMenuExperienceHost.exe      N/A      |
+|    0   N/A  N/A           14860    C+G   ...p\frontend\Docker Desktop.exe      N/A      |
+|    0   N/A  N/A           16148    C+G   ....0.4402.78\msedgewebview2.exe      N/A      |
+|    0   N/A  N/A           16380    C+G   ...2txyewy\CrossDeviceResume.exe      N/A      |
+|    0   N/A  N/A           20236    C+G   ...x64__dt26b99r8h8gj\RtkUWP.exe      N/A      |
+|    0   N/A  N/A           20552    C+G   ...5n1h2txyewy\TextInputHost.exe      N/A      |
+|    0   N/A  N/A           20612    C+G   ...8bbwe\PhoneExperienceHost.exe      N/A      |
+|    0   N/A  N/A           22652    C+G   ...s\antigravity\Antigravity.exe      N/A      |
+|    0   N/A  N/A           23044    C+G   ...26wp6bftszj\TranslucentTB.exe      N/A      |
+|    0   N/A  N/A           23060    C+G   ...s\antigravity\Antigravity.exe      N/A      |
+|    0   N/A  N/A           23828    C+G   ...4__w2gh52qy24etm\Nahimic3.exe      N/A      |
+|    0   N/A  N/A           25488    C+G   ...em32\ApplicationFrameHost.exe      N/A      |
+|    0   N/A  N/A           25880    C+G   ..._cw5n1h2txyewy\SearchHost.exe      N/A      |
+|    0   N/A  N/A           26584    C+G   ...App_cw5n1h2txyewy\LockApp.exe      N/A      |
+|    0   N/A  N/A           30372    C+G   ...__kzh8wxbdkxb8p\DCv2\DCv2.exe      N/A      |
++-----------------------------------------------------------------------------------------+
+
