@@ -1,0 +1,16 @@
+{
+  "freeze_version": "testset-e2e-v1-frozen",
+  "is_frozen": true,
+  "records": 60,
+  "sha256": "a675dcf74b21cd232aeabc0f909573eebd523de2bceb3d874fa54de5f142a96b",
+  "sha256_normalization": "UTF-8, CRLF -> LF",
+  "frozen_at": "2026-12-24T22:17:22",
+  "parent_testset": "testset-v1.5-frozen",
+  "knowledge_release": "KB-2026.12.5",
+  "author": "AI (Claude), theo yeu cau cua nhom",
+  "cross_reviewer": "Tuan",
+  "known_limitations": [
+    "Lời kể do AI soạn từ triệu chứng đã có nhãn, một thành viên duyệt; không phải lời người bệnh thật.",
+    "expected_symptoms chỉ ghi triệu chứng PRESENT, chưa rà bởi bác sĩ."
+  ]
+}

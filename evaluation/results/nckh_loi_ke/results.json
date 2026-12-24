@@ -1,0 +1,1227 @@
+{
+  "meta": {
+    "run_at": "2026-12-24 23:28",
+    "testset": "testset-v1.5-frozen",
+    "testset_sha256": "34a6b896db336e3c2f753a968ba8331afa3ba3550d1787d17ca142b6be279085",
+    "knowledge_release": "KB-2026.12.5",
+    "llm_provider": "ollama",
+    "model": "hf.co/aisingapore/Gemma-SEA-LION-v3-9B-IT-GGUF:Q4_K_M",
+    "reasoning_prompt": "reasoning-v4",
+    "server_version": "0.2.8",
+    "extraction_model": "hf.co/aisingapore/Gemma-SEA-LION-v3-9B-IT-GGUF:Q4_K_M",
+    "extraction_strategy": "phrases",
+    "candidates_per_phrase": 4,
+    "extraction_prompt": "extraction-phrases-compact-v3, extraction-phrases-v2",
+    "interleave": false,
+    "extraction_cases": "e2e_narratives.jsonl"
+  },
+  "warnings": [],
+  "clinical": {},
+  "extraction": {
+    "cases": 60,
+    "code_and_state": {
+      "precision": 0.37109375,
+      "recall": 0.6934306569343066,
+      "f1": 0.48346055979643765,
+      "tp": 95,
+      "fp": 161,
+      "fn": 42
+    },
+    "code_only": {
+      "precision": 0.37109375,
+      "recall": 0.6934306569343066,
+      "f1": 0.48346055979643765,
+      "tp": 95,
+      "fp": 161,
+      "fn": 42
+    },
+    "exact_cases": 10,
+    "completed_cases": 60,
+    "failed_cases": {},
+    "unclassified_cases": [],
+    "empty_cases": [],
+    "over_budget_cases": [],
+    "latency": {
+      "mean_ms": 9545.163333333334,
+      "p50_ms": 8334.55,
+      "p95_ms": 18565.5,
+      "max_ms": 26619.9
+    }
+  },
+  "clinical_cases": {},
+  "extraction_cases": [
+    {
+      "case_id": "E2E-CLIN-084",
+      "disease_group": "ent",
+      "expected": {
+        "temporal_bone_fracture_hemotympanum": "PRESENT"
+      },
+      "predicted": {
+        "epistaxis_nasal_bleeding": "PRESENT",
+        "mastoid_retroauricular_swelling": "PRESENT",
+        "rhinorrhea_nasal_congestion": "PRESENT",
+        "temporal_bone_fracture_hemotympanum": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-v2",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 19849.2
+    },
+    {
+      "case_id": "E2E-CLIN-014",
+      "disease_group": "musculoskeletal",
+      "expected": {
+        "cervical_radiculopathy_spurling": "PRESENT",
+        "mechanical_spinal_pain_stiffness": "PRESENT",
+        "headache_dull": "PRESENT",
+        "dizziness_vertigo": "PRESENT"
+      },
+      "predicted": {
+        "cervical_radiculopathy_spurling": "PRESENT",
+        "dizziness_vertigo": "PRESENT",
+        "headache_dull": "PRESENT",
+        "mechanical_spinal_pain_stiffness": "PRESENT",
+        "nausea_vomiting_diarrhea": "PRESENT",
+        "otalgia_ear_pain": "PRESENT",
+        "radicular_sensory_motor_reflex_deficit": "PRESENT",
+        "sciatica_lasegue_positive": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 12665.2
+    },
+    {
+      "case_id": "E2E-CLIN-086",
+      "disease_group": "dermatology",
+      "expected": {
+        "pruritus_intense_skin_itch": "PRESENT",
+        "nausea_vomiting_diarrhea": "PRESENT",
+        "chlamydial_trichomonal_vaginitis_cervicitis": "PRESENT"
+      },
+      "predicted": {
+        "chlamydial_trichomonal_vaginitis_cervicitis": "PRESENT",
+        "gonorrhea_purulent_urethritis_dysuria": "PRESENT",
+        "nausea_vomiting_diarrhea": "PRESENT",
+        "pruritus_intense_skin_itch": "PRESENT",
+        "sweating_profuse": "PRESENT",
+        "watery_diarrhea": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 18565.5
+    },
+    {
+      "case_id": "E2E-CLIN-022",
+      "disease_group": "ophthalmology",
+      "expected": {
+        "corneal_ulcer_hypopyon_keratitis": "PRESENT",
+        "ocular_pain_photophobia_tearing": "PRESENT",
+        "visual_acuity_decreased_blur": "PRESENT",
+        "conjunctival_ciliary_injection_discharge": "PRESENT"
+      },
+      "predicted": {
+        "conjunctivitis_uveitis_red_eye": "PRESENT",
+        "otalgia_ear_pain": "PRESENT",
+        "visual_acuity_decreased_blur": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 13360.3
+    },
+    {
+      "case_id": "E2E-CLIN-011",
+      "disease_group": "musculoskeletal",
+      "expected": {
+        "inflammatory_sacroiliac_back_pain": "PRESENT",
+        "enthesitis_achilles_heel": "PRESENT",
+        "myalgia_arthralgia": "PRESENT",
+        "conjunctivitis_uveitis_red_eye": "PRESENT"
+      },
+      "predicted": {
+        "conjunctivitis_uveitis_red_eye": "PRESENT",
+        "inflammatory_sacroiliac_back_pain": "PRESENT",
+        "mastoid_retroauricular_swelling": "PRESENT",
+        "myalgia_arthralgia": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 10100.7
+    },
+    {
+      "case_id": "E2E-CLIN-083",
+      "disease_group": "ent",
+      "expected": {
+        "laryngotracheal_stenosis_necrosis": "PRESENT"
+      },
+      "predicted": {
+        "wheezing_bronchospasm": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 8269.8
+    },
+    {
+      "case_id": "E2E-CLIN-026",
+      "disease_group": "respiratory",
+      "expected": {
+        "sym_acute_chest_pain": "PRESENT"
+      },
+      "predicted": {
+        "sym_acute_chest_pain": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-v2",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 6894.3
+    },
+    {
+      "case_id": "E2E-CLIN-003",
+      "disease_group": "infectious",
+      "expected": {
+        "fever_low_grade": "PRESENT",
+        "vesicular_blister_rash": "PRESENT",
+        "oral_mucosal_ulcers": "PRESENT",
+        "weight_loss_anorexia": "PRESENT",
+        "hfmd_palmoplantar_vesicles_herpangina": "PRESENT"
+      },
+      "predicted": {
+        "fever_low_grade": "PRESENT",
+        "hfmd_palmoplantar_vesicles_herpangina": "PRESENT",
+        "oral_mucosal_ulcers": "PRESENT",
+        "vesicular_blister_rash": "PRESENT",
+        "weight_loss_anorexia": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 12829.8
+    },
+    {
+      "case_id": "E2E-CLIN-067",
+      "disease_group": "ent",
+      "expected": {
+        "penetrating_neck_wound": "PRESENT"
+      },
+      "predicted": {
+        "periarticular_tendon_bursa_tenderness": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 7820.6
+    },
+    {
+      "case_id": "E2E-CLIN-008",
+      "disease_group": "musculoskeletal",
+      "expected": {
+        "morning_stiffness_over_1h": "PRESENT",
+        "symmetric_polyarthritis_hands": "PRESENT",
+        "myalgia_arthralgia": "PRESENT",
+        "fatigue_malaise": "PRESENT"
+      },
+      "predicted": {
+        "de_quervain_radial_styloid_tenosynovitis": "PRESENT",
+        "fatigue_malaise": "PRESENT",
+        "morning_stiffness_over_1h": "PRESENT",
+        "muscle_tenderness_cramps_myotonia": "PRESENT",
+        "myalgia_arthralgia": "PRESENT",
+        "symmetric_polyarthritis_hands": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 10902.6
+    },
+    {
+      "case_id": "E2E-CLIN-019",
+      "disease_group": "dermatology",
+      "expected": {
+        "pruritus_intense_skin_itch": "PRESENT",
+        "vesicular_blister_rash": "PRESENT"
+      },
+      "predicted": {
+        "pruritus_intense_skin_itch": "PRESENT",
+        "vesicular_blister_rash": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 7362.0
+    },
+    {
+      "case_id": "E2E-CLIN-040",
+      "disease_group": "infectious",
+      "expected": {
+        "fever_high": "PRESENT",
+        "sym_seizures": "PRESENT"
+      },
+      "predicted": {
+        "fever_high": "PRESENT",
+        "fever_low_grade": "PRESENT",
+        "limb_numbness_paresthesia_tingling": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 8919.5
+    },
+    {
+      "case_id": "E2E-CLIN-041",
+      "disease_group": "infectious",
+      "expected": {
+        "fever_high": "PRESENT",
+        "sym_seizures": "PRESENT"
+      },
+      "predicted": {
+        "chills_rigors": "PRESENT",
+        "fever_high": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-v2",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 5734.2
+    },
+    {
+      "case_id": "E2E-CLIN-004",
+      "disease_group": "infectious",
+      "expected": {
+        "fever_high": "PRESENT",
+        "chills_rigors": "PRESENT",
+        "sweating_profuse": "PRESENT",
+        "anemia_pallor_jaundice": "PRESENT",
+        "lymphadenopathy_splenomegaly": "PRESENT",
+        "headache_dull": "PRESENT"
+      },
+      "predicted": {
+        "anemia_pallor_jaundice": "PRESENT",
+        "chills_rigors": "PRESENT",
+        "fever_high": "PRESENT",
+        "fever_prolonged": "PRESENT",
+        "headache_dull": "PRESENT",
+        "lymphadenopathy_splenomegaly": "PRESENT",
+        "sweating_profuse": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 11685.3
+    },
+    {
+      "case_id": "E2E-CLIN-028",
+      "disease_group": "infectious",
+      "expected": {
+        "sym_altered_consciousness": "PRESENT"
+      },
+      "predicted": {
+        "snoring_sleep_apnea": "PRESENT",
+        "vocal_fatigue_phonasthenia": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 7300.5
+    },
+    {
+      "case_id": "E2E-CLIN-015",
+      "disease_group": "musculoskeletal",
+      "expected": {
+        "sym_septic_arthritis_suspected": "PRESENT",
+        "fever_high": "PRESENT",
+        "chills_rigors": "PRESENT",
+        "myalgia_arthralgia": "PRESENT"
+      },
+      "predicted": {
+        "acute_podagra_tophi": "PRESENT",
+        "chills_rigors": "PRESENT",
+        "fatigue_malaise": "PRESENT",
+        "fever_high": "PRESENT",
+        "fever_low_grade": "PRESENT",
+        "giant_cell_bone_tumor_epiphyseal_swelling": "PRESENT",
+        "joint_swelling_warmth_redness_effusion": "PRESENT",
+        "knee_effusion_crepitus_locking": "PRESENT",
+        "knee_osteoarthritis_wood_planing_osteophyte": "PRESENT",
+        "salmon_pink_evanescent_rash": "PRESENT",
+        "skin_cellulitis_pus_abscess": "PRESENT",
+        "still_quotidian_spiking_fever_arthralgia": "PRESENT",
+        "sweating_profuse": "PRESENT",
+        "sym_septic_arthritis_suspected": "PRESENT",
+        "tendinitis_finkelstein_trigger_elbow": "PRESENT",
+        "trigger_finger_flexor_tendon_nodule": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 18876.5
+    },
+    {
+      "case_id": "E2E-CLIN-033",
+      "disease_group": "musculoskeletal",
+      "expected": {
+        "sym_cauda_equina": "PRESENT"
+      },
+      "predicted": {
+        "sym_cauda_equina": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 5462.6
+    },
+    {
+      "case_id": "E2E-CLIN-045",
+      "disease_group": "musculoskeletal",
+      "expected": {
+        "fever_high": "PRESENT",
+        "sym_septic_arthritis_suspected": "PRESENT"
+      },
+      "predicted": {
+        "chills_rigors": "PRESENT",
+        "fever_high": "PRESENT",
+        "headache_dull": "PRESENT",
+        "joint_range_of_motion_limitation": "UNKNOWN",
+        "joint_swelling_warmth_redness_effusion": "PRESENT",
+        "still_quotidian_spiking_fever_arthralgia": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 14231.8
+    },
+    {
+      "case_id": "E2E-CLIN-087",
+      "disease_group": "dermatology",
+      "expected": {
+        "pruritus_intense_skin_itch": "PRESENT",
+        "nausea_vomiting_diarrhea": "PRESENT",
+        "chlamydial_trichomonal_vaginitis_cervicitis": "PRESENT"
+      },
+      "predicted": {
+        "chills_rigors": "PRESENT",
+        "chlamydial_trichomonal_vaginitis_cervicitis": "PRESENT",
+        "nausea_vomiting_diarrhea": "PRESENT",
+        "pruritus_intense_skin_itch": "PRESENT",
+        "rhinorrhea_nasal_congestion": "PRESENT",
+        "watery_diarrhea": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 10094.3
+    },
+    {
+      "case_id": "E2E-CLIN-027",
+      "disease_group": "infectious",
+      "expected": {
+        "sym_altered_consciousness": "PRESENT"
+      },
+      "predicted": {
+        "weight_loss_anorexia": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 5334.6
+    },
+    {
+      "case_id": "E2E-CLIN-080",
+      "disease_group": "ent",
+      "expected": {
+        "head_neck_mass_fistula_trauma": "PRESENT"
+      },
+      "predicted": {
+        "lymphadenopathy_splenomegaly": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 6766.2
+    },
+    {
+      "case_id": "E2E-CLIN-050",
+      "disease_group": "ophthalmology",
+      "expected": {
+        "traumatic_optic_neuropathy_defect": "PRESENT"
+      },
+      "predicted": {
+        "conjunctivitis_uveitis_red_eye": "PRESENT",
+        "vocal_fatigue_phonasthenia": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-v2",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 8095.9
+    },
+    {
+      "case_id": "E2E-CLIN-032",
+      "disease_group": "musculoskeletal",
+      "expected": {
+        "sym_cauda_equina": "PRESENT"
+      },
+      "predicted": {
+        "radicular_sensory_motor_reflex_deficit": "PRESENT",
+        "sym_cauda_equina": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 6795.5
+    },
+    {
+      "case_id": "E2E-CLIN-079",
+      "disease_group": "ent",
+      "expected": {
+        "salivary_thyroid_gland_nodule": "PRESENT"
+      },
+      "predicted": {
+        "branchial_cleft_piriform_fistula": "PRESENT",
+        "external_ear_swelling_fistula": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 10829.5
+    },
+    {
+      "case_id": "E2E-CLIN-030",
+      "disease_group": "infectious",
+      "expected": {
+        "sym_altered_consciousness": "PRESENT"
+      },
+      "predicted": {
+        "difficulty_speaking_phrases_orthopnea": "PRESENT",
+        "sym_altered_consciousness": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-v2",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 8894.8
+    },
+    {
+      "case_id": "E2E-CLIN-020",
+      "disease_group": "dermatology",
+      "expected": {
+        "herpetic_dermatomal_pain_blister": "PRESENT",
+        "vesicular_blister_rash": "PRESENT",
+        "maculopapular_rash": "PRESENT"
+      },
+      "predicted": {
+        "genital_herpes_clustered_painful_ulcers": "PRESENT",
+        "staphylococcal_scalded_skin_exfoliation": "PRESENT",
+        "vesicular_blister_rash": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 10011.1
+    },
+    {
+      "case_id": "E2E-CLIN-085",
+      "disease_group": "dermatology",
+      "expected": {
+        "pruritus_intense_skin_itch": "PRESENT",
+        "nausea_vomiting_diarrhea": "PRESENT"
+      },
+      "predicted": {
+        "nausea_vomiting_diarrhea": "PRESENT",
+        "pruritus_intense_skin_itch": "PRESENT",
+        "watery_diarrhea": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 10587.8
+    },
+    {
+      "case_id": "E2E-CLIN-038",
+      "disease_group": "musculoskeletal",
+      "expected": {
+        "sym_progressive_paralysis": "PRESENT"
+      },
+      "predicted": {
+        "proximal_muscle_weakness_wasting": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-v2",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 5411.4
+    },
+    {
+      "case_id": "E2E-CLIN-034",
+      "disease_group": "musculoskeletal",
+      "expected": {
+        "sym_cauda_equina": "PRESENT"
+      },
+      "predicted": {
+        "sym_cauda_equina": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 6124.2
+    },
+    {
+      "case_id": "E2E-CLIN-025",
+      "disease_group": "respiratory",
+      "expected": {
+        "sym_acute_chest_pain": "PRESENT"
+      },
+      "predicted": {
+        "chest_tightness_pleuritic_pain": "PRESENT",
+        "dyspnea_chronic_exertional": "PRESENT",
+        "sym_septic_arthritis_suspected": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 8080.8
+    },
+    {
+      "case_id": "E2E-CLIN-005",
+      "disease_group": "respiratory",
+      "expected": {
+        "history_smoking_dust_exposure": "PRESENT",
+        "cough_productive_sputum": "PRESENT",
+        "dyspnea_chronic_exertional": "PRESENT",
+        "wheezing_bronchospasm": "PRESENT"
+      },
+      "predicted": {
+        "asthma_atopy_trigger_allergen_exercise": "PRESENT",
+        "copd_barrel_chest_pursed_lip_breathing": "PRESENT",
+        "cough_productive_sputum": "PRESENT",
+        "dyspnea_chronic_exertional": "PRESENT",
+        "history_smoking_dust_exposure": "PRESENT",
+        "wheezing_bronchospasm": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 9924.6
+    },
+    {
+      "case_id": "E2E-CLIN-078",
+      "disease_group": "ent",
+      "expected": {
+        "nasopharyngeal_carcinoma_trotter": "PRESENT"
+      },
+      "predicted": {
+        "epistaxis_nasal_bleeding": "PRESENT",
+        "lymphadenopathy_splenomegaly": "PRESENT",
+        "tinnitus_ear_fullness": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 6864.7
+    },
+    {
+      "case_id": "E2E-CLIN-031",
+      "disease_group": "musculoskeletal",
+      "expected": {
+        "sym_cauda_equina": "PRESENT"
+      },
+      "predicted": {
+        "radicular_sensory_motor_reflex_deficit": "PRESENT",
+        "sym_cauda_equina": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 7462.9
+    },
+    {
+      "case_id": "E2E-CLIN-010",
+      "disease_group": "musculoskeletal",
+      "expected": {
+        "acute_podagra_tophi": "PRESENT",
+        "myalgia_arthralgia": "PRESENT",
+        "fever_low_grade": "PRESENT"
+      },
+      "predicted": {
+        "acute_podagra_tophi": "PRESENT",
+        "fever_high": "PRESENT",
+        "headache_dull": "PRESENT",
+        "joint_swelling_warmth_redness_effusion": "PRESENT",
+        "myalgia_arthralgia": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 7182.7
+    },
+    {
+      "case_id": "E2E-CLIN-044",
+      "disease_group": "musculoskeletal",
+      "expected": {
+        "fever_high": "PRESENT",
+        "sym_septic_arthritis_suspected": "PRESENT"
+      },
+      "predicted": {
+        "chills_rigors": "PRESENT",
+        "fever_high": "PRESENT",
+        "joint_swelling_warmth_redness_effusion": "PRESENT",
+        "knee_effusion_crepitus_locking": "PRESENT",
+        "skin_cellulitis_pus_abscess": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 7884.9
+    },
+    {
+      "case_id": "E2E-CLIN-048",
+      "disease_group": "ophthalmology",
+      "expected": {
+        "ocular_chemical_burn_limbal_ischemia": "PRESENT"
+      },
+      "predicted": {
+        "chemical_eye_exposure": "PRESENT",
+        "conjunctivitis_uveitis_red_eye": "PRESENT",
+        "vesicular_blister_rash": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 6885.3
+    },
+    {
+      "case_id": "E2E-CLIN-046",
+      "disease_group": "musculoskeletal",
+      "expected": {
+        "fever_high": "PRESENT",
+        "sym_septic_arthritis_suspected": "PRESENT"
+      },
+      "predicted": {
+        "cervical_radiculopathy_spurling": "PRESENT",
+        "chills_rigors": "PRESENT",
+        "joint_swelling_warmth_redness_effusion": "PRESENT",
+        "still_quotidian_spiking_fever_arthralgia": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 6986.1
+    },
+    {
+      "case_id": "E2E-CLIN-036",
+      "disease_group": "musculoskeletal",
+      "expected": {
+        "sym_progressive_paralysis": "PRESENT"
+      },
+      "predicted": {
+        "knee_effusion_crepitus_locking": "PRESENT",
+        "plantar_vesicles": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 5123.4
+    },
+    {
+      "case_id": "E2E-CLIN-043",
+      "disease_group": "musculoskeletal",
+      "expected": {
+        "fever_high": "PRESENT",
+        "sym_septic_arthritis_suspected": "PRESENT"
+      },
+      "predicted": {
+        "chills_rigors": "PRESENT",
+        "fever_prolonged": "PRESENT",
+        "joint_swelling_warmth_redness_effusion": "PRESENT",
+        "knee_effusion_crepitus_locking": "PRESENT",
+        "mastoid_retroauricular_swelling": "PRESENT",
+        "muscle_tenderness_cramps_myotonia": "PRESENT",
+        "still_quotidian_spiking_fever_arthralgia": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 11598.1
+    },
+    {
+      "case_id": "E2E-CLIN-023",
+      "disease_group": "respiratory",
+      "expected": {
+        "sym_acute_chest_pain": "PRESENT",
+        "sweating_profuse": "PRESENT"
+      },
+      "predicted": {
+        "sweating_profuse": "PRESENT",
+        "sym_acute_chest_pain": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-v2",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 8664.5
+    },
+    {
+      "case_id": "E2E-CLIN-018",
+      "disease_group": "ent",
+      "expected": {
+        "allergic_sneezing_nasal_itch": "PRESENT",
+        "rhinorrhea_nasal_congestion": "PRESENT",
+        "nasal_obstruction_stuffiness": "PRESENT"
+      },
+      "predicted": {
+        "allergic_sneezing_nasal_itch": "PRESENT",
+        "nasal_obstruction_stuffiness": "PRESENT",
+        "rhinorrhea_nasal_congestion": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 6993.6
+    },
+    {
+      "case_id": "E2E-CLIN-006",
+      "disease_group": "respiratory",
+      "expected": {
+        "nocturnal_asthma_dyspnea": "PRESENT",
+        "wheezing_bronchospasm": "PRESENT",
+        "dyspnea_chronic_exertional": "PRESENT",
+        "cough_dry": "PRESENT",
+        "rhinorrhea_nasal_congestion": "PRESENT"
+      },
+      "predicted": {
+        "chest_tightness_pleuritic_pain": "PRESENT",
+        "cough_dry": "PRESENT",
+        "dyspnea_chronic_exertional": "PRESENT",
+        "nocturnal_asthma_dyspnea": "PRESENT",
+        "recurrent_lower_respiratory_infections": "PRESENT",
+        "rhinorrhea_nasal_congestion": "PRESENT",
+        "wheezing_bronchospasm": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 11460.6
+    },
+    {
+      "case_id": "E2E-CLIN-017",
+      "disease_group": "ent",
+      "expected": {
+        "otorrhea_ear_discharge": "PRESENT",
+        "tympanic_membrane_lesion": "PRESENT",
+        "hearing_loss_deafness": "PRESENT",
+        "tinnitus_ear_fullness": "PRESENT"
+      },
+      "predicted": {
+        "hearing_loss_deafness": "PRESENT",
+        "nasal_obstruction_stuffiness": "PRESENT",
+        "otorrhea_ear_discharge": "PRESENT",
+        "tinnitus_ear_fullness": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 8939.2
+    },
+    {
+      "case_id": "E2E-CLIN-049",
+      "disease_group": "ophthalmology",
+      "expected": {
+        "traumatic_hyphema_angle_recession": "PRESENT"
+      },
+      "predicted": {
+        "chemical_eye_exposure": "PRESENT",
+        "intraocular_pressure_glaucoma_cupping": "PRESENT",
+        "petechiae_mucosal_bleeding": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-v2",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 9799.0
+    },
+    {
+      "case_id": "E2E-CLIN-039",
+      "disease_group": "infectious",
+      "expected": {
+        "fever_high": "PRESENT",
+        "sym_seizures": "PRESENT"
+      },
+      "predicted": {
+        "anemia_pallor_jaundice": "UNKNOWN",
+        "asymmetric_oligoarthritis_lower": "UNKNOWN",
+        "cervical_vertebrobasilar_insufficiency": "UNKNOWN",
+        "chills_rigors": "UNKNOWN",
+        "cold_extremities": "UNKNOWN",
+        "conjunctivitis_uveitis_red_eye": "UNKNOWN",
+        "epistaxis_nasal_bleeding": "UNKNOWN",
+        "fatigue_malaise": "UNKNOWN",
+        "fever_high": "PRESENT",
+        "fever_low_grade": "PRESENT",
+        "fever_prolonged": "UNKNOWN",
+        "hip_groin_pain_limping": "UNKNOWN",
+        "jia_systemic_polyarticular_enthesitis": "UNKNOWN",
+        "joint_deformity_ankylosis_subluxation": "UNKNOWN",
+        "limb_numbness_paresthesia_tingling": "PRESENT",
+        "lumbar_spondylosis_paraspinal_spasm": "UNKNOWN",
+        "malar_butterfly_photosensitivity": "UNKNOWN",
+        "morning_stiffness_over_1h": "UNKNOWN",
+        "muscle_tenderness_cramps_myotonia": "UNKNOWN",
+        "nasal_obstruction_stuffiness": "UNKNOWN",
+        "nocturnal_asthma_dyspnea": "UNKNOWN",
+        "radicular_sensory_motor_reflex_deficit": "UNKNOWN",
+        "reduced_urine_output": "UNKNOWN",
+        "salmon_pink_evanescent_rash": "UNKNOWN",
+        "sciatica_lasegue_positive": "UNKNOWN",
+        "spinal_deformity_scoliosis_loss_lordosis": "UNKNOWN",
+        "vocal_abuse_phonotrauma_strain": "UNKNOWN"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 26619.9
+    },
+    {
+      "case_id": "E2E-CLIN-001",
+      "disease_group": "infectious",
+      "expected": {
+        "fever_high": "PRESENT",
+        "chills_rigors": "PRESENT",
+        "myalgia_arthralgia": "PRESENT",
+        "headache_dull": "PRESENT",
+        "cough_dry": "PRESENT",
+        "sore_throat_dysphagia": "PRESENT",
+        "rhinorrhea_nasal_congestion": "PRESENT"
+      },
+      "predicted": {
+        "chills_rigors": "PRESENT",
+        "cold_extremities": "PRESENT",
+        "cough_dry": "PRESENT",
+        "fever_high": "PRESENT",
+        "headache_dull": "PRESENT",
+        "rhinorrhea_nasal_congestion": "PRESENT",
+        "sore_throat_dysphagia": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 11411.4
+    },
+    {
+      "case_id": "E2E-CLIN-013",
+      "disease_group": "musculoskeletal",
+      "expected": {
+        "sciatica_lasegue_positive": "PRESENT",
+        "mechanical_spinal_pain_stiffness": "PRESENT"
+      },
+      "predicted": {
+        "ankylosing_spondylitis_schober_chest": "PRESENT",
+        "inflammatory_sacroiliac_back_pain": "PRESENT",
+        "lumbar_spondylosis_paraspinal_spasm": "PRESENT",
+        "sciatica_lasegue_positive": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 6323.0
+    },
+    {
+      "case_id": "E2E-CLIN-081",
+      "disease_group": "ophthalmology",
+      "expected": {
+        "intraocular_pressure_glaucoma_cupping": "PRESENT"
+      },
+      "predicted": {
+        "intraocular_pressure_glaucoma_cupping": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 6704.3
+    },
+    {
+      "case_id": "E2E-CLIN-065",
+      "disease_group": "dermatology",
+      "expected": {
+        "bleeding_mucosal_erosions": "PRESENT",
+        "widespread_skin_peeling": "PRESENT"
+      },
+      "predicted": {
+        "bleeding_mucosal_erosions": "PRESENT",
+        "oral_mucosal_ulcers": "PRESENT",
+        "parapsoriasis_chronic_scaly_plaques": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-v2",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 9251.0
+    },
+    {
+      "case_id": "E2E-CLIN-047",
+      "disease_group": "ent",
+      "expected": {
+        "airway_penetration_syndrome": "PRESENT"
+      },
+      "predicted": {
+        "airway_penetration_syndrome": "PRESENT",
+        "cough_dry": "PRESENT",
+        "cyanosis_hypoxemia_central_peripheral": "PRESENT",
+        "sudden_choking": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 6931.4
+    },
+    {
+      "case_id": "E2E-CLIN-024",
+      "disease_group": "respiratory",
+      "expected": {
+        "sym_acute_chest_pain": "PRESENT"
+      },
+      "predicted": {
+        "chest_tightness_pleuritic_pain": "PRESENT",
+        "sym_acute_chest_pain": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 6373.0
+    },
+    {
+      "case_id": "E2E-CLIN-002",
+      "disease_group": "infectious",
+      "expected": {
+        "fever_high": "PRESENT",
+        "koplik_spots": "PRESENT",
+        "maculopapular_rash": "PRESENT",
+        "conjunctivitis_uveitis_red_eye": "PRESENT",
+        "rhinorrhea_nasal_congestion": "PRESENT",
+        "cough_dry": "PRESENT"
+      },
+      "predicted": {
+        "conjunctivitis_uveitis_red_eye": "PRESENT",
+        "cough_dry": "PRESENT",
+        "maculopapular_rash": "PRESENT",
+        "oral_mucosal_ulcers": "PRESENT",
+        "psoriasis_auspitz_brocq_koebner": "PRESENT",
+        "rhinorrhea_nasal_congestion": "PRESENT",
+        "still_quotidian_spiking_fever_arthralgia": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 12748.9
+    },
+    {
+      "case_id": "E2E-CLIN-021",
+      "disease_group": "ophthalmology",
+      "expected": {
+        "intraocular_pressure_glaucoma_cupping": "PRESENT",
+        "ocular_pain_photophobia_tearing": "PRESENT",
+        "visual_acuity_decreased_blur": "PRESENT",
+        "headache_dull": "PRESENT",
+        "nausea_vomiting_diarrhea": "PRESENT"
+      },
+      "predicted": {
+        "intraocular_pressure_glaucoma_cupping": "PRESENT",
+        "nausea_vomiting_diarrhea": "PRESENT",
+        "ocular_pain_photophobia_tearing": "PRESENT",
+        "otalgia_ear_pain": "PRESENT",
+        "visual_acuity_decreased_blur": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 9370.4
+    },
+    {
+      "case_id": "E2E-CLIN-037",
+      "disease_group": "musculoskeletal",
+      "expected": {
+        "sym_progressive_paralysis": "PRESENT"
+      },
+      "predicted": {
+        "adenoid_facies_mouth_breathing": "UNKNOWN",
+        "morning_stiffness_over_1h": "PRESENT",
+        "pemphigus_flaccid_bulla_nikolsky_pos": "UNKNOWN",
+        "proximal_muscle_weakness_wasting": "PRESENT",
+        "snoring_sleep_apnea": "UNKNOWN",
+        "vocal_abuse_phonotrauma_strain": "UNKNOWN"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 8399.3
+    },
+    {
+      "case_id": "E2E-CLIN-042",
+      "disease_group": "infectious",
+      "expected": {
+        "fever_high": "PRESENT",
+        "sym_seizures": "PRESENT"
+      },
+      "predicted": {
+        "fever_high": "PRESENT",
+        "sym_seizures": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-v2",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 6138.2
+    },
+    {
+      "case_id": "E2E-CLIN-035",
+      "disease_group": "musculoskeletal",
+      "expected": {
+        "sym_progressive_paralysis": "PRESENT"
+      },
+      "predicted": {
+        "joint_range_of_motion_limitation": "PRESENT",
+        "myalgia_arthralgia": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 6118.1
+    },
+    {
+      "case_id": "E2E-CLIN-066",
+      "disease_group": "ent",
+      "expected": {
+        "major_head_face_trauma": "PRESENT"
+      },
+      "predicted": {
+        "avascular_femoral_head_necrosis_groin_pain": "UNKNOWN",
+        "cervical_radiculopathy_spurling": "UNKNOWN",
+        "external_ear_swelling_fistula": "UNKNOWN",
+        "facial_sinus_pain_anosmia": "PRESENT",
+        "hearing_loss_deafness": "UNKNOWN",
+        "joint_swelling_warmth_redness_effusion": "UNKNOWN",
+        "lateral_epicondylitis_tennis_elbow": "UNKNOWN",
+        "lymphadenopathy_splenomegaly": "PRESENT",
+        "malar_butterfly_photosensitivity": "PRESENT",
+        "mastoid_retroauricular_swelling": "UNKNOWN",
+        "melasma_symmetric_facial_hyperpigmentation": "PRESENT",
+        "otalgia_ear_pain": "UNKNOWN",
+        "sciatica_lasegue_positive": "UNKNOWN",
+        "tendinitis_finkelstein_trigger_elbow": "UNKNOWN",
+        "tinnitus_ear_fullness": "UNKNOWN"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 18230.4
+    },
+    {
+      "case_id": "E2E-CLIN-082",
+      "disease_group": "ophthalmology",
+      "expected": {
+        "visual_acuity_decreased_blur": "PRESENT"
+      },
+      "predicted": {
+        "visual_acuity_decreased_blur": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-v2",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 5226.6
+    },
+    {
+      "case_id": "E2E-CLIN-029",
+      "disease_group": "infectious",
+      "expected": {
+        "sym_altered_consciousness": "PRESENT"
+      },
+      "predicted": {
+        "cold_extremities": "PRESENT",
+        "difficulty_speaking_phrases_orthopnea": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 5631.0
+    },
+    {
+      "case_id": "E2E-CLIN-009",
+      "disease_group": "musculoskeletal",
+      "expected": {
+        "malar_butterfly_photosensitivity": "PRESENT",
+        "oral_mucosal_ulcers": "PRESENT",
+        "fever_prolonged": "PRESENT",
+        "serositis_pleural_pericardial": "PRESENT",
+        "myalgia_arthralgia": "PRESENT",
+        "anemia_pallor_jaundice": "PRESENT"
+      },
+      "predicted": {
+        "anemia_pallor_jaundice": "PRESENT",
+        "chest_tightness_pleuritic_pain": "PRESENT",
+        "fever_prolonged": "PRESENT",
+        "malar_butterfly_photosensitivity": "PRESENT",
+        "muscle_tenderness_cramps_myotonia": "PRESENT",
+        "myalgia_arthralgia": "PRESENT",
+        "oral_mucosal_ulcers": "PRESENT"
+      },
+      "strategy": "phrases",
+      "prompt_version": "extraction-phrases-compact-v3",
+      "completed": true,
+      "failure_code": null,
+      "latency_ms": 13606.8
+    }
+  ]
+}
