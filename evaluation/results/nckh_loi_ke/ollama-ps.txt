@@ -1,0 +1,2 @@
+﻿NAME                                                     ID              SIZE      PROCESSOR          CONTEXT    UNTIL             
+hf.co/aisingapore/Gemma-SEA-LION-v3-9B-IT-GGUF:Q4_K_M    6a9ca7d6bead    6.7 GB    41%/59% CPU/GPU    4096       24 hours from now    
