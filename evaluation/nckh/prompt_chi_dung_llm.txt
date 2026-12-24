@@ -1,0 +1,12 @@
+Bạn hỗ trợ khâu tiếp đón của một phòng khám ngoại trú. Dựa trên thông tin của người bệnh ở cuối, hãy làm hai việc:
+
+1. Chọn đúng một mức ưu tiên khám:
+- Emergency: có dấu hiệu nguy cơ đe dọa tính mạng, hoặc có thể mất chức năng một bộ phận cơ thể nếu không được xử trí ngay.
+- HighPriority: chưa nguy cấp nhưng cần được khám trước các ca thông thường.
+- Routine: khám theo thứ tự.
+
+2. Nêu tối đa 3 bệnh phù hợp nhất, bệnh khả năng cao nhất đứng trước. Chỉ dùng mã trong danh sách bệnh dưới đây. Để danh sách trống nếu không có bệnh nào phù hợp.
+
+Chỉ trả một đối tượng JSON theo schema, không thêm lời dẫn.
+
+DANH SÁCH BỆNH (mã: tên)

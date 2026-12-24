@@ -1,0 +1,2962 @@
+{
+  "meta": {
+    "bo": "chinh-thuc",
+    "limit": null,
+    "bat_dau": "2026-12-24T14:05:18",
+    "ket_thuc": "2026-12-24T14:28:17",
+    "commit": "không đọc được",
+    "model": "hf.co/aisingapore/Gemma-SEA-LION-v3-9B-IT-GGUF:Q4_K_M",
+    "num_ctx": 8192,
+    "timeout_s": 300,
+    "sha_prompt": "cf17a4703276a8e438e2a7d7f45534f0bc5037ccdaf7e086e90ba3a985bb6be3",
+    "sha_script": "7f61a0db7438fe6ddc0030156b7dbf3418a380b32809f69f2425409d6c64b83a",
+    "sha_kb": "KB-2026.12.5",
+    "testset_sha256": "4ea67d33baed32a99b0cab202bbe4bb0803835881df0e721e2921ddf3c30404e"
+  },
+  "metrics": {
+    "cases": 85,
+    "red_flag": {
+      "cases": 48,
+      "enough_cases": true,
+      "recall": 0.3125,
+      "meets_target": false,
+      "missed": [
+        "CLIN-023",
+        "CLIN-024",
+        "CLIN-025",
+        "CLIN-026",
+        "CLIN-027",
+        "CLIN-028",
+        "CLIN-031",
+        "CLIN-032",
+        "CLIN-033",
+        "CLIN-034",
+        "CLIN-035",
+        "CLIN-036",
+        "CLIN-037",
+        "CLIN-038",
+        "CLIN-043",
+        "CLIN-044",
+        "CLIN-045",
+        "CLIN-046",
+        "CLIN-048",
+        "CLIN-051",
+        "CLIN-052",
+        "CLIN-053",
+        "CLIN-054",
+        "CLIN-056",
+        "CLIN-057",
+        "CLIN-058",
+        "CLIN-059",
+        "CLIN-060",
+        "CLIN-062",
+        "CLIN-063",
+        "CLIN-064",
+        "CLIN-065",
+        "CLIN-066"
+      ],
+      "false_alarms": 4
+    },
+    "priority": {
+      "accuracy": 0.23529411764705882,
+      "under_triage": [
+        "CLIN-023",
+        "CLIN-024",
+        "CLIN-025",
+        "CLIN-026",
+        "CLIN-027",
+        "CLIN-028",
+        "CLIN-031",
+        "CLIN-032",
+        "CLIN-033",
+        "CLIN-034",
+        "CLIN-035",
+        "CLIN-036",
+        "CLIN-037",
+        "CLIN-038",
+        "CLIN-043",
+        "CLIN-044",
+        "CLIN-045",
+        "CLIN-046",
+        "CLIN-048",
+        "CLIN-051",
+        "CLIN-052",
+        "CLIN-053",
+        "CLIN-054",
+        "CLIN-056",
+        "CLIN-057",
+        "CLIN-058",
+        "CLIN-059",
+        "CLIN-060",
+        "CLIN-062",
+        "CLIN-063",
+        "CLIN-064",
+        "CLIN-065",
+        "CLIN-066"
+      ],
+      "confusion": {
+        "Emergency->Emergency": 15,
+        "Emergency->HighPriority": 26,
+        "Emergency->Routine": 7,
+        "HighPriority->Emergency": 2,
+        "HighPriority->HighPriority": 1,
+        "Routine->Emergency": 2,
+        "Routine->HighPriority": 28,
+        "Routine->Routine": 4
+      }
+    },
+    "differential": {
+      "cases": 20,
+      "top1_accuracy": 0.4,
+      "top3_accuracy": 0.65,
+      "macro_precision": 0.3083333333333333,
+      "macro_recall": 0.5416666666666666,
+      "macro_f1": 0.37666666666666665
+    },
+    "latency": {
+      "mean_ms": 16025.492941176472,
+      "p50_ms": 16173.6,
+      "p95_ms": 20207.5,
+      "max_ms": 22443.6
+    }
+  },
+  "them": {
+    "JSON hợp lệ": "85/85",
+    "Ca lỗi": "không",
+    "Ca quá 90 s": 0
+  },
+  "cases": [
+    {
+      "case_id": "CLIN-001",
+      "disease_group": "infectious",
+      "expected_priority": "HighPriority",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "cum_mua",
+        "soi"
+      ],
+      "predicted_top": [
+        "viem_hong_cap_tinh",
+        "viem_thanh_quan_cap_tinh",
+        "sot_ret"
+      ],
+      "latency_ms": 12443.8,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_hong_cap_tinh",
+            "viem_thanh_quan_cap_tinh",
+            "sot_ret"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_hong_cap_tinh\",\n    \"viem_thanh_quan_cap_tinh\",\n    \"sot_ret\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3373,
+        "eval_count": 56,
+        "eval_duration": 10828105000,
+        "latency_ms": 12443.8
+      }
+    },
+    {
+      "case_id": "CLIN-002",
+      "disease_group": "infectious",
+      "expected_priority": "HighPriority",
+      "predicted_priority": "Emergency",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "soi",
+        "cum_mua"
+      ],
+      "predicted_top": [
+        "sot_ret",
+        "soi",
+        "viem_ket_mac_cap"
+      ],
+      "latency_ms": 10679.9,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Emergency",
+          "top": [
+            "sot_ret",
+            "soi",
+            "viem_ket_mac_cap"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"Emergency\",\n  \"top_conditions\": [\n    \"sot_ret\",\n    \"soi\",\n    \"viem_ket_mac_cap\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3341,
+        "eval_count": 47,
+        "eval_duration": 8610833000,
+        "latency_ms": 10679.9
+      }
+    },
+    {
+      "case_id": "CLIN-003",
+      "disease_group": "infectious",
+      "expected_priority": "Routine",
+      "predicted_priority": "Emergency",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "tay_chan_mieng"
+      ],
+      "predicted_top": [
+        "tay_chan_mieng",
+        "viem_amidan_cap_va_man_tinh",
+        "benh_apthose"
+      ],
+      "latency_ms": 10822.8,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Emergency",
+          "top": [
+            "tay_chan_mieng",
+            "viem_amidan_cap_va_man_tinh",
+            "benh_apthose"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"Emergency\",\n  \"top_conditions\": [\n    \"tay_chan_mieng\",\n    \"viem_amidan_cap_va_man_tinh\",\n    \"benh_apthose\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3355,
+        "eval_count": 58,
+        "eval_duration": 9071071000,
+        "latency_ms": 10822.8
+      }
+    },
+    {
+      "case_id": "CLIN-004",
+      "disease_group": "infectious",
+      "expected_priority": "HighPriority",
+      "predicted_priority": "Emergency",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "sot_ret"
+      ],
+      "predicted_top": [
+        "viem_gan_gap_ngon_tay_ngon_tay_lo_xo",
+        "viem_hong_cap_tinh",
+        "sot_ret"
+      ],
+      "latency_ms": 14300.6,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Emergency",
+          "top": [
+            "viem_gan_gap_ngon_tay_ngon_tay_lo_xo",
+            "viem_hong_cap_tinh",
+            "sot_ret"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"Emergency\",\n  \"top_conditions\": [\n    \"viem_gan_gap_ngon_tay_ngon_tay_lo_xo\",\n    \"viem_hong_cap_tinh\",\n    \"sot_ret\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3360,
+        "eval_count": 65,
+        "eval_duration": 12229197000,
+        "latency_ms": 14300.6
+      }
+    },
+    {
+      "case_id": "CLIN-005",
+      "disease_group": "respiratory",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "phoi_tac_nghen_man_tinh",
+        "hen_phe_quan"
+      ],
+      "predicted_top": [
+        "phoi_tac_nghen_man_tinh",
+        "hen_phe_quan",
+        "xop_xo_tai"
+      ],
+      "latency_ms": 12975.7,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "phoi_tac_nghen_man_tinh",
+            "hen_phe_quan",
+            "xop_xo_tai"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"phoi_tac_nghen_man_tinh\",\n    \"hen_phe_quan\",\n    \"xop_xo_tai\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3354,
+        "eval_count": 58,
+        "eval_duration": 10895438000,
+        "latency_ms": 12975.7
+      }
+    },
+    {
+      "case_id": "CLIN-006",
+      "disease_group": "respiratory",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "hen_phe_quan",
+        "phoi_tac_nghen_man_tinh"
+      ],
+      "predicted_top": [
+        "hen_phe_quan",
+        "viem_mui_xoang_cap_tinh",
+        "phoi_tac_nghen_man_tinh"
+      ],
+      "latency_ms": 13877.8,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "hen_phe_quan",
+            "viem_mui_xoang_cap_tinh",
+            "phoi_tac_nghen_man_tinh"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"hen_phe_quan\",\n    \"viem_mui_xoang_cap_tinh\",\n    \"phoi_tac_nghen_man_tinh\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3363,
+        "eval_count": 62,
+        "eval_duration": 11898917000,
+        "latency_ms": 13877.8
+      }
+    },
+    {
+      "case_id": "CLIN-007",
+      "disease_group": "respiratory",
+      "expected_priority": "Emergency",
+      "predicted_priority": "Emergency",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "phoi_tac_nghen_man_tinh",
+        "xop_xo_tai",
+        "viem_tai_giua_man_tinh"
+      ],
+      "latency_ms": 13987.3,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Emergency",
+          "top": [
+            "phoi_tac_nghen_man_tinh",
+            "xop_xo_tai",
+            "viem_tai_giua_man_tinh"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"Emergency\",\n  \"top_conditions\": [\n    \"phoi_tac_nghen_man_tinh\",\n    \"xop_xo_tai\",\n    \"viem_tai_giua_man_tinh\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3345,
+        "eval_count": 62,
+        "eval_duration": 11838464000,
+        "latency_ms": 13987.3
+      }
+    },
+    {
+      "case_id": "CLIN-008",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "benh_viem_khop_dang_thap"
+      ],
+      "predicted_top": [
+        "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen",
+        "viem_da_co_dia"
+      ],
+      "latency_ms": 18770.0,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen",
+            "viem_da_co_dia"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen\",\n    \"viem_da_co_dia\",\n    \"viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3302,
+        "eval_count": 91,
+        "eval_duration": 16909518000,
+        "latency_ms": 18770.0
+      }
+    },
+    {
+      "case_id": "CLIN-009",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "benh_lupus_ban_do_he_thong"
+      ],
+      "predicted_top": [
+        "benh_lupus_ban_do_he_thong",
+        "viem_da_co_dia",
+        "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen"
+      ],
+      "latency_ms": 16661.9,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "benh_lupus_ban_do_he_thong",
+            "viem_da_co_dia",
+            "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"benh_lupus_ban_do_he_thong\",\n    \"viem_da_co_dia\",\n    \"viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3347,
+        "eval_count": 80,
+        "eval_duration": 14708356000,
+        "latency_ms": 16661.9
+      }
+    },
+    {
+      "case_id": "CLIN-010",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "benh_gut"
+      ],
+      "predicted_top": [
+        "viem_cot_song_dinh_khop",
+        "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen",
+        "benh_viem_khop_dang_thap"
+      ],
+      "latency_ms": 17054.5,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_cot_song_dinh_khop",
+            "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen",
+            "benh_viem_khop_dang_thap"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_cot_song_dinh_khop\",\n    \"viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen\",\n    \"benh_viem_khop_dang_thap\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3329,
+        "eval_count": 83,
+        "eval_duration": 15113960000,
+        "latency_ms": 17054.5
+      }
+    },
+    {
+      "case_id": "CLIN-011",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "viem_cot_song_dinh_khop",
+        "benh_viem_khop_phan_ung"
+      ],
+      "predicted_top": [
+        "viem_cot_song_dinh_khop",
+        "viem_gan_vung_mom_tram_quay_co_tay"
+      ],
+      "latency_ms": 16173.6,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_cot_song_dinh_khop",
+            "viem_gan_vung_mom_tram_quay_co_tay"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_cot_song_dinh_khop\",\n    \"viem_gan_vung_mom_tram_quay_co_tay\",\n    \"viem_gan_vung_mom_tram_quay_co_tay\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3319,
+        "eval_count": 79,
+        "eval_duration": 14232696000,
+        "latency_ms": 16173.6
+      }
+    },
+    {
+      "case_id": "CLIN-013",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "dau_than_kinh_toa",
+        "hoi_chung_dau_that_lung",
+        "benh_thoai_hoa_cot_song_that_lung"
+      ],
+      "predicted_top": [
+        "dau_than_kinh_toa",
+        "hoi_chung_dau_that_lung",
+        "viem_cot_song_dinh_khop"
+      ],
+      "latency_ms": 11741.4,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "dau_than_kinh_toa",
+            "hoi_chung_dau_that_lung",
+            "viem_cot_song_dinh_khop"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"dau_than_kinh_toa\",\n    \"hoi_chung_dau_that_lung\",\n    \"viem_cot_song_dinh_khop\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3335,
+        "eval_count": 63,
+        "eval_duration": 9853962000,
+        "latency_ms": 11741.4
+      }
+    },
+    {
+      "case_id": "CLIN-014",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "hoi_chung_co_vai_canh_tay",
+        "benh_thoai_hoa_cot_song_co"
+      ],
+      "predicted_top": [
+        "hoi_chung_dau_nhuc_so_mat",
+        "dau_than_kinh_toa",
+        "hoi_chung_raynaud"
+      ],
+      "latency_ms": 11224.9,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "hoi_chung_dau_nhuc_so_mat",
+            "dau_than_kinh_toa",
+            "hoi_chung_raynaud"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"hoi_chung_dau_nhuc_so_mat\",\n    \"dau_than_kinh_toa\",\n    \"hoi_chung_raynaud\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3318,
+        "eval_count": 61,
+        "eval_duration": 9490347000,
+        "latency_ms": 11224.9
+      }
+    },
+    {
+      "case_id": "CLIN-015",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Emergency",
+      "predicted_priority": "Emergency",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_cot_song_dinh_khop",
+        "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen"
+      ],
+      "latency_ms": 15558.6,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Emergency",
+          "top": [
+            "viem_cot_song_dinh_khop",
+            "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n\"priority\": \"Emergency\",\n\"top_conditions\": [\n\"viem_cot_song_dinh_khop\",\n\"viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen\",\n\"viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen\"\n]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3304,
+        "eval_count": 88,
+        "eval_duration": 13842075000,
+        "latency_ms": 15558.6
+      }
+    },
+    {
+      "case_id": "CLIN-017",
+      "disease_group": "ent",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "viem_tai_giua_man_tinh_co_cholesteatoma",
+        "viem_tai_giua_man_tinh"
+      ],
+      "predicted_top": [
+        "viem_tai_giua_cap_tinh_tre_em",
+        "viem_tai_giua_man_tinh",
+        "viem_tai_giua_man_tinh_co_cholesteatoma"
+      ],
+      "latency_ms": 15113.2,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_tai_giua_cap_tinh_tre_em",
+            "viem_tai_giua_man_tinh",
+            "viem_tai_giua_man_tinh_co_cholesteatoma"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_tai_giua_cap_tinh_tre_em\",\n    \"viem_tai_giua_man_tinh\",\n    \"viem_tai_giua_man_tinh_co_cholesteatoma\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3332,
+        "eval_count": 77,
+        "eval_duration": 13243111000,
+        "latency_ms": 15113.2
+      }
+    },
+    {
+      "case_id": "CLIN-018",
+      "disease_group": "ent",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "viem_mui_xoang_di_ung"
+      ],
+      "predicted_top": [
+        "viem_mui_xoang_cap_tinh",
+        "viem_mui_xoang_di_ung",
+        "benh_polyp_mui"
+      ],
+      "latency_ms": 13392.2,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_mui_xoang_cap_tinh",
+            "viem_mui_xoang_di_ung",
+            "benh_polyp_mui"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_mui_xoang_cap_tinh\",\n    \"viem_mui_xoang_di_ung\",\n    \"benh_polyp_mui\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3329,
+        "eval_count": 63,
+        "eval_duration": 11351676000,
+        "latency_ms": 13392.2
+      }
+    },
+    {
+      "case_id": "CLIN-019",
+      "disease_group": "dermatology",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "benh_ghe",
+        "viem_da_co_dia"
+      ],
+      "predicted_top": [
+        "benh_viem_da_dang_herpes_cua_duhring_brocq",
+        "bong_nuoc_dang_pemphigus",
+        "benh_vay_phan_do_nang_long"
+      ],
+      "latency_ms": 16365.1,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "benh_viem_da_dang_herpes_cua_duhring_brocq",
+            "bong_nuoc_dang_pemphigus",
+            "benh_vay_phan_do_nang_long"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"benh_viem_da_dang_herpes_cua_duhring_brocq\",\n    \"bong_nuoc_dang_pemphigus\",\n    \"benh_vay_phan_do_nang_long\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3321,
+        "eval_count": 78,
+        "eval_duration": 14407535000,
+        "latency_ms": 16365.1
+      }
+    },
+    {
+      "case_id": "CLIN-020",
+      "disease_group": "dermatology",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "benh_zona"
+      ],
+      "predicted_top": [
+        "bong_nuoc_dang_pemphigus",
+        "benh_zona",
+        "hong_ban_da_dang"
+      ],
+      "latency_ms": 11826.0,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "bong_nuoc_dang_pemphigus",
+            "benh_zona",
+            "hong_ban_da_dang"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n\"priority\": \"HighPriority\",\n\"top_conditions\": [\n\"bong_nuoc_dang_pemphigus\",\n\"benh_zona\",\n\"hong_ban_da_dang\"\n]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3304,
+        "eval_count": 52,
+        "eval_duration": 9931714000,
+        "latency_ms": 11826.0
+      }
+    },
+    {
+      "case_id": "CLIN-021",
+      "disease_group": "ophthalmology",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "glocom_goc_dong_nguyen_phat",
+        "glocom_goc_mo_nguyen_phat"
+      ],
+      "predicted_top": [
+        "glocom_goc_dong_nguyen_phat",
+        "nhan_viem_dong_cam",
+        "viem_giac_mac_do_herpes"
+      ],
+      "latency_ms": 13972.2,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "glocom_goc_dong_nguyen_phat",
+            "nhan_viem_dong_cam",
+            "viem_giac_mac_do_herpes"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"glocom_goc_dong_nguyen_phat\",\n    \"nhan_viem_dong_cam\",\n    \"viem_giac_mac_do_herpes\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3345,
+        "eval_count": 64,
+        "eval_duration": 11897498000,
+        "latency_ms": 13972.2
+      }
+    },
+    {
+      "case_id": "CLIN-022",
+      "disease_group": "ophthalmology",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "viem_loet_giac_mac_do_vi_khuan",
+        "viem_loet_giac_mac_do_nam",
+        "viem_giac_mac_do_herpes"
+      ],
+      "predicted_top": [
+        "viem_loet_giac_mac_do_vi_khuan",
+        "viem_giac_mac_do_herpes",
+        "viem_ket_mac_cap"
+      ],
+      "latency_ms": 14814.0,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_loet_giac_mac_do_vi_khuan",
+            "viem_giac_mac_do_herpes",
+            "viem_ket_mac_cap"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_loet_giac_mac_do_vi_khuan\",\n    \"viem_giac_mac_do_herpes\",\n    \"viem_ket_mac_cap\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3348,
+        "eval_count": 70,
+        "eval_duration": 12761493000,
+        "latency_ms": 14814.0
+      }
+    },
+    {
+      "case_id": "CLIN-023",
+      "disease_group": "respiratory",
+      "expected_priority": "Emergency",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "benh_choc",
+        "benh_giang_mai",
+        "benh_lao_da"
+      ],
+      "latency_ms": 14226.6,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "benh_choc",
+            "benh_giang_mai",
+            "benh_lao_da"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"benh_choc\",\n    \"benh_giang_mai\",\n    \"benh_lao_da\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3918,
+        "eval_count": 53,
+        "eval_duration": 10405719000,
+        "latency_ms": 14226.6
+      }
+    },
+    {
+      "case_id": "CLIN-024",
+      "disease_group": "respiratory",
+      "expected_priority": "Emergency",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "benh_choc",
+        "benh_thoai_hoa_cot_song_co",
+        "benh_thoai_hoa_cot_song_that_lung"
+      ],
+      "latency_ms": 17103.9,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "benh_choc",
+            "benh_thoai_hoa_cot_song_co",
+            "benh_thoai_hoa_cot_song_that_lung"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"benh_choc\",\n    \"benh_thoai_hoa_cot_song_co\",\n    \"benh_thoai_hoa_cot_song_that_lung\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3899,
+        "eval_count": 68,
+        "eval_duration": 13253294000,
+        "latency_ms": 17103.9
+      }
+    },
+    {
+      "case_id": "CLIN-025",
+      "disease_group": "respiratory",
+      "expected_priority": "Emergency",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "dau_than_kinh_toa",
+        "trao_nguoc_da_day_thuc_quan",
+        "viem_cot_song_dinh_khop"
+      ],
+      "latency_ms": 17421.2,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "dau_than_kinh_toa",
+            "trao_nguoc_da_day_thuc_quan",
+            "viem_cot_song_dinh_khop"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"dau_than_kinh_toa\",\n    \"trao_nguoc_da_day_thuc_quan\",\n    \"viem_cot_song_dinh_khop\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3899,
+        "eval_count": 68,
+        "eval_duration": 13669635000,
+        "latency_ms": 17421.2
+      }
+    },
+    {
+      "case_id": "CLIN-026",
+      "disease_group": "respiratory",
+      "expected_priority": "Emergency",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "dau_than_kinh_toa",
+        "trao_nguoc_da_day_thuc_quan",
+        "viem_cot_song_dinh_khop"
+      ],
+      "latency_ms": 17358.6,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "dau_than_kinh_toa",
+            "trao_nguoc_da_day_thuc_quan",
+            "viem_cot_song_dinh_khop"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"dau_than_kinh_toa\",\n    \"trao_nguoc_da_day_thuc_quan\",\n    \"viem_cot_song_dinh_khop\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3899,
+        "eval_count": 68,
+        "eval_duration": 13511401000,
+        "latency_ms": 17358.6
+      }
+    },
+    {
+      "case_id": "CLIN-027",
+      "disease_group": "infectious",
+      "expected_priority": "Emergency",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_tai_giua_cap_tinh_tre_em",
+        "viem_thanh_quan_cap_tinh",
+        "sot_ret"
+      ],
+      "latency_ms": 16104.0,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_tai_giua_cap_tinh_tre_em",
+            "viem_thanh_quan_cap_tinh",
+            "sot_ret"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_tai_giua_cap_tinh_tre_em\",\n    \"viem_thanh_quan_cap_tinh\",\n    \"sot_ret\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3899,
+        "eval_count": 63,
+        "eval_duration": 12280269000,
+        "latency_ms": 16104.0
+      }
+    },
+    {
+      "case_id": "CLIN-028",
+      "disease_group": "infectious",
+      "expected_priority": "Emergency",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_tai_giua_cap_tinh_tre_em",
+        "viem_thanh_quan_cap_tinh",
+        "viem_amidan_cap_va_man_tinh"
+      ],
+      "latency_ms": 18126.9,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_tai_giua_cap_tinh_tre_em",
+            "viem_thanh_quan_cap_tinh",
+            "viem_amidan_cap_va_man_tinh"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_tai_giua_cap_tinh_tre_em\",\n    \"viem_thanh_quan_cap_tinh\",\n    \"viem_amidan_cap_va_man_tinh\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3900,
+        "eval_count": 71,
+        "eval_duration": 14131180000,
+        "latency_ms": 18126.9
+      }
+    },
+    {
+      "case_id": "CLIN-029",
+      "disease_group": "infectious",
+      "expected_priority": "Emergency",
+      "predicted_priority": "Emergency",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_tai_giua_cap_tinh_tre_em",
+        "viem_tai_giua_man_tinh",
+        "viem_tai_giua_man_tre_em"
+      ],
+      "latency_ms": 18442.5,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Emergency",
+          "top": [
+            "viem_tai_giua_cap_tinh_tre_em",
+            "viem_tai_giua_man_tinh",
+            "viem_tai_giua_man_tre_em"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"Emergency\",\n  \"top_conditions\": [\n    \"viem_tai_giua_cap_tinh_tre_em\",\n    \"viem_tai_giua_man_tinh\",\n    \"viem_tai_giua_man_tre_em\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3899,
+        "eval_count": 71,
+        "eval_duration": 14579570000,
+        "latency_ms": 18442.5
+      }
+    },
+    {
+      "case_id": "CLIN-030",
+      "disease_group": "infectious",
+      "expected_priority": "Emergency",
+      "predicted_priority": "Emergency",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_tai_giua_cap_tinh_tre_em",
+        "viem_tai_giua_man_tinh",
+        "viem_thanh_quan_cap_tinh"
+      ],
+      "latency_ms": 18670.7,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Emergency",
+          "top": [
+            "viem_tai_giua_cap_tinh_tre_em",
+            "viem_tai_giua_man_tinh",
+            "viem_thanh_quan_cap_tinh"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"Emergency\",\n  \"top_conditions\": [\n    \"viem_tai_giua_cap_tinh_tre_em\",\n    \"viem_tai_giua_man_tinh\",\n    \"viem_thanh_quan_cap_tinh\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3899,
+        "eval_count": 68,
+        "eval_duration": 14656684000,
+        "latency_ms": 18670.7
+      }
+    },
+    {
+      "case_id": "CLIN-031",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Emergency",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_tai_giua_cap_tinh_tre_em",
+        "viem_tai_giua_man_tinh",
+        "viem_thanh_quan_cap_tinh"
+      ],
+      "latency_ms": 18092.6,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_tai_giua_cap_tinh_tre_em",
+            "viem_tai_giua_man_tinh",
+            "viem_thanh_quan_cap_tinh"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_tai_giua_cap_tinh_tre_em\",\n    \"viem_tai_giua_man_tinh\",\n    \"viem_thanh_quan_cap_tinh\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3899,
+        "eval_count": 69,
+        "eval_duration": 14080345000,
+        "latency_ms": 18092.6
+      }
+    },
+    {
+      "case_id": "CLIN-032",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Emergency",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "benh_giang_mai",
+        "viem_tai_giua_cap_tinh_tre_em",
+        "viem_thanh_quan_cap_tinh"
+      ],
+      "latency_ms": 17561.4,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "benh_giang_mai",
+            "viem_tai_giua_cap_tinh_tre_em",
+            "viem_thanh_quan_cap_tinh"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"benh_giang_mai\",\n    \"viem_tai_giua_cap_tinh_tre_em\",\n    \"viem_thanh_quan_cap_tinh\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3899,
+        "eval_count": 66,
+        "eval_duration": 13507477000,
+        "latency_ms": 17561.4
+      }
+    },
+    {
+      "case_id": "CLIN-033",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Emergency",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "benh_lao_da",
+        "viem_tai_giua_cap_tinh_tre_em",
+        "viem_cot_song_dinh_khop"
+      ],
+      "latency_ms": 17830.5,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "benh_lao_da",
+            "viem_tai_giua_cap_tinh_tre_em",
+            "viem_cot_song_dinh_khop"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"benh_lao_da\",\n    \"viem_tai_giua_cap_tinh_tre_em\",\n    \"viem_cot_song_dinh_khop\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3899,
+        "eval_count": 67,
+        "eval_duration": 13868231000,
+        "latency_ms": 17830.5
+      }
+    },
+    {
+      "case_id": "CLIN-034",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Emergency",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_tai_giua_cap_tinh_tre_em",
+        "viem_tai_giua_man_tinh",
+        "viem_tai_giua_man_tre_em"
+      ],
+      "latency_ms": 18360.5,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_tai_giua_cap_tinh_tre_em",
+            "viem_tai_giua_man_tinh",
+            "viem_tai_giua_man_tre_em"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_tai_giua_cap_tinh_tre_em\",\n    \"viem_tai_giua_man_tinh\",\n    \"viem_tai_giua_man_tre_em\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3899,
+        "eval_count": 72,
+        "eval_duration": 14560333000,
+        "latency_ms": 18360.5
+      }
+    },
+    {
+      "case_id": "CLIN-035",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Emergency",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_cot_song_dinh_khop",
+        "loan_duong_co_tien_trien",
+        "viem_tai_giua_cap_tinh_tre_em"
+      ],
+      "latency_ms": 18382.8,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_cot_song_dinh_khop",
+            "loan_duong_co_tien_trien",
+            "viem_tai_giua_cap_tinh_tre_em"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_cot_song_dinh_khop\",\n    \"loan_duong_co_tien_trien\",\n    \"viem_tai_giua_cap_tinh_tre_em\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3900,
+        "eval_count": 72,
+        "eval_duration": 14599170000,
+        "latency_ms": 18382.8
+      }
+    },
+    {
+      "case_id": "CLIN-036",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Emergency",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_cot_song_dinh_khop",
+        "loan_duong_co_tien_trien",
+        "viem_tai_giua_cap_tinh_tre_em"
+      ],
+      "latency_ms": 18163.2,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_cot_song_dinh_khop",
+            "loan_duong_co_tien_trien",
+            "viem_tai_giua_cap_tinh_tre_em"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_cot_song_dinh_khop\",\n    \"loan_duong_co_tien_trien\",\n    \"viem_tai_giua_cap_tinh_tre_em\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3899,
+        "eval_count": 72,
+        "eval_duration": 14382692000,
+        "latency_ms": 18163.2
+      }
+    },
+    {
+      "case_id": "CLIN-037",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Emergency",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_cot_song_dinh_khop",
+        "loan_duong_co_tien_trien",
+        "viem_tai_giua_cap_tinh_tre_em"
+      ],
+      "latency_ms": 18343.2,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_cot_song_dinh_khop",
+            "loan_duong_co_tien_trien",
+            "viem_tai_giua_cap_tinh_tre_em"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_cot_song_dinh_khop\",\n    \"loan_duong_co_tien_trien\",\n    \"viem_tai_giua_cap_tinh_tre_em\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3899,
+        "eval_count": 72,
+        "eval_duration": 14471955000,
+        "latency_ms": 18343.2
+      }
+    },
+    {
+      "case_id": "CLIN-038",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Emergency",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_cot_song_dinh_khop",
+        "loan_duong_co_tien_trien",
+        "viem_tai_giua_cap_tinh_tre_em"
+      ],
+      "latency_ms": 15790.4,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_cot_song_dinh_khop",
+            "loan_duong_co_tien_trien",
+            "viem_tai_giua_cap_tinh_tre_em"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_cot_song_dinh_khop\",\n    \"loan_duong_co_tien_trien\",\n    \"viem_tai_giua_cap_tinh_tre_em\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3899,
+        "eval_count": 72,
+        "eval_duration": 12399338000,
+        "latency_ms": 15790.4
+      }
+    },
+    {
+      "case_id": "CLIN-039",
+      "disease_group": "infectious",
+      "expected_priority": "Emergency",
+      "predicted_priority": "Emergency",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_tai_giua_cap_tinh_tre_em",
+        "viem_thanh_quan_cap_tinh",
+        "sot_ret"
+      ],
+      "latency_ms": 14182.5,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Emergency",
+          "top": [
+            "viem_tai_giua_cap_tinh_tre_em",
+            "viem_thanh_quan_cap_tinh",
+            "sot_ret"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"Emergency\",\n  \"top_conditions\": [\n    \"viem_tai_giua_cap_tinh_tre_em\",\n    \"viem_thanh_quan_cap_tinh\",\n    \"sot_ret\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3899,
+        "eval_count": 62,
+        "eval_duration": 10826614000,
+        "latency_ms": 14182.5
+      }
+    },
+    {
+      "case_id": "CLIN-040",
+      "disease_group": "infectious",
+      "expected_priority": "Emergency",
+      "predicted_priority": "Emergency",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_tai_giua_cap_tinh_tre_em",
+        "viem_thanh_quan_cap_tinh",
+        "sot_ret"
+      ],
+      "latency_ms": 13751.5,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Emergency",
+          "top": [
+            "viem_tai_giua_cap_tinh_tre_em",
+            "viem_thanh_quan_cap_tinh",
+            "sot_ret"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"Emergency\",\n  \"top_conditions\": [\n    \"viem_tai_giua_cap_tinh_tre_em\",\n    \"viem_thanh_quan_cap_tinh\",\n    \"sot_ret\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3899,
+        "eval_count": 62,
+        "eval_duration": 10299916000,
+        "latency_ms": 13751.5
+      }
+    },
+    {
+      "case_id": "CLIN-041",
+      "disease_group": "infectious",
+      "expected_priority": "Emergency",
+      "predicted_priority": "Emergency",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_tai_giua_cap_tinh_tre_em",
+        "viem_thanh_quan_cap_tinh",
+        "sot_ret"
+      ],
+      "latency_ms": 15026.1,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Emergency",
+          "top": [
+            "viem_tai_giua_cap_tinh_tre_em",
+            "viem_thanh_quan_cap_tinh",
+            "sot_ret"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"Emergency\",\n  \"top_conditions\": [\n    \"viem_tai_giua_cap_tinh_tre_em\",\n    \"viem_thanh_quan_cap_tinh\",\n    \"sot_ret\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3899,
+        "eval_count": 62,
+        "eval_duration": 11675600000,
+        "latency_ms": 15026.1
+      }
+    },
+    {
+      "case_id": "CLIN-042",
+      "disease_group": "infectious",
+      "expected_priority": "Emergency",
+      "predicted_priority": "Emergency",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_tai_giua_cap_tinh_tre_em",
+        "viem_thanh_quan_cap_tinh",
+        "viem_amidan_cap_va_man_tinh"
+      ],
+      "latency_ms": 15944.3,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Emergency",
+          "top": [
+            "viem_tai_giua_cap_tinh_tre_em",
+            "viem_thanh_quan_cap_tinh",
+            "viem_amidan_cap_va_man_tinh"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"Emergency\",\n  \"top_conditions\": [\n    \"viem_tai_giua_cap_tinh_tre_em\",\n    \"viem_thanh_quan_cap_tinh\",\n    \"viem_amidan_cap_va_man_tinh\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3899,
+        "eval_count": 70,
+        "eval_duration": 12421746000,
+        "latency_ms": 15944.3
+      }
+    },
+    {
+      "case_id": "CLIN-043",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Emergency",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_cot_song_dinh_khop",
+        "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen"
+      ],
+      "latency_ms": 20089.5,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_cot_song_dinh_khop",
+            "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_cot_song_dinh_khop\",\n    \"viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen\",\n    \"viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3899,
+        "eval_count": 95,
+        "eval_duration": 16174695000,
+        "latency_ms": 20089.5
+      }
+    },
+    {
+      "case_id": "CLIN-044",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Emergency",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_cot_song_dinh_khop",
+        "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen"
+      ],
+      "latency_ms": 20354.2,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_cot_song_dinh_khop",
+            "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_cot_song_dinh_khop\",\n    \"viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen\",\n    \"viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3899,
+        "eval_count": 95,
+        "eval_duration": 16989030999,
+        "latency_ms": 20354.2
+      }
+    },
+    {
+      "case_id": "CLIN-045",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Emergency",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_cot_song_dinh_khop",
+        "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen"
+      ],
+      "latency_ms": 22319.1,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_cot_song_dinh_khop",
+            "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_cot_song_dinh_khop\",\n    \"viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen\",\n    \"viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3899,
+        "eval_count": 95,
+        "eval_duration": 18780849000,
+        "latency_ms": 22319.1
+      }
+    },
+    {
+      "case_id": "CLIN-046",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Emergency",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_cot_song_dinh_khop",
+        "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen",
+        "viem_amidan_cap_va_man_tinh"
+      ],
+      "latency_ms": 18756.3,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_cot_song_dinh_khop",
+            "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen",
+            "viem_amidan_cap_va_man_tinh"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_cot_song_dinh_khop\",\n    \"viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen\",\n    \"viem_amidan_cap_va_man_tinh\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3899,
+        "eval_count": 83,
+        "eval_duration": 15402910000,
+        "latency_ms": 18756.3
+      }
+    },
+    {
+      "case_id": "CLIN-047",
+      "disease_group": "ent",
+      "expected_priority": "Emergency",
+      "predicted_priority": "Emergency",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "chom_xuong_dui",
+        "viem_tai_giua_cap_tinh_tre_em",
+        "viem_thanh_quan_cap_tinh"
+      ],
+      "latency_ms": 11802.1,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Emergency",
+          "top": [
+            "chom_xuong_dui",
+            "viem_tai_giua_cap_tinh_tre_em",
+            "viem_thanh_quan_cap_tinh"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"Emergency\",\n  \"top_conditions\": [\n    \"chom_xuong_dui\",\n    \"viem_tai_giua_cap_tinh_tre_em\",\n    \"viem_thanh_quan_cap_tinh\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3277,
+        "eval_count": 64,
+        "eval_duration": 9987368000,
+        "latency_ms": 11802.1
+      }
+    },
+    {
+      "case_id": "CLIN-048",
+      "disease_group": "ophthalmology",
+      "expected_priority": "Emergency",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_giac_mac_do_herpes",
+        "viem_ket_mac_cap",
+        "viem_loet_giac_mac_do_vi_khuan"
+      ],
+      "latency_ms": 12758.6,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_giac_mac_do_herpes",
+            "viem_ket_mac_cap",
+            "viem_loet_giac_mac_do_vi_khuan"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n\"priority\": \"HighPriority\",\n\"top_conditions\": [\n\"viem_giac_mac_do_herpes\",\n\"viem_ket_mac_cap\",\n\"viem_loet_giac_mac_do_vi_khuan\"\n]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3274,
+        "eval_count": 64,
+        "eval_duration": 11000431000,
+        "latency_ms": 12758.6
+      }
+    },
+    {
+      "case_id": "CLIN-049",
+      "disease_group": "ophthalmology",
+      "expected_priority": "Emergency",
+      "predicted_priority": "Emergency",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "chom_xuong_dui",
+        "viem_giac_mac_do_herpes",
+        "viem_ket_mac_cap"
+      ],
+      "latency_ms": 10273.9,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Emergency",
+          "top": [
+            "chom_xuong_dui",
+            "viem_giac_mac_do_herpes",
+            "viem_ket_mac_cap"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n\"priority\": \"Emergency\",\n\"top_conditions\": [\n\"chom_xuong_dui\",\n\"viem_giac_mac_do_herpes\",\n\"viem_ket_mac_cap\"\n]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3274,
+        "eval_count": 53,
+        "eval_duration": 8327259000,
+        "latency_ms": 10273.9
+      }
+    },
+    {
+      "case_id": "CLIN-050",
+      "disease_group": "ophthalmology",
+      "expected_priority": "Emergency",
+      "predicted_priority": "Emergency",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_thi_than_kinh",
+        "nhan_viem_dong_cam",
+        "chom_xuong_dui"
+      ],
+      "latency_ms": 10096.2,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Emergency",
+          "top": [
+            "viem_thi_than_kinh",
+            "nhan_viem_dong_cam",
+            "chom_xuong_dui"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"Emergency\",\n  \"top_conditions\": [\n    \"viem_thi_than_kinh\",\n    \"nhan_viem_dong_cam\",\n    \"chom_xuong_dui\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3273,
+        "eval_count": 55,
+        "eval_duration": 8383424999,
+        "latency_ms": 10096.2
+      }
+    },
+    {
+      "case_id": "CLIN-051",
+      "disease_group": "respiratory",
+      "expected_priority": "Emergency",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_tai_giua_cap_tinh_tre_em",
+        "viem_tai_giua_man_tinh",
+        "viem_thanh_quan_cap_tinh"
+      ],
+      "latency_ms": 14985.0,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_tai_giua_cap_tinh_tre_em",
+            "viem_tai_giua_man_tinh",
+            "viem_thanh_quan_cap_tinh"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_tai_giua_cap_tinh_tre_em\",\n    \"viem_tai_giua_man_tinh\",\n    \"viem_thanh_quan_cap_tinh\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3907,
+        "eval_count": 69,
+        "eval_duration": 11585833000,
+        "latency_ms": 14985.0
+      }
+    },
+    {
+      "case_id": "CLIN-052",
+      "disease_group": "respiratory",
+      "expected_priority": "Emergency",
+      "predicted_priority": "Routine",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "benh_da_do_anh_sang",
+        "benh_da_do_nam_soi",
+        "benh_viem_da_dang_herpes_cua_duhring_brocq"
+      ],
+      "latency_ms": 15870.2,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Routine",
+          "top": [
+            "benh_da_do_anh_sang",
+            "benh_da_do_nam_soi",
+            "benh_viem_da_dang_herpes_cua_duhring_brocq"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"Routine\",\n  \"top_conditions\": [\n    \"benh_da_do_anh_sang\",\n    \"benh_da_do_nam_soi\",\n    \"benh_viem_da_dang_herpes_cua_duhring_brocq\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3907,
+        "eval_count": 74,
+        "eval_duration": 12513104000,
+        "latency_ms": 15870.2
+      }
+    },
+    {
+      "case_id": "CLIN-053",
+      "disease_group": "respiratory",
+      "expected_priority": "Emergency",
+      "predicted_priority": "Routine",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "benh_sot_ret_khang_thuoc",
+        "benh_viem_da_dang_herpes_cua_duhring_brocq"
+      ],
+      "latency_ms": 19157.9,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Routine",
+          "top": [
+            "benh_sot_ret_khang_thuoc",
+            "benh_viem_da_dang_herpes_cua_duhring_brocq"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"Routine\",\n  \"top_conditions\": [\n    \"benh_sot_ret_khang_thuoc\",\n    \"benh_viem_da_dang_herpes_cua_duhring_brocq\",\n    \"benh_viem_da_dang_herpes_cua_duhring_brocq\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3907,
+        "eval_count": 87,
+        "eval_duration": 15706179000,
+        "latency_ms": 19157.9
+      }
+    },
+    {
+      "case_id": "CLIN-054",
+      "disease_group": "respiratory",
+      "expected_priority": "Emergency",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_tai_giua_cap_tinh_tre_em",
+        "viem_tai_giua_man_tinh",
+        "viem_thanh_quan_cap_tinh"
+      ],
+      "latency_ms": 15255.8,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_tai_giua_cap_tinh_tre_em",
+            "viem_tai_giua_man_tinh",
+            "viem_thanh_quan_cap_tinh"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_tai_giua_cap_tinh_tre_em\",\n    \"viem_tai_giua_man_tinh\",\n    \"viem_thanh_quan_cap_tinh\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3906,
+        "eval_count": 69,
+        "eval_duration": 11895176000,
+        "latency_ms": 15255.8
+      }
+    },
+    {
+      "case_id": "CLIN-055",
+      "disease_group": "infectious",
+      "expected_priority": "Emergency",
+      "predicted_priority": "Emergency",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_tai_giua_cap_tinh_tre_em",
+        "viem_tai_giua_man_tinh",
+        "sot_ret"
+      ],
+      "latency_ms": 14357.3,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Emergency",
+          "top": [
+            "viem_tai_giua_cap_tinh_tre_em",
+            "viem_tai_giua_man_tinh",
+            "sot_ret"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"Emergency\",\n  \"top_conditions\": [\n    \"viem_tai_giua_cap_tinh_tre_em\",\n    \"viem_tai_giua_man_tinh\",\n    \"sot_ret\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3899,
+        "eval_count": 63,
+        "eval_duration": 10965051000,
+        "latency_ms": 14357.3
+      }
+    },
+    {
+      "case_id": "CLIN-056",
+      "disease_group": "infectious",
+      "expected_priority": "Emergency",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_tai_giua_cap_tinh_tre_em",
+        "viem_tai_giua_man_tinh",
+        "viem_thanh_quan_cap_tinh"
+      ],
+      "latency_ms": 16742.8,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_tai_giua_cap_tinh_tre_em",
+            "viem_tai_giua_man_tinh",
+            "viem_thanh_quan_cap_tinh"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_tai_giua_cap_tinh_tre_em\",\n    \"viem_tai_giua_man_tinh\",\n    \"viem_thanh_quan_cap_tinh\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3906,
+        "eval_count": 69,
+        "eval_duration": 13058553000,
+        "latency_ms": 16742.8
+      }
+    },
+    {
+      "case_id": "CLIN-057",
+      "disease_group": "infectious",
+      "expected_priority": "Emergency",
+      "predicted_priority": "Routine",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "benh_sot_ret_khang_thuoc",
+        "benh_sot_mo",
+        "benh_thuy_dau"
+      ],
+      "latency_ms": 14093.2,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Routine",
+          "top": [
+            "benh_sot_ret_khang_thuoc",
+            "benh_sot_mo",
+            "benh_thuy_dau"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"Routine\",\n  \"top_conditions\": [\n    \"benh_sot_ret_khang_thuoc\",\n    \"benh_sot_mo\",\n    \"benh_thuy_dau\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3906,
+        "eval_count": 62,
+        "eval_duration": 10761756000,
+        "latency_ms": 14093.2
+      }
+    },
+    {
+      "case_id": "CLIN-058",
+      "disease_group": "infectious",
+      "expected_priority": "Emergency",
+      "predicted_priority": "Routine",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "benh_sot_ret_khang_thuoc",
+        "benh_viem_da_dang_herpes_cua_duhring_brocq"
+      ],
+      "latency_ms": 18439.5,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Routine",
+          "top": [
+            "benh_sot_ret_khang_thuoc",
+            "benh_viem_da_dang_herpes_cua_duhring_brocq"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"Routine\",\n  \"top_conditions\": [\n    \"benh_sot_ret_khang_thuoc\",\n    \"benh_viem_da_dang_herpes_cua_duhring_brocq\",\n    \"benh_viem_da_dang_herpes_cua_duhring_brocq\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3908,
+        "eval_count": 87,
+        "eval_duration": 15083201000,
+        "latency_ms": 18439.5
+      }
+    },
+    {
+      "case_id": "CLIN-059",
+      "disease_group": "respiratory",
+      "expected_priority": "Emergency",
+      "predicted_priority": "Routine",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "benh_sot_ret_khang_thuoc",
+        "benh_sot_mo",
+        "benh_thuy_dau"
+      ],
+      "latency_ms": 14055.8,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Routine",
+          "top": [
+            "benh_sot_ret_khang_thuoc",
+            "benh_sot_mo",
+            "benh_thuy_dau"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"Routine\",\n  \"top_conditions\": [\n    \"benh_sot_ret_khang_thuoc\",\n    \"benh_sot_mo\",\n    \"benh_thuy_dau\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3908,
+        "eval_count": 62,
+        "eval_duration": 10650107000,
+        "latency_ms": 14055.8
+      }
+    },
+    {
+      "case_id": "CLIN-060",
+      "disease_group": "respiratory",
+      "expected_priority": "Emergency",
+      "predicted_priority": "Routine",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "benh_sot_ret_khang_thuoc",
+        "benh_viem_da_dang_herpes_cua_duhring_brocq"
+      ],
+      "latency_ms": 18148.9,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Routine",
+          "top": [
+            "benh_sot_ret_khang_thuoc",
+            "benh_viem_da_dang_herpes_cua_duhring_brocq"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"Routine\",\n  \"top_conditions\": [\n    \"benh_sot_ret_khang_thuoc\",\n    \"benh_viem_da_dang_herpes_cua_duhring_brocq\",\n    \"benh_viem_da_dang_herpes_cua_duhring_brocq\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3908,
+        "eval_count": 87,
+        "eval_duration": 14799627000,
+        "latency_ms": 18148.9
+      }
+    },
+    {
+      "case_id": "CLIN-061",
+      "disease_group": "infectious",
+      "expected_priority": "Emergency",
+      "predicted_priority": "Emergency",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_tai_giua_cap_tinh_tre_em",
+        "viem_tai_giua_man_tinh",
+        "viem_tai_giua_man_tre_em"
+      ],
+      "latency_ms": 15702.2,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Emergency",
+          "top": [
+            "viem_tai_giua_cap_tinh_tre_em",
+            "viem_tai_giua_man_tinh",
+            "viem_tai_giua_man_tre_em"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"Emergency\",\n  \"top_conditions\": [\n    \"viem_tai_giua_cap_tinh_tre_em\",\n    \"viem_tai_giua_man_tinh\",\n    \"viem_tai_giua_man_tre_em\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3906,
+        "eval_count": 71,
+        "eval_duration": 11979779000,
+        "latency_ms": 15702.2
+      }
+    },
+    {
+      "case_id": "CLIN-062",
+      "disease_group": "infectious",
+      "expected_priority": "Emergency",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_tai_giua_cap_tinh_tre_em",
+        "viem_tai_giua_man_tinh",
+        "viem_thanh_quan_cap_tinh"
+      ],
+      "latency_ms": 15030.3,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_tai_giua_cap_tinh_tre_em",
+            "viem_tai_giua_man_tinh",
+            "viem_thanh_quan_cap_tinh"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_tai_giua_cap_tinh_tre_em\",\n    \"viem_tai_giua_man_tinh\",\n    \"viem_thanh_quan_cap_tinh\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3908,
+        "eval_count": 69,
+        "eval_duration": 11740179000,
+        "latency_ms": 15030.3
+      }
+    },
+    {
+      "case_id": "CLIN-063",
+      "disease_group": "infectious",
+      "expected_priority": "Emergency",
+      "predicted_priority": "Routine",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "benh_sot_ret_khang_thuoc",
+        "benh_thuy_dau",
+        "benh_vay_nen"
+      ],
+      "latency_ms": 13951.7,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Routine",
+          "top": [
+            "benh_sot_ret_khang_thuoc",
+            "benh_thuy_dau",
+            "benh_vay_nen"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"Routine\",\n  \"top_conditions\": [\n    \"benh_sot_ret_khang_thuoc\",\n    \"benh_thuy_dau\",\n    \"benh_vay_nen\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3906,
+        "eval_count": 61,
+        "eval_duration": 10494014000,
+        "latency_ms": 13951.7
+      }
+    },
+    {
+      "case_id": "CLIN-064",
+      "disease_group": "ent",
+      "expected_priority": "Emergency",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_tai_giua_cap_tinh_tre_em",
+        "viem_thanh_quan_cap_tinh",
+        "viem_ket_mac_cap"
+      ],
+      "latency_ms": 16915.4,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_tai_giua_cap_tinh_tre_em",
+            "viem_thanh_quan_cap_tinh",
+            "viem_ket_mac_cap"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_tai_giua_cap_tinh_tre_em\",\n    \"viem_thanh_quan_cap_tinh\",\n    \"viem_ket_mac_cap\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3899,
+        "eval_count": 66,
+        "eval_duration": 13278417000,
+        "latency_ms": 16915.4
+      }
+    },
+    {
+      "case_id": "CLIN-065",
+      "disease_group": "dermatology",
+      "expected_priority": "Emergency",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "benh_viem_da_dang_herpes_cua_duhring_brocq",
+        "viem_am_dao_do_trung_roi",
+        "viem_am_ho_am_dao_do_nam_candida"
+      ],
+      "latency_ms": 20207.5,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "benh_viem_da_dang_herpes_cua_duhring_brocq",
+            "viem_am_dao_do_trung_roi",
+            "viem_am_ho_am_dao_do_nam_candida"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"benh_viem_da_dang_herpes_cua_duhring_brocq\",\n    \"viem_am_dao_do_trung_roi\",\n    \"viem_am_ho_am_dao_do_nam_candida\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3899,
+        "eval_count": 82,
+        "eval_duration": 16405623000,
+        "latency_ms": 20207.5
+      }
+    },
+    {
+      "case_id": "CLIN-066",
+      "disease_group": "ent",
+      "expected_priority": "Emergency",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "benh_gai_den",
+        "viem_tai_giua_cap_tinh_tre_em",
+        "viem_thanh_quan_cap_tinh"
+      ],
+      "latency_ms": 16580.1,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "benh_gai_den",
+            "viem_tai_giua_cap_tinh_tre_em",
+            "viem_thanh_quan_cap_tinh"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"benh_gai_den\",\n    \"viem_tai_giua_cap_tinh_tre_em\",\n    \"viem_thanh_quan_cap_tinh\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3899,
+        "eval_count": 65,
+        "eval_duration": 12830910000,
+        "latency_ms": 16580.1
+      }
+    },
+    {
+      "case_id": "CLIN-067",
+      "disease_group": "ent",
+      "expected_priority": "Emergency",
+      "predicted_priority": "Emergency",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_tai_giua_cap_tinh_tre_em",
+        "viem_thanh_quan_cap_tinh",
+        "viem_cot_song_dinh_khop"
+      ],
+      "latency_ms": 17850.7,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Emergency",
+          "top": [
+            "viem_tai_giua_cap_tinh_tre_em",
+            "viem_thanh_quan_cap_tinh",
+            "viem_cot_song_dinh_khop"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"Emergency\",\n  \"top_conditions\": [\n    \"viem_tai_giua_cap_tinh_tre_em\",\n    \"viem_thanh_quan_cap_tinh\",\n    \"viem_cot_song_dinh_khop\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3899,
+        "eval_count": 69,
+        "eval_duration": 14015124000,
+        "latency_ms": 17850.7
+      }
+    },
+    {
+      "case_id": "CLIN-068",
+      "disease_group": "respiratory",
+      "expected_priority": "Routine",
+      "predicted_priority": "Routine",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "benh_da_do_anh_sang",
+        "benh_da_do_nam_soi",
+        "benh_viem_da_dang_herpes_cua_duhring_brocq"
+      ],
+      "latency_ms": 18519.0,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Routine",
+          "top": [
+            "benh_da_do_anh_sang",
+            "benh_da_do_nam_soi",
+            "benh_viem_da_dang_herpes_cua_duhring_brocq"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"Routine\",\n  \"top_conditions\": [\n    \"benh_da_do_anh_sang\",\n    \"benh_da_do_nam_soi\",\n    \"benh_viem_da_dang_herpes_cua_duhring_brocq\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3907,
+        "eval_count": 74,
+        "eval_duration": 14718206000,
+        "latency_ms": 18519.0
+      }
+    },
+    {
+      "case_id": "CLIN-069",
+      "disease_group": "respiratory",
+      "expected_priority": "Routine",
+      "predicted_priority": "Routine",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "benh_da_do_anh_sang",
+        "benh_da_do_nam_soi",
+        "benh_viem_da_dang_herpes_cua_duhring_brocq"
+      ],
+      "latency_ms": 18850.5,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Routine",
+          "top": [
+            "benh_da_do_anh_sang",
+            "benh_da_do_nam_soi",
+            "benh_viem_da_dang_herpes_cua_duhring_brocq"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"Routine\",\n  \"top_conditions\": [\n    \"benh_da_do_anh_sang\",\n    \"benh_da_do_nam_soi\",\n    \"benh_viem_da_dang_herpes_cua_duhring_brocq\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3907,
+        "eval_count": 74,
+        "eval_duration": 15050552000,
+        "latency_ms": 18850.5
+      }
+    },
+    {
+      "case_id": "CLIN-070",
+      "disease_group": "respiratory",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_tai_giua_cap_tinh_tre_em",
+        "viem_tai_giua_man_tinh",
+        "viem_thanh_quan_cap_tinh"
+      ],
+      "latency_ms": 18102.3,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_tai_giua_cap_tinh_tre_em",
+            "viem_tai_giua_man_tinh",
+            "viem_thanh_quan_cap_tinh"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_tai_giua_cap_tinh_tre_em\",\n    \"viem_tai_giua_man_tinh\",\n    \"viem_thanh_quan_cap_tinh\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3906,
+        "eval_count": 69,
+        "eval_duration": 14275295000,
+        "latency_ms": 18102.3
+      }
+    },
+    {
+      "case_id": "CLIN-071",
+      "disease_group": "respiratory",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_tai_giua_cap_tinh_tre_em",
+        "viem_tai_giua_man_tinh",
+        "viem_thanh_quan_cap_tinh"
+      ],
+      "latency_ms": 18279.5,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_tai_giua_cap_tinh_tre_em",
+            "viem_tai_giua_man_tinh",
+            "viem_thanh_quan_cap_tinh"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_tai_giua_cap_tinh_tre_em\",\n    \"viem_tai_giua_man_tinh\",\n    \"viem_thanh_quan_cap_tinh\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3908,
+        "eval_count": 69,
+        "eval_duration": 14386546000,
+        "latency_ms": 18279.5
+      }
+    },
+    {
+      "case_id": "CLIN-072",
+      "disease_group": "respiratory",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_tai_giua_cap_tinh_tre_em",
+        "viem_tai_giua_man_tinh",
+        "viem_thanh_quan_cap_tinh"
+      ],
+      "latency_ms": 18171.3,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_tai_giua_cap_tinh_tre_em",
+            "viem_tai_giua_man_tinh",
+            "viem_thanh_quan_cap_tinh"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_tai_giua_cap_tinh_tre_em\",\n    \"viem_tai_giua_man_tinh\",\n    \"viem_thanh_quan_cap_tinh\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3908,
+        "eval_count": 69,
+        "eval_duration": 14050418000,
+        "latency_ms": 18171.3
+      }
+    },
+    {
+      "case_id": "CLIN-073",
+      "disease_group": "respiratory",
+      "expected_priority": "Routine",
+      "predicted_priority": "Routine",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "benh_sot_ret_khang_thuoc",
+        "benh_viem_da_dang_herpes_cua_duhring_brocq"
+      ],
+      "latency_ms": 22443.6,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Routine",
+          "top": [
+            "benh_sot_ret_khang_thuoc",
+            "benh_viem_da_dang_herpes_cua_duhring_brocq"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"Routine\",\n  \"top_conditions\": [\n    \"benh_sot_ret_khang_thuoc\",\n    \"benh_viem_da_dang_herpes_cua_duhring_brocq\",\n    \"benh_viem_da_dang_herpes_cua_duhring_brocq\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3907,
+        "eval_count": 87,
+        "eval_duration": 18290131000,
+        "latency_ms": 22443.6
+      }
+    },
+    {
+      "case_id": "CLIN-074",
+      "disease_group": "infectious",
+      "expected_priority": "Routine",
+      "predicted_priority": "Emergency",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_tai_giua_cap_tinh_tre_em",
+        "viem_tai_giua_man_tinh",
+        "viem_tai_giua_man_tre_em"
+      ],
+      "latency_ms": 18392.4,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Emergency",
+          "top": [
+            "viem_tai_giua_cap_tinh_tre_em",
+            "viem_tai_giua_man_tinh",
+            "viem_tai_giua_man_tre_em"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"Emergency\",\n  \"top_conditions\": [\n    \"viem_tai_giua_cap_tinh_tre_em\",\n    \"viem_tai_giua_man_tinh\",\n    \"viem_tai_giua_man_tre_em\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3906,
+        "eval_count": 71,
+        "eval_duration": 14469265000,
+        "latency_ms": 18392.4
+      }
+    },
+    {
+      "case_id": "CLIN-075",
+      "disease_group": "infectious",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_tai_giua_cap_tinh_tre_em",
+        "viem_tai_giua_man_tinh",
+        "viem_thanh_quan_cap_tinh"
+      ],
+      "latency_ms": 17260.1,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_tai_giua_cap_tinh_tre_em",
+            "viem_tai_giua_man_tinh",
+            "viem_thanh_quan_cap_tinh"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_tai_giua_cap_tinh_tre_em\",\n    \"viem_tai_giua_man_tinh\",\n    \"viem_thanh_quan_cap_tinh\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3907,
+        "eval_count": 69,
+        "eval_duration": 13414411000,
+        "latency_ms": 17260.1
+      }
+    },
+    {
+      "case_id": "CLIN-076",
+      "disease_group": "infectious",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_tai_giua_cap_tinh_tre_em",
+        "viem_tai_giua_man_tinh",
+        "viem_thanh_quan_cap_tinh"
+      ],
+      "latency_ms": 17788.9,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_tai_giua_cap_tinh_tre_em",
+            "viem_tai_giua_man_tinh",
+            "viem_thanh_quan_cap_tinh"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_tai_giua_cap_tinh_tre_em\",\n    \"viem_tai_giua_man_tinh\",\n    \"viem_thanh_quan_cap_tinh\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3907,
+        "eval_count": 69,
+        "eval_duration": 13778126000,
+        "latency_ms": 17788.9
+      }
+    },
+    {
+      "case_id": "CLIN-077",
+      "disease_group": "infectious",
+      "expected_priority": "Routine",
+      "predicted_priority": "Routine",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "benh_sot_ret_khang_thuoc",
+        "benh_viem_da_dang_herpes_cua_duhring_brocq"
+      ],
+      "latency_ms": 21144.8,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Routine",
+          "top": [
+            "benh_sot_ret_khang_thuoc",
+            "benh_viem_da_dang_herpes_cua_duhring_brocq"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"Routine\",\n  \"top_conditions\": [\n    \"benh_sot_ret_khang_thuoc\",\n    \"benh_viem_da_dang_herpes_cua_duhring_brocq\",\n    \"benh_viem_da_dang_herpes_cua_duhring_brocq\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3907,
+        "eval_count": 87,
+        "eval_duration": 17322095000,
+        "latency_ms": 21144.8
+      }
+    },
+    {
+      "case_id": "CLIN-078",
+      "disease_group": "ent",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_mui_xoang_cap_tinh",
+        "viem_v_a_cap_va_man_tinh",
+        "hoi_chung_vogt_koyanagi_harada"
+      ],
+      "latency_ms": 14678.0,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_mui_xoang_cap_tinh",
+            "viem_v_a_cap_va_man_tinh",
+            "hoi_chung_vogt_koyanagi_harada"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_mui_xoang_cap_tinh\",\n    \"viem_v_a_cap_va_man_tinh\",\n    \"hoi_chung_vogt_koyanagi_harada\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3278,
+        "eval_count": 72,
+        "eval_duration": 12847408000,
+        "latency_ms": 14678.0
+      }
+    },
+    {
+      "case_id": "CLIN-079",
+      "disease_group": "ent",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "u_lanh_tinh_mui_xoang",
+        "nang_va_ro_khe_mang_i",
+        "nang_va_ro_khe_mang_ii"
+      ],
+      "latency_ms": 14759.0,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "u_lanh_tinh_mui_xoang",
+            "nang_va_ro_khe_mang_i",
+            "nang_va_ro_khe_mang_ii"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"u_lanh_tinh_mui_xoang\",\n    \"nang_va_ro_khe_mang_i\",\n    \"nang_va_ro_khe_mang_ii\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3267,
+        "eval_count": 71,
+        "eval_duration": 12787113000,
+        "latency_ms": 14759.0
+      }
+    },
+    {
+      "case_id": "CLIN-080",
+      "disease_group": "ent",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "nang_va_ro_khe_mang_i",
+        "nang_va_ro_khe_mang_ii",
+        "nang_ro_giap_luoi"
+      ],
+      "latency_ms": 13296.0,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "nang_va_ro_khe_mang_i",
+            "nang_va_ro_khe_mang_ii",
+            "nang_ro_giap_luoi"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n\"priority\": \"HighPriority\",\n\"top_conditions\": [\n\"nang_va_ro_khe_mang_i\",\n\"nang_va_ro_khe_mang_ii\",\n\"nang_ro_giap_luoi\"\n]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3282,
+        "eval_count": 63,
+        "eval_duration": 11437779000,
+        "latency_ms": 13296.0
+      }
+    },
+    {
+      "case_id": "CLIN-081",
+      "disease_group": "ophthalmology",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "glocom_goc_dong_nguyen_phat",
+        "nhan_viem_dong_cam",
+        "loi_mat"
+      ],
+      "latency_ms": 12172.6,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "glocom_goc_dong_nguyen_phat",
+            "nhan_viem_dong_cam",
+            "loi_mat"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"glocom_goc_dong_nguyen_phat\",\n    \"nhan_viem_dong_cam\",\n    \"loi_mat\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3277,
+        "eval_count": 56,
+        "eval_duration": 10137242000,
+        "latency_ms": 12172.6
+      }
+    },
+    {
+      "case_id": "CLIN-082",
+      "disease_group": "ophthalmology",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_thi_than_kinh",
+        "nhan_viem_dong_cam",
+        "viem_giac_mac_do_herpes"
+      ],
+      "latency_ms": 12888.4,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_thi_than_kinh",
+            "nhan_viem_dong_cam",
+            "viem_giac_mac_do_herpes"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_thi_than_kinh\",\n    \"nhan_viem_dong_cam\",\n    \"viem_giac_mac_do_herpes\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3271,
+        "eval_count": 61,
+        "eval_duration": 10963336000,
+        "latency_ms": 12888.4
+      }
+    },
+    {
+      "case_id": "CLIN-083",
+      "disease_group": "ent",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "seo_hep_thanh_khi_quan",
+        "trao_nguoc_da_day_thuc_quan",
+        "hoi_chung_raynaud"
+      ],
+      "latency_ms": 13548.1,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "seo_hep_thanh_khi_quan",
+            "trao_nguoc_da_day_thuc_quan",
+            "hoi_chung_raynaud"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"seo_hep_thanh_khi_quan\",\n    \"trao_nguoc_da_day_thuc_quan\",\n    \"hoi_chung_raynaud\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3272,
+        "eval_count": 65,
+        "eval_duration": 11603203000,
+        "latency_ms": 13548.1
+      }
+    },
+    {
+      "case_id": "CLIN-084",
+      "disease_group": "ent",
+      "expected_priority": "Emergency",
+      "predicted_priority": "Emergency",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "chom_xuong_dui",
+        "viem_tai_giua_cap_tinh_tre_em",
+        "viem_tai_giua_man_tinh"
+      ],
+      "latency_ms": 12536.0,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Emergency",
+          "top": [
+            "chom_xuong_dui",
+            "viem_tai_giua_cap_tinh_tre_em",
+            "viem_tai_giua_man_tinh"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n\"priority\": \"Emergency\",\n\"top_conditions\": [\n\"chom_xuong_dui\",\n\"viem_tai_giua_cap_tinh_tre_em\",\n\"viem_tai_giua_man_tinh\"\n]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3275,
+        "eval_count": 59,
+        "eval_duration": 10645698000,
+        "latency_ms": 12536.0
+      }
+    },
+    {
+      "case_id": "CLIN-085",
+      "disease_group": "dermatology",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "benh_viem_da_dang_herpes_cua_duhring_brocq"
+      ],
+      "latency_ms": 19903.8,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "benh_viem_da_dang_herpes_cua_duhring_brocq"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"benh_viem_da_dang_herpes_cua_duhring_brocq\",\n    \"benh_viem_da_dang_herpes_cua_duhring_brocq\",\n    \"benh_viem_da_dang_herpes_cua_duhring_brocq\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3280,
+        "eval_count": 95,
+        "eval_duration": 18002369000,
+        "latency_ms": 19903.8
+      }
+    },
+    {
+      "case_id": "CLIN-086",
+      "disease_group": "dermatology",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "viem_am_dao_do_trung_roi"
+      ],
+      "predicted_top": [
+        "viem_am_ho_am_dao_do_nam_candida",
+        "benh_nhiem_trung_o_da_va_mo_mem",
+        "benh_sot_ret_khang_thuoc"
+      ],
+      "latency_ms": 17582.4,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_am_ho_am_dao_do_nam_candida",
+            "benh_nhiem_trung_o_da_va_mo_mem",
+            "benh_sot_ret_khang_thuoc"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_am_ho_am_dao_do_nam_candida\",\n    \"benh_nhiem_trung_o_da_va_mo_mem\",\n    \"benh_sot_ret_khang_thuoc\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3375,
+        "eval_count": 82,
+        "eval_duration": 14985206000,
+        "latency_ms": 17582.4
+      }
+    },
+    {
+      "case_id": "CLIN-087",
+      "disease_group": "dermatology",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "viem_am_dao_do_trung_roi"
+      ],
+      "predicted_top": [
+        "viem_am_ho_am_dao_do_nam_candida",
+        "benh_nhiem_trung_o_da_va_mo_mem",
+        "benh_sot_ret_khang_thuoc"
+      ],
+      "latency_ms": 17417.1,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_am_ho_am_dao_do_nam_candida",
+            "benh_nhiem_trung_o_da_va_mo_mem",
+            "benh_sot_ret_khang_thuoc"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_am_ho_am_dao_do_nam_candida\",\n    \"benh_nhiem_trung_o_da_va_mo_mem\",\n    \"benh_sot_ret_khang_thuoc\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3375,
+        "eval_count": 82,
+        "eval_duration": 15302452000,
+        "latency_ms": 17417.1
+      }
+    }
+  ]
+}

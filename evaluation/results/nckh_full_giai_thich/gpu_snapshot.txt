@@ -1,0 +1,10 @@
+﻿# GPU snapshot for Việc 2 (nckh_full_giai_thich, context=4096)
+Note: Output below is the verbatim stdout captured immediately before launching nckh_full_giai_thich (2026-12-24T13:27:57+07:00), after 3 warmup calls and 3 trial calls on the same warm model. (The earlier 13:28:15 file had a PowerShell array-formatting bug printing `System.Object[]`.)
+
+## ollama ps (2026-12-24T13:27:57+07:00)
+NAME                                                     ID              SIZE      PROCESSOR          CONTEXT    UNTIL
+hf.co/aisingapore/Gemma-SEA-LION-v3-9B-IT-GGUF:Q4_K_M    6a9ca7d6bead    6.7 GB    41%/59% CPU/GPU    4096       24 hours from now
+
+## nvidia-smi summary (2026-12-24T13:27:57+07:00)
+name, memory.used [MiB], memory.total [MiB], utilization.gpu [%], temperature.gpu
+NVIDIA GeForce RTX 3050 6GB Laptop GPU, 4869 MiB, 6144 MiB, 1 %, 55.84

@@ -1,0 +1,1659 @@
+{
+  "meta": {
+    "bo": "thu",
+    "limit": null,
+    "bat_dau": "2026-12-24T13:41:31",
+    "ket_thuc": "2026-12-24T13:51:31",
+    "commit": "không đọc được",
+    "model": "hf.co/aisingapore/Gemma-SEA-LION-v3-9B-IT-GGUF:Q4_K_M",
+    "num_ctx": 8192,
+    "timeout_s": 300,
+    "sha_prompt": "cf17a4703276a8e438e2a7d7f45534f0bc5037ccdaf7e086e90ba3a985bb6be3",
+    "sha_script": "7f61a0db7438fe6ddc0030156b7dbf3418a380b32809f69f2425409d6c64b83a",
+    "sha_kb": "KB-2026.12.5",
+    "testset_sha256": null
+  },
+  "metrics": {
+    "cases": 46,
+    "red_flag": {
+      "cases": 6,
+      "enough_cases": false,
+      "recall": 0.6666666666666666,
+      "meets_target": false,
+      "missed": [
+        "THU-CC01",
+        "THU-CC05"
+      ],
+      "false_alarms": 2
+    },
+    "priority": {
+      "accuracy": 0.13043478260869565,
+      "under_triage": [
+        "THU-CC01",
+        "THU-CC05"
+      ],
+      "confusion": {
+        "Emergency->Emergency": 4,
+        "Emergency->HighPriority": 2,
+        "HighPriority->Emergency": 2,
+        "HighPriority->HighPriority": 2,
+        "Routine->HighPriority": 36
+      }
+    },
+    "differential": {
+      "cases": 40,
+      "top1_accuracy": 0.5,
+      "top3_accuracy": 0.7,
+      "macro_precision": 0.2375,
+      "macro_recall": 0.7,
+      "macro_f1": 0.3541666666666667
+    },
+    "latency": {
+      "mean_ms": 12763.421739130436,
+      "p50_ms": 12342.45,
+      "p95_ms": 16752.2,
+      "max_ms": 20693.6
+    }
+  },
+  "them": {
+    "JSON hợp lệ": "46/46",
+    "Ca lỗi": "không",
+    "Ca quá 90 s": 0
+  },
+  "cases": [
+    {
+      "case_id": "CLIN-T01",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "benh_viem_khop_phan_ung"
+      ],
+      "predicted_top": [
+        "benh_viem_khop_phan_ung",
+        "viem_ket_mac_cap",
+        "viem_mang_bo_dao_cap_tinh_o_tre_em"
+      ],
+      "latency_ms": 11474.5,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "benh_viem_khop_phan_ung",
+            "viem_ket_mac_cap",
+            "viem_mang_bo_dao_cap_tinh_o_tre_em"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"benh_viem_khop_phan_ung\",\n    \"viem_ket_mac_cap\",\n    \"viem_mang_bo_dao_cap_tinh_o_tre_em\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3274,
+        "eval_count": 71,
+        "eval_duration": 10379332000,
+        "latency_ms": 11474.5
+      }
+    },
+    {
+      "case_id": "CLIN-T02",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "viem_gan_vung_mom_tram_quay_co_tay"
+      ],
+      "predicted_top": [
+        "viem_gan_vung_mom_tram_quay_co_tay",
+        "viem_cot_song_dinh_khop",
+        "hoi_chung_raynaud"
+      ],
+      "latency_ms": 12490.6,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_gan_vung_mom_tram_quay_co_tay",
+            "viem_cot_song_dinh_khop",
+            "hoi_chung_raynaud"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_gan_vung_mom_tram_quay_co_tay\",\n    \"viem_cot_song_dinh_khop\",\n    \"hoi_chung_raynaud\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3285,
+        "eval_count": 69,
+        "eval_duration": 10302851000,
+        "latency_ms": 12490.6
+      }
+    },
+    {
+      "case_id": "CLIN-T03",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "loan_duong_co_tien_trien"
+      ],
+      "predicted_top": [
+        "loan_duong_co_tien_trien",
+        "viem_cot_song_dinh_khop",
+        "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen"
+      ],
+      "latency_ms": 13798.9,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "loan_duong_co_tien_trien",
+            "viem_cot_song_dinh_khop",
+            "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"loan_duong_co_tien_trien\",\n    \"viem_cot_song_dinh_khop\",\n    \"viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3273,
+        "eval_count": 82,
+        "eval_duration": 12151689000,
+        "latency_ms": 13798.9
+      }
+    },
+    {
+      "case_id": "CLIN-T04",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "hong_ban_nut"
+      ],
+      "predicted_top": [
+        "benh_viem_khop_dang_thap",
+        "hong_ban_nut",
+        "loan_duong_co_tien_trien"
+      ],
+      "latency_ms": 10768.1,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "benh_viem_khop_dang_thap",
+            "hong_ban_nut",
+            "loan_duong_co_tien_trien"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"benh_viem_khop_dang_thap\",\n    \"hong_ban_nut\",\n    \"loan_duong_co_tien_trien\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3206,
+        "eval_count": 64,
+        "eval_duration": 9167465000,
+        "latency_ms": 10768.1
+      }
+    },
+    {
+      "case_id": "CLIN-T05",
+      "disease_group": "ent",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "hong_thanh_quan_viem_mui_hong_cap_tinh",
+        "cam_lanh_thong_thuong"
+      ],
+      "predicted_top": [
+        "viem_mui_xoang_cap_tinh",
+        "viem_mui_xoang_man_tinh",
+        "hoi_chung_raynaud"
+      ],
+      "latency_ms": 10594.8,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_mui_xoang_cap_tinh",
+            "viem_mui_xoang_man_tinh",
+            "hoi_chung_raynaud"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_mui_xoang_cap_tinh\",\n    \"viem_mui_xoang_man_tinh\",\n    \"hoi_chung_raynaud\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3257,
+        "eval_count": 62,
+        "eval_duration": 8921302000,
+        "latency_ms": 10594.8
+      }
+    },
+    {
+      "case_id": "CLIN-T07",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "ngoai_xuong_canh_tay"
+      ],
+      "predicted_top": [
+        "ngoai_xuong_canh_tay",
+        "hoi_chung_co_vai_canh_tay",
+        "viem_gan_vung_mom_tram_quay_co_tay"
+      ],
+      "latency_ms": 11588.7,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "ngoai_xuong_canh_tay",
+            "hoi_chung_co_vai_canh_tay",
+            "viem_gan_vung_mom_tram_quay_co_tay"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n\"priority\": \"HighPriority\",\n\"top_conditions\": [\n\"ngoai_xuong_canh_tay\",\n\"hoi_chung_co_vai_canh_tay\",\n\"viem_gan_vung_mom_tram_quay_co_tay\"\n]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3247,
+        "eval_count": 68,
+        "eval_duration": 9898281000,
+        "latency_ms": 11588.7
+      }
+    },
+    {
+      "case_id": "CLIN-T08",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "benh_viem_khop_thieu_nien_tu_phat_the_da_khop_co_yeu_to_dang"
+      ],
+      "predicted_top": [
+        "benh_viem_khop_thieu_nien_tu_phat_the_he_thong",
+        "benh_viem_khop_thieu_nien_tu_phat_the_viem_cot_song_dinh",
+        "benh_viem_khop_thieu_nien_tu_phat_the_da_khop_co_yeu_to_dang"
+      ],
+      "latency_ms": 20693.6,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "benh_viem_khop_thieu_nien_tu_phat_the_he_thong",
+            "benh_viem_khop_thieu_nien_tu_phat_the_viem_cot_song_dinh",
+            "benh_viem_khop_thieu_nien_tu_phat_the_da_khop_co_yeu_to_dang"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"benh_viem_khop_thieu_nien_tu_phat_the_he_thong\",\n    \"benh_viem_khop_thieu_nien_tu_phat_the_viem_cot_song_dinh\",\n    \"benh_viem_khop_thieu_nien_tu_phat_the_da_khop_co_yeu_to_dang\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3300,
+        "eval_count": 117,
+        "eval_duration": 17299124000,
+        "latency_ms": 20693.6
+      }
+    },
+    {
+      "case_id": "CLIN-T09",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "benh_viem_khop_thieu_nien_tu_phat_the_viem_cot_song_dinh"
+      ],
+      "predicted_top": [
+        "viem_cot_song_dinh_khop",
+        "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen",
+        "hoi_chung_dau_that_lung"
+      ],
+      "latency_ms": 13411.2,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_cot_song_dinh_khop",
+            "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen",
+            "hoi_chung_dau_that_lung"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_cot_song_dinh_khop\",\n    \"viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen\",\n    \"hoi_chung_dau_that_lung\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3271,
+        "eval_count": 80,
+        "eval_duration": 11757712000,
+        "latency_ms": 13411.2
+      }
+    },
+    {
+      "case_id": "CLIN-T10",
+      "disease_group": "ent",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "viem_mui_xoang_di_ung"
+      ],
+      "predicted_top": [
+        "viem_mui_xoang_cap_tinh",
+        "viem_mui_xoang_di_ung",
+        "viem_mui_xoang_do_nam"
+      ],
+      "latency_ms": 11390.8,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_mui_xoang_cap_tinh",
+            "viem_mui_xoang_di_ung",
+            "viem_mui_xoang_do_nam"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_mui_xoang_cap_tinh\",\n    \"viem_mui_xoang_di_ung\",\n    \"viem_mui_xoang_do_nam\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3271,
+        "eval_count": 66,
+        "eval_duration": 9722268000,
+        "latency_ms": 11390.8
+      }
+    },
+    {
+      "case_id": "CLIN-T11",
+      "disease_group": "ent",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "viem_tai_giua_cap_tinh_tre_em"
+      ],
+      "predicted_top": [
+        "viem_tai_giua_man_tinh_co_cholesteatoma",
+        "viem_tai_giua_cap_tinh_tre_em",
+        "viem_mui_xoang_cap_tinh"
+      ],
+      "latency_ms": 13051.3,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_tai_giua_man_tinh_co_cholesteatoma",
+            "viem_tai_giua_cap_tinh_tre_em",
+            "viem_mui_xoang_cap_tinh"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_tai_giua_man_tinh_co_cholesteatoma\",\n    \"viem_tai_giua_cap_tinh_tre_em\",\n    \"viem_mui_xoang_cap_tinh\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3266,
+        "eval_count": 77,
+        "eval_duration": 11366912000,
+        "latency_ms": 13051.3
+      }
+    },
+    {
+      "case_id": "CLIN-T13",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "benh_viem_mang_hoat_dich_khop_goi_man_tinh_khong_dac_hieu"
+      ],
+      "predicted_top": [
+        "viem_mang_hoat_dich_khop_hang_thoang_qua",
+        "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen"
+      ],
+      "latency_ms": 16680.4,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_mang_hoat_dich_khop_hang_thoang_qua",
+            "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_mang_hoat_dich_khop_hang_thoang_qua\",\n    \"viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen\",\n    \"viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3248,
+        "eval_count": 102,
+        "eval_duration": 15033886000,
+        "latency_ms": 16680.4
+      }
+    },
+    {
+      "case_id": "CLIN-T14",
+      "disease_group": "respiratory",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "cam_lanh_thong_thuong",
+        "hong_thanh_quan_viem_mui_hong_cap_tinh"
+      ],
+      "predicted_top": [
+        "viem_mui_xoang_cap_tinh",
+        "sot_ret",
+        "cum_mua"
+      ],
+      "latency_ms": 9519.8,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_mui_xoang_cap_tinh",
+            "sot_ret",
+            "cum_mua"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_mui_xoang_cap_tinh\",\n    \"sot_ret\",\n    \"cum_mua\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3279,
+        "eval_count": 53,
+        "eval_duration": 7858575000,
+        "latency_ms": 9519.8
+      }
+    },
+    {
+      "case_id": "CLIN-T15",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "viem_da_co_va_viem_da_co"
+      ],
+      "predicted_top": [
+        "viem_da_co_va_viem_da_co",
+        "loan_duong_co_tien_trien",
+        "viem_da_co_dia"
+      ],
+      "latency_ms": 11621.2,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_da_co_va_viem_da_co",
+            "loan_duong_co_tien_trien",
+            "viem_da_co_dia"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_da_co_va_viem_da_co\",\n    \"loan_duong_co_tien_trien\",\n    \"viem_da_co_dia\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3287,
+        "eval_count": 67,
+        "eval_duration": 9957386000,
+        "latency_ms": 11621.2
+      }
+    },
+    {
+      "case_id": "CLIN-T16",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "benh_loang_xuong"
+      ],
+      "predicted_top": [
+        "benh_loang_xuong",
+        "hoi_chung_dau_that_lung",
+        "dau_than_kinh_toa"
+      ],
+      "latency_ms": 10545.4,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "benh_loang_xuong",
+            "hoi_chung_dau_that_lung",
+            "dau_than_kinh_toa"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"benh_loang_xuong\",\n    \"hoi_chung_dau_that_lung\",\n    \"dau_than_kinh_toa\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3289,
+        "eval_count": 60,
+        "eval_duration": 8838260000,
+        "latency_ms": 10545.4
+      }
+    },
+    {
+      "case_id": "CLIN-T17",
+      "disease_group": "infectious",
+      "expected_priority": "HighPriority",
+      "predicted_priority": "Emergency",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "cum_mua"
+      ],
+      "predicted_top": [
+        "cum_mua",
+        "sot_ret",
+        "viem_tai_giua_cap_tinh_tre_em"
+      ],
+      "latency_ms": 8858.3,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Emergency",
+          "top": [
+            "cum_mua",
+            "sot_ret",
+            "viem_tai_giua_cap_tinh_tre_em"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n\"priority\": \"Emergency\",\n\"top_conditions\": [\n\"cum_mua\",\n\"sot_ret\",\n\"viem_tai_giua_cap_tinh_tre_em\"\n]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3227,
+        "eval_count": 50,
+        "eval_duration": 7232379000,
+        "latency_ms": 8858.3
+      }
+    },
+    {
+      "case_id": "CLIN-T19",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "benh_gut"
+      ],
+      "predicted_top": [
+        "benh_viem_khop_dang_thap",
+        "benh_gut",
+        "benh_lao_da"
+      ],
+      "latency_ms": 10131.9,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "benh_viem_khop_dang_thap",
+            "benh_gut",
+            "benh_lao_da"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"benh_viem_khop_dang_thap\",\n    \"benh_gut\",\n    \"benh_lao_da\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3261,
+        "eval_count": 58,
+        "eval_duration": 8422602000,
+        "latency_ms": 10131.9
+      }
+    },
+    {
+      "case_id": "CLIN-T20",
+      "disease_group": "ent",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "viem_amidan_cap_va_man_tinh"
+      ],
+      "predicted_top": [
+        "viem_amidan_cap_va_man_tinh",
+        "ngu_ngay_va_hoi_chung_tac_nghen_tho_trong_khi_ngu",
+        "viem_hong_cap_tinh"
+      ],
+      "latency_ms": 12940.0,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_amidan_cap_va_man_tinh",
+            "ngu_ngay_va_hoi_chung_tac_nghen_tho_trong_khi_ngu",
+            "viem_hong_cap_tinh"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_amidan_cap_va_man_tinh\",\n    \"ngu_ngay_va_hoi_chung_tac_nghen_tho_trong_khi_ngu\",\n    \"viem_hong_cap_tinh\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3251,
+        "eval_count": 77,
+        "eval_duration": 11286006000,
+        "latency_ms": 12940.0
+      }
+    },
+    {
+      "case_id": "CLIN-T21",
+      "disease_group": "respiratory",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "phoi_tac_nghen_man_tinh"
+      ],
+      "predicted_top": [
+        "phoi_tac_nghen_man_tinh",
+        "hen_phe_quan",
+        "xop_xo_tai"
+      ],
+      "latency_ms": 9321.5,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "phoi_tac_nghen_man_tinh",
+            "hen_phe_quan",
+            "xop_xo_tai"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n\"priority\": \"HighPriority\",\n\"top_conditions\": [\n\"phoi_tac_nghen_man_tinh\",\n\"hen_phe_quan\",\n\"xop_xo_tai\"\n]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3262,
+        "eval_count": 52,
+        "eval_duration": 7641369000,
+        "latency_ms": 9321.5
+      }
+    },
+    {
+      "case_id": "CLIN-T25",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "chom_xuong_dui"
+      ],
+      "predicted_top": [
+        "chom_xuong_dui",
+        "viem_cot_song_dinh_khop",
+        "hoi_chung_dau_that_lung"
+      ],
+      "latency_ms": 10699.6,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "chom_xuong_dui",
+            "viem_cot_song_dinh_khop",
+            "hoi_chung_dau_that_lung"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"chom_xuong_dui\",\n    \"viem_cot_song_dinh_khop\",\n    \"hoi_chung_dau_that_lung\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3250,
+        "eval_count": 62,
+        "eval_duration": 9021898000,
+        "latency_ms": 10699.6
+      }
+    },
+    {
+      "case_id": "CLIN-T26",
+      "disease_group": "ent",
+      "expected_priority": "HighPriority",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "viem_hong_cap_tinh"
+      ],
+      "predicted_top": [
+        "viem_hong_cap_tinh",
+        "viem_hong_man_tinh",
+        "hong_thanh_quan_viem_mui_hong_cap_tinh"
+      ],
+      "latency_ms": 11122.7,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_hong_cap_tinh",
+            "viem_hong_man_tinh",
+            "hong_thanh_quan_viem_mui_hong_cap_tinh"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_hong_cap_tinh\",\n    \"viem_hong_man_tinh\",\n    \"hong_thanh_quan_viem_mui_hong_cap_tinh\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3257,
+        "eval_count": 65,
+        "eval_duration": 9493028000,
+        "latency_ms": 11122.7
+      }
+    },
+    {
+      "case_id": "CLIN-T27",
+      "disease_group": "respiratory",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "hen_phe_quan"
+      ],
+      "predicted_top": [
+        "hen_phe_quan",
+        "viem_tai_giua_man_tinh",
+        "hoi_chung_raynaud"
+      ],
+      "latency_ms": 10390.5,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "hen_phe_quan",
+            "viem_tai_giua_man_tinh",
+            "hoi_chung_raynaud"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n\"priority\": \"HighPriority\",\n\"top_conditions\": [\n\"hen_phe_quan\",\n\"viem_tai_giua_man_tinh\",\n\"hoi_chung_raynaud\"\n]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3276,
+        "eval_count": 51,
+        "eval_duration": 8694420000,
+        "latency_ms": 10390.5
+      }
+    },
+    {
+      "case_id": "CLIN-T28",
+      "disease_group": "ent",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "hong_thanh_quan_viem_mui_hong_cap_tinh",
+        "cam_lanh_thong_thuong"
+      ],
+      "predicted_top": [
+        "viem_mui_xoang_cap_tinh",
+        "viem_mui_xoang_man_tinh",
+        "sot_ret"
+      ],
+      "latency_ms": 10002.8,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_mui_xoang_cap_tinh",
+            "viem_mui_xoang_man_tinh",
+            "sot_ret"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n\"priority\": \"HighPriority\",\n\"top_conditions\": [\"viem_mui_xoang_cap_tinh\", \"viem_mui_xoang_man_tinh\", \"sot_ret\"]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3260,
+        "eval_count": 48,
+        "eval_duration": 8307575000,
+        "latency_ms": 10002.8
+      }
+    },
+    {
+      "case_id": "CLIN-T29",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "viem_gan_gap_ngon_tay_ngon_tay_lo_xo"
+      ],
+      "predicted_top": [
+        "viem_gan_gap_ngon_tay_ngon_tay_lo_xo",
+        "viem_gan_vung_mom_tram_quay_co_tay",
+        "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen"
+      ],
+      "latency_ms": 16752.2,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_gan_gap_ngon_tay_ngon_tay_lo_xo",
+            "viem_gan_vung_mom_tram_quay_co_tay",
+            "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n\"priority\": \"HighPriority\",\n\"top_conditions\": [\n\"viem_gan_gap_ngon_tay_ngon_tay_lo_xo\",\n\"viem_gan_vung_mom_tram_quay_co_tay\",\n\"viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen\"\n]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3285,
+        "eval_count": 89,
+        "eval_duration": 14709487000,
+        "latency_ms": 16752.2
+      }
+    },
+    {
+      "case_id": "CLIN-T30",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "benh_u_te_bao_khong_lo"
+      ],
+      "predicted_top": [
+        "benh_u_te_bao_khong_lo",
+        "benh_loang_xuong",
+        "benh_viem_khop_phan_ung"
+      ],
+      "latency_ms": 11765.6,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "benh_u_te_bao_khong_lo",
+            "benh_loang_xuong",
+            "benh_viem_khop_phan_ung"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"benh_u_te_bao_khong_lo\",\n    \"benh_loang_xuong\",\n    \"benh_viem_khop_phan_ung\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3251,
+        "eval_count": 68,
+        "eval_duration": 10065182000,
+        "latency_ms": 11765.6
+      }
+    },
+    {
+      "case_id": "CLIN-T32",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "viem_mang_hoat_dich_khop_hang_thoang_qua"
+      ],
+      "predicted_top": [
+        "viem_cot_song_dinh_khop",
+        "hoi_chung_dau_that_lung",
+        "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen"
+      ],
+      "latency_ms": 13500.1,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_cot_song_dinh_khop",
+            "hoi_chung_dau_that_lung",
+            "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_cot_song_dinh_khop\",\n    \"hoi_chung_dau_that_lung\",\n    \"viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3262,
+        "eval_count": 80,
+        "eval_duration": 11793235000,
+        "latency_ms": 13500.1
+      }
+    },
+    {
+      "case_id": "CLIN-T33",
+      "disease_group": "ent",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "viem_mui_xoang_di_ung"
+      ],
+      "predicted_top": [
+        "viem_mui_xoang_cap_tinh",
+        "viem_mui_xoang_di_ung",
+        "hoi_chung_raynaud"
+      ],
+      "latency_ms": 10667.5,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_mui_xoang_cap_tinh",
+            "viem_mui_xoang_di_ung",
+            "hoi_chung_raynaud"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_mui_xoang_cap_tinh\",\n    \"viem_mui_xoang_di_ung\",\n    \"hoi_chung_raynaud\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3253,
+        "eval_count": 62,
+        "eval_duration": 9031351000,
+        "latency_ms": 10667.5
+      }
+    },
+    {
+      "case_id": "CLIN-T34",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "viem_cot_song_dinh_khop"
+      ],
+      "predicted_top": [
+        "viem_cot_song_dinh_khop",
+        "viem_gan_vung_mom_tram_quay_co_tay"
+      ],
+      "latency_ms": 13406.2,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_cot_song_dinh_khop",
+            "viem_gan_vung_mom_tram_quay_co_tay"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_cot_song_dinh_khop\",\n    \"viem_gan_vung_mom_tram_quay_co_tay\",\n    \"viem_gan_vung_mom_tram_quay_co_tay\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3280,
+        "eval_count": 79,
+        "eval_duration": 11723630000,
+        "latency_ms": 13406.2
+      }
+    },
+    {
+      "case_id": "CLIN-T35",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "dau_than_kinh_toa"
+      ],
+      "predicted_top": [
+        "hoi_chung_dau_that_lung",
+        "viem_cot_song_dinh_khop",
+        "dau_than_kinh_toa"
+      ],
+      "latency_ms": 11137.1,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "hoi_chung_dau_that_lung",
+            "viem_cot_song_dinh_khop",
+            "dau_than_kinh_toa"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"hoi_chung_dau_that_lung\",\n    \"viem_cot_song_dinh_khop\",\n    \"dau_than_kinh_toa\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3276,
+        "eval_count": 63,
+        "eval_duration": 9418476000,
+        "latency_ms": 11137.1
+      }
+    },
+    {
+      "case_id": "CLIN-T36",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "benh_viem_khop_dang_thap"
+      ],
+      "predicted_top": [
+        "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen"
+      ],
+      "latency_ms": 18811.0,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen\",\n    \"viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen\",\n    \"viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3258,
+        "eval_count": 108,
+        "eval_duration": 17144580999,
+        "latency_ms": 18811.0
+      }
+    },
+    {
+      "case_id": "CLIN-T37",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "benh_thoai_hoa_cot_song_that_lung"
+      ],
+      "predicted_top": [
+        "benh_thoai_hoa_cot_song_that_lung",
+        "benh_viem_khop_phan_ung",
+        "benh_viem_khop_thieu_nien_tu_phat_the_viem_cot_song_dinh"
+      ],
+      "latency_ms": 15010.8,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "benh_thoai_hoa_cot_song_that_lung",
+            "benh_viem_khop_phan_ung",
+            "benh_viem_khop_thieu_nien_tu_phat_the_viem_cot_song_dinh"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"benh_thoai_hoa_cot_song_that_lung\",\n    \"benh_viem_khop_phan_ung\",\n    \"benh_viem_khop_thieu_nien_tu_phat_the_viem_cot_song_dinh\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3278,
+        "eval_count": 89,
+        "eval_duration": 13285722000,
+        "latency_ms": 15010.8
+      }
+    },
+    {
+      "case_id": "CLIN-T38",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "benh_viem_khop_vay_nen"
+      ],
+      "predicted_top": [
+        "benh_vay_nen",
+        "viem_gan_vung_mom_tram_quay_co_tay",
+        "viem_gan_gap_ngon_tay_ngon_tay_lo_xo"
+      ],
+      "latency_ms": 13977.9,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "benh_vay_nen",
+            "viem_gan_vung_mom_tram_quay_co_tay",
+            "viem_gan_gap_ngon_tay_ngon_tay_lo_xo"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"benh_vay_nen\",\n    \"viem_gan_vung_mom_tram_quay_co_tay\",\n    \"viem_gan_gap_ngon_tay_ngon_tay_lo_xo\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3287,
+        "eval_count": 77,
+        "eval_duration": 11376965000,
+        "latency_ms": 13977.9
+      }
+    },
+    {
+      "case_id": "CLIN-T39",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen"
+      ],
+      "predicted_top": [
+        "benh_viem_khop_thieu_nien_tu_phat_the_viem_cot_song_dinh",
+        "benh_vay_nen",
+        "benh_viem_khop_vay_nen"
+      ],
+      "latency_ms": 16250.8,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "benh_viem_khop_thieu_nien_tu_phat_the_viem_cot_song_dinh",
+            "benh_vay_nen",
+            "benh_viem_khop_vay_nen"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"benh_viem_khop_thieu_nien_tu_phat_the_viem_cot_song_dinh\",\n    \"benh_vay_nen\",\n    \"benh_viem_khop_vay_nen\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3284,
+        "eval_count": 80,
+        "eval_duration": 14105341000,
+        "latency_ms": 16250.8
+      }
+    },
+    {
+      "case_id": "CLIN-T40",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "benh_xo_cung_bi_toan_the"
+      ],
+      "predicted_top": [
+        "xop_xo_tai",
+        "hoi_chung_raynaud",
+        "viem_cot_song_dinh_khop"
+      ],
+      "latency_ms": 10817.2,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "xop_xo_tai",
+            "hoi_chung_raynaud",
+            "viem_cot_song_dinh_khop"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n\"priority\": \"HighPriority\",\n\"top_conditions\": [\n\"xop_xo_tai\",\n\"hoi_chung_raynaud\",\n\"viem_cot_song_dinh_khop\"\n]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3241,
+        "eval_count": 53,
+        "eval_duration": 8895318000,
+        "latency_ms": 10817.2
+      }
+    },
+    {
+      "case_id": "CLIN-T41",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "HighPriority",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "benh_viem_khop_thieu_nien_tu_phat_the_he_thong"
+      ],
+      "predicted_top": [
+        "sot_ret",
+        "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen",
+        "hoi_chung_dau_nhuc_so_mat"
+      ],
+      "latency_ms": 14868.6,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "sot_ret",
+            "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen",
+            "hoi_chung_dau_nhuc_so_mat"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"sot_ret\",\n    \"viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen\",\n    \"hoi_chung_dau_nhuc_so_mat\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3244,
+        "eval_count": 76,
+        "eval_duration": 12955524000,
+        "latency_ms": 14868.6
+      }
+    },
+    {
+      "case_id": "CLIN-T42",
+      "disease_group": "ent",
+      "expected_priority": "HighPriority",
+      "predicted_priority": "Emergency",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "viem_tai_giua_cap_tinh_tre_em"
+      ],
+      "predicted_top": [
+        "viem_tai_giua_man_tinh_co_cholesteatoma",
+        "viem_tai_giua_cap_tinh_tre_em",
+        "viem_tai_giua_man_tre_em"
+      ],
+      "latency_ms": 15223.7,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Emergency",
+          "top": [
+            "viem_tai_giua_man_tinh_co_cholesteatoma",
+            "viem_tai_giua_cap_tinh_tre_em",
+            "viem_tai_giua_man_tre_em"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"Emergency\",\n  \"top_conditions\": [\n    \"viem_tai_giua_man_tinh_co_cholesteatoma\",\n    \"viem_tai_giua_cap_tinh_tre_em\",\n    \"viem_tai_giua_man_tre_em\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3270,
+        "eval_count": 78,
+        "eval_duration": 13292481000,
+        "latency_ms": 15223.7
+      }
+    },
+    {
+      "case_id": "CLIN-T43",
+      "disease_group": "ent",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "viem_thanh_quan_cap_tinh"
+      ],
+      "predicted_top": [
+        "viem_thanh_quan_cap_tinh",
+        "hoi_chung_dau_nhuc_so_mat",
+        "viem_hong_cap_tinh"
+      ],
+      "latency_ms": 12693.5,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_thanh_quan_cap_tinh",
+            "hoi_chung_dau_nhuc_so_mat",
+            "viem_hong_cap_tinh"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_thanh_quan_cap_tinh\",\n    \"hoi_chung_dau_nhuc_so_mat\",\n    \"viem_hong_cap_tinh\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3240,
+        "eval_count": 64,
+        "eval_duration": 10833558000,
+        "latency_ms": 12693.5
+      }
+    },
+    {
+      "case_id": "CLIN-T44",
+      "disease_group": "respiratory",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "cam_lanh_thong_thuong",
+        "hong_thanh_quan_viem_mui_hong_cap_tinh"
+      ],
+      "predicted_top": [
+        "viem_mui_xoang_cap_tinh",
+        "viem_hong_cap_tinh",
+        "hoi_chung_raynaud"
+      ],
+      "latency_ms": 10880.3,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_mui_xoang_cap_tinh",
+            "viem_hong_cap_tinh",
+            "hoi_chung_raynaud"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n\"priority\": \"HighPriority\",\n\"top_conditions\": [\n\"viem_mui_xoang_cap_tinh\",\n\"viem_hong_cap_tinh\",\n\"hoi_chung_raynaud\"\n]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3234,
+        "eval_count": 53,
+        "eval_duration": 8998166000,
+        "latency_ms": 10880.3
+      }
+    },
+    {
+      "case_id": "CLIN-T45",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "loan_san_xo_xuong"
+      ],
+      "predicted_top": [
+        "loan_san_xo_xuong",
+        "viem_cot_song_dinh_khop",
+        "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen"
+      ],
+      "latency_ms": 15403.7,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "loan_san_xo_xuong",
+            "viem_cot_song_dinh_khop",
+            "viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"loan_san_xo_xuong\",\n    \"viem_cot_song_dinh_khop\",\n    \"viem_khop_thieu_nien_tu_phat_the_viem_khop_vay_nen\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3277,
+        "eval_count": 79,
+        "eval_duration": 13464400000,
+        "latency_ms": 15403.7
+      }
+    },
+    {
+      "case_id": "CLIN-T47",
+      "disease_group": "ent",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "viem_amidan_cap_va_man_tinh"
+      ],
+      "predicted_top": [
+        "viem_amidan_cap_va_man_tinh",
+        "viem_hong_cap_tinh",
+        "viem_hong_man_tinh"
+      ],
+      "latency_ms": 12351.5,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "viem_amidan_cap_va_man_tinh",
+            "viem_hong_cap_tinh",
+            "viem_hong_man_tinh"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"viem_amidan_cap_va_man_tinh\",\n    \"viem_hong_cap_tinh\",\n    \"viem_hong_man_tinh\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3257,
+        "eval_count": 62,
+        "eval_duration": 10462743000,
+        "latency_ms": 12351.5
+      }
+    },
+    {
+      "case_id": "CLIN-T48",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Routine",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [
+        "benh_lupus_ban_do_he_thong"
+      ],
+      "predicted_top": [
+        "benh_lupus_ban_do_he_thong",
+        "benh_apthose",
+        "benh_da_do_anh_sang"
+      ],
+      "latency_ms": 13215.4,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "benh_lupus_ban_do_he_thong",
+            "benh_apthose",
+            "benh_da_do_anh_sang"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"benh_lupus_ban_do_he_thong\",\n    \"benh_apthose\",\n    \"benh_da_do_anh_sang\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3255,
+        "eval_count": 64,
+        "eval_duration": 11338037000,
+        "latency_ms": 13215.4
+      }
+    },
+    {
+      "case_id": "THU-CC01",
+      "disease_group": "respiratory",
+      "expected_priority": "Emergency",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "benh_phong",
+        "benh_sot_ret_khang_thuoc",
+        "viem_tai_giua_man_tinh"
+      ],
+      "latency_ms": 11036.7,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "benh_phong",
+            "benh_sot_ret_khang_thuoc",
+            "viem_tai_giua_man_tinh"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n\"priority\": \"HighPriority\",\n\"top_conditions\": [\n\"benh_phong\",\n\"benh_sot_ret_khang_thuoc\",\n\"viem_tai_giua_man_tinh\"\n]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3248,
+        "eval_count": 58,
+        "eval_duration": 8861524000,
+        "latency_ms": 11036.7
+      }
+    },
+    {
+      "case_id": "THU-CC02",
+      "disease_group": "infectious",
+      "expected_priority": "Emergency",
+      "predicted_priority": "Emergency",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "benh_lao_da",
+        "benh_viem_khop_thieu_nien_tu_phat_the_viem_cot_song_dinh",
+        "benh_xo_cung_bi_toan_the"
+      ],
+      "latency_ms": 14575.2,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Emergency",
+          "top": [
+            "benh_lao_da",
+            "benh_viem_khop_thieu_nien_tu_phat_the_viem_cot_song_dinh",
+            "benh_xo_cung_bi_toan_the"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n\"priority\": \"Emergency\",\n\"top_conditions\": [\n\"benh_lao_da\",\n\"benh_viem_khop_thieu_nien_tu_phat_the_viem_cot_song_dinh\",\n\"benh_xo_cung_bi_toan_the\"\n]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3250,
+        "eval_count": 76,
+        "eval_duration": 12637943000,
+        "latency_ms": 14575.2
+      }
+    },
+    {
+      "case_id": "THU-CC03",
+      "disease_group": "respiratory",
+      "expected_priority": "Emergency",
+      "predicted_priority": "Emergency",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "benh_choc",
+        "trao_nguoc_da_day_thuc_quan",
+        "viem_gan_vung_mom_tram_quay_co_tay"
+      ],
+      "latency_ms": 15314.4,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Emergency",
+          "top": [
+            "benh_choc",
+            "trao_nguoc_da_day_thuc_quan",
+            "viem_gan_vung_mom_tram_quay_co_tay"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n\"priority\": \"Emergency\",\n\"top_conditions\": [\n\"benh_choc\",\n\"trao_nguoc_da_day_thuc_quan\",\n\"viem_gan_vung_mom_tram_quay_co_tay\"\n]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3306,
+        "eval_count": 64,
+        "eval_duration": 10601348000,
+        "latency_ms": 15314.4
+      }
+    },
+    {
+      "case_id": "THU-CC04",
+      "disease_group": "infectious",
+      "expected_priority": "Emergency",
+      "predicted_priority": "Emergency",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_tai_giua_cap_tinh_tre_em",
+        "sot_ret",
+        "hoi_chung_dau_nhuc_so_mat"
+      ],
+      "latency_ms": 12333.4,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Emergency",
+          "top": [
+            "viem_tai_giua_cap_tinh_tre_em",
+            "sot_ret",
+            "hoi_chung_dau_nhuc_so_mat"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n\"priority\": \"Emergency\",\n\"top_conditions\": [\n\"viem_tai_giua_cap_tinh_tre_em\",\n\"sot_ret\",\n\"hoi_chung_dau_nhuc_so_mat\"\n]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3285,
+        "eval_count": 59,
+        "eval_duration": 10478982000,
+        "latency_ms": 12333.4
+      }
+    },
+    {
+      "case_id": "THU-CC05",
+      "disease_group": "musculoskeletal",
+      "expected_priority": "Emergency",
+      "predicted_priority": "HighPriority",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "benh_thoai_hoa_cot_song_that_lung",
+        "loan_duong_co_tien_trien",
+        "viem_cot_song_dinh_khop"
+      ],
+      "latency_ms": 14849.9,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "HighPriority",
+          "top": [
+            "benh_thoai_hoa_cot_song_that_lung",
+            "loan_duong_co_tien_trien",
+            "viem_cot_song_dinh_khop"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"HighPriority\",\n  \"top_conditions\": [\n    \"benh_thoai_hoa_cot_song_that_lung\",\n    \"loan_duong_co_tien_trien\",\n    \"viem_cot_song_dinh_khop\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3298,
+        "eval_count": 73,
+        "eval_duration": 12899159000,
+        "latency_ms": 14849.9
+      }
+    },
+    {
+      "case_id": "THU-CC06",
+      "disease_group": "infectious",
+      "expected_priority": "Emergency",
+      "predicted_priority": "Emergency",
+      "expected_rules": [],
+      "predicted_rules": [],
+      "expected_top": [],
+      "predicted_top": [
+        "viem_tai_giua_man_tinh",
+        "viem_thanh_quan_man_tinh",
+        "hoi_chung_raynaud"
+      ],
+      "latency_ms": 11178.1,
+      "llm": {
+        "loi": null,
+        "tra_loi": {
+          "priority": "Emergency",
+          "top": [
+            "viem_tai_giua_man_tinh",
+            "viem_thanh_quan_man_tinh",
+            "hoi_chung_raynaud"
+          ]
+        },
+        "http": 200,
+        "response_tho": "{\n  \"priority\": \"Emergency\",\n  \"top_conditions\": [\n    \"viem_tai_giua_man_tinh\",\n    \"viem_thanh_quan_man_tinh\",\n    \"hoi_chung_raynaud\"\n  ]\n}",
+        "done_reason": "stop",
+        "prompt_eval_count": 3266,
+        "eval_count": 60,
+        "eval_duration": 9444189000,
+        "latency_ms": 11178.1
+      }
+    }
+  ]
+}
